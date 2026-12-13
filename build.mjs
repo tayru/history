@@ -1,3 +1,4 @@
+import { deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
 import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +21,13 @@ const data = Object.fromEntries(
     'past-matches',
     'past-extra',
   ].map((k) => [k, json(k)])
+);
+// Separate compressed blocks keep the atlas offline while decoding only the current viewport.
+data.geo.blocks = Object.fromEntries(
+  Object.entries(json('metro')).map(([key, tile]) => [
+    key,
+    deflateRawSync(JSON.stringify(tile)).toString('base64'),
+  ])
 );
 const index = json('image-index'),
   names = json('names');
@@ -78,7 +86,7 @@ function image(path) {
 data.licenses =
   read('data/LICENSES.txt', 'utf8') +
   '\n\n' +
-  ['react', 'react-dom', 'scheduler']
+  ['react', 'react-dom', 'scheduler', 'fflate']
     .map((name) => name + '\n' + read('node_modules/' + name + '/LICENSE', 'utf8'))
     .join('\n\n');
 data.images = Object.fromEntries(

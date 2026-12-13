@@ -1,5 +1,5 @@
 import { planSheets, photos } from './data';
-import { paths, streets } from './geometry';
+import { paintTiles } from './geometry';
 export function mountCity(root, { current, list, walking, plan, alpha, view, fitAll }) {
   const $ = (id) => root.ownerDocument.getElementById(id);
   const toolbar = $('mapActions'),
@@ -86,37 +86,36 @@ export function mountCity(root, { current, list, walking, plan, alpha, view, fit
     S = clamp(S, minS, 0.66);
     const safeLeft = 0;
     const safeBottom = Math.min(H, 2 * originY - 76);
-    X = clamp(X, -8170 + (originX - safeLeft) / S, 12270 - (W - originX) / S);
-    Y = clamp(Y, -12265 + (originY - 58) / S, 12270 - (safeBottom - originY) / S);
+    X = clamp(X, -32740 + (originX - safeLeft) / S, 40940 - (W - originX) / S);
+    Y = clamp(Y, -40940 + (originY - 58) / S, 40940 - (safeBottom - originY) / S);
     ctx.fillStyle = '#eee8d8';
     ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.translate(sx(0), sy(0));
-    ctx.scale(S, S);
-    const fill = (i, c) => {
-      ctx.fillStyle = c;
-      ctx.fill(paths[i]);
-    };
-    const stroke = (i, c, w) => {
-      ctx.lineWidth = w / S;
-      ctx.strokeStyle = c;
-      ctx.stroke(paths[i]);
-    };
-    ctx.lineCap = ctx.lineJoin = 'round';
-    fill(1, '#c7ceaa');
-    fill(2, '#adc9cc');
-    fill(3, '#dbd3bf');
-    stroke(3, '#d0c6b0', 0.48);
-    const k = clamp(S / 0.108, 0.75, 2.1);
-    stroke(4, '#aaa28f', 2.4 * k);
-    ctx.setLineDash([5 / S, 5 / S]);
-    stroke(4, '#f8f2e5', 1.45 * k);
-    ctx.setLineDash([]);
-    stroke(5, '#fbf8ef', 2 * k);
-    for (let i = 6; i < 9; i++) stroke(i, '#cfc4aa', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k + 1.6);
-    for (let i = 6; i < 9; i++)
-      stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
-    ctx.restore();
+    const streets =
+      paintTiles(ctx, sx(0), sy(0), S, W, H, (paths) => {
+        const fill = (i, c) => {
+          ctx.fillStyle = c;
+          ctx.fill(paths[i]);
+        };
+        const stroke = (i, c, w) => {
+          ctx.lineWidth = w / S;
+          ctx.strokeStyle = c;
+          ctx.stroke(paths[i]);
+        };
+        ctx.lineCap = ctx.lineJoin = 'round';
+        fill(1, '#c7ceaa');
+        fill(2, '#adc9cc');
+        fill(3, '#dbd3bf');
+        stroke(3, '#d0c6b0', 0.48);
+        const k = clamp(S / 0.108, 0.75, 2.1);
+        stroke(4, '#aaa28f', 2.4 * k);
+        ctx.setLineDash([5 / S, 5 / S]);
+        stroke(4, '#f8f2e5', 1.45 * k);
+        ctx.setLineDash([]);
+        stroke(5, '#fbf8ef', 2 * k);
+        for (let i = 6; i < 9; i++) stroke(i, '#cfc4aa', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k + 1.6);
+        for (let i = 6; i < 9; i++)
+          stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
+      }) || [];
     ctx.fillStyle = grain;
     ctx.fillRect(0, 0, W, H);
     const rectangles = [],

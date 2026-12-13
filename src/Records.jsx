@@ -24,7 +24,7 @@ import {
 import { useApp, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
 import { EraBadge } from './Era';
 import { mark, featured } from './eras';
-import { paths } from './geometry';
+import { paintTiles, covered } from './geometry';
 export function Event({ x }) {
   return (
     <article className="evt">
@@ -220,24 +220,29 @@ function MiniMap({ o }) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = '#eee8d8';
     g.fillRect(0, 0, 1200, 460);
-    g.translate(600, 230);
-    g.save();
-    g.scale(0.72, 0.72);
-    g.translate(-(x - 3584) * 64, -(y - 7936) * 64);
-    for (let i = 1; i <= 3; i++) {
-      g.fillStyle = ['', '#c7ceaa', '#adc9cc', '#d7cdb8'][i];
-      g.fill(paths[i]);
-    }
-    for (let i = 4; i < 9; i++) {
-      g.lineWidth = [2, 6, 16, 24, 30][i - 4];
-      g.strokeStyle = i === 4 ? '#b4a694' : '#fffcf3';
-      g.stroke(paths[i]);
-    }
-    g.restore();
-    mark(g, o.era, 0, 0, 25);
+    paintTiles(
+      g,
+      600 - (x - 3584) * 64 * 0.72,
+      230 - (y - 7936) * 64 * 0.72,
+      0.72,
+      1200,
+      460,
+      (paths) => {
+        for (let i = 1; i <= 3; i++) {
+          g.fillStyle = ['', '#c7ceaa', '#adc9cc', '#d7cdb8'][i];
+          g.fill(paths[i]);
+        }
+        for (let i = 4; i < 9; i++) {
+          g.lineWidth = [2, 6, 16, 24, 30][i - 4];
+          g.strokeStyle = i === 4 ? '#b4a694' : '#fffcf3';
+          g.stroke(paths[i]);
+        }
+      }
+    );
+    mark(g, o.era, 600, 230, 25);
   }, [o]);
   const [x, y] = o.pos;
-  if (x < 3470 || x > 3762 || y < 7752 || y > 8120) return null;
+  if (!covered(x, y)) return null;
   return (
     <>
       <canvas id="histMap" width="1200" height="460" ref={ref} aria-label="Расположение объекта" />

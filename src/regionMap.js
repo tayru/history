@@ -1,6 +1,6 @@
 import { mark, eras, neutral, featured } from './eras';
 import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
-import { paths, streets } from './geometry';
+import { paintTiles, covered } from './geometry';
 export function mountRegion(
   region,
   { atlas, section, filtered, subset, open, openHeritage, drillInto, view, centre: initialCentre }
@@ -96,7 +96,7 @@ export function mountRegion(
         ys = nodes.map((o) => o.pos[1]);
       X = (Math.min(...xs) + Math.max(...xs)) / 2;
       Y = (Math.min(...ys) + Math.max(...ys)) / 2;
-      const cap = X > 3460 && X < 3774 && Y > 7746 && Y < 8126 ? 11 : 3;
+      const cap = covered(X, Y) ? 11 : 3;
       S = Math.max(
         base,
         Math.min(
@@ -116,37 +116,31 @@ export function mountRegion(
     const x = px(3584),
       y = py(7936),
       s = S / 64;
-    if (x + 12288 * s < 0 || x - 8192 * s > W || y + 12288 * s < 0 || y - 12288 * s > H) return;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(s, s);
-    ctx.beginPath();
-    ctx.rect(-8185, -12280, 20465, 24560);
-    ctx.clip();
-    ctx.fillStyle = '#eee9d9';
-    ctx.fillRect(-8192, -12288, 20480, 24576);
-    const fill = (i, c) => {
-      ctx.fillStyle = c;
-      ctx.fill(paths[i]);
-    };
-    const stroke = (i, c, w) => {
-      ctx.lineWidth = w / s;
-      ctx.strokeStyle = c;
-      ctx.stroke(paths[i]);
-    };
-    fill(1, '#ced8b7');
-    fill(2, '#a9cbce');
-    if (S > 3) {
-      fill(3, '#dcd3bf');
-      stroke(3, '#c3b598', 0.5);
-    }
-    stroke(4, '#aaa28f', 1.3);
-    if (S > 4) stroke(5, '#fffef8', 1.9);
-    const k = Math.max(0.65, S / 8);
-    for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
-    for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
-    ctx.restore();
-    return { x, y, s };
+    const streets = paintTiles(ctx, x, y, s, W, H, (paths) => {
+      ctx.fillStyle = '#eee9d9';
+      ctx.fillRect(-x / s, -y / s, W / s, H / s);
+      const fill = (i, c) => {
+        ctx.fillStyle = c;
+        ctx.fill(paths[i]);
+      };
+      const stroke = (i, c, w) => {
+        ctx.lineWidth = w / s;
+        ctx.strokeStyle = c;
+        ctx.stroke(paths[i]);
+      };
+      fill(1, '#ced8b7');
+      fill(2, '#a9cbce');
+      if (S > 3) {
+        fill(3, '#dcd3bf');
+        stroke(3, '#c3b598', 0.5);
+      }
+      stroke(4, '#aaa28f', 1.3);
+      if (S > 4) stroke(5, '#fffef8', 1.9);
+      const k = Math.max(0.65, S / 8);
+      for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
+      for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
+    });
+    return streets ? { x, y, s, streets } : null;
   }
   function labelStreets(d, used) {
     if (!d || S < 4) return;
@@ -154,7 +148,7 @@ export function mountRegion(
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const r of streets) {
+    for (const r of d.streets) {
       const x = d.x + r.x * d.s,
         y = d.y + r.y * d.s;
       if (x < 0 || x > W || y < 0 || y > H || names.has(r.name)) continue;

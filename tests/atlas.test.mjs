@@ -46,6 +46,21 @@ test('Автономный атлас в браузере', async (t) => {
   const start = () => page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
   await start();
   assert.equal(await n(), 4217);
+  // Former north edge of the city basemap, Timiryazeva 17.
+  await page.fill('#rgQuery', '3610013002');
+  await click('[data-showpoint="3610013002"]');
+  await click('#rgZoomIn');
+  await click('#rgZoomIn');
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('#rgCanvas');
+    const { width: w, height: h } = canvas;
+    const pixels = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+    let built = 0;
+    for (let i = 0; i < pixels.length; i += 40)
+      if (pixels[i] === 220 && pixels[i + 1] === 211 && pixels[i + 2] === 191) built++;
+    return built > (w * h) / 1000;
+  });
+  await click('#clearCompact');
   await click('#cityOnly');
   assert.equal(await n(), 687);
   assert.equal(await page.locator('#rgState').isVisible(), false);
@@ -171,4 +186,16 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#all');
   await click('.backAtlas');
   assert.deepEqual(errors, []);
+});
+test('Подробная карта покрывает все городские точки каталога', () => {
+  const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
+  const tiles = read('metro');
+  for (const place of read('history').catalog) {
+    if (!Number.isFinite(place.lat) || !Number.isFinite(place.lon)) continue;
+    const x = Math.floor(((place.lon + 180) / 360) * 16384) - 9976;
+    const y =
+      Math.floor((1 - Math.asinh(Math.tan((place.lat * Math.PI) / 180)) / Math.PI) * 8192) - 5436;
+    if (x >= -2 && x < 3 && y >= -3 && y < 3) continue;
+    assert.ok(tiles[[x, y]]?.data.length, place.title + ' ' + place.address);
+  }
 });

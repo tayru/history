@@ -1,23 +1,82 @@
 import { geo } from './data';
-export const paths = Array.from({ length: 9 }, () => new Path2D());
-for (const [id, x, y, ...p] of geo.data) {
-  const d = paths[id];
-  d.moveTo(x, y);
-  for (let i = 0; i < p.length; i += 2) d.lineTo(p[i], p[i + 1]);
+import { inflateSync } from 'fflate';
+
+function compile(geo) {
+  const paths = Array.from({ length: 9 }, () => new Path2D());
+  for (const [id, x, y, ...p] of geo.data) {
+    const d = paths[id];
+    d.moveTo(x, y);
+    for (let i = 0; i < p.length; i += 2) d.lineTo(p[i], p[i + 1]);
+  }
+  const streets = geo.labels
+    .map(([name, type, l]) => {
+      const x = l[0],
+        y = l[1],
+        dx = l.at(-2) - x,
+        dy = l.at(-1) - y;
+      return {
+        name,
+        x: x + dx / 2,
+        y: y + dy / 2,
+        len: Math.hypot(dx, dy),
+        angle: Math.atan(dy / dx) || 0,
+        big: ['primary', 'secondary', 'trunk'].includes(type),
+      };
+    })
+    .sort((a, b) => b.big - a.big || b.len - a.len);
+
+  return { paths, streets };
 }
-export const streets = geo.labels
-  .map(([name, type, l]) => {
-    const x = l[0],
-      y = l[1],
-      dx = l.at(-2) - x,
-      dy = l.at(-1) - y;
-    return {
-      name,
-      x: x + dx / 2,
-      y: y + dy / 2,
-      len: Math.hypot(dx, dy),
-      angle: Math.atan(dy / dx) || 0,
-      big: ['primary', 'secondary', 'trunk'].includes(type),
-    };
-  })
-  .sort((a, b) => b.big - a.big || b.len - a.len);
+// Local z14 coordinates relative to tile 9976,5436. The original 5 × 6
+// centre is one continuous layer, with additional blocks on every side.
+const unit = 4096;
+const core = compile(geo);
+const cache = new Map();
+const central = (x, y) => x >= -2 && x < 3 && y >= -3 && y < 3;
+export function covered(x, y) {
+  const i = Math.floor(x - 3584) >> 6,
+    j = Math.floor(y - 7936) >> 6;
+  return central(i, j) || !!geo.blocks[i + ',' + j];
+}
+function decode(key) {
+  let b = cache.get(key);
+  if (b) cache.delete(key);
+  else {
+    const packed = Uint8Array.from(atob(geo.blocks[key]), (c) => c.charCodeAt(0));
+    b = compile(JSON.parse(new TextDecoder().decode(inflateSync(packed))));
+    if (cache.size >= 128) cache.delete(cache.keys().next().value);
+  }
+  cache.set(key, b);
+  return b;
+}
+export function paintTiles(ctx, x, y, s, w, h, paint) {
+  const left = -x / s,
+    top = -y / s,
+    right = (w - x) / s,
+    bottom = (h - y) / s;
+  const streets = [];
+  let painted = false;
+  function block(a, b, width, height, tile) {
+    const x0 = Math.round(x + a * s),
+      y0 = Math.round(y + b * s);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y0, Math.round(x + (a + width) * s) - x0, Math.round(y + (b + height) * s) - y0);
+    ctx.clip();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    paint(tile.paths);
+    ctx.restore();
+    painted = true;
+    for (const r of tile.streets)
+      if (r.x >= left && r.x <= right && r.y >= top && r.y <= bottom) streets.push(r);
+  }
+  if (left < 3 * unit && right > -2 * unit && top < 3 * unit && bottom > -3 * unit)
+    block(-2 * unit, -3 * unit, 5 * unit, 6 * unit, core);
+  for (let i = Math.floor(left / unit); i < Math.ceil(right / unit); i++)
+    for (let j = Math.floor(top / unit); j < Math.ceil(bottom / unit); j++) {
+      const key = i + ',' + j;
+      if (geo.blocks[key]) block(i * unit, j * unit, unit, unit, decode(key));
+    }
+  return painted ? streets.sort((a, b) => b.big - a.big || b.len - a.len) : null;
+}
