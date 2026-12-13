@@ -27,6 +27,7 @@ test('Возврат с карты сохраняет позицию списк�
     assert.ok(before.some((offset) => offset > 0));
     await pin.click();
     await page.locator('#atlasBack').waitFor();
+    assert.equal(await count(), all);
     assert.equal(await selected.getAttribute('data-showpoint'), id);
     await page.click('.selectedTitle');
     await page.click('dialog .close');
@@ -37,7 +38,37 @@ test('Возврат с карты сохраняет позицию списк�
     assert.deepEqual(await position(), before);
     assert.equal(await selected.count(), 0);
     assert.equal(await count(), city);
-    await page.click('#whole');
+    await page.click('#atlasAll');
     assert.equal(await count(), all);
   }
+  await page.fill('#rgQuery', '3610013002');
+  assert.equal(await count(), 1);
+  await page.click('.placePin');
+  assert.equal(await count(), all);
+  await page.click('#atlasAll');
+  assert.equal(await page.inputValue('#rgQuery'), '');
+  assert.equal(await selected.count(), 0);
+  assert.equal(await count(), all);
+  // Locate a real cluster via its tooltip, independent of the current desktop size.
+  await page.click('#cityOnly');
+  const canvas = page.locator('#rgCanvas');
+  const group = await canvas.evaluate(async (cv) => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const box = cv.getBoundingClientRect();
+    for (let y = 120; y < box.height - 70; y += 12)
+      for (let x = 45; x < box.width - 70; x += 12) {
+        cv.dispatchEvent(
+          new PointerEvent('pointermove', { clientX: box.left + x, clientY: box.top + y })
+        );
+        if (cv.title.startsWith('Всего ')) return { x, y, size: Number(cv.title.split(' ')[1]) };
+      }
+  });
+  assert.ok(group?.size > 1);
+  await canvas.click({ position: { x: group.x, y: group.y } });
+  await page.waitForSelector('.selectionRow');
+  assert.equal(await count(), all);
+  assert.ok((await page.innerText('.selectionRow')).endsWith(String(group.size)));
+  await page.click('#atlasAll');
+  assert.equal(await page.locator('.selectionRow').count(), 0);
+  assert.equal(await count(), all);
 });

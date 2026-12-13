@@ -1187,7 +1187,7 @@ dialog.photoViewer {
   fill: currentColor;
   flex: none;
 }
-.supportFooter .supportSocial a:is(:hover,:focus-visible) {
+.supportFooter .supportSocial a:is(:hover, :focus-visible) {
   color: var(--claret);
   background: var(--paper);
   text-decoration: none;
@@ -1246,5 +1246,48 @@ dialog.photoViewer {
   }
   .supportSocial {
     justify-content: flex-start;
+  }
+}
+.atlas .mapReturn {
+  position: absolute;
+  top: 76px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mapReturn #atlasBack {
+  position: static;
+}
+.mapReturn #atlasAll {
+  background: var(--claret);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 3px #4538271f,
+    0 5px 14px #4f432615;
+}
+.mapReturn #atlasAll:hover {
+  background: #591627;
+}
+@media (max-width: 850px) {
+  .atlas .mapReturn {
+    top: 61px;
+    left: 10px;
+  }
+  .mapReturn #atlasAll {
+    min-height: 33px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .mapReturn #atlasAll {
+    font-size: 12px;
+    padding: 0 8px;
   }
 }

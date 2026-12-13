@@ -100,15 +100,16 @@ export function mountRegion(
       catMode &&
       nodes.length &&
       (a ||
-        subset ||
+        (subset && !force) ||
         nodes.length < 30 ||
         (atlas && nodes.length < cat.length && (q.value || kind.value || state.value)))
     ) {
-      const xs = nodes.map((o) => o.pos[0]),
-        ys = nodes.map((o) => o.pos[1]);
+      const bounds = atlas && subset && !force ? [...subset] : nodes;
+      const xs = bounds.map((o) => o.pos[0]),
+        ys = bounds.map((o) => o.pos[1]);
       X = (Math.min(...xs) + Math.max(...xs)) / 2;
       Y = (Math.min(...ys) + Math.max(...ys)) / 2;
-      const cap = covered(X, Y) ? 11 : 3;
+      const cap = atlas && subset && !force ? 36 : covered(X, Y) ? 11 : 3;
       S = Math.max(
         base,
         Math.min(
@@ -240,7 +241,7 @@ export function mountRegion(
           [W - 270, H - 26, W, H],
         ];
     if (atlas) used.push([0, H - 65, Math.min(348, W), H], [W - 80, H - 131, W, H]);
-    if (atlas && subset) used.push([0, 60, 159, 117]);
+    if (atlas && $('atlasAll')) used.push([0, 60, 238, 117]);
     function dot(x, y, r, active) {
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);

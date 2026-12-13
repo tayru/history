@@ -76,9 +76,9 @@ const initial = {
   page: 0,
   limit: 24,
 };
-function fits(x, s, m, history) {
+function fits(x, s, m, history, atlas) {
   if (s.epoch && x.era !== s.epoch) return false;
-  if (s.subset && !s.subset.has(x)) return false;
+  if (!atlas && s.subset && !s.subset.has(x)) return false;
   if (s.town && lite(x.town ?? city) !== lite(s.town)) return false;
   if (s.related != null && !x.places?.includes(s.related)) return false;
   if (s.a) {
@@ -142,7 +142,7 @@ export function Directory({ mode, request }) {
     if (reset && !patch.subset && !restore.current) trail.current = [];
     setStates((prev) => ({
       ...prev,
-      [key]: { ...(reset ? initial : s), focus: null, page: 0, limit: 24, ...patch },
+      [key]: { ...(reset ? initial : s), focus: null, fromFilter: false, page: 0, limit: 24, ...patch },
     }));
     if (rows.current) rows.current.scrollTop = 0;
     if (history) root.current.scrollTop = 0;
@@ -171,9 +171,14 @@ export function Directory({ mode, request }) {
     setStates((prev) => ({ ...prev, [mode + section]: { ...initial, a, ...params } }));
     root.current.scrollTop = 0;
   }
+  function explore(selection) {
+    // The trail owns the previous query, page and viewport until Back is pressed.
+    setPaged(false);
+    update({ ...initial, ...selection, fromFilter: hasFilters });
+  }
   function drill(items) {
     setWide(false);
-    if (s.subset && s.subset.size === items.length) {
+    if (s.subset?.size === items.length && items.every((item) => s.subset.has(item))) {
       rows.current.querySelector('button')?.focus();
       return;
     }
@@ -184,7 +189,9 @@ export function Directory({ mode, request }) {
       scroll: panelScroll.current || rows.current.scrollTop,
       outer: root.current.scrollTop,
     });
-    update({ subset: new Set(items) });
+    const group = { subset: new Set(items) };
+    if (atlas) explore(group);
+    else update(group);
     root.current.scrollTop = 0;
   }
   function back() {
@@ -217,8 +224,8 @@ export function Directory({ mode, request }) {
           scroll: panelScroll.current || rows.current.scrollTop,
           outer: root.current.scrollTop,
         });
-      // A pin controls the viewport. Keep the catalogue, its filters and its offset intact.
-      setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
+      if (atlas && hasFilters) explore({ focus: point });
+      else setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
       root.current.scrollTop = 0;
     } else if (section) select(section, a, params);
   }, [request, mode]);
@@ -227,7 +234,7 @@ export function Directory({ mode, request }) {
     const words = lite(s.q).split(' ');
     const filtered = source.filter(
       (x) =>
-        fits(x, s, m, history) &&
+        fits(x, s, m, history, atlas) &&
         words.every((w) =>
           (dataIndex.get(x) || lite([x.title, x.date, x.text, x.topic].join(' '))).includes(w)
         )
@@ -246,6 +253,11 @@ export function Directory({ mode, request }) {
     () => (s.coverage ? result.filter((x) => !!x.pos === (s.coverage === 'mapped')) : result),
     [s.coverage, result]
   );
+  const listItems = useMemo(() => {
+    if (!atlas || (!s.subset && !(s.focus && s.fromFilter))) return filtered;
+    const first = s.subset || new Set([s.focus]);
+    return [...filtered.filter((x) => first.has(x)), ...filtered.filter((x) => !first.has(x))];
+  }, [filtered, atlas, s.subset, s.focus, s.fromFilter]);
   const mapped = result.filter((o) => o.pos).length,
     n = filtered.length;
   const reader = ['events', 'library', 'renames'].includes(m);
@@ -359,17 +371,24 @@ export function Directory({ mode, request }) {
         : m === 'library'
           ? uniq(source, 'accessGroup')
           : [];
-  const clear = !!(
+  const hasFilters = !!(
     s.epoch ||
     s.q ||
     s.k ||
     s.a ||
     s.t ||
     s.town ||
-    s.subset ||
     s.coverage ||
     s.related != null
   );
+  const clear = hasFilters || !!s.subset;
+  function showAllHere() {
+    trail.current = [];
+    restore.current = { view: engine.current?.position() };
+    setPaged(false);
+    update({}, true);
+    root.current.scrollTop = 0;
+  }
   const prefix = history ? 'h' : 'rg';
   function pageTo(page) {
     setStates((prev) => ({ ...prev, [key]: { ...s, page } }));
@@ -426,7 +445,7 @@ export function Directory({ mode, request }) {
                 id={id}
                 key={id}
                 aria-pressed={s.coverage === id}
-                onClick={() => update({ coverage: s.coverage === id ? '' : id })}
+                onClick={() => change({ coverage: s.coverage === id ? '' : id })}
               >
                 {i ? 'Без координат ' : 'На карте '}
                 {fmt(i ? result.length - mapped : mapped)}
@@ -452,7 +471,7 @@ export function Directory({ mode, request }) {
   const contents = (
     <>
       <div id={prefix + 'List'}>
-        {filtered
+        {listItems
           .slice(atlas && paged ? s.page : 0, atlas && paged ? s.page + 40 : shown)
           .map((x, i) => (
             <CatalogueRow
@@ -640,9 +659,8 @@ export function Directory({ mode, request }) {
                   {s.focus.title}
                 </button>
               ) : (
-                <span>Группа · {fmt(n)}</span>
+                <span>В начале списка · {fmt(s.subset.size)}</span>
               )}
-              {s.subset && <button onClick={resetList}>Все места</button>}
             </div>
           )}
           <div id="rgRows" tabIndex={0} ref={rows}>
@@ -721,7 +739,7 @@ export function Directory({ mode, request }) {
               <button
                 id="cityOnly"
                 title="Показать места Воронежа"
-                aria-pressed={target === city && !s.subset}
+                aria-pressed={target === city}
                 onClick={() => {
                   change({ a: city, town: '', overview: false });
                   engine.current?.centre();
@@ -732,7 +750,7 @@ export function Directory({ mode, request }) {
               <button
                 id="whole"
                 title="Показать весь регион, включая Воронеж"
-                aria-pressed={!s.a && !s.subset}
+                aria-pressed={!s.a}
                 onClick={() => {
                   change({ a: '', town: '', overview: true });
                   engine.current?.fit(true);
@@ -790,10 +808,21 @@ export function Directory({ mode, request }) {
               Легенда
             </button>
           )}
-          <button id="atlasBack" className="atlasOnly" hidden={!s.subset && !s.focus} onClick={back}>
-            <Icon name="chevron-left" />
-            {s.focus ? 'К списку' : 'Назад'}
-          </button>
+          {atlas && (clear || s.focus) && (
+            <div className="mapReturn">
+              <button id="atlasBack" className="atlasOnly" hidden={!s.subset && !s.focus} onClick={back}>
+                <Icon name="chevron-left" />
+                {s.fromFilter ? 'К результатам' : s.focus ? 'К списку' : 'Назад'}
+              </button>
+              <button
+                id="atlasAll"
+                title="Снять выделение и сбросить все фильтры здесь"
+                onClick={showAllHere}
+              >
+                Все места
+              </button>
+            </div>
+          )}
           <div className="rgAttribution">
             <a href="https://openfreemap.org/" target="_blank" rel="noopener">
               OpenFreeMap

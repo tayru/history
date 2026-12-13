@@ -169,11 +169,13 @@ test('Автономный атлас в браузере', async (t) => {
   await page.selectOption('#fdFilters', 'catalog');
   await click('.fdRow');
   await click('dialog [data-showpoint]');
-  assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
+  assert.equal(await page.inputValue('#rgQuery'), '');
+  assert.equal(await n(), 4217);
   await click('.selectedTitle');
   await close();
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.selectedTitle').count(), 0);
+  assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   for (const [value, total] of [
     ['Имперский', 1364],
