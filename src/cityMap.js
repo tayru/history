@@ -1,0 +1,373 @@
+import { planSheets, photos } from './data';
+import { paths, streets } from './geometry';
+export function mountCity(root, { current, list, walking, plan, alpha, view, fitAll }) {
+  const $ = (id) => root.ownerDocument.getElementById(id);
+  const toolbar = $('mapActions'),
+    ctx = $('canvas').getContext('2d'),
+    filtered = () => list;
+  const dust = document.createElement('canvas');
+  dust.width = dust.height = 190;
+  const dg = dust.getContext('2d');
+  for (let i = 0; i < 12500; i++) {
+    dg.fillStyle = i % 2 ? '#6646230b' : '#ffffff21';
+    dg.fillRect(Math.random() * 190, Math.random() * 190, 1, 1);
+  }
+  const grain = ctx.createPattern(dust, 'repeat');
+  let W,
+    H,
+    mobile,
+    S = 0,
+    X,
+    Y,
+    originX,
+    originY,
+    frame = 0,
+    minS,
+    normal,
+    objects = [];
+  const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
+  const sx = (x) => originX + (x - X) * S,
+    sy = (y) => originY + (y - Y) * S;
+  function resize(reset = true) {
+    const m = $('mapView');
+    W = m.clientWidth;
+    H = m.clientHeight;
+    mobile = W <= 900;
+    const d = Math.min(2, window.devicePixelRatio || 1),
+      el = $('canvas');
+    el.width = W * d;
+    el.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const b = $('timebar').offsetTop - (mobile && !$('card').hidden ? $('card').offsetHeight + 10 : 0);
+    originX = mobile ? W * 0.49 : (W + ($('card').hidden ? 0 : $('card').offsetWidth)) / 2;
+    originY = (b + 76) / 2;
+    minS = Math.max(W / 20360, H / 24400, 0.012);
+    normal = Math.max(minS, Math.min((b - 42) / 5350, (mobile ? W : W - 410) / 5400, 0.19));
+    if (reset || !S) home();
+    else draw();
+  }
+  function home(fit = false) {
+    X = mobile ? 1610 : 1730;
+    Y = 2060;
+    S = normal;
+    if (fit) {
+      let m = filtered(),
+        xs = m.map((p) => p.x),
+        ys = m.map((p) => p.y),
+        w = mobile ? W : 2 * (W - originX);
+      X = (Math.min(...xs) + Math.max(...xs)) / 2;
+      Y = (Math.min(...ys) + Math.max(...ys)) / 2;
+      S = Math.max(
+        minS,
+        Math.min(
+          0.22,
+          (w - 128) / (Math.max(...xs) - Math.min(...xs) || 1),
+          (2 * originY - 222) / (Math.max(...ys) - Math.min(...ys) || 1)
+        )
+      );
+    }
+    draw();
+  }
+  function reveal(p) {
+    const x = sx(p.x),
+      y = sy(p.y),
+      mx = Math.min(W - originX - 10, mobile ? 80 : 110),
+      my = Math.min(originY - 12, mobile ? 125 : 114);
+    X += (x - clamp(x, 2 * originX - W + mx, W - mx)) / S;
+    Y += (y - clamp(y, my, 2 * originY - my)) / S;
+    draw();
+  }
+  function draw() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function paint() {
+    frame = 0;
+    if (!W || !H) return;
+    S = clamp(S, minS, 0.66);
+    const safeLeft = 0;
+    const safeBottom = Math.min(H, 2 * originY - 76);
+    X = clamp(X, -8170 + (originX - safeLeft) / S, 12270 - (W - originX) / S);
+    Y = clamp(Y, -12265 + (originY - 58) / S, 12270 - (safeBottom - originY) / S);
+    ctx.fillStyle = '#eee8d8';
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(sx(0), sy(0));
+    ctx.scale(S, S);
+    const fill = (i, c) => {
+      ctx.fillStyle = c;
+      ctx.fill(paths[i]);
+    };
+    const stroke = (i, c, w) => {
+      ctx.lineWidth = w / S;
+      ctx.strokeStyle = c;
+      ctx.stroke(paths[i]);
+    };
+    ctx.lineCap = ctx.lineJoin = 'round';
+    fill(1, '#c7ceaa');
+    fill(2, '#adc9cc');
+    fill(3, '#dbd3bf');
+    stroke(3, '#d0c6b0', 0.48);
+    const k = clamp(S / 0.108, 0.75, 2.1);
+    stroke(4, '#aaa28f', 2.4 * k);
+    ctx.setLineDash([5 / S, 5 / S]);
+    stroke(4, '#f8f2e5', 1.45 * k);
+    ctx.setLineDash([]);
+    stroke(5, '#fbf8ef', 2 * k);
+    for (let i = 6; i < 9; i++) stroke(i, '#cfc4aa', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k + 1.6);
+    for (let i = 6; i < 9; i++)
+      stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
+    ctx.restore();
+    ctx.fillStyle = grain;
+    ctx.fillRect(0, 0, W, H);
+    const rectangles = [],
+      used = new Set();
+    const label = (x, y, n, a, font, col, glow, pad) => {
+      ctx.font = font;
+      let len = ctx.measureText(n).width / 2 + pad,
+        w = Math.abs(Math.cos(a)) * len + 10,
+        h = Math.abs(Math.sin(a)) * len + 10;
+      if (rectangles.some(([b, c, d, e]) => Math.abs(x - b) < w + d && Math.abs(y - c) < h + e)) return;
+      rectangles.push([x, y, w, h]);
+      used.add(n);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(a);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = glow;
+      ctx.strokeText(n, 0, 0);
+      ctx.fillStyle = col;
+      ctx.fillText(n, 0, 0);
+      ctx.restore();
+    };
+    for (const [x, y, t, a] of [
+      [4620, 2450, 'Воронежское водохранилище', -1.13],
+      [5560, -1700, 'Воронежское водохранилище', -1.16],
+    ]) {
+      if (sy(y) > 0 && sy(y) < H && !used.has(t) && S > 0.073)
+        label(sx(x), sy(y), t, a, 'italic 18px Georgia', '#4b757e', '#bbd3d5', 12);
+    }
+    for (const [x, y, t] of [
+      [-1160, 970, 'Ц Е Н Т Р А Л Ь Н Ы Й'],
+      [-1810, 4800, 'Л Е Н И Н С К И Й'],
+      [7560, 3800, 'Л Е В О Б Е Р Е Ж Н Ы Й'],
+    ])
+      if (S < 0.19 && sx(x) > 75 && sx(x) < W - 75)
+        label(sx(x), sy(y), t, 0, '600 12px Manrope', '#8f826b', '#eee8d8', 10);
+    for (const r of streets) {
+      const x = sx(r.x),
+        y = sy(r.y);
+      if (
+        x < 0 ||
+        y < 0 ||
+        x > W ||
+        y > H ||
+        used.has(r.name) ||
+        r.len * S < r.name.length * 6.2 ||
+        r.name.length > 31
+      )
+        continue;
+      label(
+        x,
+        y,
+        r.name,
+        r.angle,
+        (r.big ? '700 12px' : '600 11px') + ' Manrope',
+        r.big ? '#716453' : '#887d69',
+        '#faf7eafa',
+        10
+      );
+    }
+    paintSheet();
+    paintWalk();
+    const toolbarRect = toolbar.getBoundingClientRect(),
+      top = cv.getBoundingClientRect().top;
+    const placed = [];
+    for (let el of [...objects].sort((a, b) => (b.p === current) - (a.p === current))) {
+      const p = el.p,
+        x = sx(p.x),
+        y = sy(p.y),
+        w = mobile ? (W <= 700 ? 50 : 58) : 76,
+        h = mobile ? (W <= 700 ? 39 : 46) : 58;
+      const candidates = [
+        [0, 0],
+        [-0.65, -4],
+        [0.65, -4],
+        [-1, -10],
+        [1, -10],
+        [0, -h * 0.8],
+        [-1.35, -4],
+        [1.35, -4],
+      ];
+      let offset = candidates.find(([unit, dy]) => {
+        const cx = x + w * unit,
+          cy = y - h / 2 - 11 + dy;
+        if (cy < h / 2 + 6 || cx < w / 2 + 6 || cx > W - w / 2 - 6) return false;
+        if (
+          cy - h / 2 < toolbarRect.bottom - top + 6 &&
+          cx + w / 2 > toolbarRect.left - 8 &&
+          cx - w / 2 < toolbarRect.right + 8
+        )
+          return false;
+        if (placed.some(([a, b]) => Math.abs(a - cx) < w + 12 && Math.abs(b - cy) < h + 10))
+          return false;
+        return !objects.some(
+          (o) =>
+            o !== el && Math.abs(sx(o.p.x) - cx) < w / 2 + 11 && Math.abs(sy(o.p.y) - cy) < h / 2 + 11
+        );
+      });
+      const dot = !offset && p !== current;
+      const [unit, dy] = offset || [0, 0],
+        dx = unit * w;
+      if (!dot) placed.push([x + dx, y - h / 2 - 11 + dy]);
+      el.style.setProperty('--dx', dx + 'px');
+      el.style.setProperty('--dy', dy + 'px');
+      el.style.setProperty('--len', Math.hypot(dx, 11 - dy + h / 2) + 'px');
+      el.style.setProperty('--ang', Math.atan2(dx, 11 - dy + h / 2) + 'rad');
+      el.classList.toggle('dot', dot);
+      el.style.left = x - (dot ? 11 : w / 2) + 'px';
+      el.style.top = y - (dot ? 11 : h + 11) + 'px';
+      el.style.visibility = x < 0 || y < 0 || x > W || y > H ? 'hidden' : '';
+    }
+  }
+  function zoom(f, x = originX, y = originY) {
+    let s = clamp(S * f, minS, 0.66);
+    X += (x - originX) * (1 / S - 1 / s);
+    Y += (y - originY) * (1 / S - 1 / s);
+    S = s;
+    draw();
+  }
+  $('home').onclick = () => home(true);
+  $('plus').onclick = () => zoom(1.38);
+  $('minus').onclick = () => zoom(1 / 1.38);
+  const cv = $('canvas'),
+    points = new Map();
+  cv.onwheel = (e) => {
+    e.preventDefault();
+    zoom(Math.exp(clamp(-e.deltaY * 0.0025, -0.35, 0.35)), e.offsetX, e.offsetY);
+  };
+  cv.ondblclick = (e) => zoom(1.5, e.offsetX, e.offsetY);
+  cv.onpointerdown = (e) => {
+    if (e.button !== 0) return;
+    cv.setPointerCapture(e.pointerId);
+    points.set(e.pointerId, [e.offsetX, e.offsetY]);
+  };
+  cv.onpointermove = (e) => {
+    if (!points.has(e.pointerId)) return;
+    const [x, y] = points.get(e.pointerId),
+      a = e.offsetX,
+      b = e.offsetY;
+    points.set(e.pointerId, [a, b]);
+    if (points.size === 1) {
+      X -= (a - x) / S;
+      Y -= (b - y) / S;
+      draw();
+    } else {
+      const [u, v] = [...points].find(([k]) => k !== e.pointerId)[1];
+      zoom(Math.hypot(u - a, v - b) / Math.max(1, Math.hypot(u - x, v - y)), u, v);
+    }
+  };
+  cv.onlostpointercapture = cv.onpointerup = cv.onpointercancel = (e) => points.delete(e.pointerId);
+  cv.onkeydown = (e) => {
+    let d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) {
+      e.preventDefault();
+      X += (d[0] * 80) / S;
+      Y += (d[1] * 80) / S;
+      draw();
+    }
+    if (['+', '='].includes(e.key)) zoom(1.38);
+    if (e.key === '-') zoom(1 / 1.38);
+  };
+  function paintSheet() {
+    if (!plan) return;
+    const sheet = planSheets[plan];
+    if (!sheet.im) {
+      sheet.im = new Image();
+      sheet.im.onload = draw;
+      sheet.im.src = photos[plan].url;
+    }
+    if (!sheet.im.naturalWidth) {
+      sheet.im.onload = draw;
+      return;
+    }
+    const [a, b, c, d, e, f] = sheet.m;
+    ctx.save();
+    ctx.translate(sx(0), sy(0));
+    ctx.scale(S / 0.12, S / 0.12);
+    ctx.transform(a, b, c, d, e - 420, f - 420);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sheet.im, 0, 0, 1000, (1000 * sheet.im.height) / sheet.im.width);
+    ctx.restore();
+  }
+  function paintWalk() {
+    if (!walking) return;
+    const line = [
+      [2371, -368],
+      [2168, -312],
+      [2022, 0],
+      [1710, 760],
+      [1390, 1540],
+      [1240, 1920],
+      [894, 2283],
+      [1070, 2580],
+      [1602, 3440],
+    ];
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    line.forEach(([x, y], i) => (i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#fff9ed';
+    ctx.stroke();
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([6, 7]);
+    ctx.strokeStyle = '#a23923';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  objects = Array.from($('pins').children);
+  objects.forEach((el, i) => (el.p = list[i]));
+  resize();
+  if (view) {
+    X = view.X;
+    Y = view.Y;
+    S = view.S;
+  }
+  if (fitAll) home(true);
+  else if (walking) {
+    X = current.x;
+    Y = current.y;
+    S = clamp(Math.max(normal * 1.9, mobile ? 0.18 : 0.26), minS, 0.42);
+  } else {
+    if (!view && current.id >= 21) {
+      X = current.x;
+      Y = current.y;
+    }
+    reveal(current);
+  }
+  const observer = new ResizeObserver(() => {
+    resize(false);
+    reveal(current);
+  });
+  observer.observe(root);
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    if (plan && planSheets[plan].im) planSheets[plan].im.onload = null;
+    cv.onpointerdown =
+      cv.onpointermove =
+      cv.onpointerup =
+      cv.onpointercancel =
+      cv.onlostpointercapture =
+      cv.onwheel =
+      cv.onkeydown =
+      cv.ondblclick =
+        null;
+    return { X, Y, S };
+  };
+}

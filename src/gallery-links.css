@@ -1,0 +1,41 @@
+#gallery.wikiMode{bottom:env(safe-area-inset-bottom);overflow-anchor:none}
+#gallery.wikiMode .wrap{max-width:1280px}
+#gallery .galleryTools{flex-wrap:wrap}
+#gallery #catalogSwitch{flex-wrap:wrap;row-gap:0}
+#wikiTab{gap:5px}
+#wikiTab span{font-size:12px;font-weight:600}
+#wikiIndex{font-size:14px}
+.wikiFilters,#wikiPages{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wikiFilters select,#wikiPages select{min-width:0;max-width:100%;height:42px}
+#wikiIndex>p,#wikiRows>p{color:var(--muted);font-size:13px;margin:15px 0}
+#wikiRows>div{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);gap:10px}
+#wikiRows>div:hover{background:#f8f4eb}
+#wikiRows button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);text-align:left;gap:5px 25px;padding:17px 6px;overflow-wrap:anywhere;line-height:1.45}
+#wikiRows strong{font:700 19px/1.26 var(--serif)}
+#wikiRows span{grid-row:1/3;grid-column:2;align-self:center}
+#wikiRows small{color:var(--muted);font-size:13px}
+#wikiRows a,#wikiReset,#wikiPages button{color:var(--red);font-weight:700;min-height:44px;padding:0 10px}
+#wikiRows a{display:flex;align-items:center}
+#wikiPages{justify-content:center;padding:20px 0;border-top:1px solid var(--line)}
+#wikiPages button:disabled{color:var(--muted);font-weight:500;cursor:default}
+@media(max-width:700px){
+ #gallery #catalogSwitch{gap:0 14px}
+ #gallery.wikiMode #catalogSwitch{flex-basis:100%}
+ #gallery.wikiMode #matchCount{flex-basis:auto;order:0}
+ #wikiRows button{display:flex;flex-direction:column;align-items:flex-start;padding:15px 0;min-width:0}
+ #wikiRows strong{font-size:17px}
+ #wikiRows small,#wikiIndex>p{font-size:12px}
+ #wikiRows a,#wikiReset,#wikiPages button{padding:0 3px}
+ .wikiFilters,#wikiPages{gap:5px;font-size:13px}
+ .wikiFilters select,#wikiPages select{font-size:13px;padding:6px}
+ #wikiArea{flex:1}
+ #wikiReset{margin-left:auto;font-size:13px;min-height:36px}
+}
+
+.catalogPhoto{display:block;width:100%;max-height:52dvh;object-fit:contain;background:#f2ecdf;margin:16px auto 6px}
+.linked{margin:18px 0}.linked summary{cursor:pointer;color:var(--red);font-weight:700}
+.linked .hphotos button{text-align:left;white-space:normal;height:auto}
+#wikiRows button.withImage{display:grid;grid-template-columns:125px minmax(0,1fr);gap:4px 16px}
+#wikiRows button.withImage img{grid-column:1;grid-row:1/6;width:125px;height:95px;object-fit:cover;border-radius:4px}
+#wikiRows button.withImage>*:not(img){grid-column:2;grid-row:auto}
+@media(max-width:650px){#wikiRows button.withImage{grid-template-columns:74px minmax(0,1fr);gap:4px 9px}#wikiRows button.withImage img{width:74px;height:75px}#wikiRows button.withImage strong{font-size:16px}#wikiRows>div{gap:4px}#wikiRows a{padding:0 3px}}

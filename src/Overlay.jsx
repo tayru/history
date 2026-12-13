@@ -1,0 +1,517 @@
+import { useState, useRef, useMemo, useLayoutEffect } from 'react';
+import { search, labels } from './search';
+import {
+  idMap,
+  places,
+  photos,
+  details,
+  archiveData,
+  regionData,
+  licenses,
+  events,
+  geo,
+  sortedFrames,
+  pairs,
+  periods,
+  planSheets,
+  outside,
+  routeStops,
+  fmt,
+  lite,
+  credits,
+  material,
+} from './data';
+import {
+  useApp,
+  Icon,
+  Button,
+  Picture,
+  Save,
+  Credit,
+  Dialog,
+  Link,
+  ObjectLink,
+  Refs,
+  Select,
+} from './ui';
+import { Row, Record } from './Records';
+import { Reading } from './Gallery';
+
+function Finder() {
+  const { show, close, searchState, setSearchState } = useApp();
+  const { q, group, limit } = searchState;
+  const field = useRef(),
+    body = useRef(),
+    list = useRef();
+  const found = useMemo(() => search(q), [q]);
+  const rows = found.filter((r) => !group || r.e.m === group);
+  const groups = Object.keys(labels)
+    .map((k) => [k, found.filter((r) => r.e.m === k).length])
+    .filter((a) => a[1]);
+  const input = (q) => {
+    setSearchState({ q, group: '', limit: 20 });
+    body.current.scrollTop = 0;
+  };
+  function pick({ m, x, title }) {
+    if (m === 'catalog') return show('record', { id: x.id });
+    if (m === 'photos') {
+      if (Array.isArray(x)) return show('extra', { f: x });
+      const terms = lite(q).split(' ');
+      const score = (f) =>
+        terms.filter((t) =>
+          lite([f[2], f[3], credits[f[0]]?.[0], periods[f[1]], material(f)].join(' ')).includes(t)
+        ).length;
+      const best = x.frames.slice().sort((a, b) => score(b) - score(a))[0];
+      return show('story', { p: x, i: x.frames.indexOf(best) });
+    }
+    show('found', { m, x, title });
+  }
+  useLayoutEffect(() => {
+    field.current.focus();
+    field.current.select();
+  }, []);
+  function keys(e) {
+    if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+    if (e.key === 'Enter') {
+      if (e.target === field.current && lite(q)) list.current.firstChild?.click();
+      return;
+    }
+    if (e.target.tagName === 'SELECT') return;
+    e.preventDefault();
+    const a = [field.current, ...list.current.children],
+      index = a.indexOf(e.target);
+    a[index + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
+  }
+  return (
+    <Dialog id="finder" label="Поиск по атласу" close={close}>
+      <div className="fdTop" onKeyDown={keys}>
+        <div className="fdLine">
+          <h2 id="finderTitle">Поиск по атласу</h2>
+          <Button id="fdClose" name="x" label="Закрыть поиск" onClick={close} />
+        </div>
+        <label className="fdBox">
+          <Icon name="search" />
+          <input
+            ref={field}
+            id="fdQuery"
+            type="search"
+            autoComplete="off"
+            aria-label="Запрос по всем разделам"
+            placeholder="Адрес, место, год, фамилия"
+            value={q}
+            onChange={(e) => input(e.target.value)}
+          />
+        </label>
+        <div className="fdMeta">
+          <div id="fdCount" role="status">
+            {lite(q) ? (rows.length ? 'Найдено ' + fmt(rows.length) : 'Совпадений нет') : ''}
+          </div>
+          <Select
+            id="fdFilters"
+            label="Раздел поиска"
+            hidden={groups.length < 2}
+            placeholder="Все разделы"
+            options={groups.map(([k, n]) => [k, labels[k] + ' (' + fmt(n) + ')'])}
+            value={group}
+            change={(g) => {
+              setSearchState({ q, group: g, limit: 20 });
+              body.current.scrollTop = 0;
+            }}
+          />
+        </div>
+      </div>
+      <div id="fdBody" ref={body} onKeyDown={keys}>
+        <div id="fdItems" ref={list}>
+          {!lite(q)
+            ? [
+                ['Старый адрес', 'Большая Дворянская'],
+                ['Место', 'Каменный мост'],
+                ['Область', 'Дивногорье'],
+                ['Год', '1943'],
+                ['Издания', 'Перепись'],
+              ].map(([n, s]) => (
+                <button
+                  className="fdRow"
+                  data-example={s}
+                  key={s}
+                  onClick={() => {
+                    input(s);
+                    field.current.focus();
+                  }}
+                >
+                  <span className="fdLabel">{n}</span>
+                  <strong>{s}</strong>
+                  <Icon name="chevron-right" />
+                </button>
+              ))
+            : rows.slice(0, limit).map(({ e, indirect }) => (
+                <button className="fdRow" data-result={e.id} key={e.id} onClick={() => pick(e)}>
+                  <span className="fdLabel">{labels[e.m]}</span>
+                  <span className="fdCopy">
+                    <strong>{e.title}</strong>
+                    <small>{e.sub}</small>
+                    {indirect && (
+                      <small className="fdOld">Старое название улицы. Номер дома мог измениться.</small>
+                    )}
+                  </span>
+                  <Icon name="chevron-right" />
+                </button>
+              ))}
+        </div>
+        <button
+          id="fdMore"
+          hidden={rows.length <= limit}
+          onClick={() => {
+            setSearchState({ q, group, limit: limit + 20 });
+            requestAnimationFrame(() => list.current?.children[limit]?.focus());
+          }}
+        >
+          Показать ещё
+        </button>
+      </div>
+    </Dialog>
+  );
+}
+function frameLabel(p, f) {
+  const group = p.frames.filter((g) => g[2] === f[2]);
+  if (group.length < 2) return f[2];
+  const cue = { 10: 'к театру', 11: 'фасады', 45: 'панорама', 46: 'фасад', 92: 'улица', 93: 'дом' };
+  return f[2] + ' · ' + (cue[f[0]] || material(f) + ' ' + (group.indexOf(f) + 1));
+}
+function Story({ p, i }) {
+  const { show, replace, go, openMap } = useApp(),
+    f = p.frames[i];
+  const n = archiveData.events.filter((x) => x.places.includes(p.id)).length;
+  const ref = useRef();
+  useLayoutEffect(() => {
+    ref.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [i]);
+  return (
+    <article className="storyPage">
+      <div className="storyMedia">
+        <button className="viewer" data-action="expand" onClick={() => show('full', { f })}>
+          <Picture f={f} />
+        </button>
+        {p.frames.length > 1 && (
+          <div className="versions ribbon">
+            {sortedFrames(p).map(({ f, i: j }) => (
+              <button
+                key={j}
+                ref={i === j ? ref : null}
+                data-version={j}
+                aria-pressed={i === j}
+                onClick={() => replace('story', { p, i: j })}
+              >
+                <Picture f={f} />
+                <span>{frameLabel(p, f)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="creditLine">
+          <Credit f={f} />
+          {details[f[0]] && <div className="sourcesNote">{details[f[0]]}</div>}
+        </div>
+      </div>
+      <div className="article storyText">
+        <h2>{p.title}</h2>
+        <span className="loc">{p.address}</span>
+        <div className="photoTools">
+          {pairs[p.id] && (
+            <button
+              className="pairLink"
+              data-compare={p.id}
+              onClick={() => replace('compare', { p, i })}
+            >
+              <Icon name="columns-2" />
+              Сравнить
+            </button>
+          )}
+          <button data-action="locate" onClick={() => openMap('', p, i)}>
+            <Icon name="map-pin" />
+            На карте
+          </button>
+          <Save p={p} />
+        </div>
+        <p>{p.p1}</p>
+        <p>{p.p2}</p>
+        <div className="storyLinks">
+          <Link url={p.source}>Источник</Link>
+          {n > 0 && (
+            <button
+              className="hlinks"
+              data-chron={p.id}
+              onClick={() => go('history', { section: 'events', related: p.id })}
+            >
+              В хронике ({n})
+            </button>
+          )}
+        </div>
+        <Reading items={outside.filter((r) => r[0] === p.id)} />
+      </div>
+    </article>
+  );
+}
+function Comparison({ p, i, selection }) {
+  const { replace, show } = useApp(),
+    [a, b, hint] = pairs[p.id];
+  const indices =
+    selection ||
+    ([a, b].includes(i) || i == null ? [a, b] : p.frames[i][1] < p.frames[b][1] ? [i, b] : [a, i]);
+  const ids = Object.keys(pairs).map(Number);
+  return (
+    <section className="pair">
+      <div className="pairTitle">
+        <h2>{p.title}</h2>
+      </div>
+      <div className="pairGrid">
+        {indices.map((j, k) => (
+          <figure key={k}>
+            {p.frames.length > 2 && (
+              <select
+                className="pickFrame"
+                aria-label={'Выбрать материал ' + (k + 1)}
+                data-pick={k}
+                value={j}
+                onChange={(e) =>
+                  replace('compare', {
+                    p,
+                    selection: indices.map((n, l) => (l === k ? +e.target.value : n)),
+                  })
+                }
+              >
+                {sortedFrames(p).map(({ i, f }) => (
+                  <option key={i} value={i} disabled={i === indices[1 - k]}>
+                    {frameLabel(p, f)}
+                  </option>
+                ))}
+              </select>
+            )}
+            <button data-zoom={k} onClick={() => show('full', { f: p.frames[j] })}>
+              <Picture f={p.frames[j]} />
+            </button>
+            <Credit f={p.frames[j]} />
+          </figure>
+        ))}
+      </div>
+      {indices[0] === a && indices[1] === b && <p>{hint}</p>}
+      <div className="pairFoot">
+        <button id="pairRead" onClick={() => replace('story', { p, i: indices[0] })}>
+          История места
+        </button>
+        <button
+          id="pairNext"
+          onClick={() => replace('compare', { p: places[ids[(ids.indexOf(p.id) + 1) % ids.length]] })}
+        >
+          Следующая пара →
+        </button>
+      </div>
+    </section>
+  );
+}
+function Walk({ done }) {
+  const { walk, location, select } = useApp();
+  let last = 0;
+  try {
+    last = Number(localStorage.getItem('vrn-walk')) || 0;
+    if (!routeStops[last]) last = 0;
+  } catch {}
+  return (
+    <div className="article tour">
+      <div className="rubric">8 остановок</div>
+      <h2>{done ? 'Прогулка завершена' : 'От Петровского сквера до Каменного моста'}</h2>
+      <p>
+        {done
+          ? 'Последняя остановка — Каменный мост.'
+          : 'Линия соединяет остановки без учёта переходов и перекрытий.'}
+      </p>
+      <div className="tourList">
+        {routeStops.map((p, i) => (
+          <button
+            data-stop={i}
+            key={p.id}
+            className={i === last && !done ? 'here' : ''}
+            onClick={() => walk(i)}
+          >
+            <b>{i + 1}</b>
+            {p.title}
+            <Icon name="chevron-right" />
+          </button>
+        ))}
+      </div>
+      <div className="actions">
+        {!done && (
+          <button className="primary" data-stop={last} onClick={() => walk(last)}>
+            {last ? 'Продолжить с остановки ' + (last + 1) : 'Начать прогулку'}
+          </button>
+        )}
+        {(done || location.walking) && (
+          <button
+            data-action="endwalk"
+            className={done ? 'primary' : 'exit'}
+            onClick={() => {
+              if (done)
+                try {
+                  localStorage.removeItem('vrn-walk');
+                } catch {}
+              select(location.p, 0);
+            }}
+          >
+            {done ? 'Вернуться на карту' : 'Выйти'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+function Sheet({ year }) {
+  const [large, set] = useState(false),
+    scheme = year === 1989;
+  return (
+    <>
+      {scheme && (
+        <div className="schemeInfo">
+          <h3>Электротранспорт Воронежа</h3>
+          <span>Маршруты на 1989 год · Схема 2006 года</span>
+        </div>
+      )}
+      <div className={'sheetFull ' + (large ? 'large' : '')}>
+        <img src={photos[year].url} alt={'План ' + year} />
+      </div>
+      <div className="sheetBottom">
+        <button id={scheme ? 'schemeZoom' : 'enlargePlan'} onClick={() => set(!large)}>
+          Масштаб
+        </button>
+        <span>
+          <Link url={photos[year].source}>{scheme ? 'Антон Буслов' : planSheets[year].name}</Link> ·{' '}
+          {scheme ? (
+            <Link url="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</Link>
+          ) : (
+            'Общественное достояние'
+          )}
+        </span>
+      </div>
+    </>
+  );
+}
+function About() {
+  function download() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(geo)], { type: 'application/json' }));
+    a.download = 'voronezh-osm-odbl.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  return (
+    <div className="article about">
+      <h2>Город сквозь десятилетия</h2>
+      <p>
+        Цифра на метке показывает, сколько записей рядом. Нажмите на группу, чтобы увидеть их в списке.
+        Места без координат можно найти по названию или адресу.
+      </p>
+      <p>Поиск по всем разделам открывается клавишей /. Закладки хранятся в этом браузере.</p>
+      <details>
+        <summary>Как читать даты и планы</summary>
+        <p>
+          Шкала отбирает снимки по датировке. Ракурсы парных видов могут отличаться. Планы 1871 и 1910
+          годов совмещены приблизительно по улицам центра. Схему электротранспорта на 1989 год составил в
+          2006 году Антон Буслов.
+        </p>
+      </details>
+      <details>
+        <summary>Источники и геоданные</summary>
+        <p>
+          В каталоге {idMap.size} записей, включая части ансамблей и утраченные объекты. Дата может
+          относиться к постройке, перестройке или событию. Сохранность и статус стоит сверить с
+          действующим реестром.
+        </p>
+        <p>
+          {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+        </p>
+        <p>
+          Границы современные. В списке поселений есть упразднённые и одноимённые места.{' '}
+          <Link url={regionData.locurl}>Указатель</Link>
+        </p>
+        <p>
+          © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> ·{' '}
+          <Link url="https://openfreemap.org/">OpenFreeMap</Link> ·{' '}
+          <Link url="https://openmaptiles.org/">OpenMapTiles</Link>
+        </p>
+        <button data-action="data" onClick={download}>
+          Скачать геоданные (JSON)
+        </button>
+        <Refs
+          items={[
+            ...Object.values(archiveData.library),
+            ...Object.values(archiveData.editions),
+            ...Object.values(regionData.editions),
+          ]}
+        />
+      </details>
+      <details>
+        <summary>Шрифты и значки</summary>
+        <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
+      </details>
+    </div>
+  );
+}
+export function Overlay({ item }) {
+  const { close } = useApp();
+  const { type, f, p, id } = item;
+  if (type === 'search') return <Finder />;
+  const css = {
+    story: 'storyDialog',
+    compare: 'comparison',
+    full: 'full',
+    sheet: 'full sheetDialog' + (item.year === 1989 ? ' transport' : ''),
+  };
+  return (
+    <Dialog
+      label={p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'}
+      css={css[type]}
+      close={close}
+    >
+      {type === 'record' && <Record id={id} />}
+      {type === 'found' && (
+        <section className="hdetail lookup">
+          <small>{labels[item.m]}</small>
+          <Row x={item.x} section={item.m} />
+          <button className="fdBack" onClick={close}>
+            ← К результатам
+          </button>
+        </section>
+      )}
+      {type === 'story' && <Story {...item} />}
+      {type === 'compare' && <Comparison {...item} />}
+      {type === 'full' && (
+        <>
+          <Picture f={f} />
+          <Credit f={f} />
+        </>
+      )}
+      {type === 'extra' && (
+        <section className="addition">
+          <Picture f={f} />
+          <div className="hdetail">
+            <h2>{f[3]}</h2>
+            <p>
+              {f[2]} · {f[4]}
+            </p>
+            <p className="hsource">
+              {f[6]} · <Link url={photos[f[0]].source}>Викисклад</Link> ·{' '}
+              {f[8] ? <Link url={f[8]}>{f[7]}</Link> : 'Общественное достояние'}
+            </p>
+            {f[5] && (
+              <div className="hphotos">
+                <ObjectLink id={f[5]}>Место в каталоге</ObjectLink>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+      {type === 'walk' && <Walk done={item.done} />}
+      {type === 'sheet' && <Sheet year={item.year} />}
+      {type === 'info' && <About />}
+    </Dialog>
+  );
+}

@@ -1,0 +1,90 @@
+#region{position:absolute;inset:0;display:flex;flex-direction:column;background:#fcfaf3;--space:clamp(16px,2.4vw,48px)}
+.rgTitle,.rgMeta,.rgTabs,.rgTools,.rgInner,.rgActions,.rgBtns{display:flex;align-items:center}
+.rgTitle,.rgMeta{justify-content:space-between}
+.rgTitle{padding:20px var(--space) 9px}
+.rgTitle h2{font-size:clamp(25px,2.35vw,37px)}
+#rgHelp,.rgMeta{font-size:13px;font-weight:650;color:#675f51}
+.rgTabs{padding:0 var(--space);gap:clamp(19px,2.5vw,41px);border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:none;flex:none}
+.rgTabs button{border-bottom:3px solid transparent;white-space:nowrap;line-height:42px;font-size:14px;font-weight:750;gap:7px}
+.rgTabs button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.rgTabs button span{font-size:12px;opacity:.8}
+.rgInner{flex:1;align-items:stretch;min-height:0}
+#rgPanel{width:clamp(390px,39%,650px);display:flex;flex-direction:column;background:var(--paper);min-width:0}
+#region.reader #rgPanel{width:min(100%,1170px);margin:auto;height:100%;background:none}
+#rgTools{padding:18px var(--space) 11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;border-bottom:1px solid var(--line)}
+#rgTools label{grid-column:1/-1;border-radius:8px;border:1px solid #d5ccba;background:var(--paper);padding-left:12px}
+#rgTools input,#rgTools select{width:100%;min-width:0;font-size:14px;height:40px;padding:0 10px}
+#rgTools select{font-size:13px}
+#rgState,.rgMeta{grid-column:1/-1}
+.rgMeta{font-size:12px;min-height:22px;gap:10px}
+.rgMeta button,.rgActions button,#rgNext,.extraRefs a,.rgEntry a{font-weight:700;color:var(--red)}
+#rgRows{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:0 var(--space) 45px;scrollbar-width:thin;scrollbar-color:#cec6b8 transparent}
+#rgTitleNote:not(:empty){font-size:13px;color:#686156;margin:14px 0}
+#rgTitleNote button{display:inline-flex;font-weight:800;color:var(--red)}
+.rgEntry{border-bottom:1px solid var(--line);padding:21px 0 22px;overflow-wrap:anywhere}
+.rgEntry h3{margin:5px 0 9px;font-size:clamp(21px,1.65vw,27px)}
+.rgEntry p{font-size:14px;line-height:1.67}
+.rgEntry small{color:#706855;display:block;font-size:12px;font-weight:650}
+.rgEntry .rgHd{font:700 24px/1.2 var(--serif);text-align:left;justify-content:start;letter-spacing:-.03em}
+.rgEntry.isActive .rgHd{color:var(--red)}
+.rgEntry .rgByline{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.rgByline small{font-weight:750;color:#766754}
+.rgEntry .hsource,.rgEntry .hsource a{font-size:12px;font-weight:500;line-height:1.65;color:#645c50}
+.rgActions,.extraRefs{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:13px;margin-top:12px}
+.rgActions svg{width:16px}
+#rgNext{margin:22px auto;padding:10px 22px;border:1px solid var(--line);border-radius:8px;display:flex;font-size:14px}
+#rgScene{flex:1;position:relative;min-width:0;background:#eee7d6;box-shadow:inset 1px 0 0 #4536162b;overflow:hidden}
+#rgCanvas{width:100%;height:100%;touch-action:none;cursor:grab}
+.rgBtns{position:absolute;right:13px;top:15px;flex-direction:column;background:var(--paper);box-shadow:var(--shadow);border-radius:5px}
+.rgBtns button{width:40px;height:40px}
+.rgBtns button+button{border-top:1px solid var(--line)}
+#rgLegend,.rgAttribution{position:absolute;font-size:11px;color:#655f55;background:#fffdf6de;padding:4px 8px;line-height:1.6;border-radius:4px;max-width:84%}
+#rgLegend{top:14px;left:14px;max-width:70%;pointer-events:none}
+.rgAttribution{right:0;bottom:0;font-size:10px}
+#rgList .hrecord{grid-template-columns:1fr 18px;gap:4px 10px;padding:15px 0;overflow-wrap:anywhere}
+#rgList .hrecord svg{grid-column:2;grid-row:1/3}
+#rgList .hrecord strong{font-size:19px}
+#rgList .hrecord .hdate{font-size:12px}
+#rgList .rgEntry a:hover,#rgScene a:hover,#rgHelp:hover{color:#a43b29}
+#rgList .rglocal{padding:14px 0}
+.rglocal h3{margin-top:0;font-size:20px}
+.rglocal h3 span{font:600 13px Manrope,sans-serif;letter-spacing:0;color:#716b60}
+.rglocal .rgActions{margin-top:5px}
+#rgList .evt{grid-template-columns:150px 1fr}
+#rgList .evt:first-child{padding-top:22px}
+.reader #rgTools{grid-template-columns:minmax(195px,2fr) minmax(166px,1fr) minmax(176px,1fr)}
+.reader #rgTools label,.reader #rgTools select{grid-column:auto}
+.reader #rgList .rgEntry{max-width:885px}
+.reader .rgEntry p{font-size:15px}
+@media(min-width:701px) and (max-width:1380px){nav{gap:16px}nav button{font-size:14px}#info{margin-left:12px}}
+@media(min-width:701px) and (max-width:1130px){nav svg{display:none}nav{gap:14px}nav button{font-size:13px}h1{font-size:21px}.brand{gap:9px}.tower{width:37px}}
+@media(min-width:701px) and (max-width:823px){nav{gap:10px}nav button{font-size:12px}.brand h1{font-size:18px}.tower{width:31px}.brand{gap:5px}header{padding:0 9px}}
+@media(max-width:850px){
+#region{overflow:auto;display:block}
+.rgTitle{padding-top:12px}.rgTitle h2{font-size:24px}#rgHelp span{display:none}.rgTabs{gap:21px}.rgTabs button{line-height:36px;font-size:13px}
+.rgInner{display:flex;flex-direction:column-reverse}
+#rgPanel,#region.reader #rgPanel{width:100%;height:auto}
+#rgScene{flex:none;height:clamp(245px,35dvh,365px)}
+#rgRows{overflow:visible}
+#rgTools,.reader #rgTools{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:12px;gap:7px}
+.reader #rgTools label{grid-column:1/-1}
+#rgTools input{font-size:16px}#rgTools select{height:36px;font-size:12px}
+#rgList .evt{grid-template-columns:1fr;gap:5px}
+.rgBtns{top:9px;right:7px}.rgBtns button{width:32px;height:33px}.rgBtns svg{width:17px}
+#rgLegend{font-size:10px;left:7px;top:7px}.rgAttribution{font-size:9px}
+}
+@media(max-width:620px){nav svg{display:none}nav{left:8px;right:8px;gap:6px;justify-content:space-between}nav button{font-size:clamp(10.5px,3.04vw,14px)}nav [aria-pressed=true]:after{left:0;right:0}}
+@media(max-width:480px){.rgTabs{gap:12px;justify-content:space-between;padding:0 9px}.rgTabs button{font-size:clamp(10px,2.95vw,13px)}.rgTabs button span{display:none}.rgTitle h2{font-size:22px}}
+@media(max-width:360px){.rgTabs{gap:6px}.rgTabs button{font-size:9.6px}nav button{font-size:10px}}
+
+@media(min-width:481px) and (max-width:685px){.rgTabs button span{display:none}.rgTabs{gap:15px;justify-content:space-between}}
+
+#rgList .districtEntry h3{font-family:Manrope,Arial,sans-serif;font-size:15px;font-weight:720;letter-spacing:0;line-height:1.42;margin-bottom:7px}
+.districtEntry .rgByline{gap:8px}
+.rgEntry .rgActions{margin:8px 0 5px}
+.rgEntry .hsource{margin-top:8px}
+#rgList .libEntry h3,#rgList .renameEntry h3{font-size:clamp(20px,1.55vw,24px)}
+#rgList .libEntry,#rgList .renameEntry{padding:18px 0}
+.rgEntry .rgActions button,.rgEntry .rgActions a{min-height:30px}
+#rgList .hdate{line-height:1.45}
+.rgTabs button{border-bottom-width:2px}
