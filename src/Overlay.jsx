@@ -1,3 +1,4 @@
+import { completeGeometry } from './geometry';
 import { SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
 import { EraBadge } from './Era';
@@ -12,7 +13,6 @@ import {
   regionData,
   licenses,
   events,
-  geo,
   sortedFrames,
   pairs,
   periods,
@@ -389,12 +389,20 @@ function Sheet({ year }) {
   );
 }
 function About() {
-  function download() {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(geo)], { type: 'application/json' }));
-    a.download = 'voronezh-osm-odbl.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const [downloadState, setDownloadState] = useState('');
+  async function download() {
+    setDownloadState('loading');
+    try {
+      const geo = await completeGeometry();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(geo)], { type: 'application/json' }));
+      a.download = 'voronezh-osm-odbl.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setDownloadState('');
+    } catch {
+      setDownloadState('error');
+    }
   }
   return (
     <div className="article about">
@@ -460,8 +468,12 @@ function About() {
           <Link url="https://openfreemap.org/">OpenFreeMap</Link> ·{' '}
           <Link url="https://openmaptiles.org/">OpenMapTiles</Link>
         </p>
-        <button data-action="data" onClick={download}>
-          Скачать геоданные (JSON)
+        <button data-action="data" disabled={downloadState === 'loading'} onClick={download}>
+          {downloadState === 'loading'
+            ? 'Подготовка карты…'
+            : downloadState === 'error'
+              ? 'Не удалось загрузить карту. Повторить'
+              : 'Скачать геоданные (JSON)'}
         </button>
         <Refs
           items={[
@@ -496,7 +508,7 @@ export function Overlay({ item }) {
       css={css[type]}
       close={close}
     >
-      {type === 'record' && <Record id={id} />}
+      {type === 'record' && <Record id={id} snapshot={item.snapshot} />}
       {type === 'found' && (
         <section className="hdetail lookup">
           <small>{labels[item.m]}</small>

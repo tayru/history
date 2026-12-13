@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useState } from 'react';
-import { places, routeStops } from './data';
+import { useEffect, useState, useRef } from 'react';
+import { idMap, places, routeStops } from './data';
 import { AppContext, Button, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
@@ -22,17 +22,53 @@ const tabs = {
   history: 'История',
   photos: 'Фотоархив',
 };
+function linkedRecord() {
+  const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
+  if (!idMap.has(id)) return [];
+  const result = [{ type: 'record', id }];
+  const story = idMap.get(id).photo;
+  if (story != null && history.state?.atlasStory === id)
+    result.push({ type: 'story', p: places[story], i: 0 });
+  return result;
+}
 function App() {
   const [mode, setMode] = useState('atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
-  const [stack, setStack] = useState([]);
+  const [stack, renderStack] = useState(linkedRecord);
+  // Canvas callbacks can outlive a render. Keep their navigation state current.
+  const overlays = useRef(stack);
+  function setStack(next) {
+    const value = typeof next === 'function' ? next(overlays.current) : next;
+    overlays.current = value;
+    renderStack(value);
+  }
+  function clearOverlays() {
+    if (overlays.current.some((x) => x.type === 'record'))
+      history.replaceState(null, '', locationWithoutHash());
+    setStack([]);
+  }
+  function locationWithoutHash() {
+    return window.location.href.split('#')[0];
+  }
+  useEffect(() => {
+    function navigate() {
+      const linked = linkedRecord();
+      const current = overlays.current;
+      const index = current.findLastIndex((x) => x.type === 'record' && x.id === linked[0]?.id);
+      if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
+      else if (linked.length) setStack(linked);
+      else setStack(current.filter((x) => x.type === 'search'));
+    }
+    window.addEventListener('popstate', navigate);
+    return () => window.removeEventListener('popstate', navigate);
+  }, []);
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
   const [location, setLocation] = useState({ p: places[0], i: 0 });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   function go(mode, params) {
-    setStack([]);
+    clearOverlays();
     setMode(mode);
     if (['atlas', 'region', 'history'].includes(mode)) {
       setDirectory(mode);
@@ -40,12 +76,43 @@ function App() {
     }
   }
   function show(type, options = {}) {
-    setStack((s) => {
-      const keep = type === 'full' || s.at(-1)?.type === 'search';
-      return [...(keep ? s : s.filter((x) => x.type === 'search')), { type, ...options }];
-    });
+    const s = overlays.current;
+    const parent = s.at(-1);
+    const keep = type === 'full' || parent?.type === 'search' || parent?.type === 'record';
+    const base = keep ? [...s] : s.filter((x) => x.type === 'search');
+    if (parent?.type === 'record') {
+      const el = document.querySelector('.recordScroll');
+      if (el)
+        base[base.length - 1] = {
+          ...parent,
+          snapshot: {
+            scroll: el.scrollTop,
+            details: Array.from(el.querySelectorAll('details'), (d) => d.open),
+            limit: el.querySelectorAll('.morePictures figure').length,
+            focus: Array.from(el.querySelectorAll('button')).indexOf(document.activeElement),
+          },
+        };
+    }
+    if (type === 'story' && parent?.type === 'record')
+      history.pushState({ atlasStory: parent.id }, '', window.location.href);
+    if (type === 'record') {
+      const hash = '#place=' + encodeURIComponent(options.id);
+      if (window.location.hash !== hash) history.pushState({ atlasRecord: true }, '', hash);
+    }
+    setStack([...base, { type, ...options }]);
   }
   function close() {
+    if (history.state?.atlasStory && ['story', 'compare'].includes(overlays.current.at(-1)?.type)) {
+      history.back();
+      return;
+    }
+    if (overlays.current.at(-1)?.type === 'record') {
+      if (history.state?.atlasRecord) {
+        history.back();
+        return;
+      }
+      history.replaceState(null, '', locationWithoutHash());
+    }
     setStack((s) => s.slice(0, -1));
   }
   function replace(type, options = {}) {
@@ -56,7 +123,7 @@ function App() {
   }
   function select(p, i) {
     setLocation({ p, i });
-    setStack([]);
+    clearOverlays();
   }
   function openMap(action = '', p = location.p, i = location.i) {
     if (period && p.frames[i][1] !== period) setPeriod(0);

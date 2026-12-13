@@ -4,6 +4,7 @@ import { period } from './period.mjs';
 
 function frameYear({ date }) {
   if (date === 'Начало XX века') return 1900;
+  if (date === 'до 7 ноября 1917') return 1917;
   if (date === 'до 1917') return 1916;
   return parseInt(date, 10) || Infinity;
 }
@@ -39,15 +40,17 @@ export function indexEvidence(
       title
     );
   }
+  // A part of an estate is not a comparable view of the entire ensemble.
   for (const v of o.views)
-    add(
-      frameYear(v),
-      v.src,
-      v.date,
-      v.url,
-      v.title,
-      v.author && !v.regional ? [v.author, v.license, v.terms] : null
-    );
+    if (!v.part)
+      add(
+        frameYear(v),
+        v.src,
+        v.date,
+        v.url,
+        v.title,
+        v.author && !v.regional ? [v.author, v.license, v.terms] : null
+      );
   for (const f of [...frames, ...extra]) {
     const { url, source } = photos[f[0]];
     // Period 2 includes undated early 20th-century views.
@@ -61,7 +64,11 @@ export function indexEvidence(
   o.archive = oldest?.year < 1990;
   o.recent = newest?.year >= 2020;
   o.pair = o.archive && newest.year >= 2000;
-  if (o.pair) o.comparison = [oldest, newest];
+  if (o.pair) {
+    // When several photographs share a year, prefer the matching exterior view.
+    const preferred = o.views.find((v) => v.pairView)?.src;
+    o.comparison = [oldest, dated.find((v) => v.src === preferred && v.year === newest.year) || newest];
+  }
   o.pictureCount =
     Number(!!o.image) +
     o.views.length +

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
 import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync } from 'node:fs';
@@ -37,6 +38,25 @@ for (const o of catalog)
   if (!data.descriptions[o.id] || (o.image && !index[o.image])) throw Error('Missing data for ' + o.id);
 const web = process.argv.includes('--web');
 if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir, { recursive: true });
+// Only the web version fetches outlying neighbourhoods on demand.
+if (web) {
+  const groups = new Map();
+  for (const [key, packed] of Object.entries(data.geo.blocks)) {
+    const group = key
+      .split(',')
+      .map((x) => Math.floor(Number(x) / 4))
+      .join(',');
+    if (!groups.has(group)) groups.set(group, {});
+    groups.get(group)[key] = packed;
+  }
+  mkdirSync('dist/web/tiles', { recursive: true });
+  for (const group of groups.values()) {
+    const content = 'document.currentScript.tiles=' + JSON.stringify(group) + ';';
+    const path = 'tiles/' + createHash('sha256').update(content).digest('hex').slice(0, 20) + '.js';
+    write('dist/web/' + path, content);
+    for (const key in group) data.geo.blocks[key] = path;
+  }
+}
 const local = process.argv.includes('--personal');
 if (local && (web || process.argv.includes('--dev'))) throw Error('Personal copies must remain offline');
 if (local)

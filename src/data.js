@@ -1,3 +1,5 @@
+import research from '../data/research.json';
+import dates from './dates.json';
 import { indexEvidence } from './evidence';
 const source = document.getElementById('data');
 export const {
@@ -105,6 +107,16 @@ for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
   const source = heritage[o.id];
+  const date = research.years[o.id];
+  if (!o.year && date) [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
+  const point = research.coordinates[o.id];
+  if (point && !Number.isFinite(o.lat)) {
+    o.lat = point.lat;
+    o.lon = point.lon;
+    o.precise = point.precise;
+    o.locationSource = point;
+  }
+  o.landmark = research.landmarks[o.id];
   if (source) {
     o.regionUrl = heritageLink(source.id);
     o.inspection =
@@ -132,7 +144,21 @@ for (const o of cat) {
   o.neighbours = (past.nearby[o.id] || []).filter(([cid]) => !o.pastIds.includes(cid));
   o.hasNearby = Boolean(past.nearby[o.id]?.length);
   o.personal = personal[o.pastId];
-  indexEvidence(o, places, supplement, collection[o.id], {
+  const parts = (research.ensembles[o.id] || []).map(({ id, title }) => {
+    const child = idMap.get(id);
+    const [author, license, terms] = supplement.meta[child.image];
+    return {
+      title,
+      author,
+      license,
+      terms,
+      date: dates[child.image],
+      src: catalogueImages[child.image],
+      url: catalogueSource(child),
+      part: id,
+    };
+  });
+  indexEvidence(o, places, supplement, [...(collection[o.id] || []), ...parts], {
     catalogueImages,
     catalogueSource,
     personal,

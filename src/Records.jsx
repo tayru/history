@@ -25,7 +25,7 @@ import {
 import { useApp, Credit, Dialog, Button, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
 import { EraBadge } from './Era';
 import { arms, eagle, mark, featured } from './eras';
-import { paintTiles, covered } from './geometry';
+import { paintTiles, covered, watchTiles } from './geometry';
 export function Event({ x }) {
   return (
     <article className="evt">
@@ -223,34 +223,38 @@ function MiniMap({ o }) {
     if (!ref.current) return;
     const g = ref.current.getContext('2d'),
       [x, y] = o.pos;
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = '#eee8d8';
-    g.fillRect(0, 0, 1200, 460);
-    paintTiles(
-      g,
-      600 - (x - 3584) * 64 * 0.72,
-      230 - (y - 7936) * 64 * 0.72,
-      0.72,
-      1200,
-      460,
-      (paths) => {
-        for (let i = 1; i <= 3; i++) {
-          g.fillStyle = ['', '#c7ceaa', '#adc9cc', '#d7cdb8'][i];
-          g.fill(paths[i]);
+    function draw() {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.fillStyle = '#eee8d8';
+      g.fillRect(0, 0, 1200, 460);
+      paintTiles(
+        g,
+        600 - (x - 3584) * 64 * 0.72,
+        230 - (y - 7936) * 64 * 0.72,
+        0.72,
+        1200,
+        460,
+        (paths) => {
+          for (let i = 1; i <= 3; i++) {
+            g.fillStyle = ['', '#c7ceaa', '#adc9cc', '#d7cdb8'][i];
+            g.fill(paths[i]);
+          }
+          for (let i = 4; i < 9; i++) {
+            g.lineWidth = [2, 6, 16, 24, 30][i - 4];
+            g.strokeStyle = i === 4 ? '#b4a694' : '#fffcf3';
+            g.stroke(paths[i]);
+          }
         }
-        for (let i = 4; i < 9; i++) {
-          g.lineWidth = [2, 6, 16, 24, 30][i - 4];
-          g.strokeStyle = i === 4 ? '#b4a694' : '#fffcf3';
-          g.stroke(paths[i]);
-        }
-      }
-    );
-    const drawMark = () => mark(g, o.era, 600, 230, 25);
-    if (o.era === 'Имперский' && !eagle.complete) {
-      eagle.addEventListener('load', drawMark);
-      return () => eagle.removeEventListener('load', drawMark);
+      );
+      mark(g, o.era, 600, 230, 25);
     }
-    drawMark();
+    draw();
+    const unwatch = watchTiles(draw);
+    eagle.addEventListener('load', draw);
+    return () => {
+      unwatch();
+      eagle.removeEventListener('load', draw);
+    };
   }, [o]);
   const [x, y] = o.pos;
   if (!covered(x, y)) return null;
@@ -347,8 +351,8 @@ function PhotoViewer({ items, start, close }) {
     </Dialog>
   );
 }
-function Collection({ items, open }) {
-  const [limit, setLimit] = useState(6);
+function Collection({ items, open, initialLimit }) {
+  const [limit, setLimit] = useState(initialLimit || 6);
 
   return (
     <section className="morePictures">
@@ -427,7 +431,7 @@ function PastLink({ cid, meters }) {
     </p>
   );
 }
-export function Record({ id }) {
+export function Record({ id, snapshot }) {
   const { locate } = useApp(),
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
@@ -483,6 +487,18 @@ export function Record({ id }) {
   }
   const hasMedia = !!(pictures.length || otherPast.length || o.photo != null || extra || o.regionUrl);
   const scroll = useRef(null);
+  useLayoutEffect(() => {
+    if (!snapshot) return;
+    const el = scroll.current;
+    el.querySelectorAll('details').forEach((d, i) => {
+      d.open = !!snapshot.details[i];
+    });
+    const frame = requestAnimationFrame(() => {
+      el.scrollTop = snapshot.scroll;
+      el.querySelectorAll('button')[snapshot.focus]?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [snapshot]);
   function jump(id) {
     const el = document.getElementById(id);
     el.focus({ preventScroll: true });
@@ -518,13 +534,14 @@ export function Record({ id }) {
               {o.kind} · {areaLabel(o.district)}
             </div>
             <h2>{o.title}</h2>
-            {(o.era || o.yearUrl) && (
+            {o.year && (
               <div className="recordEra">
                 <EraBadge value={o.era} large />
                 <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
                 {o.yearUrl ? (
                   <Link url={o.yearUrl}>{o.yearNote}</Link>
                 ) : (
+                  o.era &&
                   o.kind !== 'Архитектура' && (
                     <small>
                       Период по первой дате в каталоге. У памятников это может быть дата события.
@@ -579,7 +596,9 @@ export function Record({ id }) {
                   ))}
                 </section>
               )}
-              {remaining.length > 0 && <Collection open={open} key={id} items={remaining} />}
+              {remaining.length > 0 && (
+                <Collection initialLimit={snapshot?.limit} open={open} key={id} items={remaining} />
+              )}
               {o.regionUrl && !o.inspection.length && (
                 <p className="regionalLink">
                   <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
@@ -663,11 +682,30 @@ export function Record({ id }) {
                   ·{' '}
                   {o.precise === 'no'
                     ? 'Приблизительно'
-                    : o.precise === 'yes'
-                      ? 'По данным каталога'
-                      : 'Точность не указана'}
+                    : o.locationSource
+                      ? 'По данным источника'
+                      : o.precise === 'yes'
+                        ? 'По данным каталога'
+                        : 'Точность не указана'}
                 </p>
+                {o.locationSource && (
+                  <p className="hsource">
+                    {o.locationSource.note} <Link url={o.locationSource.url}>Источник координат</Link>
+                  </p>
+                )}
               </>
+            ) : o.landmark ? (
+              <p>
+                {o.landmark.note}{' '}
+                <Link
+                  url={
+                    'https://www.openstreetmap.org/?mlat=' + o.landmark.lat + '&mlon=' + o.landmark.lon
+                  }
+                >
+                  Ориентир на карте
+                </Link>{' '}
+                · <Link url={o.landmark.url}>Источник</Link>
+              </p>
             ) : (
               <p>Координаты неизвестны или требуют проверки.</p>
             )}

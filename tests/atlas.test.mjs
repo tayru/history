@@ -79,9 +79,9 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('#rgState').isVisible(), false);
   await click('#atlasOptions');
   await click('#mapped');
-  assert.equal(await n(), 654);
+  assert.equal(await n(), 656);
   await click('#unmapped');
-  assert.equal(await n(), 33);
+  assert.equal(await n(), 31);
   await click('#rgClear');
   await click('#listMode');
   await click('#pageNext');
@@ -148,13 +148,13 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /14 из 873/);
+  assert.match(await page.innerText('#matchCount'), /15 из 880/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
   await close();
   await page.selectOption('#wikiArea', 'city');
-  assert.match(await page.innerText('#matchCount'), /462/);
+  assert.match(await page.innerText('#matchCount'), /464/);
   await start();
   assert.equal(await page.locator('[data-nav=saved], [data-save]').count(), 0);
   await page.setViewportSize({ width: 360, height: 740 });
@@ -178,8 +178,8 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   for (const [value, total] of [
-    ['Имперский', 1364],
-    ['Советский', 458],
+    ['Имперский', 1421],
+    ['Советский', 464],
     ['', 4217],
   ]) {
     await click('[data-period-filter="' + value + '"]');
@@ -215,10 +215,10 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   for (const [label, total] of [
     ['Фото областного каталога', 897],
-    ['Без изображений', 3344],
+    ['Без изображений', 3337],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 838],
-    ['До 1990 и после 1999', 14],
+    ['До 1990 и после 1999', 15],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
@@ -240,9 +240,9 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'Фото в атласе');
-  assert.equal(await n(), 873);
+  assert.equal(await n(), 880);
   await click('#unmapped');
-  assert.equal(await n(), 101);
+  assert.equal(await n(), 104);
   await click('.placeDetails');
   await close();
   await click('#rgClear');
@@ -255,7 +255,9 @@ test('Автономный атлас в браузере', async (t) => {
 test('Подробная карта покрывает все городские точки каталога', () => {
   const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
   const tiles = read('metro');
-  for (const place of read('history').catalog) {
+  const points = read('research').coordinates;
+  for (const item of read('history').catalog) {
+    const place = points[item.id] || item;
     if (!Number.isFinite(place.lat) || !Number.isFinite(place.lon)) continue;
     const x = Math.floor(((place.lon + 180) / 360) * 16384) - 9976;
     const y =

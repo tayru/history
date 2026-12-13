@@ -103,6 +103,23 @@ function fits(x, s, m, history, atlas) {
   const [lo, hi] = s.t === 'До 1585' ? [-Infinity, 1584] : s.t.split('–').map(Number);
   return x.year >= lo && x.year <= hi;
 }
+function savedMapView() {
+  try {
+    const v = JSON.parse(sessionStorage.getItem('atlas-view-v1'));
+    if (
+      v &&
+      [v.X, v.Y, v.S].every(Number.isFinite) &&
+      v.S > 0 &&
+      v.S <= 36 &&
+      v.X >= 0 &&
+      v.X <= 16000 &&
+      v.Y > 0 &&
+      v.Y < 20000
+    )
+      return v;
+  } catch {}
+  return null;
+}
 export function Directory({ mode, request }) {
   const { show, go, openMap } = useApp();
   const history = mode === 'history',
@@ -117,8 +134,13 @@ export function Directory({ mode, request }) {
   const root = useRef(),
     rows = useRef(),
     engine = useRef(),
-    trail = useRef([]),
+    mapTrail = useRef([]),
+    otherTrail = useRef([]),
+    trail = atlas ? mapTrail : otherTrail,
     restore = useRef(null);
+  const mapScroll = useRef({ scroll: 0, outer: 0 });
+  const parked = useRef(null);
+  const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
   const panelScroll = useRef(0);
   function toggleMap() {
@@ -163,8 +185,10 @@ export function Directory({ mode, request }) {
     update({ subset: null, ...patch });
   };
   function select(section, a = '', params = {}) {
-    setWide(false);
-    panelScroll.current = 0;
+    if (atlas) {
+      setWide(false);
+      panelScroll.current = 0;
+    }
     trail.current = [];
     if (history) setHist(section);
     else setDir(section);
@@ -261,9 +285,26 @@ export function Directory({ mode, request }) {
   const mapped = result.filter((o) => o.pos).length,
     n = filtered.length;
   const reader = ['events', 'library', 'renames'].includes(m);
+  // Capture before the map engine is destroyed when another directory replaces it.
+  useLayoutEffect(() => {
+    if (!atlas) return;
+    function persist() {
+      const view = engine.current?.position();
+      if (view?.S > 0)
+        try {
+          sessionStorage.setItem('atlas-view-v1', JSON.stringify(view));
+        } catch {}
+    }
+    window.addEventListener('pagehide', persist);
+    return () => {
+      window.removeEventListener('pagehide', persist);
+      parked.current = { ...mapScroll.current, view: engine.current?.position() };
+    };
+  }, [atlas]);
   useLayoutEffect(() => {
     if (history || reader) return;
-    const prev = restore.current;
+    const prev = restore.current || (atlas && parked.current);
+    if (atlas) parked.current = null;
     restore.current = null;
     const instance = mountRegion(root.current, {
       atlas,
@@ -276,9 +317,11 @@ export function Directory({ mode, request }) {
       open: select,
       openHeritage: (x) => show('record', { id: x.id }),
       drillInto: drill,
-      view: prev?.view,
+      view:
+        prev?.view || (atlas && !s.focus && !s.subset && !hasSavedView.current ? savedMapView() : null),
     });
     engine.current = instance;
+    if (atlas) hasSavedView.current = true;
     if (prev) {
       rows.current.scrollTop = prev.scroll || 0;
       root.current.scrollTop = prev.outer || 0;
@@ -552,6 +595,13 @@ export function Directory({ mode, request }) {
   return (
     <section
       id="region"
+      onScroll={
+        atlas
+          ? (e) => {
+              mapScroll.current.outer = e.currentTarget.scrollTop;
+            }
+          : undefined
+      }
       ref={root}
       className={[
         atlas && 'atlas',
@@ -663,7 +713,18 @@ export function Directory({ mode, request }) {
               )}
             </div>
           )}
-          <div id="rgRows" tabIndex={0} ref={rows}>
+          <div
+            id="rgRows"
+            tabIndex={0}
+            ref={rows}
+            onScroll={
+              atlas
+                ? (e) => {
+                    mapScroll.current.scroll = e.currentTarget.scrollTop;
+                  }
+                : undefined
+            }
+          >
             <div id="rgTitleNote">
               {s.town && 'По названию «' + s.town + '» '}
               {(s.town || (s.subset && !atlas)) && (
