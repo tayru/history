@@ -174,6 +174,15 @@ test('Автономный атлас в браузере', async (t) => {
   ]) {
     await click('[data-period-filter="' + value + '"]');
     assert.equal(await n(), total);
+    if (value) {
+      await click('.placeDetails');
+      assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
+      assert.equal(
+        await page.locator('.recordEra .imperialFlag').count(),
+        value === 'Имперский' ? 1 : 0
+      );
+      await close();
+    }
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   await click('#mapKey');

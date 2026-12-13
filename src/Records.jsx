@@ -488,7 +488,7 @@ export function Record({ id }) {
           12;
   }
   return (
-    <section className="hdetail recordSheet">
+    <section className="hdetail recordSheet" data-period={o.era}>
       <nav className="recordNav" aria-label="Разделы карточки">
         <button onClick={() => jump('recordIntro')}>Об объекте</button>
         {hasMedia && <button onClick={() => jump('recordMedia')}>Фото</button>}
@@ -503,7 +503,7 @@ export function Record({ id }) {
             <h2>{o.title}</h2>
             {(o.era || o.yearUrl) && (
               <div className="recordEra">
-                <EraBadge value={o.era} />
+                <EraBadge value={o.era} large />
                 <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
                 {o.yearUrl ? (
                   <Link url={o.yearUrl}>{o.yearNote}</Link>
