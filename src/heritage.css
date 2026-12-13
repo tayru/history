@@ -1,13 +1,15 @@
 :root {
-  --ink: #203b3d;
+  --ink: #322a26;
   --paper: #fffdf7;
   --line: #ded9cc;
   --head: 78px;
-  --sea: #203f41;
-  --gold: #edca89;
+  --claret: #792234;
+  --charcoal: #403632;
+  --gold: #ffda91;
 }
 header {
-  background: var(--sea);
+  background: var(--claret);
+  border-bottom: 1px solid #d5ac68;
   color: var(--paper);
   box-shadow: 0 2px 6px #30261528;
 }
@@ -18,7 +20,7 @@ header {
   position: relative;
   z-index: 1;
 }
-.vessel {
+.pitcher {
   width: 63px;
   height: 60px;
   color: var(--gold);
@@ -46,14 +48,14 @@ header {
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent, #000 20% 77%, transparent);
   mix-blend-mode: screen;
-  opacity: 0.65;
+  opacity: 0.56;
 }
 .engraving img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
-  filter: grayscale(1) invert(1) contrast(1.42) sepia(0.75);
+  filter: grayscale(1) invert(1) contrast(1.42) sepia(0.93);
 }
 header nav {
   gap: clamp(17px, 2.3vw, 42px);
@@ -79,6 +81,9 @@ header button:focus-visible {
 }
 .atlas #rgPanel {
   width: clamp(372px, 31.5%, 508px);
+}
+.atlasTitle h2 {
+  color: var(--claret);
 }
 .atlasTitle {
   padding-top: 18px;
@@ -177,7 +182,7 @@ header button:focus-visible {
 }
 .eraSwitch [aria-pressed='true'],
 .eraSwitch [aria-pressed='true']:hover {
-  background: var(--sea);
+  background: var(--charcoal);
   color: white;
   box-shadow: 0 1px 3px #31261724;
 }
@@ -290,7 +295,7 @@ header button:focus-visible {
   min-width: 0;
 }
 .atlasBar button[aria-pressed='true'] {
-  background: var(--sea);
+  background: var(--charcoal);
 }
 .atlasBar > div,
 .atlas .rgBtns,
@@ -396,7 +401,7 @@ header button:focus-visible {
   .brand {
     gap: 7px;
   }
-  .vessel {
+  .pitcher {
     width: 47px;
     height: 52px;
   }
@@ -466,7 +471,7 @@ header button:focus-visible {
   .brand h1 span {
     font-size: clamp(8px, 2.2vw, 10px);
   }
-  .vessel {
+  .pitcher {
     width: 43px;
     height: 47px;
   }
@@ -530,7 +535,7 @@ header button:focus-visible {
   header nav {
     gap: 3px;
   }
-  .brand .vessel {
+  .brand .pitcher {
     width: 34px;
   }
   .atlasBar button {
@@ -578,10 +583,10 @@ header button:focus-visible {
 }
 #paired[aria-pressed='true'] {
   color: white;
-  background: var(--sea);
+  background: var(--charcoal);
 }
 #paired:hover {
-  box-shadow: inset 0 0 0 1px var(--sea);
+  box-shadow: inset 0 0 0 1px var(--charcoal);
 }
 .thenNow {
   margin: 20px 0 22px;

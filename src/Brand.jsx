@@ -6,26 +6,36 @@ export function Brand() {
     <>
       <div className="brand">
         <svg
-          className="vessel"
-          viewBox="0 0 74 66"
+          className="pitcher"
+          viewBox="0 0 64 68"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.45"
-          strokeLinejoin="round"
           strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M5 42 21 49 64 48 59 56H24Q15 54 12 48ZM15 49q11 6 46 3M5 59q5 3 12 0t12 0 12 0 12 0 12 0M19 63q4 2 9 0t9 0 9 0 9 0" />
-          <path d="M37 3V49M20 13v36M53 16v31M2 41l18-20m0 1L37 9l16 16 15 20M26 30l-6-10m23-2L55 44" />
           <path
-            d="M37 3q5 4 11 0-3 7-11 5M20 12q-4 3-10 1l10 4M53 16q5 3 10 0l-10 5"
-            fill="currentColor"
+            d="M5 5Q32 0 59 5V34Q59 54 32 65Q5 54 5 34Z"
+            fill="var(--claret)"
+            stroke="currentColor"
           />
-          <g fill="#203f41">
-            <path d="M31 13h11q-3 4 0 8H29q-1-3 2-8ZM29 24h15q-3 5 .5 9H26q-1-5 3-9ZM27 36h18q-3 6 1 10H24q-1-5 3-10Z" />
-            <path d="M16 21h9q-3 4-1 9H13q-1-4 3-9Zm-3 12h10q-2 5-1 11l-13-3q0-5 4-8ZM49 25h10q-2 4 2 8H48l1-8Zm1 11h11l5 8-17 1q-2-5 1-9Z" />
+          <path d="M8 8Q32 4 56 8" stroke="currentColor" strokeWidth="2" />
+          <g fill="currentColor">
+            <path d="M9 29q4-1 7 3l2 5-9 2zM10 41l9-2 6 6-1 6-8-1zM20 36l-1-3q8 5 12 4l2 7-6 0zM27 46l7 1 4 7-6 7-6-4zM18 52l6 1 1 5zM35 39q6 4 5 12l-4-6z" />
           </g>
-          <path d="M29 12h15m-17 11h19M25 35h22M14 20h12M11 32h13m23-8h14M48 35h14M33 15l-1 4m-1 7-2 5m1 7-2 6" />
+          <g transform="translate(27 24) rotate(34)">
+            <path d="M0-9C3-21 17-17 16-6" stroke="#fffaf0" style={{ strokeWidth: 3 }} />
+            <path
+              d="M-14-6Q-15-9-10-9C-2-15 6-11 10-7Q13-4 19-5L19 5Q13 4 10 7C6 11-2 15-10 9Q-15 9-14 6Z"
+              fill="#fffaf0"
+            />
+            <path d="M-10-6v12M-6 7Q1 12 7 6M13-3v6" stroke="var(--claret)" />
+            <path d="M21-6v12" stroke="#fffaf0" style={{ strokeWidth: 3 }} />
+          </g>
+          <path
+            d="M47 36C56 44 43 49 40 56M44 38C51 44 42 48 42 51M50 34Q56 38 53 43"
+            stroke="#fffaf0"
+            style={{ strokeWidth: 2.4 }}
+          />
         </svg>
         <h1>
           Воронеж и область<span>Исторический атлас</span>

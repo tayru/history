@@ -328,7 +328,7 @@ export function mountRegion(
           ctx.beginPath();
           ctx.arc(x, y, r - 1, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = counts.size === 1 ? 'white' : '#283a38';
+          ctx.fillStyle = counts.size === 1 ? 'white' : '#403632';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.font = 'bold 12px Arial';
@@ -521,7 +521,7 @@ export function mountRegion(
             photographs++;
           }
           mark(ctx, o.era, box[0] + (small ? 10 : 12) + (size ? size + 3 : 0), cy, small ? 6.5 : 8);
-          ctx.fillStyle = '#233932';
+          ctx.fillStyle = '#322a26';
           ctx.fillText(short, box[0] + (small ? 19 : 23) + (size ? size + 3 : 0), cy);
           hits.push({ box, items: [o] });
           used.push(box);

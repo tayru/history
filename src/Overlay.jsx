@@ -425,6 +425,13 @@ function About() {
       <details>
         <summary>Источники и геоданные</summary>
         <p>
+          Знак атласа повторяет мотив{' '}
+          <Link url="https://base.garant.ru/18185439/53f89421bbdaf741eb2d1ecc4ddb4c33/">
+            герба Воронежа
+          </Link>{' '}
+          — серебряный кувшин на золотых камнях.
+        </p>
+        <p>
           Панорама города в шапке — фрагмент гравюры Корнелиуса де Бруина.{' '}
           <Link url="https://commons.wikimedia.org/wiki/File:К_de_Bruin.JPG">Оригинал</Link>
         </p>

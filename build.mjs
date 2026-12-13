@@ -114,7 +114,7 @@ const opts = {
 };
 mkdirSync('dist', { recursive: true });
 const head =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#203f41"><title>Воронеж и область · Исторический атлас</title>';
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#792234"><title>Воронеж и область · Исторический атлас</title>';
 const payload =
   '</head><body><div id="root"></div><script type="application/json" id="data">' +
   JSON.stringify(data).replaceAll('<', '\\u003c') +
