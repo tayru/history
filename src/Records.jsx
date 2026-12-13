@@ -23,7 +23,7 @@ import {
 } from './data';
 import { useApp, Credit, Dialog, Button, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
 import { EraBadge } from './Era';
-import { mark, featured } from './eras';
+import { arms, eagle, mark, featured } from './eras';
 import { paintTiles, covered } from './geometry';
 export function Event({ x }) {
   return (
@@ -243,7 +243,12 @@ function MiniMap({ o }) {
         }
       }
     );
-    mark(g, o.era, 600, 230, 25);
+    const drawMark = () => mark(g, o.era, 600, 230, 25);
+    if (o.era === 'Имперский' && !eagle.complete) {
+      eagle.addEventListener('load', drawMark);
+      return () => eagle.removeEventListener('load', drawMark);
+    }
+    drawMark();
   }, [o]);
   const [x, y] = o.pos;
   if (!covered(x, y)) return null;
@@ -497,6 +502,16 @@ export function Record({ id }) {
       <div className="recordScroll" ref={scroll}>
         <div className="recordGrid" data-media={hasMedia}>
           <div tabIndex={-1} id="recordIntro">
+            {o.era === 'Имперский' && (
+              <a
+                className="recordArms"
+                href="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={arms} alt="Малый герб Российской империи 1883 года на Викискладе" />
+              </a>
+            )}
             <div className="etop">
               {o.kind} · {areaLabel(o.district)}
             </div>

@@ -177,6 +177,9 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) {
       await click('.placeDetails');
       assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
+      const arms = page.locator('.recordArms img');
+      assert.equal(await arms.count(), value === 'Имперский' ? 1 : 0);
+      if (value === 'Имперский') await arms.evaluate((img) => img.decode());
       assert.equal(
         await page.locator('.recordEra .imperialFlag').count(),
         value === 'Имперский' ? 1 : 0

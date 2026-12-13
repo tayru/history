@@ -115,6 +115,7 @@ const opts = {
   absWorkingDir: process.cwd(),
   entryPoints: ['src/main.jsx'],
   bundle: true,
+  loader: { '.png': 'dataurl' },
   jsx: 'automatic',
   outfile: 'dist/app.js',
   minify: !dev,

@@ -1,4 +1,4 @@
-import { mark, eras, neutral, featured } from './eras';
+import { eagle, mark, eras, neutral, featured } from './eras';
 import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paintTiles, covered } from './geometry';
 export function mountRegion(
@@ -763,6 +763,7 @@ export function mountRegion(
     S,
     overview: S === base && X === 7490 && Y === 11780 - (atlas ? 13 / base : 0),
   });
+  eagle.addEventListener('load', redraw);
   fit(false, view);
   const observer = new ResizeObserver(() => {
     if (scene.clientWidth !== W || scene.clientHeight !== H) fit(false, S ? position() : view);
@@ -773,6 +774,7 @@ export function mountRegion(
     fit,
     position,
     destroy() {
+      eagle.removeEventListener('load', redraw);
       observer.disconnect();
       for (const img of previews.values()) img.onload = null;
       cancelAnimationFrame(frame);

@@ -1043,8 +1043,9 @@ dialog.photoViewer {
   border-radius: 3px;
 }
 .eraBadge[data-era='Имперский'] .eraSymbol {
-  width: 24px;
-  height: 23px;
+  width: 27px;
+  height: 28px;
+  object-fit: contain;
   background: #fac839;
   padding: 2px;
 }
@@ -1057,8 +1058,8 @@ dialog.photoViewer {
 }
 .eraSwitch .imperialFlag,
 .recordEra .imperialFlag {
-  width: 36px;
-  height: 18px;
+  width: 42px;
+  height: 21px;
   flex: none;
   outline: 1px solid #34250626;
   border-radius: 1px;
@@ -1106,10 +1107,26 @@ dialog.photoViewer {
 }
 @media (max-width: 365px) {
   .eraSwitch .imperialFlag {
-    width: 28px;
-    height: 14px;
+    width: 34px;
+    height: 17px;
   }
   .eraSwitch [data-period-filter='Имперский'] {
     gap: 3px;
   }
+}
+
+.recordArms {
+  float: right;
+  margin: 0 0 8px 14px;
+}
+.recordArms img {
+  display: block;
+  width: clamp(54px, 6vw, 80px);
+  height: auto;
+}
+.recordSheet[data-period='Имперский'] .recordEra {
+  clear: both;
+}
+.pin[data-era='Имперский']:after {
+  filter: drop-shadow(0 0 1px #fff);
 }
