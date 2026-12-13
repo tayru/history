@@ -1337,3 +1337,52 @@ dialog.photoViewer {
   cursor: pointer;
   color: #802333;
 }
+
+.regionText {
+  margin: 14px 0;
+  line-height: 1.55;
+}
+.regionText summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: #782233;
+}
+.regionText[open] {
+  border-bottom: 1px solid #ded5c4;
+}
+.regionalGallery {
+  margin: 14px 0 20px;
+}
+.regionalGallery > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.regionalGallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.regionalGallery button {
+  display: block;
+  background: #eae4d7;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: zoom-in;
+}
+.regionalGallery img {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 24vh, 220px);
+  object-fit: contain;
+}
+.regionalGallery figcaption,
+.regionalGallery > a {
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.regionalGallery figcaption {
+  margin-top: 5px;
+}

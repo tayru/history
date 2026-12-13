@@ -1,3 +1,4 @@
+import { useArticle, RegionalGallery, RegionalText } from './Regional';
 import { SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
 import {
@@ -321,7 +322,7 @@ function PhotoViewer({ items, start, close }) {
           aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
           onClick={() => setZoom(!zoom)}
         >
-          <img src={photo.src} alt={photo.title} />
+          <img referrerPolicy="no-referrer" src={photo.src} alt={photo.title} />
         </button>
       </div>
       <div className="viewerFoot">
@@ -436,6 +437,7 @@ export function Record({ id, snapshot }) {
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
+  const [article, retryArticle] = useArticle(o.article);
   const remaining = [...o.views.filter((v) => !inPair(v.src)), ...o.contextPhotos];
   const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
   const m = supplement.meta[o.image],
@@ -480,6 +482,7 @@ export function Record({ id, snapshot }) {
     ...(img && !inPair(img)
       ? [{ src: img, date: o.shot, title: o.title, url: catalogueSource(o), credit: m }]
       : []),
+    ...(article?.pictures || []),
   ];
   function open(src) {
     const i = pictures.findIndex((p) => p.src === src);
@@ -558,6 +561,7 @@ export function Record({ id, snapshot }) {
               </div>
             )}
             <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
+            <RegionalText article={article} source={o.article} />
             {o.note && !descriptions[id].includes(o.note) && <p className="hFlag">{o.note}</p>}
             <div className="hphotos">
               {o.pos && (
@@ -606,6 +610,9 @@ export function Record({ id, snapshot }) {
               {o.contextPhotos.length > 0 && (
                 <p className="hFlag">На снимках новый храм 2016 года. Историческая церковь утрачена.</p>
               )}
+              {o.article && (
+                <RegionalGallery source={o.article} article={article} retry={retryArticle} open={open} />
+              )}
               {o.gallery && (
                 <p className="regionalLink">
                   <Link url={'https://sobory.ru/article/?object=' + o.gallery}>
@@ -616,7 +623,7 @@ export function Record({ id, snapshot }) {
               {remaining.length > 0 && (
                 <Collection initialLimit={snapshot?.limit} open={open} key={id} items={remaining} />
               )}
-              {o.regionUrl && !o.inspection.length && (
+              {o.regionUrl && !o.article && !o.inspection.length && (
                 <p className="regionalLink">
                   <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
                 </p>

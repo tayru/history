@@ -508,7 +508,7 @@ export function Overlay({ item }) {
       css={css[type]}
       close={close}
     >
-      {type === 'record' && <Record id={id} snapshot={item.snapshot} />}
+      {type === 'record' && <Record key={id} id={id} snapshot={item.snapshot} />}
       {type === 'found' && (
         <section className="hdetail lookup">
           <small>{labels[item.m]}</small>
