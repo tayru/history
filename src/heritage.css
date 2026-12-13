@@ -1138,8 +1138,8 @@ dialog.photoViewer {
   gap: 10px 14px;
   margin: 16px 0;
   padding: 12px 14px;
-  background: #202633;
-  border-left: 4px solid #ffc346;
+  background: var(--claret);
+  border-bottom: 2px solid #d5ac68;
   border-radius: 6px;
 }
 .supportFooter .foot-support {
@@ -1147,9 +1147,11 @@ dialog.photoViewer {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  color: #ffca55;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   font:
-    750 13px/1.2 Manrope,
+    800 11px/1.3 Manrope,
     sans-serif;
   text-decoration: none;
 }
@@ -1164,7 +1166,7 @@ dialog.photoViewer {
   flex: 1 0 auto;
   justify-content: flex-end;
 }
-.supportSocial a {
+.supportFooter .supportSocial a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1175,7 +1177,8 @@ dialog.photoViewer {
   font:
     750 13px/1 Manrope,
     sans-serif;
-  color: white;
+  color: var(--paper);
+  border: 1px solid #ffda9199;
   text-decoration: none;
 }
 .supportSocial svg {
@@ -1184,19 +1187,17 @@ dialog.photoViewer {
   fill: currentColor;
   flex: none;
 }
-.supportTelegram {
-  background: #087ab3;
-}
-.supportVk {
-  background: #0864df;
-}
-.supportFooter a:hover {
-  filter: brightness(1.15);
+.supportFooter .supportSocial a:is(:hover,:focus-visible) {
+  color: var(--claret);
+  background: var(--paper);
   text-decoration: none;
-  color: white;
+}
+.supportFooter .foot-support:hover {
+  color: var(--paper);
+  text-decoration: none;
 }
 .supportFooter a:focus-visible {
-  outline: 2px solid #ffca55;
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 #rgRows .supportFooter {
@@ -1215,7 +1216,7 @@ dialog.photoViewer {
 .compactSupport .foot-support img {
   width: 112px;
 }
-@container (max-width:490px) {
+@container (max-width:515px) {
   .compactSupport .supportSocial a span {
     display: none;
   }
@@ -1227,11 +1228,11 @@ dialog.photoViewer {
     gap: 4px;
   }
 }
-@container (max-width:390px) {
+@container (max-width:396px) {
   .supportSocial a span {
     display: none;
   }
-  .supportSocial a {
+  .supportFooter .supportSocial a {
     width: 40px;
     padding: 0;
   }
