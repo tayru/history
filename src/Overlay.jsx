@@ -226,6 +226,7 @@ function Story({ p, i }) {
             На карте
           </button>
         </div>
+        <SupportFooter />
         <p>{p.p1}</p>
         <p>{p.p2}</p>
         <div className="storyLinks">
@@ -500,6 +501,7 @@ export function Overlay({ item }) {
         <section className="hdetail lookup">
           <small>{labels[item.m]}</small>
           <Row x={item.x} section={item.m} />
+          {item.m !== 'events' && <SupportFooter />}
           <button className="fdBack" onClick={close}>
             ← К результатам
           </button>
@@ -518,6 +520,7 @@ export function Overlay({ item }) {
           <Picture f={f} />
           <div className="hdetail">
             <h2>{f[3]}</h2>
+            <SupportFooter />
             <p>
               {f[2]} · {f[4]}
             </p>

@@ -1,3 +1,4 @@
+import { SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
 import {
   archiveData,
@@ -41,6 +42,7 @@ export function Event({ x }) {
           ))}
         </div>
         <Refs items={x.sources} />
+        <SupportFooter compact />
       </div>
     </article>
   );
@@ -542,6 +544,7 @@ export function Record({ id }) {
               )}
               {o.photo != null && <StoryLink id={o.photo} label="Фотоистория" />}
             </div>
+            <SupportFooter />
           </div>
           {hasMedia && (
             <div id="recordMedia" tabIndex={-1}>

@@ -112,7 +112,15 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#storyMap');
   assert.equal(await page.locator('.pin').count(), 25);
   assert.equal(await page.locator('[data-save]').count(), 0);
+  async function checkSupport() {
+    const links = page.locator('dialog .supportSocial a');
+    assert.deepEqual(await links.evaluateAll((nodes) => nodes.map((a) => a.href)), [
+      'https://t.me/Society_Future',
+      'https://vk.com/ob.community',
+    ]);
+  }
   await click('.openStory');
+  await checkSupport();
   await click('.pairLink');
   await click('[data-zoom="1"]');
   await close();
@@ -177,6 +185,7 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) {
       await click('.placeDetails');
       assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
+      await checkSupport();
       const arms = page.locator('.recordArms img');
       assert.equal(await arms.count(), value === 'Имперский' ? 1 : 0);
       if (value === 'Имперский') await arms.evaluate((img) => img.decode());
