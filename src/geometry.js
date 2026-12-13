@@ -10,6 +10,8 @@ function compile(geo) {
   }
   const streets = geo.labels
     .map(([name, type, l]) => {
+      if (type === 'place')
+        return { name, x: l[0], y: l[1], place: true, big: true, angle: 0, len: Infinity };
       const x = l[0],
         y = l[1],
         dx = l.at(-2) - x,
@@ -52,18 +54,22 @@ function requestGroup(path) {
     // A local script also works when opening a web export directly from disk.
     const script = document.createElement('script');
     script.src = path;
+    const timeout = setTimeout(() => script.onerror(), 15000);
     script.onload = () => {
+      clearTimeout(timeout);
       if (!script.tiles) {
         script.remove();
         reject(new Error(path));
         return;
       }
+      retryAfter.delete(path);
       Object.assign(geo.blocks, script.tiles);
       script.remove();
       resolve();
       for (const listener of listeners) listener();
     };
     script.onerror = () => {
+      clearTimeout(timeout);
       script.remove();
       reject(new Error(path));
     };
@@ -74,19 +80,34 @@ function requestGroup(path) {
 }
 export async function completeGeometry() {
   const groups = new Set(Object.values(geo.blocks).filter(external));
-  await Promise.all([...groups].map(requestGroup));
+  // Bound full exports so they leave bandwidth for the visible viewport.
+  const queue = groups.values();
+  async function worker() {
+    for (const path of queue) await requestGroup(path);
+  }
+  await Promise.all(Array.from({ length: Math.min(groups.size, 8) }, worker));
   return geo;
 }
-function decode(key) {
+export function retryTiles() {
+  retryAfter.clear();
+  for (const listener of listeners) listener();
+}
+function decode(key, status) {
   let b = cache.get(key);
   if (b) cache.delete(key);
   else {
     const source = geo.blocks[key];
     if (external(source)) {
-      if (!pending.has(source) && !(retryAfter.get(source) > Date.now())) {
+      if (retryAfter.get(source) > Date.now()) {
+        status.failed = true;
+        return null;
+      }
+      status.loading = true;
+      if (!pending.has(source)) {
         requestGroup(source).catch(() => {
           const previous = retryAfter.has(source);
           retryAfter.set(source, Date.now() + 2500);
+          for (const listener of listeners) listener();
           if (!previous)
             setTimeout(() => {
               for (const listener of listeners) listener();
@@ -102,7 +123,7 @@ function decode(key) {
   cache.set(key, b);
   return b;
 }
-export function paintTiles(ctx, x, y, s, w, h, paint) {
+export function paintTiles(ctx, x, y, s, w, h, paint, status = {}) {
   const left = -x / s,
     top = -y / s,
     right = (w - x) / s,
@@ -111,11 +132,13 @@ export function paintTiles(ctx, x, y, s, w, h, paint) {
   let painted = false;
   function block(a, b, width, height, tile) {
     if (!tile) return;
-    const x0 = Math.round(x + a * s),
-      y0 = Math.round(y + b * s);
+    const d = ctx.getTransform().a,
+      snap = (v) => Math.round(v * d) / d;
+    const x0 = snap(x + a * s),
+      y0 = snap(y + b * s);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(x0, y0, Math.round(x + (a + width) * s) - x0, Math.round(y + (b + height) * s) - y0);
+    ctx.rect(x0, y0, snap(x + (a + width) * s) - x0, snap(y + (b + height) * s) - y0);
     ctx.clip();
     ctx.translate(x, y);
     ctx.scale(s, s);
@@ -125,12 +148,29 @@ export function paintTiles(ctx, x, y, s, w, h, paint) {
     for (const r of tile.streets)
       if (r.x >= left && r.x <= right && r.y >= top && r.y <= bottom) streets.push(r);
   }
-  if (left < 3 * unit && right > -2 * unit && top < 3 * unit && bottom > -3 * unit)
-    block(-2 * unit, -3 * unit, 5 * unit, 6 * unit, core);
-  for (let i = Math.floor(left / unit); i < Math.ceil(right / unit); i++)
-    for (let j = Math.floor(top / unit); j < Math.ceil(bottom / unit); j++) {
-      const key = i + ',' + j;
-      if (geo.blocks[key]) block(i * unit, j * unit, unit, unit, decode(key));
-    }
+  // z11 and z14 share the same world coordinates. Fill gaps while detail loads.
+  const detail = [];
+  let needsBase = s * 64 < 2.1;
+  if (!needsBase) {
+    for (let i = Math.floor(left / unit); i < Math.ceil(right / unit); i++)
+      for (let j = Math.floor(top / unit); j < Math.ceil(bottom / unit); j++) {
+        if (central(i, j)) continue;
+        const key = i + ',' + j;
+        const tile = geo.blocks[key] && decode(key, status);
+        if (tile) detail.push([i * unit, j * unit, unit, unit, tile]);
+        else needsBase = true;
+      }
+    if (left < 3 * unit && right > -2 * unit && top < 3 * unit && bottom > -3 * unit)
+      detail.push([-2 * unit, -3 * unit, 5 * unit, 6 * unit, core]);
+  }
+  if (needsBase) {
+    for (let i = Math.floor((left / unit + 9976) / 8); i < Math.ceil((right / unit + 9976) / 8); i++)
+      for (let j = Math.floor((top / unit + 5436) / 8); j < Math.ceil((bottom / unit + 5436) / 8); j++) {
+        const key = 'r' + i + ',' + j;
+        if (geo.blocks[key])
+          block((i * 8 - 9976) * unit, (j * 8 - 5436) * unit, 8 * unit, 8 * unit, decode(key, status));
+      }
+  }
+  for (const args of detail) block(...args);
   return painted ? streets.sort((a, b) => b.big - a.big || b.len - a.len) : null;
 }

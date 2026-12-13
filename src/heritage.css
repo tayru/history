@@ -1310,3 +1310,30 @@ dialog.photoViewer {
     overflow-y: auto;
   }
 }
+
+.tileStatus {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  width: max-content;
+  max-width: 76%;
+}
+.tileStatus span,
+#tileRetry {
+  background: #fffdf6;
+  color: #492e24;
+  border: 1px solid #d5ccba;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font:
+    600 12px Manrope,
+    sans-serif;
+}
+#tileRetry {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #802333;
+}

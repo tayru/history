@@ -25,7 +25,7 @@ const data = Object.fromEntries(
 );
 // Separate compressed blocks keep the atlas offline while decoding only the current viewport.
 data.geo.blocks = Object.fromEntries(
-  Object.entries(json('metro')).map(([key, tile]) => [
+  Object.entries({ ...json('metro'), ...json('area') }).map(([key, tile]) => [
     key,
     deflateRawSync(JSON.stringify(tile)).toString('base64'),
   ])
@@ -42,10 +42,16 @@ if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir
 if (web) {
   const groups = new Map();
   for (const [key, packed] of Object.entries(data.geo.blocks)) {
-    const group = key
-      .split(',')
-      .map((x) => Math.floor(Number(x) / 4))
-      .join(',');
+    const [i, j] = key.split(',').map(Number);
+    const size = Math.abs(i) < 12 && Math.abs(j) < 16 ? 4 : 8;
+    const group = key.startsWith('r')
+      ? 'r' +
+        key
+          .slice(1)
+          .split(',')
+          .map((x) => Math.floor(x / 2))
+          .join(',')
+      : [size, Math.floor(i / size), Math.floor(j / size)].join(',');
     if (!groups.has(group)) groups.set(group, {});
     groups.get(group)[key] = packed;
   }

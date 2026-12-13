@@ -252,16 +252,19 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.backAtlas');
   assert.deepEqual(errors, []);
 });
-test('Подробная карта покрывает все городские точки каталога', () => {
+test('Подробная карта покрывает точки города и области и окрестности захоронения № 90', () => {
   const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
   const tiles = read('metro');
   const points = read('research').coordinates;
-  for (const item of read('history').catalog) {
+  const area = read('area');
+  for (let i = 18; i <= 24; i++) for (let j = -15; j <= -11; j++) assert.ok(tiles[[i, j]]?.data.length);
+  for (const item of [...read('history').catalog, ...read('region').catalog]) {
     const place = points[item.id] || item;
     if (!Number.isFinite(place.lat) || !Number.isFinite(place.lon)) continue;
     const x = Math.floor(((place.lon + 180) / 360) * 16384) - 9976;
     const y =
       Math.floor((1 - Math.asinh(Math.tan((place.lat * Math.PI) / 180)) / Math.PI) * 8192) - 5436;
+    assert.ok(area['r' + Math.floor((x + 9976) / 8) + ',' + Math.floor((y + 5436) / 8)]?.data.length);
     if (x >= -2 && x < 3 && y >= -3 && y < 3) continue;
     assert.ok(tiles[[x, y]]?.data.length, place.title + ' ' + place.address);
   }

@@ -1,6 +1,6 @@
 import { eagle, mark, eras, neutral, featured } from './eras';
 import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
-import { paintTiles, covered,watchTiles } from './geometry';
+import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
 export function mountRegion(
   region,
   { atlas, section, filtered, focus, subset, open, openHeritage, drillInto, view, centre: initialCentre }
@@ -81,6 +81,7 @@ export function mountRegion(
     base = atlas
       ? Math.min((W - (W < 500 ? 56 : 90)) / 14500, (H - 116) / 12000)
       : Math.min((W - 42) / 14500, (H - 55) / 12000);
+    base = Math.max(0.001, base);
     if (previous?.S > 0 && !previous.overview) {
       // Preserve the geographic centre and scale, even across a mobile breakpoint.
       X = previous.X;
@@ -128,44 +129,74 @@ export function mountRegion(
     else redraw();
   }
   // The city tiles use z14 and the regional tiles z8, both with 4096 units per tile.
+  const busy = $('tileBusy'),
+    retry = $('tileRetry');
+  let timer;
+  retry.onclick = retryTiles;
+  function showStatus({ loading, failed }) {
+    retry.hidden = !failed;
+    if (!loading || failed) {
+      clearTimeout(timer);
+      timer = null;
+      busy.hidden = true;
+    } else if (!timer)
+      timer = setTimeout(() => {
+        busy.hidden = false;
+      }, 350);
+  }
   function cityDetail() {
-    if (S < 2.1) return;
+    const status = {};
+    if (S < 0.7) {
+      showStatus(status);
+      return;
+    }
     const x = px(3584),
       y = py(7936),
       s = S / 64;
-    const streets = paintTiles(ctx, x, y, s, W, H, (paths) => {
-      ctx.fillStyle = '#eee9d9';
-      ctx.fillRect(-x / s, -y / s, W / s, H / s);
-      const fill = (i, c) => {
-        ctx.fillStyle = c;
-        ctx.fill(paths[i]);
-      };
-      const stroke = (i, c, w) => {
-        ctx.lineWidth = w / s;
-        ctx.strokeStyle = c;
-        ctx.stroke(paths[i]);
-      };
-      fill(1, '#ced8b7');
-      fill(2, '#a9cbce');
-      if (S > 3) {
-        fill(3, '#dcd3bf');
-        stroke(3, '#c3b598', 0.5);
-      }
-      stroke(4, '#aaa28f', 1.3);
-      if (S > 4) stroke(5, '#fffef8', 1.9);
-      const k = Math.max(0.65, S / 8);
-      for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
-      for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
-    });
+    const streets = paintTiles(
+      ctx,
+      x,
+      y,
+      s,
+      W,
+      H,
+      (paths) => {
+        ctx.fillStyle = '#eee9d9';
+        ctx.fillRect(-x / s, -y / s, W / s, H / s);
+        const fill = (i, c) => {
+          ctx.fillStyle = c;
+          ctx.fill(paths[i]);
+        };
+        const stroke = (i, c, w) => {
+          ctx.lineWidth = w / s;
+          ctx.strokeStyle = c;
+          ctx.stroke(paths[i]);
+        };
+        fill(1, '#ced8b7');
+        fill(2, '#a9cbce');
+        if (S > 3) {
+          fill(3, '#dcd3bf');
+          stroke(3, '#c3b598', 0.5);
+        }
+        stroke(4, '#aaa28f', 1.3);
+        if (S > 4) stroke(5, '#fffef8', 1.9);
+        const k = Math.max(0.65, S / 8);
+        for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
+        for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
+      },
+      status
+    );
+    showStatus(status);
     return streets ? { x, y, s, streets } : null;
   }
   function labelStreets(d, used) {
-    if (!d || S < 4) return;
+    if (!d) return;
     const names = new Set();
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const r of d.streets) {
+      if (r.place ? S > 8 : S < 4) continue;
       const x = d.x + r.x * d.s,
         y = d.y + r.y * d.s;
       if (x < 0 || x > W || y < 0 || y > H || names.has(r.name)) continue;
@@ -364,8 +395,8 @@ export function mountRegion(
         used.push([x - pad, y - pad, x + pad, y + pad]);
       }
     }
-    if (atlas && closeUp && nodes.length > 1 && !focus) landmarkLabels(bubbles, used, small);
-    const marks = (atlas && closeUp ? [] : centers)
+    if (atlas && closeUp && S >= 2.1 && nodes.length > 1 && !focus) landmarkLabels(bubbles, used, small);
+    const marks = (atlas && closeUp && S >= 2.1 ? [] : centers)
       .map((c) => [c, px(c.pos[0]), py(c.pos[1])])
       .filter(([, x, y]) => x > 0 && y > 0 && x < W && y < H);
     for (const [o, x, y] of marks) {
@@ -566,6 +597,7 @@ export function mountRegion(
     X += (x - W / 2) * (1 / S - 1 / n);
     Y += (y - H / 2) * (1 / S - 1 / n);
     S = n;
+    if (S > base) pan(0, 0);
     if (S === base) {
       X = 7490;
       Y = 11780 - (atlas ? 13 / base : 0);
@@ -764,7 +796,7 @@ export function mountRegion(
     S,
     overview: S === base && X === 7490 && Y === 11780 - (atlas ? 13 / base : 0),
   });
-  const unwatch=watchTiles(redraw);
+  const unwatch = watchTiles(redraw);
   eagle.addEventListener('load', redraw);
   fit(false, view);
   const observer = new ResizeObserver(() => {
@@ -778,6 +810,9 @@ export function mountRegion(
     destroy() {
       eagle.removeEventListener('load', redraw);
       unwatch();
+      clearTimeout(timer);
+      busy.hidden = retry.hidden = true;
+      retry.onclick = null;
       observer.disconnect();
       for (const img of previews.values()) img.onload = null;
       cancelAnimationFrame(frame);

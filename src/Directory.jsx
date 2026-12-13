@@ -790,6 +790,14 @@ export function Directory({ mode, request }) {
           )}
         </div>
         <div id="rgScene" hidden={reader}>
+          <div className="tileStatus" role="status">
+            <span id="tileBusy" hidden>
+              Загружаем карту…
+            </span>
+            <button type="button" id="tileRetry" hidden>
+              Карта загружена частично · Повторить
+            </button>
+          </div>
           <canvas
             id="rgCanvas"
             tabIndex={0}
