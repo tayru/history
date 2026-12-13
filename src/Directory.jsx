@@ -13,8 +13,10 @@ import {
   uniq,
   archiveData,
   supplement,
-  catalogueImages,
 } from './data';
+import { EraSwitch } from './Era';
+import { Compass } from './Brand';
+import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox } from './ui';
 import { mountRegion } from './regionMap';
@@ -34,6 +36,10 @@ const filters = {
   'Архив до 1990 года': (x) => x.archive,
   'Снимки с 2020 года': (x) => x.recent,
   'Без изображений': (x) => !x.hasPicture,
+  'Фото областного каталога': (x) => x.regionUrl,
+  'Архивные фото на PastVu': (x) => x.pastId,
+  'Снимки в радиусе 100 м': (x) => x.hasNearby,
+  'Несколько изображений': (x) => x.pictureCount > 1,
   'Фото в атласе': (x) => x.hasPicture,
   'С описанием Викигида': (x) => supplement.notes[x.id],
   'С фото на Викискладе': (x) => x.image,
@@ -54,8 +60,21 @@ const eras = [
   '1946–1990',
   '1991–2026',
 ];
-const initial = { a: '', k: '', t: '', q: '', coverage: '', town: '', subset: null, page: 0, limit: 24 };
+const initial = {
+  epoch: '',
+  overview: false,
+  a: '',
+  k: '',
+  t: '',
+  q: '',
+  coverage: '',
+  town: '',
+  subset: null,
+  page: 0,
+  limit: 24,
+};
 function fits(x, s, m, history) {
+  if (s.epoch && x.era !== s.epoch) return false;
   if (s.subset && !s.subset.has(x)) return false;
   if (s.town && lite(x.town ?? city) !== lite(s.town)) return false;
   if (s.related != null && !x.places?.includes(s.related)) return false;
@@ -82,7 +101,7 @@ function fits(x, s, m, history) {
   return x.year >= lo && x.year <= hi;
 }
 export function Directory({ mode, request }) {
-  const { show, go, locate, openMap } = useApp();
+  const { show, go, openMap } = useApp();
   const history = mode === 'history',
     atlas = mode === 'atlas';
   const [states, setStates] = useState({}),
@@ -163,10 +182,13 @@ export function Directory({ mode, request }) {
     if (s.t === 'Сначала новые') filtered.reverse();
     if (atlas)
       filtered.sort(
-        (a, b) => (a.photo ?? 999) - (b.photo ?? 999) || Number(!!b.image) - Number(!!a.image)
+        (a, b) =>
+          (featured.get(a.id)?.rank ?? 100) - (featured.get(b.id)?.rank ?? 100) ||
+          (a.photo ?? 999) - (b.photo ?? 999) ||
+          Number(b.hasPicture) - Number(a.hasPicture)
       );
     return filtered;
-  }, [source, m, atlas, history, s.a, s.q, s.k, s.t, s.town, s.subset, s.related]);
+  }, [source, m, atlas, history, s.epoch, s.a, s.q, s.k, s.t, s.town, s.subset, s.related]);
   const filtered = useMemo(
     () => (s.coverage ? result.filter((x) => !!x.pos === (s.coverage === 'mapped')) : result),
     [s.coverage, result]
@@ -182,6 +204,7 @@ export function Directory({ mode, request }) {
       atlas,
       section: m,
       filtered,
+      centre: atlas && !s.overview && !s.a && !s.subset && !s.q && !s.k && !s.t && !s.town,
       subset: s.subset,
       open: select,
       openHeritage: (x) => show('record', { id: x.id }),
@@ -194,7 +217,7 @@ export function Directory({ mode, request }) {
       root.current.scrollTop = prev.outer || 0;
     }
     return () => instance.destroy();
-  }, [filtered, key]);
+  }, [filtered, key, s.overview]);
   const target = cityDistricts.includes(s.a) ? city : s.a;
   const options = history
     ? m === 'catalog'
@@ -206,7 +229,9 @@ export function Directory({ mode, request }) {
       ];
   const status =
     m === 'catalog'
-      ? Object.keys(filters).filter((t) => !atlas || !t.includes('координат'))
+      ? Object.keys(filters).filter(
+          (t) => !atlas || (!t.includes('координат') && !t.endsWith('объекты'))
+        )
       : m === 'events'
         ? history
           ? ['Сначала новые', 'С фотографиями', 'С пометками']
@@ -214,7 +239,17 @@ export function Directory({ mode, request }) {
         : m === 'library'
           ? uniq(source, 'accessGroup')
           : [];
-  const clear = !!(s.q || s.k || s.a || s.t || s.town || s.subset || s.coverage || s.related != null);
+  const clear = !!(
+    s.epoch ||
+    s.q ||
+    s.k ||
+    s.a ||
+    s.t ||
+    s.town ||
+    s.subset ||
+    s.coverage ||
+    s.related != null
+  );
   const prefix = history ? 'h' : 'rg';
   function pageTo(page) {
     update({ page });
@@ -227,20 +262,11 @@ export function Directory({ mode, request }) {
       <SearchBox
         id={history ? 'hFind' : 'rgQuery'}
         label="Поиск по записям"
-        placeholder={m === 'catalog' ? 'Место, улица, год' : 'Название, место или год'}
+        placeholder={m === 'catalog' ? 'Название, адрес или год' : 'Название, место или год'}
         value={s.q}
         change={(q) => change({ q })}
       />
-      {atlas && (
-        <button
-          id="atlasOptions"
-          className="atlasOnly"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-        >
-          Фильтры{[s.k, s.a, s.t].some(Boolean) ? ' · ' + [s.k, s.a, s.t].filter(Boolean).length : ''}
-        </button>
-      )}
+      {atlas && <EraSwitch value={s.epoch} change={(epoch) => change({ epoch })} />}
       <Select
         id={history ? 'hFirst' : 'rgArea'}
         label="Территория или эпоха"
@@ -281,13 +307,22 @@ export function Directory({ mode, request }) {
                 aria-pressed={s.coverage === id}
                 onClick={() => update({ coverage: s.coverage === id ? '' : id })}
               >
-                {i ? 'Без координат ' : 'С координатами '}
+                {i ? 'Без координат ' : 'На карте '}
                 {fmt(i ? result.length - mapped : mapped)}
               </button>
             ))}
           </div>
         )}
-        <button hidden={!clear} id={history ? 'hReset' : 'rgClear'} onClick={() => update({}, true)}>
+        {atlas && expanded && (
+          <button id="allEvents" onClick={() => go('region', { section: 'events', a: target })}>
+            Хроника <Icon name="arrow-right" />
+          </button>
+        )}
+        <button
+          hidden={!clear || (atlas && !expanded)}
+          id={history ? 'hReset' : 'rgClear'}
+          onClick={() => update({}, true)}
+        >
           Сбросить
         </button>
       </div>
@@ -403,15 +438,63 @@ export function Directory({ mode, request }) {
           {atlas && (
             <div className="atlasTitle atlasOnly">
               <h2>
-                Наследие <span id="placeCount">{fmt(n)}</span>
+                Каталог мест{' '}
+                <span id="placeCount" role="status">
+                  {fmt(n)}
+                </span>
               </h2>
-              <button id="allEvents" onClick={() => go('region', { section: 'events', a: target })}>
-                Хроника · {events.filter((e) => !target || e.areas.includes(target)).length}
-                <Icon name="arrow-right" />
+              <button
+                id="atlasOptions"
+                className="atlasOnly"
+                aria-controls="rgTools"
+                aria-expanded={expanded}
+                onClick={() => setExpanded(!expanded)}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+                  <circle cx="8.5" cy="7" r="2.5" />
+                  <circle cx="15.5" cy="17" r="2.5" />
+                </svg>
+                Фильтры
+                {[s.k, s.a, s.t, s.coverage].some(Boolean)
+                  ? ' · ' + [s.k, s.a, s.t, s.coverage].filter(Boolean).length
+                  : ''}
               </button>
             </div>
           )}
-          <div id="rgTools">{tools}</div>
+          <div id="rgTools">
+            {tools}
+            {atlas &&
+              clear &&
+              !expanded &&
+              (s.a || s.k || s.t || s.town || s.coverage || s.subset || s.q) && (
+                <div className="activeFilters">
+                  <span>
+                    {[
+                      s.a,
+                      s.k,
+                      s.t,
+                      s.town,
+                      s.coverage === 'mapped' ? 'На карте' : s.coverage ? 'Без координат' : '',
+                      s.subset && 'Выбор на карте',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                  <button id="clearCompact" onClick={() => update({}, true)}>
+                    Сбросить <Icon name="x" />
+                  </button>
+                </div>
+              )}
+          </div>
           <div id="rgRows" tabIndex={0} ref={rows}>
             <div id="rgTitleNote">
               {s.town && 'По названию «' + s.town + '» '}
@@ -467,15 +550,33 @@ export function Directory({ mode, request }) {
           />
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
-              <button id="whole" aria-pressed={!s.a && !s.subset} onClick={() => change({ a: '' })}>
-                Вся область
+              <button
+                id="centerView"
+                aria-pressed={!s.overview && !s.a && !s.subset && !s.q && !s.k && !s.t && !s.town}
+                title="Показать центр Воронежа"
+                onClick={() => {
+                  update({ epoch: s.epoch }, true);
+                  engine.current?.centre();
+                }}
+              >
+                Центр
               </button>
               <button
                 id="cityOnly"
                 aria-pressed={target === city && !s.subset}
-                onClick={() => change({ a: city })}
+                onClick={() => change({ a: city, town: '', overview: false })}
               >
                 Воронеж
+              </button>
+              <button
+                id="whole"
+                aria-pressed={s.overview && !s.a && !s.subset}
+                onClick={() => {
+                  change({ a: '', town: '', overview: true });
+                  engine.current?.fit(true);
+                }}
+              >
+                Область
               </button>
             </div>
             <div className="atlasStories">
@@ -493,12 +594,21 @@ export function Directory({ mode, request }) {
               </button>
             </div>
           </div>
+          {atlas && <Compass />}
           <div className="rgBtns">
             <Button name="scan" label="Показать все места" id="rgFit" />
             <Button name="plus" label="Приблизить" id="rgZoomIn" />
             <Button name="minus" label="Отдалить" id="rgZoomOut" />
           </div>
           <div id="rgLegend" />
+          {atlas && (
+            <button id="mapKey" onClick={() => show('info')} aria-label="Обозначения на карте">
+              <span aria-hidden="true" className="keySample">
+                3
+              </span>
+              Легенда
+            </button>
+          )}
           <button id="atlasBack" className="atlasOnly" hidden={!s.subset} onClick={back}>
             <Icon name="chevron-left" />К результатам
           </button>

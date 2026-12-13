@@ -48,6 +48,8 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await n(), 4217);
   await click('#cityOnly');
   assert.equal(await n(), 687);
+  assert.equal(await page.locator('#rgState').isVisible(), false);
+  await click('#atlasOptions');
   await click('#mapped');
   assert.equal(await n(), 654);
   await click('#unmapped');
@@ -73,7 +75,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('nav [data-nav=atlas]');
   await click('#storyMap');
   assert.equal(await page.locator('.pin').count(), 25);
-  await click('#card [data-save]');
+  assert.equal(await page.locator('[data-save]').count(), 0);
   await click('.openStory');
   await click('.pairLink');
   await click('[data-zoom="1"]');
@@ -101,14 +103,16 @@ test('Автономный атлас в браузере', async (t) => {
   await click('[data-catalog=places]');
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
+  await click('#paired');
+  assert.match(await page.innerText('#matchCount'), /14 из 873/);
+  await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
   await close();
   await page.selectOption('#wikiArea', 'city');
-  assert.match(await page.innerText('#matchCount'), /459/);
+  assert.match(await page.innerText('#matchCount'), /462/);
   await start();
-  await click('nav [data-nav=saved]');
-  assert.equal(await page.locator('.tile').count(), 1);
+  assert.equal(await page.locator('[data-nav=saved], [data-save]').count(), 0);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.keyboard.press('/');
   await page.fill('#fdQuery', 'Большая Дворянская');
@@ -122,27 +126,43 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.fdRow');
   await click('dialog [data-showpoint]');
   assert.equal(await n(), 1);
-  await click('#rgClear');
+  await click('#clearCompact');
+  for (const [value, total] of [
+    ['Имперский', 1364],
+    ['Советский', 458],
+    ['', 4217],
+  ]) {
+    await click('[data-period-filter="' + value + '"]');
+    assert.equal(await n(), total);
+    if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
+  }
+  await click('#mapKey');
+  assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 2);
+  await close();
   await click('#atlasOptions');
   for (const [label, total] of [
-    ['Имперские объекты', 1360],
-    ['Советские объекты', 458],
-    ['Без изображений', 3351],
-    ['До 1990 и после 1999', 13],
+    ['Фото областного каталога', 897],
+    ['Без изображений', 3344],
+    ['Архивные фото на PastVu', 226],
+    ['Снимки в радиусе 100 м', 838],
+    ['До 1990 и после 1999', 14],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
   }
   await click('[data-rid="3630346000"]');
-  assert.equal(await page.locator('dialog .timeViews img').count(), 3);
+  assert.equal(await page.locator('dialog .thenNow img').count(), 2);
+  assert.equal(await page.locator('dialog .timeViews img').count(), 1);
+  await click('dialog .thenNow button');
+  assert.equal(await page.locator('dialog .thenNow .focusPicture').count(), 1);
   await page
-    .locator('dialog .timeViews img')
+    .locator('dialog .thenNow img,dialog .timeViews img')
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'Фото в атласе');
-  assert.equal(await n(), 866);
+  assert.equal(await n(), 873);
   await click('#unmapped');
-  assert.equal(await n(), 98);
+  assert.equal(await n(), 101);
   await click('.placeDetails');
   await close();
   await click('#rgClear');

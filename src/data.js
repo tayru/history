@@ -9,6 +9,12 @@ export const {
   relations: related,
   descriptions,
   supplement,
+  collection,
+  heritage,
+  nearby: past,
+  'past-matches': matched,
+  'past-extra': extraPast,
+  personal,
   images: catalogueImages,
   pictures: photos,
   licenses,
@@ -78,11 +84,61 @@ const lite = (s) =>
     .replace(/[«»,.()№"–—-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+export const heritageLink = (id) =>
+  'https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=' + id;
+// Additional dating only when the original register has no date.
+const dating = {
+  3600024000: [
+    '1780 г.',
+    'https://museum-vrn.ru/muzej/dom-gubernatora/istoriya-dom-gubernatora/',
+    'Первоначальная постройка',
+  ],
+  3600532000: [
+    '1909–1913 гг.',
+    'https://cchgeu.ru/science/nauchnye-izdaniya/arkhitekturnye-issledovaniya/%D0%90%D0%98%202-38-2024%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82.pdf#page=57',
+    'Архитектурные исследования, 2024',
+  ],
+  3600022002: ['1820-е гг.', heritageLink(2599), 'Начало строительства комплекса'],
+};
 const locKey = (a, n) => a + '|' + lite(n);
 for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
-  indexEvidence(o, places, supplement);
+  const source = heritage[o.id];
+  if (source) {
+    o.regionUrl = heritageLink(source.id);
+    o.inspection =
+      source.copies?.map(([src, date]) => ({
+        src,
+        date,
+        url: o.regionUrl,
+        title: o.title,
+        author: 'Воронежская область',
+        regional: true,
+      })) || [];
+  }
+  if (!o.year) {
+    const info = dating[o.id] || (source?.date && [source.date, o.regionUrl, 'Региональный каталог']);
+    if (info) [o.year, o.yearUrl, o.yearNote] = info;
+  }
+  if (o.id === '3600047000') {
+    o.year = '1826 г.';
+    o.yearNote = 'Центр охраны наследия';
+    o.yearUrl = 'https://vrn-heritage.ru/wp-content/themes/heritage/virtual_exc/karl/';
+    o.note = 'В Викигиде приведена другая датировка — первая четверть XIX века.';
+  }
+  o.pastId = matched[o.id];
+  o.pastIds = o.pastId ? [o.pastId, ...(extraPast[o.id] || [])] : [];
+  o.neighbours = (past.nearby[o.id] || []).filter(([cid]) => !o.pastIds.includes(cid));
+  o.hasNearby = Boolean(past.nearby[o.id]?.length);
+  o.personal = personal[o.pastId];
+  indexEvidence(o, places, supplement, collection[o.id], {
+    catalogueImages,
+    catalogueSource,
+    personal,
+    past,
+    photos,
+  });
   if (Number.isFinite(o.lat) && Number.isFinite(o.lon)) o.pos = toPoint(o);
   dataIndex.set(
     o,
@@ -152,6 +208,7 @@ for (const x of library)
     lite([x.org, x.place, x.period, x.title, x.description, x.category, x.access].join(' '))
   );
 const uniq = (arr, key) => [...new Set(arr.map((x) => x[key]))].sort((a, b) => a.localeCompare(b, 'ru'));
+export const photoObjects = new Map(cat.filter((o) => o.photo != null).map((o) => [o.photo, o]));
 const routeIDs = [9, 8, 19, 12, 20, 1, 15, 2];
 const routeStops = routeIDs.map((i) => places[i]);
 const routeHints = [

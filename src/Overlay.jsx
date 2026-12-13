@@ -1,7 +1,9 @@
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
+import { EraBadge } from './Era';
 import { search, labels } from './search';
 import {
   idMap,
+  photoObjects,
   places,
   photos,
   details,
@@ -21,19 +23,7 @@ import {
   credits,
   material,
 } from './data';
-import {
-  useApp,
-  Icon,
-  Button,
-  Picture,
-  Save,
-  Credit,
-  Dialog,
-  Link,
-  ObjectLink,
-  Refs,
-  Select,
-} from './ui';
+import { useApp, Icon, Button, Picture, Credit, Dialog, Link, ObjectLink, Refs, Select } from './ui';
 import { Row, Record } from './Records';
 import { Reading } from './Gallery';
 
@@ -149,7 +139,9 @@ function Finder() {
                   <span className="fdLabel">{labels[e.m]}</span>
                   <span className="fdCopy">
                     <strong>{e.title}</strong>
-                    <small>{e.sub}</small>
+                    <small>
+                      {e.m === 'catalog' && <EraBadge value={e.x.era} />} {e.sub}
+                    </small>
                     {indirect && (
                       <small className="fdOld">Старое название улицы. Номер дома мог измениться.</small>
                     )}
@@ -215,6 +207,7 @@ function Story({ p, i }) {
       </div>
       <div className="article storyText">
         <h2>{p.title}</h2>
+        <EraBadge value={photoObjects.get(p.id)?.era} />
         <span className="loc">{p.address}</span>
         <div className="photoTools">
           {pairs[p.id] && (
@@ -231,7 +224,6 @@ function Story({ p, i }) {
             <Icon name="map-pin" />
             На карте
           </button>
-          <Save p={p} />
         </div>
         <p>{p.p1}</p>
         <p>{p.p2}</p>
@@ -404,12 +396,24 @@ function About() {
   }
   return (
     <div className="article about">
-      <h2>Город сквозь десятилетия</h2>
+      <h2>Как читать карту</h2>
+      <div className="keyLine">
+        <EraBadge value="Имперский" /> <EraBadge value="Советский" />
+      </div>
+      <p>
+        Ромб отмечает имперский период, звезда — советский. Кругом обозначены остальные места, включая
+        записи с неопределённой датой. Цветные участки ободка показывают состав группы.
+      </p>
+      <p>
+        Для метки берём первую датировку объекта в каталоге. У памятников это может быть год события.
+        Переходные годы 1721, 1917 и 1991, а также интервалы на стыке эпох оставлены без метки. Даты под
+        фотографиями относятся к съёмке.
+      </p>
       <p>
         Цифра на метке показывает, сколько записей рядом. Нажмите на группу, чтобы увидеть их в списке.
         Места без координат можно найти по названию или адресу.
       </p>
-      <p>Поиск по всем разделам открывается клавишей /. Закладки хранятся в этом браузере.</p>
+      <p>Поиск по всем разделам открывается клавишей /.</p>
       <details>
         <summary>Как читать даты и планы</summary>
         <p>
@@ -420,6 +424,16 @@ function About() {
       </details>
       <details>
         <summary>Источники и геоданные</summary>
+        <p>
+          Панорама города в шапке — фрагмент гравюры Корнелиуса де Бруина.{' '}
+          <Link url="https://commons.wikimedia.org/wiki/File:К_de_Bruin.JPG">Оригинал</Link>
+        </p>
+        <p>
+          Дополнительные фотографии и сведения о зданиях —{' '}
+          <Link url="https://vrn-heritage.ru/">региональный каталог наследия</Link> и{' '}
+          <Link url="https://pastvu.com/">PastVu</Link>. Координаты места съёмки могут отличаться от
+          расположения объекта.
+        </p>
         <p>
           В каталоге {idMap.size} записей, включая части ансамблей и утраченные объекты. Дата может
           относиться к постройке, перестройке или событию. Сохранность и статус стоит сверить с

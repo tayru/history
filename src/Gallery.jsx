@@ -16,10 +16,11 @@ import {
   material,
   lite,
   uniq,
-  supplement,
   dataIndex,
+  photoObjects,
 } from './data';
-import { useApp, Icon, Button, Select, Link, Picture, Save, SearchBox } from './ui';
+import { EraBadge } from './Era';
+import { useApp, Button, Select, Link, Picture, SearchBox } from './ui';
 export function Timeline({ children }) {
   const { period, setPeriod } = useApp();
   const ref = useRef(),
@@ -113,8 +114,8 @@ export function Reading({ items }) {
     </div>
   ) : null;
 }
-const wiki = cat.filter((o) => o.image);
-function Wiki({ items, area, kind, set }) {
+const wiki = cat.filter((o) => o.hasPicture);
+function Wiki({ items, area, kind, pairsOnly, set }) {
   const { show } = useApp(),
     [offset, page] = useState(0);
   const move = (i) => {
@@ -144,11 +145,11 @@ function Wiki({ items, area, kind, set }) {
           options={uniq(wiki, 'kind')}
           change={(k) => set({ kind: k })}
         />
+        <button id="paired" aria-pressed={pairsOnly} onClick={() => set({ pairsOnly: !pairsOnly })}>
+          До 1990 и с 2000 года
+        </button>
       </div>
-      <p>
-        Снимки доступны без интернета. Датировка относится к объекту. Оригиналы открываются на Викискладе
-        или в Викигиде.
-      </p>
+      <p>Здесь указаны даты объектов. Годы съёмки и источники приведены в карточках.</p>
       <div id="wikiRows">
         {items.slice(offset, offset + 30).map((o) => (
           <div key={o.id}>
@@ -157,17 +158,30 @@ function Wiki({ items, area, kind, set }) {
               data-openobj={o.id}
               onClick={() => show('record', { id: o.id })}
             >
-              <img loading="lazy" src={catalogueImages[o.image]} alt="" />
+              <img
+                loading="lazy"
+                src={catalogueImages[o.image] || o.personal || o.views[0]?.src}
+                alt=""
+              />
               <strong>{o.title}</strong>
               <span>
                 {[o.town ?? city, areaLabel(o.district), o.address].filter(Boolean).join(' · ')}
               </span>
               <small>
-                {o.kind} · {o.year}
+                <EraBadge value={o.era} /> {o.year || o.kind}
               </small>
-              <small>{supplement.meta[o.image]?.slice(0, 2).join(' · ')}</small>
             </button>
-            <Link url={catalogueSource(o)}>Фото</Link>
+            <Link
+              url={
+                o.image
+                  ? catalogueSource(o)
+                  : o.personal
+                    ? 'https://pastvu.com/p/' + o.pastId
+                    : o.views[0].url
+              }
+            >
+              Источник
+            </Link>
           </div>
         ))}
       </div>
@@ -194,13 +208,12 @@ function Wiki({ items, area, kind, set }) {
     </section>
   );
 }
-export function Gallery({ favorites }) {
-  const { period, setPeriod, saved, show, go, gallery, setGallery } = useApp();
-  const { tab = 'frames', sort = 'asc', area = '', kind = '' } = gallery;
-  const qkey = favorites ? 'savedQuery' : 'query',
-    q = gallery[qkey] || '';
-  const isWiki = !favorites && tab === 'wiki',
-    frames = !favorites && tab === 'frames';
+export function Gallery() {
+  const { period, setPeriod, show, gallery, setGallery } = useApp();
+  const { tab = 'frames', pairsOnly = false, sort = 'asc', area = '', kind = '' } = gallery;
+  const q = gallery.query || '';
+  const isWiki = tab === 'wiki',
+    frames = tab === 'frames';
   function set(patch) {
     setGallery((old) => ({ ...old, ...patch }));
     document.getElementById('gallery').scrollTop = 0;
@@ -211,6 +224,7 @@ export function Gallery({ favorites }) {
   let rows = isWiki
     ? wiki.filter(
         (o) =>
+          (!pairsOnly || o.pair) &&
           (!kind || o.kind === kind) &&
           (!area ||
             (area === 'city'
@@ -218,15 +232,10 @@ export function Gallery({ favorites }) {
               : area === 'region'
                 ? o.area !== city
                 : o.district === area)) &&
-          match(dataIndex.get(o) + ' ' + lite(o.image))
+          match(dataIndex.get(o) + ' ' + lite(o.image || ''))
       )
     : (frames ? allFrames.concat(extraFrames) : allFrames).filter(({ p, f }) => {
-        if (
-          (period && f[1] !== period) ||
-          (favorites && !saved.has(p.id)) ||
-          (!frames && seen.has(p.id))
-        )
-          return false;
+        if ((period && f[1] !== period) || (!frames && seen.has(p.id))) return false;
         if (
           !match(
             lite(
@@ -249,37 +258,30 @@ export function Gallery({ favorites }) {
         return true;
       });
   if (frames) rows.sort((a, b) => (yearKey(a.f) - yearKey(b.f)) * (sort === 'asc' ? 1 : -1));
-  const total = isWiki
-    ? wiki.length
-    : frames
-      ? allFrames.length + extraFrames.length
-      : favorites
-        ? saved.size
-        : places.length;
+  const total = isWiki ? wiki.length : frames ? allFrames.length + extraFrames.length : places.length;
   function reset() {
-    set({ [qkey]: '', area: '', kind: '' });
+    set({ pairsOnly: false, query: '', area: '', kind: '' });
     setPeriod(0);
-    if (favorites && !saved.size) go('photos');
   }
   return (
     <>
       <section id="gallery" className={isWiki ? 'wikiMode' : ''}>
         <div className="wrap">
           <div className="heading">
-            <h2 id="heading">{favorites ? 'Избранное' : 'Галерея'}</h2>
+            <h2 id="heading">Фотоархив</h2>
             <SearchBox
               id="query"
               label={isWiki ? 'Место, адрес или номер' : 'Место, год или автор'}
               value={q}
-              change={(v) => set({ [qkey]: v })}
+              change={(v) => set({ query: v })}
             />
           </div>
           <div className="galleryTools">
-            <div id="catalogSwitch" hidden={favorites}>
+            <div id="catalogSwitch">
               {[
                 ['frames', 'По годам'],
-                ['places', 'По местам'],
-                ['wiki', 'Викисклад'],
+                ['places', 'Фотоистории'],
+                ['wiki', 'Все объекты'],
               ].map(([id, t]) => (
                 <button
                   key={id}
@@ -296,7 +298,7 @@ export function Gallery({ favorites }) {
             <span id="matchCount" hidden={rows.length === total}>
               Найдено {rows.length} из {total}
             </span>
-            {isWiki && (q || area || kind) && (
+            {isWiki && (q || area || kind || pairsOnly) && (
               <button id="wikiReset" onClick={reset}>
                 Сбросить
               </button>
@@ -315,7 +317,14 @@ export function Gallery({ favorites }) {
             )}
           </div>
           {isWiki ? (
-            <Wiki key={JSON.stringify([q, area, kind])} items={rows} area={area} kind={kind} set={set} />
+            <Wiki
+              key={JSON.stringify([q, area, kind, pairsOnly])}
+              pairsOnly={pairsOnly}
+              items={rows}
+              area={area}
+              kind={kind}
+              set={set}
+            />
           ) : (
             <div id="grid">
               {rows.map(({ p, f, i, extra }) => (
@@ -331,22 +340,22 @@ export function Gallery({ favorites }) {
                     <Picture f={f} />
                     <span className="tag">{f[2]}</span>
                     <h3>{p.title}</h3>
+                    {!frames && <EraBadge value={photoObjects.get(p.id)?.era} />}
                     <span className="caption">{frames ? (extra ? f[4] : f[3]) : p.address}</span>
                   </button>
-                  {!extra && <Save p={p} />}
                 </article>
               ))}
             </div>
           )}
           {!rows.length && (
             <div className="empty">
-              <h2>{favorites && !saved.size ? 'В избранном пока пусто' : 'Совпадений нет'}</h2>
+              <h2>Совпадений нет</h2>
               <button className="primary" data-action="reset" onClick={reset}>
-                {favorites && !saved.size ? 'Открыть галерею' : 'Сбросить фильтры'}
+                Сбросить фильтры
               </button>
             </div>
           )}
-          {!favorites && !isWiki && !q && (
+          {!isWiki && !q && (
             <div id="external">
               <Reading items={outside.filter((r) => !period || r[1] === period)} />
             </div>

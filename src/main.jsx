@@ -14,31 +14,19 @@ import './regional.css';
 import './finder.css';
 import './atlas.css';
 import './gallery-links.css';
+import './heritage.css';
 
 const tabs = {
   atlas: 'Карта',
   region: 'Область',
   history: 'История',
-  photos: 'Галерея',
-  saved: 'Избранное',
+  photos: 'Фотоархив',
 };
-const savedKey = 'voronezh-album-v1';
-function readSaved() {
-  try {
-    return new Set(
-      JSON.parse(localStorage.getItem(savedKey) || '[]').filter((i) => Number.isInteger(i) && places[i])
-    );
-  } catch {
-    return new Set();
-  }
-}
 function App() {
   const [mode, setMode] = useState('atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
-  const [stack, setStack] = useState([]),
-    [saved, setSaved] = useState(readSaved),
-    [warning, warn] = useState(false);
+  const [stack, setStack] = useState([]);
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
   const [location, setLocation] = useState({ p: places[0], i: 0 });
@@ -84,17 +72,6 @@ function App() {
     setLocation({ p: routeStops[i], i: 0, walking: true });
     go('map');
   }
-  function toggle(id) {
-    const next = new Set(saved);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setSaved(next);
-    try {
-      localStorage.setItem(savedKey, JSON.stringify([...next]));
-    } catch {
-      warn(true);
-    }
-  }
   useEffect(() => {
     function keys(e) {
       if (
@@ -122,13 +99,13 @@ function App() {
         select,
         openMap,
         walk,
-        toggle,
+
         location,
         period,
         setPeriod,
         gallery,
         setGallery,
-        saved,
+
         stack,
         searchState,
         setSearchState,
@@ -139,7 +116,7 @@ function App() {
       </a>
       <header>
         <Brand />
-        <nav>
+        <nav aria-label="Разделы атласа">
           {Object.entries(tabs).map(([m, title]) => (
             <button
               key={m}
@@ -167,15 +144,10 @@ function App() {
           <Directory mode={directory} request={request} />
         </div>
         {mode === 'map' && <City />}
-        {(mode === 'photos' || mode === 'saved') && <Gallery key={mode} favorites={mode === 'saved'} />}
+        {mode === 'photos' && <Gallery />}
       </main>
       {top && (
         <Overlay key={stack.length + '-' + top.type + '-' + (top.id || top.p?.id || '')} item={top} />
-      )}
-      {warning && (
-        <div role="alert" style={{ position: 'fixed', bottom: 0, background: 'white', padding: 10 }}>
-          Закладки доступны до перезагрузки страницы.
-        </div>
       )}
     </AppContext.Provider>
   );

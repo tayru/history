@@ -1,8 +1,9 @@
-import { regionBase, byName, districts, city, fmt, cat } from './data';
+import { mark, eras, neutral, featured } from './eras';
+import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paths, streets } from './geometry';
 export function mountRegion(
   region,
-  { atlas, section, filtered, subset, open, openHeritage, drillInto, view }
+  { atlas, section, filtered, subset, open, openHeritage, drillInto, view, centre: initialCentre }
 ) {
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
@@ -11,6 +12,7 @@ export function mountRegion(
     area = $('rgArea'),
     kind = $('rgKind'),
     state = $('rgState');
+  const previews = new Map();
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
   for (const [id, x, y, ...p] of regionBase) {
@@ -34,7 +36,14 @@ export function mountRegion(
   const redraw = () => {
     if (!frame) frame = requestAnimationFrame(paint);
   };
-  function fit() {
+  function centre() {
+    if (!W || !H) return;
+    X = 3616;
+    Y = W < 500 ? 7964 : 7957;
+    S = Math.min(13, Math.max(4.9, Math.min(W / 99, H / 79)));
+    redraw();
+  }
+  function fit(force = false) {
     if (scene.hidden || region.hidden) return;
     W = scene.clientWidth;
     H = scene.clientHeight;
@@ -56,7 +65,7 @@ export function mountRegion(
         ? 'Нет совпадений'
         : !nodes.length
           ? 'Нет координат'
-          : 'На карте ' + fmt(nodes.length) + ' из ' + fmt(filtered.length)
+          : 'С координатами ' + fmt(nodes.length) + ' из ' + fmt(filtered.length)
       : catMode
         ? 'На схеме ' +
           nodes.length +
@@ -98,7 +107,8 @@ export function mountRegion(
       );
       if (atlas) Y -= 18 / S;
     }
-    redraw();
+    if (initialCentre && !force && nodes.length > 1) centre();
+    else redraw();
   }
   // The city tiles use z14 and the regional tiles z8, both with 4096 units per tile.
   function cityDetail() {
@@ -113,7 +123,7 @@ export function mountRegion(
     ctx.beginPath();
     ctx.rect(-8185, -12280, 20465, 24560);
     ctx.clip();
-    ctx.fillStyle = '#eee8d8';
+    ctx.fillStyle = '#eee9d9';
     ctx.fillRect(-8192, -12288, 20480, 24576);
     const fill = (i, c) => {
       ctx.fillStyle = c;
@@ -124,14 +134,14 @@ export function mountRegion(
       ctx.strokeStyle = c;
       ctx.stroke(paths[i]);
     };
-    fill(1, '#c7ceaa');
-    fill(2, '#adc9cc');
+    fill(1, '#ced8b7');
+    fill(2, '#a9cbce');
     if (S > 3) {
-      fill(3, '#dcd3bd');
-      stroke(3, '#d0c6b0', 0.4);
+      fill(3, '#dcd3bf');
+      stroke(3, '#c3b598', 0.5);
     }
-    stroke(4, '#aaa28f', 1.2);
-    if (S > 4) stroke(5, '#fbf8ef', 1.4);
+    stroke(4, '#aaa28f', 1.3);
+    if (S > 4) stroke(5, '#fffef8', 1.9);
     const k = Math.max(0.65, S / 8);
     for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
     for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
@@ -219,6 +229,7 @@ export function mountRegion(
           [W - 63, 0, W, 145],
           [W - 270, H - 26, W, H],
         ];
+    if (atlas) used.push([0, H - 65, Math.min(348, W), H], [W - 80, H - 131, W, H], [W - 60, 0, W, 204]);
     if (atlas && subset) used.push([0, 60, 159, 117]);
     function dot(x, y, r, active) {
       ctx.beginPath();
@@ -231,7 +242,17 @@ export function mountRegion(
     }
     const bubbles = [];
     if (!overview) {
-      const gap = atlas ? (small ? 34 : 42) : small ? 29 : 36;
+      const gap = atlas
+        ? small
+          ? S >= 4 && S < 10
+            ? 77
+            : 40
+          : S >= 4 && S < 14
+            ? 75
+            : 45
+        : small
+          ? 29
+          : 36;
       for (const o of nodes) {
         const x = px(o.pos[0]),
           y = py(o.pos[1]);
@@ -259,7 +280,7 @@ export function mountRegion(
       }
       for (const { x, y, items } of bubbles) {
         const n = items.length,
-          r = n === 1 ? (nodes.length === 1 ? 8 : 5) : n < 10 ? 11 : n < 100 ? 14 : 17;
+          r = n === 1 ? (nodes.length === 1 ? 8 : 5) : n < 10 ? 12 : n < 100 ? 14 : 17;
         if (nodes.length === 1) {
           const t = items[0].title;
           ctx.font = '700 13px Manrope, Arial';
@@ -273,7 +294,7 @@ export function mountRegion(
           if (xx > 0 && xx + ww < W && yy + 28 < H - 23) {
             ctx.fillStyle = '#fffcf4';
             ctx.fillRect(xx, yy, ww, 27);
-            ctx.fillStyle = '#832e20';
+            ctx.fillStyle = eras[items[0].era]?.color || '#38352b';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(line, x, yy + 13);
@@ -282,19 +303,44 @@ export function mountRegion(
             hits.push({ box, items });
           }
         }
-        dot(x, y, r, true);
-        if (n > 1) {
-          ctx.fillStyle = 'white';
+        if (n === 1) mark(ctx, items[0].era, x, y, nodes.length === 1 ? 17 : small ? 9 : 11);
+        else {
+          const counts = new Map();
+          for (const item of items) {
+            const color = eras[item.era]?.color || neutral;
+            counts.set(color, (counts.get(color) || 0) + 1);
+          }
+          ctx.beginPath();
+          ctx.arc(x, y, r + 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = '#fffcf4';
+          ctx.fill();
+          let theta = -Math.PI / 2;
+          for (const [color, count] of counts) {
+            const next = theta + (Math.PI * 2 * count) / n;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3.1;
+            ctx.beginPath();
+            ctx.arc(x, y, r + 0.1, theta, next);
+            ctx.stroke();
+            theta = next;
+          }
+          ctx.fillStyle = counts.size === 1 ? [...counts.keys()][0] : '#fffcf4';
+          ctx.beginPath();
+          ctx.arc(x, y, r - 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = counts.size === 1 ? 'white' : '#283a38';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = 'bold 11px Arial';
+          ctx.font = 'bold 12px Arial';
           ctx.fillText(n, x, y + 0.5);
         }
         hits.push({ x, y, r: Math.max(atlas ? 15 : 10, r + 5), items });
-        used.push([x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
+        const pad = n === 1 ? 13 : r + 5;
+        used.push([x - pad, y - pad, x + pad, y + pad]);
       }
     }
-    const marks = centers
+    if (atlas && closeUp && nodes.length > 1) landmarkLabels(bubbles, used, small);
+    const marks = (atlas && closeUp ? [] : centers)
       .map((c) => [c, px(c.pos[0]), py(c.pos[1])])
       .filter(([, x, y]) => x > 0 && y > 0 && x < W && y < H);
     for (const [o, x, y] of marks) {
@@ -387,6 +433,108 @@ export function mountRegion(
     labelStreets(closeUp, used);
     if (atlas) atlasLabels(bubbles, used);
   }
+  // Landmarks open one record. Numbered symbols still open the whole group.
+  function landmarkLabels(bubbles, used, small) {
+    const limit = small ? 2 : W < 720 ? 3 : 5;
+    let count = 0,
+      photographs = 0;
+    const ordered = bubbles
+      .flatMap((b) =>
+        b.items.filter((o) => featured.has(o.id)).map((o) => ({ b, o, ...featured.get(o.id) }))
+      )
+      .sort((a, b) => a.rank - b.rank);
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold ' + (small ? 12 : 14) + 'px "PT Serif",Georgia,serif';
+    for (const { b, o, title, photo } of ordered) {
+      if (count >= limit) break;
+      if (b.featured || b.y < 60 || b.y > H - 42) continue;
+      const x = Math.round(b.x),
+        y = Math.round(b.y);
+      const short = small ? title.replace(/^Дом «|^Гостиница «|»$/g, '') : title;
+      const url = photo != null ? photos[photo].url : catalogueImages[o.image];
+      if (!small && url && !previews.has(url)) {
+        const image = new Image();
+        previews.set(url, image);
+        image.onload = redraw;
+        image.src = url;
+      }
+      const thumb = previews.get(url);
+      const canShow = !small && photographs < 3 && thumb?.naturalWidth;
+      for (const size of canShow ? [48, 0] : [0]) {
+        const w = Math.ceil(ctx.measureText(short).width) + (small ? 26 : 32) + (size ? size + 3 : 0),
+          h = size ? size + 6 : small ? 24 : 29;
+        const rise = h / 2 + 21,
+          side = w / 2 + 20;
+        const positions = [
+          [0, -rise],
+          [0, rise],
+          [-side, 0],
+          [side, 0],
+          [-w * 0.35, -rise],
+          [w * 0.35, rise],
+          [w * 0.35, -rise],
+          [-w * 0.35, rise],
+          [side, 18],
+          [-side, -18],
+          ...(small
+            ? [-1, 1].flatMap((k) => [-0.45, -0.22, 0.22, 0.45].map((i) => [i * w, k * (rise + 9)]))
+            : []),
+        ];
+        for (const [a, d] of positions) {
+          const cx = Math.round(x + a),
+            cy = Math.round(y + d);
+          const box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+          if (
+            box[0] < 6 ||
+            box[1] < 58 ||
+            box[2] > W - 7 ||
+            box[3] > H - 37 ||
+            used.some(
+              (r) => r[0] < box[2] + 2 && box[0] - 2 < r[2] && r[1] < box[3] + 2 && box[1] - 2 < r[3]
+            )
+          )
+            continue;
+          ctx.save();
+          ctx.fillStyle = '#fffcf3';
+          ctx.shadowColor = '#392e2345';
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 2;
+          ctx.beginPath();
+          ctx.roundRect(box[0], box[1], w, h, 4);
+          ctx.fill();
+          ctx.restore();
+          if (size) {
+            const s = Math.min(thumb.naturalWidth, thumb.naturalHeight);
+            ctx.drawImage(
+              thumb,
+              (thumb.naturalWidth - s) / 2,
+              (thumb.naturalHeight - s) / 2,
+              s,
+              s,
+              box[0] + 3,
+              box[1] + 3,
+              size,
+              size
+            );
+            photographs++;
+          }
+          mark(ctx, o.era, box[0] + (small ? 10 : 12) + (size ? size + 3 : 0), cy, small ? 6.5 : 8);
+          ctx.fillStyle = '#233932';
+          ctx.fillText(short, box[0] + (small ? 19 : 23) + (size ? size + 3 : 0), cy);
+          hits.push({ box, items: [o] });
+          used.push(box);
+          count++;
+          b.featured = true;
+          break;
+        }
+        if (b.featured) break;
+      }
+    }
+    ctx.restore();
+  }
+
   function zoom(f, x = W / 2, y = H / 2) {
     const n = Math.max(base, Math.min(atlas ? 36 : 12, S * f));
     X += (x - W / 2) * (1 / S - 1 / n);
@@ -417,10 +565,6 @@ export function mountRegion(
       openHeritage(h.items[0]);
       return;
     }
-    if (atlas) {
-      drillInto(h.items);
-      return;
-    }
     drillInto(h.items);
   }
   const pointers = new Map();
@@ -444,8 +588,13 @@ export function mountRegion(
       cv.style.cursor = h ? 'pointer' : 'grab';
       cv.title = h?.items
         ? h.items.length === 1
-          ? h.items[0].title
-          : 'Записей в группе — ' + h.items.length
+          ? [h.items[0].title, h.items[0].era && h.items[0].era + ' период'].filter(Boolean).join(' · ')
+          : [
+              'Всего ' + h.items.length,
+              ...Object.keys(eras).map(
+                (v) => eras[v].name + ' ' + h.items.filter((o) => o.era === v).length
+              ),
+            ].join(' · ')
         : h?.d?.center || '';
       return;
     }
@@ -485,7 +634,7 @@ export function mountRegion(
   };
   $('rgFit').onclick = () => {
     if (atlas) {
-      fit();
+      fit(true);
       return;
     }
     X = 7490;
@@ -496,7 +645,7 @@ export function mountRegion(
   $('rgZoomIn').onclick = () => zoom(1.85);
   $('rgZoomOut').onclick = () => zoom(1 / 1.85);
   function atlasLabels(bubbles, used) {
-    if (S < base * 1.35 || nodes.length < 2) return;
+    if (S < base * 1.35 || nodes.length < 2 || (S >= 4 && nodes.length > 30 && S < 12)) return;
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -506,6 +655,7 @@ export function mountRegion(
     const named = new Set(centers.map((c) => c.center));
     for (const b of bubbles) {
       const o = b.items[0];
+      if (b.featured) continue;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label = b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town;
       if (!label || named.has(label)) continue;
@@ -547,9 +697,12 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    centre,
+    fit,
     position: () => ({ W, H, X, Y, S }),
     destroy() {
       observer.disconnect();
+      for (const img of previews.values()) img.onload = null;
       cancelAnimationFrame(frame);
       cv.onpointerdown =
         cv.onpointermove =

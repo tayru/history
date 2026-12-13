@@ -14,6 +14,11 @@ const data = Object.fromEntries(
     'relations',
     'descriptions',
     'supplement',
+    'collection',
+    'heritage',
+    'nearby',
+    'past-matches',
+    'past-extra',
   ].map((k) => [k, json(k)])
 );
 const index = json('image-index'),
@@ -23,13 +28,49 @@ if (new Set(catalog.map((o) => o.id)).size !== catalog.length) throw Error('Dupl
 for (const o of catalog)
   if (!data.descriptions[o.id] || (o.image && !index[o.image])) throw Error('Missing data for ' + o.id);
 const web = process.argv.includes('--web');
-if (web) mkdirSync('dist/web/images', { recursive: true });
+if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir, { recursive: true });
+const local = process.argv.includes('--personal');
+if (local && (web || process.argv.includes('--dev'))) throw Error('Personal copies must remain offline');
+if (local)
+  for (const dir of ['images', 'collection', 'PastVu', 'VrnHeritage'])
+    mkdirSync('dist/atlas-files/' + dir, { recursive: true });
+function copyPersonal(folder, name) {
+  if (!/^[0-9]+-[0-9]+$/.test(name)) throw Error('Incorrect image id');
+  const file = folder + '/' + name + '.jpg',
+    url = 'atlas-files/' + file;
+  write('dist/' + url, read('../../outputs/' + file));
+  return url;
+}
+const validIds = new Set(catalog.map((x) => x.id));
+for (const [id, items] of Object.entries(data.collection)) {
+  if (!validIds.has(id)) throw Error(id);
+  for (const item of items) {
+    if (!/^\d+$/.test(item.file) || !item.url.startsWith('https://commons.wikimedia.org/'))
+      throw Error(item.file);
+    item.src = image('collection/' + item.file);
+  }
+}
+for (const [id, entry] of Object.entries(data.heritage)) {
+  if (!validIds.has(id) || !Number.isInteger(entry.id) || !entry.images.length)
+    throw Error('Invalid regional source ' + id);
+  if (local)
+    entry.copies = entry.images.map(([name, year]) => [copyPersonal('VrnHeritage', name), year]);
+  delete entry.images;
+}
+data.personal = {};
+if (local)
+  for (const [id, first] of Object.entries(data['past-matches']))
+    for (const ref of [first, ...(data['past-extra'][id] || [])]) {
+      if (!validIds.has(id) || !Number.isInteger(ref)) throw Error(id);
+      data.personal[ref] = copyPersonal('PastVu', id + '-' + ref);
+    }
+const output = web ? 'dist/web/index.html' : local ? 'dist/Personal.html' : 'dist/Voronezh.html';
 function image(path) {
   const png = existsSync('data/' + path + '.png');
   const file = read('data/' + path + (png ? '.png' : '.jpg'));
-  if (web) {
-    const url = path + (png ? '.png' : '.jpg');
-    write('dist/web/' + url, file);
+  if (web || local) {
+    const url = (local ? 'atlas-files/' : '') + path + (png ? '.png' : '.jpg');
+    write((local ? 'dist/' : 'dist/web/') + url, file);
     return url;
   }
   return 'data:image/' + (png ? 'png' : 'jpeg') + ';base64,' + file.toString('base64');
@@ -73,7 +114,7 @@ const opts = {
 };
 mkdirSync('dist', { recursive: true });
 const head =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcfaf4"><title>Воронеж и область · Город сквозь десятилетия</title>';
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#203f41"><title>Воронеж и область · Исторический атлас</title>';
 const payload =
   '</head><body><div id="root"></div><script type="application/json" id="data">' +
   JSON.stringify(data).replaceAll('<', '\\u003c') +
@@ -94,7 +135,7 @@ if (dev) {
   const { outputFiles } = await build({ ...opts, write: false });
   const get = (ext) => outputFiles.find((f) => f.path.endsWith(ext)).text;
   write(
-    web ? 'dist/web/index.html' : 'dist/Voronezh.html',
+    output,
     head +
       '<style>' +
       get('.css') +
@@ -104,6 +145,5 @@ if (dev) {
       get('.js').replace(/<\/script/gi, '<\\/script') +
       '</script></body></html>'
   );
-  console.log(web ? 'dist/web/index.html' : 'dist/Voronezh.html', catalog.length, Object.keys(index).length, ids.size);
+  console.log(output, catalog.length, Object.keys(index).length, ids.size);
 }
-

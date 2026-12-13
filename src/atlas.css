@@ -114,10 +114,13 @@
 .extraPhoto img{max-height:280px;margin-bottom:8px}
 .hdetail{overflow-wrap:anywhere}
 
-.periodMark{border-left:3px solid #97722c;padding-left:10px;font-weight:600}
-.periodMark[data-era="Советский"]{border-color:#a14431}
-.periodMark small{display:block;font-weight:400}
 .timeViews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;margin:16px 0}
 .timeViews button,.timeViews figure{margin:0;padding:0;text-align:left;background:none;border:none;font:inherit;font-size:14px;align-self:start}
 .timeViews img{width:100%;height:160px;object-fit:contain;display:block;background:#eeeae0;margin-bottom:5px}
 .timeViews figcaption{font-size:12px}
+
+.morePictures{margin:18px 0;overflow-wrap:anywhere}
+.morePictures figure button{display:block;width:100%;cursor:zoom-in}
+.morePictures .focusPicture{grid-column:1/-1}
+.morePictures .focusPicture img{height:auto;max-height:70vh}
+.morePictures .focusPicture button{cursor:zoom-out}

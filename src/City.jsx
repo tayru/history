@@ -1,7 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { places, routeHints, routeStops, photos, planSheets, pairs, details, material } from './data';
+import {
+  places,
+  photoObjects,
+  routeHints,
+  routeStops,
+  photos,
+  planSheets,
+  pairs,
+  details,
+  material,
+} from './data';
 import { mountCity } from './cityMap';
-import { useApp, Icon, Picture, Button, Save, Link } from './ui';
+import { useApp, Icon, Picture, Button, Link } from './ui';
+import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
@@ -155,13 +166,22 @@ export function City() {
           {list.map((x, j) => (
             <button
               className="pin"
+              data-era={photoObjects.get(x.id)?.era}
               key={x.id}
-              aria-label={x.title}
+              aria-label={[
+                x.title,
+                photoObjects.get(x.id)?.era && photoObjects.get(x.id).era + ' период',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
               aria-pressed={x === p}
               onClick={() => choose(x)}
             >
               <Picture f={x === p ? f : x.frames[first(x)]} />
-              <span>{x.title}</span>
+              <span>
+                {x.title}
+                {photoObjects.get(x.id)?.era && ' · ' + photoObjects.get(x.id).era + ' период'}
+              </span>
               {walking && <em>{j + 1}</em>}
             </button>
           ))}
@@ -227,6 +247,7 @@ export function City() {
               {[72, 75, 77, 78].includes(f[0]) ? ', ' + material(f) : ''}
             </span>
             <h2>{p.title}</h2>
+            {photoObjects.get(p.id)?.era && <EraBadge value={photoObjects.get(p.id).era} />}
             {p.title !== p.address && <span className="loc">{p.address}</span>}
             <p>
               {walking && innerWidth <= 900 ? routeHints[pos] : i === 0 ? p.lead : details[f[0]] || f[3]}
@@ -245,7 +266,6 @@ export function City() {
                   <span>Сравнить</span>
                 </button>
               )}
-              <Save p={p} />
             </div>
           </div>
           {!walking && list.length > 1 && (
@@ -288,7 +308,7 @@ export function City() {
             <div className="walkText">{routeHints[pos]}</div>
             <div className="walkSteps">
               <Button
-                className="save"
+                className="previousStop"
                 label="Назад"
                 name="chevron-left"
                 disabled={!pos}

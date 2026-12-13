@@ -59,19 +59,6 @@ export function Refs({ items = [] }) {
     </div>
   );
 }
-export function Save({ p }) {
-  const { saved, toggle } = useApp();
-  return (
-    <Button
-      className="save"
-      data-save={p.id}
-      name="bookmark"
-      label={(saved.has(p.id) ? 'Убрать из избранного — ' : 'Сохранить — ') + p.title}
-      aria-pressed={saved.has(p.id)}
-      onClick={() => toggle(p.id)}
-    />
-  );
-}
 export function Picture({ f }) {
   return <img src={photos[f[0]].url} alt={f[3]} draggable={false} />;
 }

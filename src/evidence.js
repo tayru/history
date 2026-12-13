@@ -2,19 +2,70 @@ import dates from './dates.json';
 import additions from './additions.json';
 import { period } from './period.mjs';
 
-export function indexEvidence(o, places, supplement) {
+function frameYear({ date }) {
+  if (date === 'Начало XX века') return 1900;
+  if (date === 'до 1917') return 1916;
+  return parseInt(date, 10) || Infinity;
+}
+export function indexEvidence(
+  o,
+  places,
+  supplement,
+  other = [],
+  { catalogueImages, catalogueSource, personal, past, photos }
+) {
   o.era = period(o.year);
   o.shot = dates[o.image];
-  o.views = additions[o.id] || [];
+  o.views = [...(additions[o.id] || []), ...other, ...(o.inspection || [])].sort(
+    (a, b) => frameYear(a) - frameYear(b)
+  );
   const frames = places[o.photo]?.frames || [];
   const extra = supplement.extra.filter((f) => f[5] === o.id);
-  const years = [
-    o.shot,
-    ...o.views.map((x) => (x.date === 'до 1917' ? 1916 : parseInt(x.date, 10))),
-    ...[...frames, ...extra].map((f) => (f[1] < 10 ? 1900 : Number(f[2].match(/\d{4}/)?.[0]))),
-  ].filter(Boolean);
-  o.hasPicture = !!(o.image || o.views.length || frames.length || extra.length);
-  o.archive = years.some((y) => y >= 1839 && y < 1990);
-  o.recent = years.some((y) => y >= 2020);
-  o.pair = o.archive && years.some((y) => y >= 2000);
+  // Compare only files we can actually show. Neighbouring photos and upload dates are excluded.
+  const dated = [];
+  function add(year, src, date, url, title, credit) {
+    if (src && Number.isFinite(year) && year >= 1839)
+      dated.push({ year, src, date, url, title, credit });
+  }
+  if (o.image)
+    add(o.shot, catalogueImages[o.image], o.shot, catalogueSource(o), o.title, supplement.meta[o.image]);
+  for (const id of o.pastIds) {
+    const [title, from, to] = past.frames[id];
+    add(
+      to || from,
+      personal[id],
+      to && to !== from ? from + '–' + to : from,
+      'https://pastvu.com/p/' + id,
+      title
+    );
+  }
+  for (const v of o.views)
+    add(
+      frameYear(v),
+      v.src,
+      v.date,
+      v.url,
+      v.title,
+      v.author && !v.regional ? [v.author, v.license, v.terms] : null
+    );
+  for (const f of [...frames, ...extra]) {
+    const { url, source } = photos[f[0]];
+    // Period 2 includes undated early 20th-century views.
+    const year = Number(f[2].match(/\d{4}/)?.[0]) || (f[1] === 2 ? 1900 : NaN);
+    add(year, url, f[2], source, f[3]);
+  }
+  dated.sort((a, b) => a.year - b.year);
+  const oldest = dated[0],
+    newest = dated.at(-1);
+  o.hasPicture = !!(o.personal || o.image || o.views.length || frames.length || extra.length);
+  o.archive = oldest?.year < 1990;
+  o.recent = newest?.year >= 2020;
+  o.pair = o.archive && newest.year >= 2000;
+  if (o.pair) o.comparison = [oldest, newest];
+  o.pictureCount =
+    Number(!!o.image) +
+    o.views.length +
+    frames.length +
+    extra.length +
+    (o.personal ? o.pastIds.length : 0);
 }

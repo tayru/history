@@ -1,6 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useState, useLayoutEffect, useRef } from 'react';
 import {
   archiveData,
+  personal,
+  past,
   regionData,
   areaLabel,
   city,
@@ -20,6 +22,8 @@ import {
   lite,
 } from './data';
 import { useApp, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
+import { EraBadge } from './Era';
+import { mark, featured } from './eras';
 import { paths } from './geometry';
 export function Event({ x }) {
   return (
@@ -50,29 +54,33 @@ export function Row({ x, section, atlas = false, history = false }) {
         ? 'Воронеж · ' + x.district + ' район'
         : [areaLabel(x.area), x.town !== x.area && x.town].filter(Boolean).join(' · ');
     const detail = () => show('record', { id: x.id });
+    const lead = featured.get(x.id);
     const img =
-      x.photo != null
-        ? photos[places[x.photo].frames[0][0]].url
-        : catalogueImages[x.image] || x.views[0]?.src;
-    const date = [
-      x.era && x.era + ' период',
-      x.year || 'Без датировки',
-      x.pair && 'Тогда и позже',
-      x.lost && 'Утрачен',
-      x.photo != null ? 'Фотоистория' : img && 'Снимок',
-      supplement.notes[x.id] && 'Описание',
-    ]
-      .filter(Boolean)
-      .join(' · ');
+      lead?.photo != null
+        ? photos[lead.photo].url
+        : catalogueImages[x.image] || x.personal || x.views[0]?.src;
+    const year = x.year?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки';
+    const date = (
+      <>
+        <EraBadge value={x.era} />
+        <span>
+          {year}
+          {x.lost && ' · Утрачен'}
+        </span>
+      </>
+    );
     if (atlas)
       return (
-        <div className="placeRow">
+        <div className="placeRow" data-era={x.era}>
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
             {img && <img loading="lazy" src={img} alt="" />}
             <span>
-              <small>{place}</small>
-              <strong>{x.title}</strong>
-              <span>{x.address || x.kind}</span>
+              <strong>{lead?.title || x.title}</strong>
+              <span className="rowAddress">
+                {x.area === city
+                  ? x.address || place
+                  : [x.town || x.area, x.address || x.kind].join(' · ')}
+              </span>
               <small className="placeDate">{date}</small>
             </span>
           </button>
@@ -226,13 +234,7 @@ function MiniMap({ o }) {
       g.stroke(paths[i]);
     }
     g.restore();
-    g.fillStyle = '#a43b29';
-    g.lineWidth = 7;
-    g.strokeStyle = '#fff';
-    g.beginPath();
-    g.arc(0, 0, 17, 0, 2 * Math.PI);
-    g.fill();
-    g.stroke();
+    mark(g, o.era, 0, 0, 25);
   }, [o]);
   const [x, y] = o.pos;
   if (x < 3470 || x > 3762 || y < 7752 || y > 8120) return null;
@@ -245,10 +247,94 @@ function MiniMap({ o }) {
     </>
   );
 }
+function Collection({ items }) {
+  const [limit, setLimit] = useState(6);
+  const [zoom, setZoom] = useState(null);
+  return (
+    <section className="morePictures">
+      <strong>Дополнительные снимки · {items.length}</strong>
+      <div className="timeViews">
+        {items.slice(0, limit).map((v) => (
+          <figure key={v.regional ? v.src : v.url} className={zoom === v.src ? 'focusPicture' : ''}>
+            <button
+              type="button"
+              aria-pressed={zoom === v.src}
+              aria-label={(zoom === v.src ? 'Уменьшить ' : 'Увеличить ') + v.title}
+              onClick={() => setZoom(zoom === v.src ? null : v.src)}
+            >
+              <img loading="lazy" decoding="async" src={v.src} alt={v.title} />
+            </button>
+            <Link url={v.url}>
+              {v.date || 'Дата неизвестна'} · {v.regional ? 'Областной каталог' : v.title}
+            </Link>
+            {!v.regional && (
+              <figcaption>
+                {v.author} · {v.terms ? <Link url={v.terms}>{v.license}</Link> : v.license}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+      {limit < items.length && (
+        <div className="hphotos">
+          <button onClick={() => setLimit((n) => n + 12)}>Ещё снимки · {items.length - limit}</button>
+        </div>
+      )}
+    </section>
+  );
+}
+function Comparison({ items }) {
+  const [zoom, setZoom] = useState(null);
+  return (
+    <section className="thenNow" aria-label="Снимки разных лет">
+      <h3>В разные годы</h3>
+      <div>
+        {items.map((v, i) => (
+          <figure key={v.src} className={zoom === i ? 'focusPicture' : ''}>
+            <button
+              type="button"
+              onClick={() => setZoom(zoom === i ? null : i)}
+              aria-pressed={zoom === i}
+              aria-label={(zoom === i ? 'Уменьшить ' : 'Увеличить ') + v.date}
+            >
+              <img src={v.src} alt={v.title} />
+            </button>
+            <figcaption>
+              <Link url={v.url}>{v.date}</Link>
+              <span>{v.title}</span>
+              {v.credit && (
+                <small>
+                  {v.credit[0]} ·{' '}
+                  {v.credit[2] ? <Link url={v.credit[2]}>{v.credit[1]}</Link> : v.credit[1]}
+                </small>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PastLink({ cid, meters }) {
+  const [title, from, to] = past.frames[cid];
+  return (
+    <p>
+      <Link url={'https://pastvu.com/p/' + cid}>
+        {from}
+        {to && to !== from ? '–' + to : ''} · {title}
+      </Link>
+      {meters != null && ' · ' + meters + ' м'}
+    </p>
+  );
+}
 export function Record({ id }) {
   const { show, locate } = useApp(),
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
+  const inPair = (src) => o.comparison?.some((v) => v.src === src);
+  const remaining = o.views.filter((v) => !inPair(v.src));
+  const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
   const m = supplement.meta[o.image],
     img = catalogueImages[o.image],
     extra = supplement.extra.find((f) => f[5] === id);
@@ -258,11 +344,18 @@ export function Record({ id }) {
         {o.kind} · {areaLabel(o.district)}
       </div>
       <h2>{o.title}</h2>
-      {o.era && (
-        <p className="periodMark" data-era={o.era}>
-          {o.era} период · {o.year}
-          <small>По первой датировке каталога. Для памятников это может быть дата события.</small>
-        </p>
+      {(o.era || o.yearUrl) && (
+        <div className="recordEra">
+          <EraBadge value={o.era} />
+          <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
+          {o.yearUrl ? (
+            <Link url={o.yearUrl}>{o.yearNote}</Link>
+          ) : (
+            o.kind !== 'Архитектура' && (
+              <small>Период по первой дате в каталоге. У памятников это может быть дата события.</small>
+            )
+          )}
+        </div>
       )}
       <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
       {o.note && !descriptions[id].includes(o.note) && <p className="hFlag">{o.note}</p>}
@@ -275,7 +368,8 @@ export function Record({ id }) {
         )}
         {o.photo != null && <StoryLink id={o.photo} />}
       </div>
-      {o.photo != null && (
+      {o.comparison && <Comparison items={o.comparison} />}
+      {o.photo != null && !o.comparison && (
         <div className="timeViews">
           {places[o.photo].frames
             .map((f, i) => ({ f, i }))
@@ -288,29 +382,40 @@ export function Record({ id }) {
             ))}
         </div>
       )}
-      {Boolean(o.views.length) && (
-        <div className="timeViews">
-          {o.views.map((v) => (
-            <figure key={v.url}>
-              <a href={v.url} target="_blank" rel="noreferrer">
-                <img src={v.src} alt={v.title} />
-                {v.date} · {v.title}
-              </a>
-              <figcaption>
-                {v.author} · {v.terms ? <Link url={v.terms}>{v.license}</Link> : v.license}
-              </figcaption>
-            </figure>
+      {otherPast.length > 0 && (
+        <section>
+          <strong>PastVu · по названию и месту</strong>
+          {otherPast.map((cid) => (
+            <div key={cid}>
+              {personal[cid] && (
+                <img
+                  className="catalogPhoto"
+                  loading="lazy"
+                  src={personal[cid]}
+                  alt={past.frames[cid][0]}
+                />
+              )}
+              <PastLink cid={cid} />
+            </div>
           ))}
-        </div>
+        </section>
       )}
-      {!o.hasPicture && <p className="hFlag">В атласе пока нет изображений этого объекта.</p>}
+      {remaining.length > 0 && <Collection key={id} items={remaining} />}
+      {o.regionUrl && !o.inspection.length && (
+        <p className="regionalLink">
+          <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
+        </p>
+      )}
+      {!o.hasPicture && !o.pastId && !o.regionUrl && (
+        <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
+      )}
       {extra && (
         <button className="extraPhoto" data-extra={extra[0]} onClick={() => show('extra', { f: extra })}>
           <PictureInline f={extra} />
           {extra[3]} · {extra[2]}
         </button>
       )}
-      {img && (
+      {img && !inPair(img) && (
         <>
           <strong>{o.shot || 'Дата снимка неизвестна'}</strong>
           <img className="catalogPhoto" src={img} alt={o.title} />
@@ -324,6 +429,15 @@ export function Record({ id }) {
             <Link url={catalogueSource(o)}>Открыть фото</Link>
           </p>
         </>
+      )}
+      {o.neighbours.length > 0 && (
+        <details className="linked">
+          <summary>PastVu · снимки поблизости ({o.neighbours.length})</summary>
+          <p>Точки съёмки в радиусе 100 м по координатам каталога. Объект может не попадать в кадр.</p>
+          {o.neighbours.map(([cid, d]) => (
+            <PastLink key={cid} cid={cid} meters={d} />
+          ))}
+        </details>
       )}
       {related[id]?.length > 0 && (
         <details className="linked">

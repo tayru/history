@@ -1,0 +1,671 @@
+:root {
+  --ink: #203b3d;
+  --paper: #fffdf7;
+  --line: #ded9cc;
+  --head: 78px;
+  --sea: #203f41;
+  --gold: #edca89;
+}
+header {
+  background: var(--sea);
+  color: var(--paper);
+  box-shadow: 0 2px 6px #30261528;
+}
+.brand {
+  gap: 13px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+.vessel {
+  width: 63px;
+  height: 60px;
+  color: var(--gold);
+  stroke-width: 1.55;
+}
+.brand h1 {
+  font-size: clamp(23px, 2.1vw, 33px);
+  letter-spacing: -0.02em;
+}
+.brand h1 span {
+  display: block;
+  color: var(--gold);
+  font:
+    700 0.395em/1.5 Manrope,
+    sans-serif;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.engraving {
+  height: 100%;
+  margin: 0 1.7vw 0 0.4vw;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 20% 77%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+.engraving img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: grayscale(1) invert(1) contrast(1.42) sepia(0.75);
+}
+header nav {
+  gap: clamp(17px, 2.3vw, 42px);
+}
+header nav button {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+header nav button[aria-pressed='true'],
+header button:hover,
+header #findAll:hover {
+  color: var(--gold);
+}
+header nav [aria-pressed='true']:after {
+  background: var(--gold);
+  height: 3px;
+}
+header #findAll {
+  border-color: #f6e8cd57;
+}
+header button:focus-visible {
+  outline-color: var(--gold);
+}
+.atlas #rgPanel {
+  width: clamp(372px, 31.5%, 508px);
+}
+.atlasTitle {
+  padding-top: 18px;
+}
+#placeCount {
+  font-size: 0.58em;
+  color: #686658;
+  letter-spacing: 0.01em;
+}
+.atlas #atlasOptions {
+  display: inline-flex;
+  font-size: 13px;
+  gap: 6px;
+  border: 1px solid #d5cdbf;
+  height: 36px;
+  border-radius: 5px;
+  font-weight: 700;
+  width: auto;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+#atlasOptions svg {
+  width: 17px;
+}
+.atlas #atlasOptions[aria-expanded='true'],
+#atlasOptions:hover {
+  background: #f1ece2;
+  color: #933d29;
+}
+.atlas #rgTools {
+  padding: 12px var(--space) 15px;
+  gap: 10px;
+}
+.atlas #rgTools label {
+  margin-right: 0;
+  background: #fffefa;
+}
+.atlas #rgTools input {
+  height: 40px;
+}
+.atlas:not(.moreFilters) #rgTools select,
+.atlas:not(.moreFilters) .rgMeta {
+  display: none;
+}
+.atlas .rgMeta {
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+#mappedStats {
+  flex: 1 0 100%;
+}
+#rgClear,
+#clearCompact {
+  font-size: 13px;
+  min-height: 32px;
+  font-weight: 700;
+  color: var(--red);
+}
+#clearCompact {
+  white-space: nowrap;
+  gap: 5px;
+}
+#clearCompact svg {
+  width: 15px;
+  height: 15px;
+}
+.activeFilters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 8px;
+  grid-column: 1/-1;
+  margin: -4px 0 -7px;
+}
+.eraSwitch {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1.6fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #eeeae0;
+}
+.eraSwitch button {
+  font-size: clamp(12px, 0.93vw, 14px);
+  font-weight: 700;
+  gap: 3px;
+  border-radius: 4px;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.eraSwitch button:hover {
+  background: #fffaf0;
+  color: var(--ink);
+}
+.eraSwitch [aria-pressed='true'],
+.eraSwitch [aria-pressed='true']:hover {
+  background: var(--sea);
+  color: white;
+  box-shadow: 0 1px 3px #31261724;
+}
+.eraSwitch [data-period-filter='Имперский'][aria-pressed='true'] {
+  background: #235681;
+}
+.eraSwitch [data-period-filter='Советский'][aria-pressed='true'] {
+  background: #a1372a;
+}
+.eraSwitch [aria-pressed='true'] svg {
+  fill: white;
+}
+.eraSymbol {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.eraBadge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 3px;
+  color: var(--period);
+  background: var(--tint);
+  border-radius: 4px;
+  font:
+    750 11.5px/1.4 Manrope,
+    sans-serif;
+  padding: 3px 7px 3px 4px;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.eraBadge svg {
+  width: 14px;
+  height: 14px;
+}
+.placeDetails {
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+}
+.placeDetails img {
+  width: clamp(90px, 7.3vw, 116px);
+  height: clamp(82px, 6.35vw, 102px);
+  margin: 0;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.placeDetails strong {
+  font-size: clamp(18px, 1.43vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.placeDetails > span {
+  gap: 5px;
+  min-width: 0;
+}
+.placeDetails .rowAddress {
+  color: #5d5a50;
+  line-height: 1.36;
+}
+.placeDetails .placeDate,
+.hrecord .hdate,
+.recordEra,
+.keyLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: #625b50;
+  font-weight: 600;
+}
+.placeDetails .placeDate {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.placePin {
+  width: 34px;
+  color: #817866;
+}
+.recordEra {
+  margin: 8px 0 14px;
+  font-size: 14px;
+}
+.recordEra small {
+  font-weight: 500;
+  line-height: 1.4;
+}
+.recordEra a,
+.regionalLink a {
+  color: var(--red);
+}
+.keyLine {
+  margin: 16px 0;
+}
+.copy .eraBadge {
+  margin: 6px 0;
+}
+.timeViews > button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.5;
+}
+.timeViews > button strong {
+  display: block;
+  margin: 8px 0 2px;
+}
+.timeViews figure {
+  min-width: 0;
+}
+.atlasBar button[aria-pressed='true'] {
+  background: var(--sea);
+}
+.atlasBar > div,
+.atlas .rgBtns,
+#mapKey {
+  box-shadow:
+    0 1px 4px #30271927,
+    0 4px 15px #30271915;
+}
+#rgScene > .compass {
+  position: absolute;
+  right: 12px;
+  bottom: 37px;
+  margin: 0;
+  pointer-events: none;
+}
+#mapKey {
+  position: absolute;
+  left: 18px;
+  bottom: 20px;
+  padding: 7px 12px;
+  font-size: 13px;
+  gap: 6px;
+  font-weight: 700;
+  background: var(--paper);
+  border-radius: 5px;
+}
+.keySample {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) content-box,
+    conic-gradient(#ac372b 0 40%, #235681 40% 80%, #817767 80%);
+  padding: 3px;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+}
+.atlas #rgLegend {
+  left: 137px;
+  bottom: 22px;
+  font-size: 12px;
+}
+.pin[data-era='Имперский']:after {
+  background: #235681;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  width: 11px;
+  height: 11px;
+}
+.pin:not([data-era='Советский']):not([data-era='Имперский']):after {
+  background: #756d5c;
+}
+.pin[aria-pressed='true'][data-era='Имперский'] img {
+  border-color: #235681;
+}
+.pin[aria-pressed='true'][data-era='Имперский']:after {
+  box-shadow: 0 0 0 6px #23568145;
+}
+.pin.dot[data-era='Советский']:after {
+  bottom: 1px;
+}
+.pin[data-era='Советский']:after {
+  background: #ac372b;
+  clip-path: polygon(
+    50% 0,
+    63% 34%,
+    100% 36%,
+    71% 60%,
+    81% 100%,
+    50% 77%,
+    18% 100%,
+    29% 60%,
+    0 36%,
+    37% 34%
+  );
+  border: 0;
+  width: 20px;
+  height: 20px;
+  bottom: -21px;
+}
+@media (min-width: 851px) and (max-width: 1220px) {
+  .atlasBar button {
+    padding: 0 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .atlasBar button svg {
+    display: none;
+  }
+  .placeDetails {
+    gap: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  :root {
+    --head: 69px;
+  }
+  header {
+    padding: 0 14px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .vessel {
+    width: 47px;
+    height: 52px;
+  }
+  .brand h1 {
+    font-size: 21px;
+  }
+  .brand h1 span {
+    font-size: 9px;
+  }
+  header nav {
+    gap: 14px;
+  }
+  header nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .atlas #rgPanel {
+    width: 100%;
+  }
+  .atlas .atlasTitle {
+    padding-top: 11px;
+  }
+  .atlas #rgTools {
+    padding: 8px var(--space) 11px;
+    gap: 8px;
+  }
+  .placeDetails {
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .atlas #rgLegend {
+    left: 114px;
+    bottom: 22px;
+    max-width: calc(100% - 130px);
+    font-size: 11px;
+  }
+  #mapKey {
+    left: 10px;
+    bottom: 22px;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  .keySample {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+  .atlas #atlasPages {
+    box-shadow: 0 -1px 6px #34260c0a;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --head: 102px;
+  }
+  header {
+    padding: 0 12px;
+  }
+  header .brand {
+    height: 61px;
+  }
+  .brand h1 {
+    font-size: clamp(17px, 5.25vw, 23px);
+  }
+  .brand h1 span {
+    font-size: clamp(8px, 2.2vw, 10px);
+  }
+  .vessel {
+    width: 43px;
+    height: 47px;
+  }
+  header nav {
+    top: 60px;
+    height: 42px;
+    left: 0;
+    right: 0;
+    gap: 8px;
+    justify-content: space-evenly;
+    border-top: 1px solid #fcf4da26;
+  }
+  header #info,
+  header #findAll {
+    top: 11px;
+  }
+  .engraving {
+    display: none;
+  }
+  .atlas #rgScene {
+    height: clamp(300px, 42dvh, 450px);
+  }
+  .placeDetails img {
+    width: 84px;
+    height: 78px;
+  }
+  .placeDetails > span {
+    font-size: 12.5px;
+  }
+  .placePin {
+    width: 32px;
+  }
+  .placeDetails .placeDate {
+    font-size: 11.5px;
+    gap: 4px 6px;
+  }
+  .eraBadge {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .atlasBar button {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .placeDetails {
+    gap: 10px;
+  }
+  .placeDetails img {
+    width: 76px;
+    height: 76px;
+  }
+  .eraSwitch button {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 355px) {
+  header {
+    padding: 0 7px;
+  }
+  header nav {
+    gap: 3px;
+  }
+  .brand .vessel {
+    width: 34px;
+  }
+  .atlasBar button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .atlas #atlasOptions {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .atlas .atlasTitle h2 {
+    font-size: 19px;
+  }
+  .placeDetails img {
+    width: 62px;
+    height: 70px;
+  }
+  .placeDetails strong {
+    font-size: 17px;
+  }
+  .eraSwitch button {
+    font-size: 11px;
+    gap: 1px;
+  }
+  .eraSwitch svg {
+    width: 13px;
+  }
+  .atlas #rgLegend {
+    font-size: 10px;
+    left: 109px;
+  }
+}
+@media (max-height: 500px) {
+  .atlas #rgScene {
+    height: clamp(250px, 73dvh, 400px);
+  }
+}
+#paired {
+  background: #eeeae0;
+  color: var(--ink);
+  font-weight: 700;
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+#paired[aria-pressed='true'] {
+  color: white;
+  background: var(--sea);
+}
+#paired:hover {
+  box-shadow: inset 0 0 0 1px var(--sea);
+}
+.thenNow {
+  margin: 20px 0 22px;
+}
+.thenNow h3 {
+  margin: 14px 0 10px;
+  font-size: 21px;
+}
+.thenNow > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.thenNow figure {
+  margin: 0;
+  min-width: 0;
+}
+.thenNow button {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.thenNow img {
+  display: block;
+  height: 180px;
+  width: 100%;
+  object-fit: contain;
+  background: #f0ecdf;
+}
+.thenNow figcaption {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.thenNow .focusPicture {
+  grid-column: 1/-1;
+}
+.thenNow .focusPicture img {
+  height: auto;
+  max-height: 62dvh;
+}
+.thenNow .focusPicture button {
+  cursor: zoom-out;
+}
+@media (max-width: 500px) {
+  .thenNow > div {
+    gap: 9px;
+  }
+  .thenNow img {
+    height: clamp(98px, 31vw, 152px);
+  }
+  .thenNow figcaption {
+    font-size: 12px;
+  }
+  .wikiFilters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #paired {
+    grid-column: 1/-1;
+    min-height: 36px;
+  }
+  #wikiRows .eraBadge {
+    align-self: flex-start;
+  }
+}
+.thenNow figcaption span,
+.thenNow figcaption small {
+  display: block;
+  color: #57584c;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.thenNow figcaption small {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.storyText > .eraBadge {
+  margin-top: 8px;
+}
+.tile .eraBadge {
+  align-self: flex-start;
+  margin-block: 5px;
+}
