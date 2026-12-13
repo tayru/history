@@ -124,7 +124,18 @@ export function RegionalGallery({ article, source, retry, open }) {
         {article.pictures.map((v, i) => (
           <figure key={v.src}>
             {failed.has(v.src) ? (
-              <Link url={source.url}>Снимок {i + 1} на сайте источника</Link>
+              <button
+                className="retryPicture"
+                onClick={() =>
+                  setFailed((prev) => {
+                    const next = new Set(prev);
+                    next.delete(v.src);
+                    return next;
+                  })
+                }
+              >
+                Не загрузился снимок {i + 1}. Повторить
+              </button>
             ) : (
               <button aria-label={'Увеличить снимок ' + (i + 1)} onClick={() => open(v.src)}>
                 <img

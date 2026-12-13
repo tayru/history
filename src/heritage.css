@@ -990,12 +990,78 @@ dialog.photoViewer {
   max-width: none;
   cursor: zoom-in;
 }
-.viewerImage[aria-pressed='true'] {
-  width: 200%;
-  height: 200%;
+.viewerBar span {
+  margin-right: auto;
+}
+.viewerBar button:disabled {
+  opacity: 0.5;
+}
+.viewerStage {
+  position: relative;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.viewerImage {
+  padding: 0;
+  background: transparent;
+  border: none;
+  user-select: none;
+}
+.viewerImage:active {
+  scale: 1;
 }
 .viewerImage[aria-pressed='true'] img {
-  cursor: zoom-out;
+  cursor: grab;
+}
+.viewerImage[aria-pressed='true']:active img {
+  cursor: grabbing;
+}
+.viewerMessage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  text-align: center;
+}
+span.viewerMessage {
+  pointer-events: none;
+  animation: viewerDelay 0.35s step-end;
+}
+@keyframes viewerDelay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.viewerMessage button {
+  background: #ffffff20;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+}
+.viewerFoot div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.viewerFoot button,
+.viewerBar button {
+  flex-shrink: 0;
+}
+@media (max-height: 450px) {
+  .viewerBar,
+  .viewerFoot {
+    padding-block: 2px;
+    font-size: 12px;
+  }
+  .viewerFoot div {
+    max-height: 16dvh;
+  }
 }
 @media (max-width: 800px) {
   dialog.recordDialog {
@@ -1370,6 +1436,12 @@ dialog.photoViewer {
   padding: 0;
   border: none;
   cursor: zoom-in;
+}
+.regionalGallery .retryPicture {
+  min-height: 100px;
+  padding: 12px;
+  color: #782233;
+  cursor: pointer;
 }
 .regionalGallery img {
   display: block;

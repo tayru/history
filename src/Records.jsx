@@ -269,37 +269,85 @@ function MiniMap({ o }) {
   );
 }
 
-function PhotoViewer({ items, start, close }) {
-  const [index, setIndex] = useState(start);
+function PhotoViewer({ items, index, select, close }) {
   const [zoom, setZoom] = useState(false);
-  const touch = useRef(null);
-  const viewport = useRef(null);
+  const [attempt, retry] = useState(0);
+  const [status, setStatus] = useState('loading');
+  const touch = useRef(null),
+    viewport = useRef(null),
+    anchor = useRef(null),
+    drag = useRef(null);
   const photo = items[index];
   function move(delta) {
+    if (items.length < 2) return;
     setZoom(false);
-    setIndex((i) => (i + delta + items.length) % items.length);
+    setStatus('loading');
+    drag.current = null;
+    select((index + delta + items.length) % items.length);
+  }
+  function toggle(e) {
+    if (status !== 'ready') return;
+    if (e.detail && drag.current?.moved && e.currentTarget.classList.contains('viewerImage')) return;
+    const rect = viewport.current.getBoundingClientRect();
+    anchor.current =
+      e.detail && e.currentTarget.classList.contains('viewerImage')
+        ? [(e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height]
+        : [0.5, 0.5];
+    setZoom(!zoom);
   }
   useLayoutEffect(() => {
     function keys(e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        if (zoom) return;
         e.preventDefault();
-        move(e.key === 'ArrowRight' ? 1 : -1);
+        const direction = e.key === 'ArrowRight' ? 1 : -1;
+        if (zoom) viewport.current.scrollBy(direction * 80, 0);
+        else move(direction);
       }
     }
     window.addEventListener('keydown', keys);
     return () => window.removeEventListener('keydown', keys);
-  }, [zoom, items.length]);
+  }, [zoom, index, items.length]);
   useLayoutEffect(() => {
     const el = viewport.current;
-    el.scrollTo((el.scrollWidth - el.clientWidth) / 2, (el.scrollHeight - el.clientHeight) / 2);
-  }, [zoom, index]);
+    const button = el.querySelector('.viewerImage');
+    if (!button) return;
+    if (!zoom) {
+      button.style.width = button.style.height = '';
+      el.scrollTo(0, 0);
+      return;
+    }
+    // Zoom the fitted photograph, excluding empty bands around it.
+    function fit() {
+      const img = button.firstElementChild;
+      const w = el.clientWidth,
+        h = el.clientHeight;
+      if (!img.naturalWidth || !w || !h) return;
+      const scale = 2 * Math.min(w / img.naturalWidth, h / img.naturalHeight);
+      const width = img.naturalWidth * scale,
+        height = img.naturalHeight * scale;
+      button.style.width = Math.max(w, width) + 'px';
+      button.style.height = Math.max(h, height) + 'px';
+      const [x, y] = anchor.current;
+      el.scrollTo((width - w) / 2 + (x - 0.5) * 2 * w, (height - h) / 2 + (y - 0.5) * 2 * h);
+    }
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [zoom]);
   return (
     <Dialog id="photoViewer" label="Просмотр снимков" css="photoViewer" close={close}>
       <div className="viewerBar">
         <span aria-live="polite">
           {index + 1} из {items.length}
         </span>
+        <Button
+          name={zoom ? 'minus' : 'plus'}
+          label={zoom ? 'Уместить снимок' : 'Увеличить вдвое'}
+          disabled={status !== 'ready'}
+          onClick={toggle}
+        />
         <Button name="x" label="К карточке" onClick={close} />
       </div>
       <div
@@ -308,22 +356,69 @@ function PhotoViewer({ items, start, close }) {
         onTouchStart={(e) => {
           touch.current = e.touches.length === 1 ? e.touches[0] : null;
         }}
+        onTouchCancel={() => {
+          touch.current = null;
+        }}
         onTouchEnd={(e) => {
           if (!touch.current || zoom) return;
           const dx = e.changedTouches[0].clientX - touch.current.clientX;
           const dy = e.changedTouches[0].clientY - touch.current.clientY;
-          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) move(dx < 0 ? 1 : -1);
           touch.current = null;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) move(dx < 0 ? 1 : -1);
         }}
       >
-        <button
-          className="viewerImage"
-          aria-pressed={zoom}
-          aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
-          onClick={() => setZoom(!zoom)}
-        >
-          <img referrerPolicy="no-referrer" src={photo.src} alt={photo.title} />
-        </button>
+        {status === 'failed' ? (
+          <div className="viewerMessage" role="status">
+            Не удалось загрузить снимок
+            <button
+              onClick={() => {
+                setStatus('loading');
+                retry((v) => v + 1);
+              }}
+            >
+              Повторить
+            </button>
+          </div>
+        ) : (
+          <>
+            {status === 'loading' && (
+              <span className="viewerMessage" role="status">
+                Загружаем снимок…
+              </span>
+            )}
+            <button
+              className="viewerImage"
+              aria-pressed={zoom}
+              aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
+              onPointerDown={(e) => {
+                drag.current = null;
+                if (!zoom || e.pointerType !== 'mouse' || e.button !== 0) return;
+                const el = viewport.current;
+                drag.current = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                const d = drag.current;
+                if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                const dx = e.clientX - d.x,
+                  dy = e.clientY - d.y;
+                if (Math.hypot(dx, dy) > 4) d.moved = true;
+                if (d.moved) viewport.current.scrollTo(d.left - dx, d.top - dy);
+              }}
+              onClick={toggle}
+            >
+              <img
+                key={photo.src + attempt}
+                draggable={false}
+                referrerPolicy="no-referrer"
+                src={photo.src}
+                alt={photo.title}
+                onLoad={() => setStatus('ready')}
+                onError={() => setStatus('failed')}
+              />
+            </button>
+          </>
+        )}
       </div>
       <div className="viewerFoot">
         {items.length > 1 && (
@@ -444,7 +539,12 @@ export function Record({ id, snapshot }) {
     img = catalogueImages[o.image],
     extra = supplement.extra.find((f) => f[5] === id);
 
-  const [view, setView] = useState(null);
+  const [view, setView] = useState(() => history.state?.atlasPhoto);
+  useLayoutEffect(() => {
+    const sync = () => setView(history.state?.atlasPhoto);
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
   const frames = [...(places[o.photo]?.frames || [])].sort(
     (a, b) => a[1] - b[1] || a[2].localeCompare(b[2])
   );
@@ -464,6 +564,7 @@ export function Record({ id, snapshot }) {
           url: 'https://pastvu.com/p/' + cid,
         };
       }),
+    ...(article?.pictures || []),
     ...remaining.map((v) => ({
       ...v,
       credit: v.author && !v.regional ? [v.author, v.license, v.terms] : null,
@@ -482,11 +583,29 @@ export function Record({ id, snapshot }) {
     ...(img && !inPair(img)
       ? [{ src: img, date: o.shot, title: o.title, url: catalogueSource(o), credit: m }]
       : []),
-    ...(article?.pictures || []),
   ];
+  // Local photos can be embedded data URLs. Store a short reference in history.
+  const localPhotos = pictures.filter((p) => !p.remote);
+  const selected =
+    view?.id === id
+      ? view.remote
+        ? pictures.find((p) => p.remote && p.src === view.remote)
+        : localPhotos[view.local]
+      : null;
+  function select(index, opening = false) {
+    const item = pictures[index];
+    if (!item) return;
+    const next = item.remote ? { id, remote: item.src } : { id, local: localPhotos.indexOf(item) };
+    const state = { ...history.state, atlasPhoto: next };
+    if (opening) history.pushState(state, '', window.location.href);
+    else history.replaceState(state, '', window.location.href);
+    setView(next);
+  }
   function open(src) {
-    const i = pictures.findIndex((p) => p.src === src);
-    if (i >= 0) setView(i);
+    select(
+      pictures.findIndex((p) => p.src === src),
+      true
+    );
   }
   const hasMedia = !!(
     pictures.length ||
@@ -780,7 +899,14 @@ export function Record({ id, snapshot }) {
           </div>
         </div>
       </div>
-      {view !== null && <PhotoViewer items={pictures} start={view} close={() => setView(null)} />}
+      {selected && (
+        <PhotoViewer
+          items={pictures}
+          index={pictures.indexOf(selected)}
+          select={select}
+          close={() => history.back()}
+        />
+      )}
     </section>
   );
 }
