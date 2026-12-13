@@ -1,3 +1,5 @@
+import registry from '../data/registry.json';
+import galleries from '../data/galleries.json';
 import research from '../data/research.json';
 import dates from './dates.json';
 import { indexEvidence } from './evidence';
@@ -106,6 +108,10 @@ const locKey = (a, n) => a + '|' + lite(n);
 for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
+  o.registry = registry[o.reg];
+  o.gallery = galleries[o.id];
+  const images = collection[o.id] || [];
+  o.contextPhotos = images.filter((v) => v.context);
   const source = heritage[o.id];
   const date = research.years[o.id];
   if (!o.year && date) [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
@@ -158,7 +164,7 @@ for (const o of cat) {
       part: id,
     };
   });
-  indexEvidence(o, places, supplement, [...(collection[o.id] || []), ...parts], {
+  indexEvidence(o, places, supplement, [...images.filter((v) => !v.context), ...parts], {
     catalogueImages,
     catalogueSource,
     personal,

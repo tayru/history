@@ -21,3 +21,17 @@ test('Уточнения с источниками не перезаписыва
     for (const part of parts) assert.ok(part.title && meta[records.get(part.id).image]);
   }
 });
+
+test('Публичные записи ЕГРОКН и ссылки на храмы однозначно связаны с каталогом', () => {
+  const cat = [...data('history').catalog, ...data('region').catalog];
+  for (const [reg, fields] of Object.entries(data('registry'))) {
+    assert.equal(cat.filter((o) => o.reg === reg).length, 1);
+    assert.ok(fields.length === 2 && fields.every(Boolean));
+  }
+  for (const [id, article] of Object.entries(data('galleries'))) {
+    assert.ok(cat.some((o) => o.id === id));
+    assert.match(article, /^\d{5}$/);
+  }
+  const modern = data('collection')['3600379000'];
+  assert.ok(modern.length && modern.every((v) => v.context && v.title.includes('2016')));
+});

@@ -178,8 +178,8 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   for (const [value, total] of [
-    ['Имперский', 1421],
-    ['Советский', 464],
+    ['Имперский', 1431],
+    ['Советский', 466],
     ['', 4217],
   ]) {
     await click('[data-period-filter="' + value + '"]');

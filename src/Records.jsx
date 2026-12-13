@@ -436,7 +436,7 @@ export function Record({ id, snapshot }) {
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
-  const remaining = o.views.filter((v) => !inPair(v.src));
+  const remaining = [...o.views.filter((v) => !inPair(v.src)), ...o.contextPhotos];
   const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
   const m = supplement.meta[o.image],
     img = catalogueImages[o.image],
@@ -485,7 +485,14 @@ export function Record({ id, snapshot }) {
     const i = pictures.findIndex((p) => p.src === src);
     if (i >= 0) setView(i);
   }
-  const hasMedia = !!(pictures.length || otherPast.length || o.photo != null || extra || o.regionUrl);
+  const hasMedia = !!(
+    pictures.length ||
+    otherPast.length ||
+    o.photo != null ||
+    extra ||
+    o.regionUrl ||
+    o.gallery
+  );
   const scroll = useRef(null);
   useLayoutEffect(() => {
     if (!snapshot) return;
@@ -596,6 +603,16 @@ export function Record({ id, snapshot }) {
                   ))}
                 </section>
               )}
+              {o.contextPhotos.length > 0 && (
+                <p className="hFlag">На снимках новый храм 2016 года. Историческая церковь утрачена.</p>
+              )}
+              {o.gallery && (
+                <p className="regionalLink">
+                  <Link url={'https://sobory.ru/article/?object=' + o.gallery}>
+                    Карточка храма на Sobory.ru
+                  </Link>
+                </p>
+              )}
               {remaining.length > 0 && (
                 <Collection initialLimit={snapshot?.limit} open={open} key={id} items={remaining} />
               )}
@@ -604,7 +621,7 @@ export function Record({ id, snapshot }) {
                   <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
                 </p>
               )}
-              {!o.hasPicture && !o.pastId && !o.regionUrl && (
+              {!o.hasPicture && !o.pastId && !o.regionUrl && !o.gallery && (
                 <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
               )}
               {extra && !inPair(photos[extra[0]].url) && (
@@ -722,7 +739,13 @@ export function Record({ id, snapshot }) {
               ))}
 
             <section tabIndex={-1} id="recordRefs">
-              <h3>Источники</h3>{' '}
+              <h3>Источники</h3>
+              {o.registry && (
+                <p>
+                  {o.registry.join(' ')} ·{' '}
+                  <Link url="https://opendata.mkrf.ru/opendata/7705851331-egrkn/">ЕГРОКН № {o.reg}</Link>
+                </p>
+              )}{' '}
               <div className="extraRefs">
                 {o.category && (
                   <Link
@@ -741,7 +764,7 @@ export function Record({ id, snapshot }) {
                 )}
               </div>
               <p className="hsource">
-                № {id} {o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
+                № {id} {!o.registry && o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
                 <br />
                 <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
                 <Link url={archiveData.terms}>CC BY-SA 4.0</Link>

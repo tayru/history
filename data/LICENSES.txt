@@ -281,3 +281,6 @@ https://ru.wikipedia.org/w/index.php?oldid=151244045
 Хохольский район · https://ru.wikivoyage.org/w/index.php?oldid=759159 · https://ru.wikivoyage.org/wiki/Культурное_наследие_России/Воронежская_область/Хохольский_район
 Эртильский район · https://ru.wikivoyage.org/w/index.php?oldid=759158 · https://ru.wikivoyage.org/wiki/Культурное_наследие_России/Воронежская_область/Эртильский_район
 Региональная схема и точки центров © OpenStreetMap contributors, ODbL 1.0, OpenFreeMap © OpenMapTiles. https://www.openstreetmap.org/copyright · https://openfreemap.org · https://openmaptiles.org
+
+Вид и категория охраны, дополнительные датировки — открытые данные Минкультуры России, ЕГРОКН, версия 70, структура 17. https://opendata.mkrf.ru/opendata/7705851331-egrkn/
+Ссылки на карточки храмов — https://sobory.ru/. Снимки этого каталога в сборку не включены.
