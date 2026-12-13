@@ -1,3 +1,4 @@
+import { SupportFooter } from './SupportFooter';
 import { memo, useMemo, useLayoutEffect, useRef, useState } from 'react';
 import {
   all,
@@ -661,6 +662,7 @@ export function Directory({ mode, request }) {
               {m === 'renames' && 'Прежняя нумерация домов может отличаться от современной.'}
             </div>
             {contents}
+            {atlas && n > 0 && (paged || shown >= n) && <SupportFooter />}
           </div>
           {atlas && (
             <div className="atlasOnly" id="atlasPages" hidden={n <= 40}>

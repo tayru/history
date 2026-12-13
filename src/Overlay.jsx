@@ -1,3 +1,4 @@
+import { SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
 import { EraBadge } from './Era';
 import { search, labels } from './search';
@@ -401,8 +402,8 @@ function About() {
         <EraBadge value="Имперский" /> <EraBadge value="Советский" />
       </div>
       <p>
-        Корона отмечает имперский период, звезда — советский. Кругом обозначены остальные места, включая
-        записи с неопределённой датой. Цветные участки ободка показывают состав группы.
+        Двуглавый орёл отмечает имперский период, звезда — советский. Кругом обозначены остальные места,
+        включая записи с неопределённой датой. Цветные участки ободка показывают состав группы.
       </p>
       <p>
         Для метки берём первую датировку объекта в каталоге. У памятников это может быть год события.
@@ -473,6 +474,7 @@ function About() {
         <summary>Шрифты и значки</summary>
         <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
       </details>
+      <SupportFooter />
     </div>
   );
 }

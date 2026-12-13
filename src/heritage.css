@@ -1130,3 +1130,38 @@ dialog.photoViewer {
 .pin[data-era='Имперский']:after {
   filter: drop-shadow(0 0 1px #fff);
 }
+.supportFooter {
+  margin-top: 20px;
+  background: #211e1b;
+  border-radius: 6px;
+}
+.supportFooter .foot-support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 17px 18px 19px;
+  color: #efb347;
+  font:
+    700 14px/1.3 Manrope,
+    sans-serif;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.supportFooter .foot-support img {
+  display: block;
+  width: min(177px, 100%);
+  height: auto;
+}
+.supportFooter .foot-support:is(:hover, :focus-visible) {
+  background: #302a25;
+  color: #ffce75;
+  text-decoration: none;
+}
+.supportFooter .foot-support:focus-visible {
+  outline: 2px solid #ffce75;
+  outline-offset: -4px;
+}
+#rgRows .supportFooter {
+  margin: 14px;
+}

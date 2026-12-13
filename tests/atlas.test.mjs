@@ -189,6 +189,16 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   await click('#mapKey');
+  const support = page.locator('dialog .foot-support');
+  assert.equal(await support.getAttribute('href'), 'https://xn----9sbbcmcea7ed5amrb4fk.xn--p1ai/');
+  await support.scrollIntoViewIfNeeded();
+  assert.equal(
+    await support.locator('img').evaluate(async (img) => {
+      await img.decode();
+      return img.naturalWidth;
+    }),
+    177
+  );
   assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 2);
   await close();
   await click('#atlasOptions');
