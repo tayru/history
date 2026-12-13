@@ -51,8 +51,8 @@ function App() {
   function replace(type, options = {}) {
     setStack((s) => [...s.slice(0, -1), { type, ...options }]);
   }
-  function locate(point) {
-    go('atlas', { point });
+  function locate(point, togglePin = false) {
+    go('atlas', { point, togglePin });
   }
   function select(p, i) {
     setLocation({ p, i });

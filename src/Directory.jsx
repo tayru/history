@@ -1,4 +1,4 @@
-import { useMemo, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useMemo, useLayoutEffect, useRef, useState } from 'react';
 import {
   all,
   cat,
@@ -60,6 +60,7 @@ const eras = [
   '1946–1990',
   '1991–2026',
 ];
+const CatalogueRow = memo(Row);
 const initial = {
   epoch: '',
   overview: false,
@@ -70,6 +71,7 @@ const initial = {
   coverage: '',
   town: '',
   subset: null,
+  focus: null,
   page: 0,
   limit: 24,
 };
@@ -116,42 +118,81 @@ export function Directory({ mode, request }) {
     engine = useRef(),
     trail = useRef([]),
     restore = useRef(null);
+  const [wide, setWide] = useState(false);
+  const panelScroll = useRef(0);
+  function toggleMap() {
+    if (!wide) panelScroll.current = rows.current.scrollTop;
+    setWide(!wide);
+  }
+  useLayoutEffect(() => {
+    if (!wide && atlas && panelScroll.current) {
+      rows.current.scrollTop = panelScroll.current;
+      panelScroll.current = 0;
+    }
+  }, [wide, atlas]);
+  const [paged, setPaged] = useState(false);
+  const pageMode = useRef(paged);
+  pageMode.current = paged;
+  const sentinel = useRef(null);
+  const current = useRef(s);
+  current.current = s;
   function update(patch, reset = false) {
+    panelScroll.current = 0;
+    if (reset && !patch.subset && !restore.current) trail.current = [];
     setStates((prev) => ({
       ...prev,
-      [key]: { ...(reset ? initial : s), page: 0, limit: 24, ...patch },
+      [key]: { ...(reset ? initial : s), focus: null, page: 0, limit: 24, ...patch },
     }));
     if (rows.current) rows.current.scrollTop = 0;
     if (history) root.current.scrollTop = 0;
   }
   const change = (patch) => {
+    if (
+      atlas &&
+      'epoch' in patch &&
+      patch.epoch !== s.epoch &&
+      !s.subset &&
+      !s.focus &&
+      !s.q &&
+      !s.k &&
+      !s.t
+    )
+      restore.current = { view: engine.current?.position() };
     trail.current = [];
     update({ subset: null, ...patch });
   };
   function select(section, a = '', params = {}) {
+    setWide(false);
+    panelScroll.current = 0;
+    trail.current = [];
     if (history) setHist(section);
     else setDir(section);
     setStates((prev) => ({ ...prev, [mode + section]: { ...initial, a, ...params } }));
     root.current.scrollTop = 0;
   }
   function drill(items) {
+    setWide(false);
     if (s.subset && s.subset.size === items.length) {
       rows.current.querySelector('button')?.focus();
       return;
     }
     trail.current.push({
-      ...s,
+      ...current.current,
+      paged: pageMode.current,
       view: engine.current?.position(),
-      scroll: rows.current.scrollTop,
+      scroll: panelScroll.current || rows.current.scrollTop,
       outer: root.current.scrollTop,
     });
     update({ subset: new Set(items) });
     root.current.scrollTop = 0;
   }
   function back() {
+    setWide(false);
     const last = trail.current.pop() || initial;
     restore.current = last;
-    update(last, true);
+    const { view, scroll, outer, paged: previousMode, ...previous } = last;
+    if (previousMode != null) setPaged(previousMode);
+    update(previous, true);
   }
   const seen = useRef();
   useLayoutEffect(() => {
@@ -159,13 +200,24 @@ export function Directory({ mode, request }) {
     seen.current = request;
     const { section, a, point, ...params } = request;
     if (point) {
-      trail.current.push({
-        ...s,
-        view: engine.current?.position(),
-        scroll: rows.current.scrollTop,
-        outer: root.current.scrollTop,
-      });
-      update({ subset: new Set([point]) }, true);
+      if (s.focus === point) {
+        if (request.togglePin) back();
+        else {
+          root.current.scrollTop = 0;
+          root.current.querySelector('#rgFit').click();
+        }
+        return;
+      }
+      if (!s.focus)
+        trail.current.push({
+          paged,
+          ...s,
+          view: engine.current?.position(),
+          scroll: panelScroll.current || rows.current.scrollTop,
+          outer: root.current.scrollTop,
+        });
+      // A pin controls the viewport. Keep the catalogue, its filters and its offset intact.
+      setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
       root.current.scrollTop = 0;
     } else if (section) select(section, a, params);
   }, [request, mode]);
@@ -204,7 +256,9 @@ export function Directory({ mode, request }) {
       atlas,
       section: m,
       filtered,
-      centre: atlas && !s.overview && !s.a && !s.subset && !s.q && !s.k && !s.t && !s.town,
+      focus: s.focus,
+      centre:
+        atlas && !s.overview && (!s.a || s.a === city) && !s.subset && !s.q && !s.k && !s.t && !s.town,
       subset: s.subset,
       open: select,
       openHeritage: (x) => show('record', { id: x.id }),
@@ -216,8 +270,73 @@ export function Directory({ mode, request }) {
       rows.current.scrollTop = prev.scroll || 0;
       root.current.scrollTop = prev.outer || 0;
     }
-    return () => instance.destroy();
-  }, [filtered, key, s.overview]);
+    return () => {
+      instance.destroy();
+      engine.current = null;
+    };
+  }, [filtered, key, s.overview, s.focus]);
+  useLayoutEffect(() => {
+    if (!atlas || (!wide && !s.focus && !s.subset)) return;
+    const escape = (e) => {
+      if (
+        e.key === 'Escape' &&
+        !e.defaultPrevented &&
+        !document.querySelector('dialog[open]') &&
+        !e.target.closest('input,select') &&
+        root.current?.getClientRects().length
+      ) {
+        if (wide) setWide(false);
+        else back();
+      }
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [atlas, wide, s.focus, s.subset]);
+  const shown = atlas ? Math.max(40, s.limit) : s.limit;
+  function more() {
+    setStates((prev) => {
+      const active = prev[key] || initial;
+      if (active !== s) return prev;
+      return { ...prev, [key]: { ...active, limit: shown + 40 } };
+    });
+  }
+  useLayoutEffect(() => {
+    const next = sentinel.current;
+    if (!atlas || paged || shown >= n || !next || !window.IntersectionObserver) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) more();
+      },
+      { rootMargin: '500px 0px' }
+    );
+    obs.observe(next);
+    return () => obs.disconnect();
+  }, [atlas, s, paged, n, shown]);
+  function resetList() {
+    trail.current = [];
+    restore.current = null;
+    update({}, true);
+    setPaged(false);
+    root.current.scrollTop = 0;
+    engine.current?.centre();
+  }
+  function togglePages() {
+    const boundary = Math.max(
+      0,
+      root.current.getBoundingClientRect().top,
+      rows.current.getBoundingClientRect().top
+    );
+    const index = Array.from(rows.current.querySelectorAll('.placeRow')).findIndex(
+      (el) => el.getBoundingClientRect().bottom > boundary
+    );
+    const offset = (paged ? s.page : 0) + Math.max(index, 0);
+    const page = paged ? 0 : Math.floor(offset / 40) * 40;
+    setStates((prev) => ({ ...prev, [key]: { ...s, page, limit: offset + 40 } }));
+    setPaged(!paged);
+    requestAnimationFrame(() =>
+      rows.current?.querySelectorAll('.placeRow')[offset - page]?.scrollIntoView({ block: 'start' })
+    );
+  }
   const target = cityDistricts.includes(s.a) ? city : s.a;
   const options = history
     ? m === 'catalog'
@@ -252,7 +371,8 @@ export function Directory({ mode, request }) {
   );
   const prefix = history ? 'h' : 'rg';
   function pageTo(page) {
-    update({ page });
+    setStates((prev) => ({ ...prev, [key]: { ...s, page } }));
+    rows.current.scrollTop = 0;
     if (root.current.scrollTop > 0)
       root.current.scrollTop = root.current.querySelector('#rgPanel').offsetTop;
     requestAnimationFrame(() => rows.current?.querySelector('button')?.focus({ preventScroll: true }));
@@ -321,7 +441,7 @@ export function Directory({ mode, request }) {
         <button
           hidden={!clear || (atlas && !expanded)}
           id={history ? 'hReset' : 'rgClear'}
-          onClick={() => update({}, true)}
+          onClick={atlas ? resetList : () => update({}, true)}
         >
           Сбросить
         </button>
@@ -331,19 +451,27 @@ export function Directory({ mode, request }) {
   const contents = (
     <>
       <div id={prefix + 'List'}>
-        {filtered.slice(atlas ? s.page : 0, atlas ? s.page + 40 : s.limit).map((x, i) => (
-          <Row
-            key={x.id || i}
-            x={
-              history && m === 'events'
-                ? { ...x, sources: x.sources.map((k) => archiveData.sources[k]) }
-                : x
-            }
-            section={m}
-            atlas={atlas}
-            history={history}
-          />
-        ))}
+        {filtered
+          .slice(atlas && paged ? s.page : 0, atlas && paged ? s.page + 40 : shown)
+          .map((x, i) => (
+            <CatalogueRow
+              key={x.id || i}
+              x={
+                history && m === 'events'
+                  ? { ...x, sources: x.sources.map((k) => archiveData.sources[k]) }
+                  : x
+              }
+              section={m}
+              atlas={atlas}
+              selected={s.focus === x}
+              history={history}
+            />
+          ))}
+        {atlas && !paged && shown < n && (
+          <button ref={sentinel} id="loadPlaces" onClick={more}>
+            Показать ещё {Math.min(40, n - shown)}
+          </button>
+        )}
         {!n && <p className="hNone">Совпадений нет. Измените запрос или сбросьте фильтры.</p>}
       </div>
       <button
@@ -405,7 +533,12 @@ export function Directory({ mode, request }) {
     <section
       id="region"
       ref={root}
-      className={[atlas && 'atlas', reader && 'reader', expanded && 'moreFilters']
+      className={[
+        atlas && 'atlas',
+        atlas && wide && 'mapWide',
+        reader && 'reader',
+        expanded && 'moreFilters',
+      ]
         .filter(Boolean)
         .join(' ')}
     >
@@ -473,6 +606,7 @@ export function Directory({ mode, request }) {
           <div id="rgTools">
             {tools}
             {atlas &&
+              !s.subset &&
               clear &&
               !expanded &&
               (s.a || s.k || s.t || s.town || s.coverage || s.subset || s.q) && (
@@ -484,17 +618,32 @@ export function Directory({ mode, request }) {
                       s.t,
                       s.town,
                       s.coverage === 'mapped' ? 'На карте' : s.coverage ? 'Без координат' : '',
-                      s.subset && 'Выбор на карте',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
                   </span>
-                  <button id="clearCompact" onClick={() => update({}, true)}>
-                    Сбросить <Icon name="x" />
+                  <button id="clearCompact" onClick={resetList}>
+                    Весь список <Icon name="x" />
                   </button>
                 </div>
               )}
           </div>
+          {atlas && (s.focus || s.subset) && (
+            <div className="selectionRow">
+              <button onClick={back} aria-label="Вернуться к списку">
+                <Icon name="chevron-left" />
+                Назад
+              </button>
+              {s.focus ? (
+                <button className="selectedTitle" onClick={() => show('record', { id: s.focus.id })}>
+                  {s.focus.title}
+                </button>
+              ) : (
+                <span>Группа · {fmt(n)}</span>
+              )}
+              {s.subset && <button onClick={resetList}>Все места</button>}
+            </div>
+          )}
           <div id="rgRows" tabIndex={0} ref={rows}>
             <div id="rgTitleNote">
               {s.town && 'По названию «' + s.town + '» '}
@@ -503,7 +652,7 @@ export function Directory({ mode, request }) {
                   ← Все результаты
                 </button>
               )}
-              {s.subset && (n === 1 ? 'Выбранное место' : 'Места в выбранной группе')}
+              {!atlas && s.subset && (n === 1 ? 'Выбранное место' : 'Места в выбранной группе')}
               {atlas &&
                 n > 0 &&
                 !filtered.some((o) => o.pos) &&
@@ -515,30 +664,47 @@ export function Directory({ mode, request }) {
           </div>
           {atlas && (
             <div className="atlasOnly" id="atlasPages" hidden={n <= 40}>
-              <Button
-                name="chevron-left"
-                id="pageBack"
-                label="Предыдущая страница"
-                disabled={!s.page}
-                onClick={() => pageTo(s.page - 40)}
-              />
-              <Select
-                id="placePage"
-                label="Страница"
-                value={s.page}
-                change={(p) => pageTo(+p)}
-                options={Array.from({ length: Math.ceil(n / 40) }, (_, i) => [
-                  i * 40,
-                  fmt(i * 40 + 1) + '–' + fmt(Math.min(n, i * 40 + 40)) + ' из ' + fmt(n),
-                ])}
-              />
-              <Button
-                name="chevron-right"
-                id="pageNext"
-                label="Следующая страница"
-                disabled={s.page + 40 >= n}
-                onClick={() => pageTo(s.page + 40)}
-              />
+              {paged ? (
+                <>
+                  <Button
+                    name="chevron-left"
+                    id="pageBack"
+                    label="Предыдущая страница"
+                    disabled={!s.page}
+                    onClick={() => pageTo(s.page - 40)}
+                  />
+                  <Select
+                    id="placePage"
+                    label="Страница"
+                    value={s.page}
+                    change={(p) => pageTo(+p)}
+                    options={Array.from({ length: Math.ceil(n / 40) }, (_, i) => [
+                      i * 40,
+                      fmt(i * 40 + 1) + '–' + fmt(Math.min(n, i * 40 + 40)) + ' из ' + fmt(n),
+                    ])}
+                  />
+                  <Button
+                    name="chevron-right"
+                    id="pageNext"
+                    label="Следующая страница"
+                    disabled={s.page + 40 >= n}
+                    onClick={() => pageTo(s.page + 40)}
+                  />
+                </>
+              ) : (
+                <button
+                  id="listTop"
+                  onClick={() => {
+                    rows.current.scrollTop = 0;
+                    root.current.scrollTop = 0;
+                  }}
+                >
+                  ↑ В начало
+                </button>
+              )}
+              <button id="listMode" onClick={togglePages}>
+                {paged ? 'Без страниц' : 'По страницам'}
+              </button>
             </div>
           )}
         </div>
@@ -546,31 +712,25 @@ export function Directory({ mode, request }) {
           <canvas
             id="rgCanvas"
             tabIndex={0}
-            aria-label="Карта области. Стрелки перемещают карту, плюс и минус меняют масштаб."
+            aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
               <button
-                id="centerView"
-                aria-pressed={!s.overview && !s.a && !s.subset && !s.q && !s.k && !s.t && !s.town}
-                title="Показать центр Воронежа"
+                id="cityOnly"
+                title="Показать места Воронежа"
+                aria-pressed={target === city && !s.subset}
                 onClick={() => {
-                  update({ epoch: s.epoch }, true);
+                  change({ a: city, town: '', overview: false });
                   engine.current?.centre();
                 }}
-              >
-                Центр
-              </button>
-              <button
-                id="cityOnly"
-                aria-pressed={target === city && !s.subset}
-                onClick={() => change({ a: city, town: '', overview: false })}
               >
                 Воронеж
               </button>
               <button
                 id="whole"
-                aria-pressed={s.overview && !s.a && !s.subset}
+                title="Показать весь регион, включая Воронеж"
+                aria-pressed={!s.a && !s.subset}
                 onClick={() => {
                   change({ a: '', town: '', overview: true });
                   engine.current?.fit(true);
@@ -596,11 +756,30 @@ export function Directory({ mode, request }) {
           </div>
           {atlas && <Compass />}
           <div className="rgBtns">
-            <Button name="scan" label="Показать все места" id="rgFit" />
+            <Button
+              name="scan"
+              label={s.focus ? 'К выбранному месту' : 'Показать все места'}
+              id="rgFit"
+            />
             <Button name="plus" label="Приблизить" id="rgZoomIn" />
             <Button name="minus" label="Отдалить" id="rgZoomOut" />
+            {atlas && (
+              <Button
+                name={wide ? 'columns-2' : 'maximize-2'}
+                id="toggleMap"
+                label={wide ? 'Показать список' : 'Развернуть карту'}
+                aria-controls="rgPanel"
+                aria-expanded={!wide}
+                onClick={toggleMap}
+              />
+            )}
           </div>
           <div id="rgLegend" />
+          {atlas && wide && (
+            <button id="listReturn" onClick={toggleMap}>
+              <Icon name="list-ordered" />К списку · {fmt(n)}
+            </button>
+          )}
           {atlas && (
             <button id="mapKey" onClick={() => show('info')} aria-label="Обозначения на карте">
               <span aria-hidden="true" className="keySample">
@@ -609,8 +788,9 @@ export function Directory({ mode, request }) {
               Легенда
             </button>
           )}
-          <button id="atlasBack" className="atlasOnly" hidden={!s.subset} onClick={back}>
-            <Icon name="chevron-left" />К результатам
+          <button id="atlasBack" className="atlasOnly" hidden={!s.subset && !s.focus} onClick={back}>
+            <Icon name="chevron-left" />
+            {s.focus ? 'К списку' : 'Назад'}
           </button>
           <div className="rgAttribution">
             <a href="https://openfreemap.org/" target="_blank" rel="noopener">

@@ -20,6 +20,7 @@ export function EraBadge({ value }) {
   return (
     <span
       className="eraBadge"
+      data-era={value}
       style={{ '--tint': item.soft, '--period': item.color }}
       title={value + ' период по датировке объекта'}
     >
@@ -36,6 +37,7 @@ export function EraSwitch({ value, change }) {
           type="button"
           key={k}
           data-period-filter={k}
+          style={k ? { '--period': eras[k].color } : undefined}
           aria-pressed={value === k}
           onClick={() => change(value === k ? '' : k)}
         >

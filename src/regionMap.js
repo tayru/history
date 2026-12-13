@@ -3,7 +3,7 @@ import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos 
 import { paintTiles, covered } from './geometry';
 export function mountRegion(
   region,
-  { atlas, section, filtered, subset, open, openHeritage, drillInto, view, centre: initialCentre }
+  { atlas, section, filtered, focus, subset, open, openHeritage, drillInto, view, centre: initialCentre }
 ) {
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
@@ -43,8 +43,8 @@ export function mountRegion(
     S = Math.min(13, Math.max(4.9, Math.min(W / 99, H / 79)));
     redraw();
   }
-  function fit(force = false) {
-    if (scene.hidden || region.hidden) return;
+  function fit(force = false, previous = null) {
+    if (scene.hidden || region.hidden || !scene.clientWidth || !scene.clientHeight) return;
     W = scene.clientWidth;
     H = scene.clientHeight;
     const a = area.value,
@@ -81,9 +81,21 @@ export function mountRegion(
     base = atlas
       ? Math.min((W - (W < 500 ? 56 : 90)) / 14500, (H - 116) / 12000)
       : Math.min((W - 42) / 14500, (H - 55) / 12000);
+    if (previous?.S > 0 && !previous.overview) {
+      // Preserve the geographic centre and scale, even across a mobile breakpoint.
+      X = previous.X;
+      Y = previous.Y;
+      S = Math.max(previous.S, base);
+      redraw();
+      return;
+    }
     X = 7490;
     Y = 11780 - (atlas ? 13 / base : 0);
     S = base;
+    if (previous?.S > 0) {
+      redraw();
+      return;
+    }
     if (
       catMode &&
       nodes.length &&
@@ -107,7 +119,11 @@ export function mountRegion(
       );
       if (atlas) Y -= 18 / S;
     }
-    if (initialCentre && !force && nodes.length > 1) centre();
+    if (focus && !force) {
+      [X, Y] = focus.pos;
+      S = covered(X, Y) ? 18 : 3;
+      redraw();
+    } else if (initialCentre && !force && nodes.length > 1) centre();
     else redraw();
   }
   // The city tiles use z14 and the regional tiles z8, both with 4096 units per tile.
@@ -214,7 +230,7 @@ export function mountRegion(
     const used = atlas
       ? [
           [0, 0, W, 63],
-          [W - 61, 65, W, 211],
+          [W - 64, 0, W, 245],
           [0, H - 30, W, H],
           [0, H - 49, Math.min(190, W * 0.48), H],
         ]
@@ -223,7 +239,7 @@ export function mountRegion(
           [W - 63, 0, W, 145],
           [W - 270, H - 26, W, H],
         ];
-    if (atlas) used.push([0, H - 65, Math.min(348, W), H], [W - 80, H - 131, W, H], [W - 60, 0, W, 204]);
+    if (atlas) used.push([0, H - 65, Math.min(348, W), H], [W - 80, H - 131, W, H]);
     if (atlas && subset) used.push([0, 60, 159, 117]);
     function dot(x, y, r, active) {
       ctx.beginPath();
@@ -248,6 +264,7 @@ export function mountRegion(
           ? 29
           : 36;
       for (const o of nodes) {
+        if (o === focus) continue;
         const x = px(o.pos[0]),
           y = py(o.pos[1]);
         if (x < 0 || x > W || y < 0 || y > H) continue;
@@ -272,10 +289,23 @@ export function mountRegion(
           bubbles.splice(j, 1);
         }
       }
+      // Keep the selected object independent of clusters. Neighbours remain clickable.
+      if (focus)
+        bubbles.push({ x: px(focus.pos[0]), y: py(focus.pos[1]), items: [focus], featured: true });
       for (const { x, y, items } of bubbles) {
+        const picked = items[0] === focus;
+        if (picked) {
+          ctx.beginPath();
+          ctx.arc(x, y, 21, 0, Math.PI * 2);
+          ctx.fillStyle = '#fffcf4';
+          ctx.fill();
+          ctx.strokeStyle = '#792234';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
         const n = items.length,
           r = n === 1 ? (nodes.length === 1 ? 8 : 5) : n < 10 ? 12 : n < 100 ? 14 : 17;
-        if (nodes.length === 1) {
+        if (picked || (!focus && nodes.length === 1)) {
           const t = items[0].title;
           ctx.font = '700 13px Manrope, Arial';
           let line = t;
@@ -284,7 +314,7 @@ export function mountRegion(
           if (line !== t) line = line.trimEnd() + '…';
           const ww = ctx.measureText(line).width + 18,
             xx = x - ww / 2,
-            yy = y + 13;
+            yy = y + (picked ? 25 : 13);
           if (xx > 0 && xx + ww < W && yy + 28 < H - 23) {
             ctx.fillStyle = '#fffcf4';
             ctx.fillRect(xx, yy, ww, 27);
@@ -294,10 +324,10 @@ export function mountRegion(
             ctx.fillText(line, x, yy + 13);
             const box = [xx, yy, xx + ww, yy + 27];
             used.push(box);
-            hits.push({ box, items });
+            hits.push({ box, items, picked });
           }
         }
-        if (n === 1) mark(ctx, items[0].era, x, y, nodes.length === 1 ? 17 : small ? 9 : 11);
+        if (n === 1) mark(ctx, items[0].era, x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
           const counts = new Map();
           for (const item of items) {
@@ -328,12 +358,12 @@ export function mountRegion(
           ctx.font = 'bold 12px Arial';
           ctx.fillText(n, x, y + 0.5);
         }
-        hits.push({ x, y, r: Math.max(atlas ? 15 : 10, r + 5), items });
-        const pad = n === 1 ? 13 : r + 5;
+        hits.push({ x, y, r: picked ? 23 : Math.max(atlas ? 15 : 10, r + 5), items, picked });
+        const pad = picked ? 24 : n === 1 ? 13 : r + 5;
         used.push([x - pad, y - pad, x + pad, y + pad]);
       }
     }
-    if (atlas && closeUp && nodes.length > 1) landmarkLabels(bubbles, used, small);
+    if (atlas && closeUp && nodes.length > 1 && !focus) landmarkLabels(bubbles, used, small);
     const marks = (atlas && closeUp ? [] : centers)
       .map((c) => [c, px(c.pos[0]), py(c.pos[1])])
       .filter(([, x, y]) => x > 0 && y > 0 && x < W && y < H);
@@ -425,7 +455,7 @@ export function mountRegion(
       }
     }
     labelStreets(closeUp, used);
-    if (atlas) atlasLabels(bubbles, used);
+    if (atlas && !focus) atlasLabels(bubbles, used);
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
   function landmarkLabels(bubbles, used, small) {
@@ -530,6 +560,7 @@ export function mountRegion(
   }
 
   function zoom(f, x = W / 2, y = H / 2) {
+    if (!S || !Number.isFinite(f) || f <= 0) return;
     const n = Math.max(base, Math.min(atlas ? 36 : 12, S * f));
     X += (x - W / 2) * (1 / S - 1 / n);
     Y += (y - H / 2) * (1 / S - 1 / n);
@@ -540,17 +571,39 @@ export function mountRegion(
     }
     redraw();
   }
-  function locate(x, y) {
-    return (
-      hits
-        .filter((o) => !o.box && Math.hypot(o.x - x, o.y - y) <= o.r)
-        .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0] ||
-      hits.find((o) => o.box && x >= o.box[0] && x <= o.box[2] && y >= o.box[1] && y <= o.box[3])
-    );
+  function locate(x, y, touch = false) {
+    // The selected pin and its caption are painted over adjacent features.
+    let nearest,
+      label,
+      best = Infinity;
+    for (const h of hits) {
+      if (h.box) {
+        const [left, top, right, bottom] = h.box;
+        if (x < left || x > right || y < top || y > bottom) continue;
+        label = h;
+      } else {
+        const distance = Math.hypot(h.x - x, h.y - y);
+        if (distance > (touch ? Math.max(22, h.r) : h.r)) continue;
+        if (distance < best) {
+          nearest = h;
+          best = distance;
+        }
+      }
+      if (h.picked) return h;
+    }
+    return nearest || label;
   }
-  function tap(x, y) {
-    const h = locate(x, y);
-    if (!h) return;
+  let previousTap;
+  function tap(x, y, touch, time) {
+    const h = locate(x, y, touch);
+    const last = previousTap;
+    previousTap = null;
+    if (!h) {
+      if (last && time - last.time < 350 && Math.hypot(x - last.x, y - last.y) < (touch ? 26 : 8))
+        zoom(2, x, y);
+      else previousTap = { x, y, time };
+      return;
+    }
     if (h.d) {
       open(section === 'local' ? 'local' : 'districts', h.d.name);
       return;
@@ -596,11 +649,14 @@ export function mountRegion(
       dy = y - p.y;
     if (!p.drag && Math.hypot(dx, dy) <= 6) return;
     p.drag = true;
+    previousTap = null;
+    cv.style.cursor = 'grabbing';
     const other = [...pointers.values()].find((v) => v !== p);
     if (other) {
-      const k =
-        Math.hypot(x - other.x, y - other.y) / Math.max(1, Math.hypot(p.x - other.x, p.y - other.y));
-      zoom(k, other.x, other.y);
+      // Zoom around the previous midpoint, then translate by its movement.
+      const distance = (a, b) => Math.max(12, Math.hypot(a - other.x, b - other.y));
+      zoom(distance(x, y) / distance(p.x, p.y), (p.x + other.x) / 2, (p.y + other.y) / 2);
+      if (S > base) pan(dx / 2, dy / 2);
     } else pan(dx, dy);
     p.x = x;
     p.y = y;
@@ -608,15 +664,28 @@ export function mountRegion(
   cv.onpointerup = (e) => {
     const p = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
-    if (p && !p.drag) tap(e.offsetX, e.offsetY);
+    if (!pointers.size) cv.style.cursor = 'grab';
+    if (p && !p.drag && Math.hypot(e.offsetX - p.x, e.offsetY - p.y) <= 6)
+      tap(e.offsetX, e.offsetY, e.pointerType === 'touch', e.timeStamp);
   };
-  cv.onpointercancel = cv.onlostpointercapture = (e) => pointers.delete(e.pointerId);
+  cv.onpointercancel = cv.onlostpointercapture = (e) => {
+    if (!pointers.delete(e.pointerId)) return;
+    previousTap = null;
+    if (!pointers.size) cv.style.cursor = 'grab';
+  };
   cv.onwheel = (e) => {
+    if (!e.deltaY) return;
     e.preventDefault();
-    zoom(e.deltaY < 0 ? 1.38 : 1 / 1.38, e.offsetX, e.offsetY);
+    previousTap = null;
+    // Trackpads send fractional pixels, mice can send lines or whole pages.
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1;
+    const delta = e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0032);
+    zoom(Math.exp(-Math.max(-0.45, Math.min(0.45, delta))), e.offsetX, e.offsetY);
   };
   cv.onkeydown = (e) => {
-    if (e.key === '+' || e.key === '=') zoom(1.7);
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Home') $('rgFit').click();
+    else if (e.key === '+' || e.key === '=') zoom(1.7);
     else if (e.key === '-') zoom(1 / 1.7);
     else if (e.key.startsWith('Arrow'))
       pan(
@@ -626,8 +695,15 @@ export function mountRegion(
     else return;
     e.preventDefault();
   };
-  $('rgFit').onclick = () => {
+  const fitButton = $('rgFit'),
+    zoomIn = $('rgZoomIn'),
+    zoomOut = $('rgZoomOut');
+  fitButton.onclick = () => {
     if (atlas) {
+      if (focus) {
+        fit();
+        return;
+      }
       fit(true);
       return;
     }
@@ -636,8 +712,8 @@ export function mountRegion(
     S = base;
     redraw();
   };
-  $('rgZoomIn').onclick = () => zoom(1.85);
-  $('rgZoomOut').onclick = () => zoom(1 / 1.85);
+  zoomIn.onclick = () => zoom(1.85);
+  zoomOut.onclick = () => zoom(1 / 1.85);
   function atlasLabels(bubbles, used) {
     if (S < base * 1.35 || nodes.length < 2 || (S >= 4 && nodes.length > 30 && S < 12)) return;
     ctx.save();
@@ -679,25 +755,30 @@ export function mountRegion(
     ctx.restore();
   }
 
-  fit();
-  if (view?.W === W && view?.H === H) {
-    X = view.X;
-    Y = view.Y;
-    S = view.S;
-    redraw();
-  }
+  const position = () => ({
+    W,
+    H,
+    X,
+    Y,
+    S,
+    overview: S === base && X === 7490 && Y === 11780 - (atlas ? 13 / base : 0),
+  });
+  fit(false, view);
   const observer = new ResizeObserver(() => {
-    if (scene.clientWidth !== W || scene.clientHeight !== H) fit();
+    if (scene.clientWidth !== W || scene.clientHeight !== H) fit(false, S ? position() : view);
   });
   observer.observe(scene);
   return {
     centre,
     fit,
-    position: () => ({ W, H, X, Y, S }),
+    position,
     destroy() {
       observer.disconnect();
       for (const img of previews.values()) img.onload = null;
       cancelAnimationFrame(frame);
+      cv.style.cursor = '';
+      cv.title = '';
+      fitButton.onclick = zoomIn.onclick = zoomOut.onclick = null;
       cv.onpointerdown =
         cv.onpointermove =
         cv.onpointerup =

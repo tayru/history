@@ -1,6 +1,11 @@
 // The symbol and its name are shared by the canvas and the catalogue.
 export const eras = {
-  Имперский: { name: 'Империя', color: '#235681', soft: '#e7eef4', shape: 'M0 -10 L8 0 0 10 -8 0Z' },
+  Имперский: {
+    name: 'Империя',
+    color: '#865600',
+    soft: '#faedc8',
+    shape: 'M-11 -7 L-5 -2 0 -10 5 -2 11 -7 8 4 H-8 Z M-8 6 H8 V9 H-8 Z',
+  },
   Советский: {
     name: 'Советская эпоха',
     color: '#ac372b',

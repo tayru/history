@@ -46,6 +46,13 @@ test('Автономный атлас в браузере', async (t) => {
   const start = () => page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
   await start();
   assert.equal(await n(), 4217);
+  await click('#toggleMap');
+  assert.equal(await page.isVisible('#rgPanel'), false);
+  await click('#listReturn');
+  assert.equal(await page.isVisible('#rgPanel'), true);
+  await click('#toggleMap');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#rgPanel');
   // Former north edge of the city basemap, Timiryazeva 17.
   await page.fill('#rgQuery', '3610013002');
   await click('[data-showpoint="3610013002"]');
@@ -60,7 +67,13 @@ test('Автономный атлас в браузере', async (t) => {
       if (pixels[i] === 220 && pixels[i + 1] === 211 && pixels[i + 2] === 191) built++;
     return built > (w * h) / 1000;
   });
+  await click('#atlasBack');
   await click('#clearCompact');
+  assert.equal(await page.locator('#centerView').count(), 0);
+  await page.locator('#rgRows').evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await page.locator('.placeRow').nth(40).waitFor({ state: 'attached' });
+  await click('#listTop');
+  assert.equal(await n(), 4217);
   await click('#cityOnly');
   assert.equal(await n(), 687);
   assert.equal(await page.locator('#rgState').isVisible(), false);
@@ -70,9 +83,17 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#unmapped');
   assert.equal(await n(), 33);
   await click('#rgClear');
+  await click('#listMode');
   await click('#pageNext');
+  const before = await page.locator('.placePin').first().getAttribute('data-showpoint');
   await click('.placePin');
-  assert.equal(await n(), 1);
+  assert.equal(await n(), 4217);
+  assert.equal(
+    await page.locator('.placePin[aria-pressed=true]').getAttribute('data-showpoint'),
+    before
+  );
+  await page.locator('.placePin').nth(1).click();
+  assert.equal(await page.locator('.placePin[aria-pressed=true]').count(), 1);
   await click('#atlasBack');
   assert.equal(await page.inputValue('#placePage'), '40');
   await click('#pageBack');
@@ -140,7 +161,11 @@ test('Автономный атлас в браузере', async (t) => {
   await page.selectOption('#fdFilters', 'catalog');
   await click('.fdRow');
   await click('dialog [data-showpoint]');
-  assert.equal(await n(), 1);
+  assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
+  await click('.selectedTitle');
+  await close();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.selectedTitle').count(), 0);
   await click('#clearCompact');
   for (const [value, total] of [
     ['Имперский', 1364],

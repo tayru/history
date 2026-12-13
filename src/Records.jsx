@@ -45,7 +45,7 @@ export function Event({ x }) {
     </article>
   );
 }
-export function Row({ x, section, atlas = false, history = false }) {
+export function Row({ x, section, atlas = false, history = false, selected = false }) {
   const { go, show, locate } = useApp();
   if (section === 'events') return <Event x={x} />;
   if (section === 'catalog') {
@@ -71,7 +71,7 @@ export function Row({ x, section, atlas = false, history = false }) {
     );
     if (atlas)
       return (
-        <div className="placeRow" data-era={x.era}>
+        <div className="placeRow" data-selected={selected} data-era={x.era}>
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
             {img && <img loading="lazy" src={img} alt="" />}
             <span>
@@ -88,8 +88,9 @@ export function Row({ x, section, atlas = false, history = false }) {
             <button
               className="placePin"
               data-showpoint={x.id}
-              aria-label={'На карте — ' + x.title}
-              onClick={() => locate(x)}
+              aria-pressed={selected}
+              aria-label={(selected ? 'Снять выделение — ' : 'На карте — ') + x.title}
+              onClick={() => locate(x, true)}
             >
               <Icon name="map-pin" />
             </button>
@@ -202,7 +203,10 @@ export function Row({ x, section, atlas = false, history = false }) {
         x.after &&
         cat.some((o) => o.area === city && lite(o.address).includes(lite(x.after))) && (
           <div className="rgActions">
-            <button data-oldaddr={x.after} onClick={() => jump('catalog', city, { q: x.after })}>
+            <button
+              data-oldaddr={x.after}
+              onClick={() => go('atlas', { section: 'catalog', a: city, q: x.after })}
+            >
               Объекты на улице →
             </button>
           </div>
