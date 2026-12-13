@@ -112,6 +112,7 @@ export function Dialog({ id = 'dialog', label, css = '', close, children }) {
       ref={ref}
       aria-label={label}
       onCancel={(e) => {
+        e.stopPropagation();
         e.preventDefault();
         close();
       }}
@@ -130,12 +131,12 @@ export function Dialog({ id = 'dialog', label, css = '', close, children }) {
     </dialog>
   );
 }
-export function StoryLink({ id }) {
+export function StoryLink({ id, label }) {
   const { show } = useApp();
   return (
     <button data-read={id} onClick={() => show('story', { p: places[id], i: 0 })}>
       <Icon name="images" />
-      {places[id].title}
+      {label || places[id].title}
     </button>
   );
 }

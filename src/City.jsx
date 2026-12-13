@@ -1,3 +1,4 @@
+import { imperialPin, eras } from './eras';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   places,
@@ -162,16 +163,13 @@ export function City() {
           tabIndex={0}
           aria-label="Карта Воронежа. Стрелки перемещают карту, плюс и минус меняют масштаб."
         />
-        <div id="pins" hidden={hidden}>
+        <div id="pins" style={{ '--imperialPin': imperialPin }} hidden={hidden}>
           {list.map((x, j) => (
             <button
               className="pin"
               data-era={photoObjects.get(x.id)?.era}
               key={x.id}
-              aria-label={[
-                x.title,
-                photoObjects.get(x.id)?.era && photoObjects.get(x.id).era + ' период',
-              ]
+              aria-label={[x.title, photoObjects.get(x.id)?.era && eras[photoObjects.get(x.id).era].name]
                 .filter(Boolean)
                 .join(' · ')}
               aria-pressed={x === p}
@@ -180,7 +178,7 @@ export function City() {
               <Picture f={x === p ? f : x.frames[first(x)]} />
               <span>
                 {x.title}
-                {photoObjects.get(x.id)?.era && ' · ' + photoObjects.get(x.id).era + ' период'}
+                {photoObjects.get(x.id)?.era && ' · ' + eras[photoObjects.get(x.id).era].name}
               </span>
               {walking && <em>{j + 1}</em>}
             </button>

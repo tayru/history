@@ -481,6 +481,7 @@ export function Overlay({ item }) {
   const { type, f, p, id } = item;
   if (type === 'search') return <Finder />;
   const css = {
+    record: 'recordDialog',
     story: 'storyDialog',
     compare: 'comparison',
     full: 'full',

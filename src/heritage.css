@@ -3,7 +3,7 @@
   --paper: #fffdf7;
   --line: #ded9cc;
   --head: 78px;
-  --imperial: #865600;
+  --imperial: #282732;
   --claret: #792234;
   --charcoal: #403632;
   --gold: #ffda91;
@@ -163,7 +163,7 @@ header button:focus-visible {
 .eraSwitch {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 1fr 1.08fr 1.6fr;
+  grid-template-columns: 0.78fr 1.45fr 1.26fr;
   gap: 3px;
   padding: 3px;
   border-radius: 6px;
@@ -174,8 +174,15 @@ header button:focus-visible {
   font-weight: 700;
   gap: 3px;
   border-radius: 4px;
-  min-height: 34px;
-  white-space: nowrap;
+  min-height: 39px;
+  white-space: normal;
+  line-height: 1.15;
+  text-wrap: balance;
+  padding: 2px;
+}
+.eraSwitch button span:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .eraSwitch button:hover {
   background: #fffaf0;
@@ -218,6 +225,17 @@ header button:focus-visible {
   padding: 3px 7px 3px 4px;
   white-space: nowrap;
   letter-spacing: 0;
+}
+[data-era='Имперский'] .eraSymbol,
+.eraSwitch [data-period-filter='Имперский'] svg {
+  width: 19px;
+  height: 19px;
+}
+.eraSwitch [data-period-filter='Имперский'][aria-pressed='true'] svg {
+  fill: #f4cd69;
+}
+.eraSwitch [aria-pressed='true'] path[fill] {
+  fill: var(--period);
 }
 .eraBadge svg {
   width: 14px;
@@ -351,8 +369,7 @@ header button:focus-visible {
   border: none;
   border-radius: 0;
   box-shadow: none;
-  background: center / contain no-repeat
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cpath fill='%23865600' stroke='%23fffcf2' stroke-width='3' paint-order='stroke' stroke-linejoin='round' d='M-11 -7 L-5 -2 0 -10 5 -2 11 -7 8 4 H-8 Z M-8 6 H8 V9 H-8 Z'/%3E%3C/svg%3E");
+  background: center / contain no-repeat var(--imperialPin);
 }
 .pin.dot[data-era='Имперский']:after {
   bottom: -1px;
@@ -632,16 +649,6 @@ header button:focus-visible {
   font-weight: 700;
   margin-top: 5px;
 }
-.thenNow .focusPicture {
-  grid-column: 1/-1;
-}
-.thenNow .focusPicture img {
-  height: auto;
-  max-height: 62dvh;
-}
-.thenNow .focusPicture button {
-  cursor: zoom-out;
-}
 @media (max-width: 500px) {
   .thenNow > div {
     gap: 9px;
@@ -810,4 +817,233 @@ header button:focus-visible {
     height: 33px;
     width: 35px;
   }
+}
+dialog.recordDialog {
+  max-width: min(1100px, 95vw);
+  max-height: 92dvh;
+  overflow: hidden;
+}
+dialog.recordDialog:not(:has(#recordMedia)) {
+  max-width: min(690px, 95vw);
+}
+.recordSheet.hdetail {
+  padding: 0;
+}
+.recordDialog > .close {
+  position: absolute;
+  margin: 0;
+  top: 9px;
+  right: 12px;
+}
+.recordNav {
+  position: static;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 54px;
+  padding: 0 55px 0 25px;
+  border-bottom: 1px solid var(--line);
+  background: #f7f3e9;
+}
+.recordNav button {
+  font:
+    700 14px Manrope,
+    sans-serif;
+  color: var(--claret);
+  height: 100%;
+  padding: 0;
+  white-space: nowrap;
+}
+.recordNav button:hover {
+  box-shadow: inset 0 -2px var(--claret);
+}
+.recordScroll {
+  max-height: calc(92dvh - 54px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.recordGrid {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.recordGrid[data-media='true'] {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  column-gap: 28px;
+  grid-template-rows: auto 1fr;
+}
+#recordIntro,
+.recordMore {
+  grid-column: -2/-1;
+  min-width: 0;
+}
+#recordIntro h2,
+#recordIntro .etop {
+  padding: 0;
+}
+#recordIntro .hphotos {
+  margin-bottom: 16px;
+}
+#recordIntro .hphotos button {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+#recordIntro .hphotos button[data-showpoint] {
+  background: var(--claret);
+  color: white;
+  border-color: var(--claret);
+}
+#recordIntro .hphotos button:hover {
+  background: #efe4cd;
+  color: var(--ink);
+}
+#recordMedia {
+  grid-row: 1/3;
+  grid-column: 1;
+  min-width: 0;
+}
+#recordMedia > :first-child,
+#recordMedia .thenNow h3 {
+  margin-top: 0;
+}
+#recordMedia .thenNow img {
+  height: clamp(155px, 17vw, 235px);
+}
+#recordMedia .timeViews figure:only-child img {
+  height: auto;
+  max-height: 55dvh;
+}
+#recordRefs {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#recordRefs h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.recordGrid [tabindex='-1']:focus {
+  outline: none;
+}
+.openSingle {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+dialog.photoViewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  background: #19191b;
+  color: white;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.viewerBar,
+.viewerFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  gap: 10px;
+  font-size: 14px;
+}
+.viewerBar button,
+.viewerFoot button {
+  color: white;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff1a;
+}
+.viewerBar button:hover,
+.viewerFoot button:hover {
+  background: #ffffff30;
+}
+.viewerBar svg,
+.viewerFoot svg {
+  width: 22px;
+}
+.viewerFoot {
+  padding-block: 12px;
+}
+.viewerFoot div {
+  flex: 1;
+  text-align: center;
+  max-height: 22dvh;
+  overflow: auto;
+  line-height: 1.55;
+}
+.viewerFoot small {
+  display: block;
+  color: #ddd;
+}
+.viewerFoot a {
+  color: var(--gold);
+}
+.viewerStage {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.viewerImage,
+.viewerImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: none;
+  cursor: zoom-in;
+}
+.viewerImage[aria-pressed='true'] {
+  width: 200%;
+  height: 200%;
+}
+.viewerImage[aria-pressed='true'] img {
+  cursor: zoom-out;
+}
+@media (max-width: 800px) {
+  dialog.recordDialog {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .recordScroll {
+    max-height: calc(100dvh - 54px);
+  }
+  .recordGrid,
+  .recordGrid[data-media='true'] {
+    display: block;
+    padding: 18px;
+  }
+  .recordNav {
+    padding-left: 16px;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .recordNav button {
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  #recordMedia .thenNow img {
+    height: auto;
+    max-height: 40dvh;
+  }
+  .viewerFoot {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+}
+.viewerFoot .src {
+  color: inherit;
+  margin: 0;
+}
+.viewerStage:has([aria-pressed='false']) {
+  touch-action: pan-y pinch-zoom;
 }

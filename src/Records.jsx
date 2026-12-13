@@ -21,7 +21,7 @@ import {
   cat,
   lite,
 } from './data';
-import { useApp, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
+import { useApp, Credit, Dialog, Button, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
 import { EraBadge } from './Era';
 import { mark, featured } from './eras';
 import { paintTiles, covered } from './geometry';
@@ -256,20 +256,104 @@ function MiniMap({ o }) {
     </>
   );
 }
-function Collection({ items }) {
+
+function PhotoViewer({ items, start, close }) {
+  const [index, setIndex] = useState(start);
+  const [zoom, setZoom] = useState(false);
+  const touch = useRef(null);
+  const viewport = useRef(null);
+  const photo = items[index];
+  function move(delta) {
+    setZoom(false);
+    setIndex((i) => (i + delta + items.length) % items.length);
+  }
+  useLayoutEffect(() => {
+    function keys(e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        if (zoom) return;
+        e.preventDefault();
+        move(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    }
+    window.addEventListener('keydown', keys);
+    return () => window.removeEventListener('keydown', keys);
+  }, [zoom, items.length]);
+  useLayoutEffect(() => {
+    const el = viewport.current;
+    el.scrollTo((el.scrollWidth - el.clientWidth) / 2, (el.scrollHeight - el.clientHeight) / 2);
+  }, [zoom, index]);
+  return (
+    <Dialog id="photoViewer" label="Просмотр снимков" css="photoViewer" close={close}>
+      <div className="viewerBar">
+        <span aria-live="polite">
+          {index + 1} из {items.length}
+        </span>
+        <Button name="x" label="К карточке" onClick={close} />
+      </div>
+      <div
+        className="viewerStage"
+        ref={viewport}
+        onTouchStart={(e) => {
+          touch.current = e.touches.length === 1 ? e.touches[0] : null;
+        }}
+        onTouchEnd={(e) => {
+          if (!touch.current || zoom) return;
+          const dx = e.changedTouches[0].clientX - touch.current.clientX;
+          const dy = e.changedTouches[0].clientY - touch.current.clientY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) move(dx < 0 ? 1 : -1);
+          touch.current = null;
+        }}
+      >
+        <button
+          className="viewerImage"
+          aria-pressed={zoom}
+          aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
+          onClick={() => setZoom(!zoom)}
+        >
+          <img src={photo.src} alt={photo.title} />
+        </button>
+      </div>
+      <div className="viewerFoot">
+        {items.length > 1 && (
+          <Button name="chevron-left" label="Предыдущий снимок" onClick={() => move(-1)} />
+        )}
+        <div>
+          {photo.frame ? (
+            <Credit f={photo.frame} />
+          ) : (
+            <>
+              <b>{photo.date}</b> {photo.title}
+              {' · '} <Link url={photo.url}>Источник</Link>
+            </>
+          )}
+          {photo.credit && (
+            <small>
+              {photo.credit[0]} ·{' '}
+              {photo.credit[2] ? <Link url={photo.credit[2]}>{photo.credit[1]}</Link> : photo.credit[1]}
+            </small>
+          )}
+        </div>
+        {items.length > 1 && (
+          <Button name="chevron-right" label="Следующий снимок" onClick={() => move(1)} />
+        )}
+      </div>
+    </Dialog>
+  );
+}
+function Collection({ items, open }) {
   const [limit, setLimit] = useState(6);
-  const [zoom, setZoom] = useState(null);
+
   return (
     <section className="morePictures">
-      <strong>Дополнительные снимки · {items.length}</strong>
+      <strong>Снимки · {items.length}</strong>
       <div className="timeViews">
         {items.slice(0, limit).map((v) => (
-          <figure key={v.regional ? v.src : v.url} className={zoom === v.src ? 'focusPicture' : ''}>
+          <figure key={v.regional ? v.src : v.url}>
             <button
               type="button"
-              aria-pressed={zoom === v.src}
-              aria-label={(zoom === v.src ? 'Уменьшить ' : 'Увеличить ') + v.title}
-              onClick={() => setZoom(zoom === v.src ? null : v.src)}
+
+              aria-label={'Увеличить ' + v.title}
+              onClick={() => open(v.src)}
             >
               <img loading="lazy" decoding="async" src={v.src} alt={v.title} />
             </button>
@@ -292,19 +376,18 @@ function Collection({ items }) {
     </section>
   );
 }
-function Comparison({ items }) {
-  const [zoom, setZoom] = useState(null);
+function Comparison({ items, open }) {
   return (
     <section className="thenNow" aria-label="Снимки разных лет">
       <h3>В разные годы</h3>
       <div>
         {items.map((v, i) => (
-          <figure key={v.src} className={zoom === i ? 'focusPicture' : ''}>
+          <figure key={v.src}>
             <button
               type="button"
-              onClick={() => setZoom(zoom === i ? null : i)}
-              aria-pressed={zoom === i}
-              aria-label={(zoom === i ? 'Уменьшить ' : 'Увеличить ') + v.date}
+              onClick={() => open(v.src)}
+
+              aria-label={'Увеличить ' + v.date}
             >
               <img src={v.src} alt={v.title} />
             </button>
@@ -338,7 +421,7 @@ function PastLink({ cid, meters }) {
   );
 }
 export function Record({ id }) {
-  const { show, locate } = useApp(),
+  const { locate } = useApp(),
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
@@ -347,178 +430,271 @@ export function Record({ id }) {
   const m = supplement.meta[o.image],
     img = catalogueImages[o.image],
     extra = supplement.extra.find((f) => f[5] === id);
+
+  const [view, setView] = useState(null);
+  const frames = [...(places[o.photo]?.frames || [])].sort(
+    (a, b) => a[1] - b[1] || a[2].localeCompare(b[2])
+  );
+  const storyFrames = frames.filter((f) => !inPair(photos[f[0]].url));
+  const frameBySrc = new Map(frames.map((f) => [photos[f[0]].url, f]));
+  const pictures = [
+    ...(o.comparison || []).map((v) => ({ ...v, frame: frameBySrc.get(v.src) })),
+    ...storyFrames.map((frame) => ({ frame, src: photos[frame[0]].url, title: frame[3] })),
+    ...otherPast
+      .filter((cid) => personal[cid])
+      .map((cid) => {
+        const [title, from, to] = past.frames[cid];
+        return {
+          title,
+          src: personal[cid],
+          date: to && to !== from ? from + '–' + to : from,
+          url: 'https://pastvu.com/p/' + cid,
+        };
+      }),
+    ...remaining.map((v) => ({
+      ...v,
+      credit: v.author && !v.regional ? [v.author, v.license, v.terms] : null,
+    })),
+    ...(extra && !inPair(photos[extra[0]].url)
+      ? [
+          {
+            src: photos[extra[0]].url,
+            title: extra[3],
+            date: extra[2],
+            url: photos[extra[0]].source,
+            credit: [extra[6], extra[7] || 'Общественное достояние', extra[8]],
+          },
+        ]
+      : []),
+    ...(img && !inPair(img)
+      ? [{ src: img, date: o.shot, title: o.title, url: catalogueSource(o), credit: m }]
+      : []),
+  ];
+  function open(src) {
+    const i = pictures.findIndex((p) => p.src === src);
+    if (i >= 0) setView(i);
+  }
+  const hasMedia = !!(pictures.length || otherPast.length || o.photo != null || extra || o.regionUrl);
+  const scroll = useRef(null);
+  function jump(id) {
+    const el = document.getElementById(id);
+    el.focus({ preventScroll: true });
+    scroll.current.scrollTop =
+      id === 'recordIntro'
+        ? 0
+        : el.getBoundingClientRect().top -
+          scroll.current.getBoundingClientRect().top +
+          scroll.current.scrollTop -
+          12;
+  }
   return (
-    <section className="hdetail">
-      <div className="etop">
-        {o.kind} · {areaLabel(o.district)}
-      </div>
-      <h2>{o.title}</h2>
-      {(o.era || o.yearUrl) && (
-        <div className="recordEra">
-          <EraBadge value={o.era} />
-          <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
-          {o.yearUrl ? (
-            <Link url={o.yearUrl}>{o.yearNote}</Link>
-          ) : (
-            o.kind !== 'Архитектура' && (
-              <small>Период по первой дате в каталоге. У памятников это может быть дата события.</small>
-            )
-          )}
-        </div>
-      )}
-      <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
-      {o.note && !descriptions[id].includes(o.note) && <p className="hFlag">{o.note}</p>}
-      <div className="hphotos">
-        {o.pos && (
-          <button data-showpoint={id} onClick={() => locate(o)}>
-            <Icon name="map-pin" />
-            На карте
-          </button>
-        )}
-        {o.photo != null && <StoryLink id={o.photo} />}
-      </div>
-      {o.comparison && <Comparison items={o.comparison} />}
-      {o.photo != null && !o.comparison && (
-        <div className="timeViews">
-          {places[o.photo].frames
-            .map((f, i) => ({ f, i }))
-            .sort((a, b) => a.f[1] - b.f[1] || a.f[2].localeCompare(b.f[2]))
-            .map(({ f, i }) => (
-              <button key={i} onClick={() => show('story', { p: places[o.photo], i })}>
-                <PictureInline f={f} />
-                <strong>{f[2]}</strong> {f[3]}
-              </button>
-            ))}
-        </div>
-      )}
-      {otherPast.length > 0 && (
-        <section>
-          <strong>PastVu · по названию и месту</strong>
-          {otherPast.map((cid) => (
-            <div key={cid}>
-              {personal[cid] && (
-                <img
-                  className="catalogPhoto"
-                  loading="lazy"
-                  src={personal[cid]}
-                  alt={past.frames[cid][0]}
-                />
-              )}
-              <PastLink cid={cid} />
+    <section className="hdetail recordSheet">
+      <nav className="recordNav" aria-label="Разделы карточки">
+        <button onClick={() => jump('recordIntro')}>Об объекте</button>
+        {hasMedia && <button onClick={() => jump('recordMedia')}>Фото</button>}
+        <button onClick={() => jump('recordRefs')}>Источники</button>
+      </nav>
+      <div className="recordScroll" ref={scroll}>
+        <div className="recordGrid" data-media={hasMedia}>
+          <div tabIndex={-1} id="recordIntro">
+            <div className="etop">
+              {o.kind} · {areaLabel(o.district)}
             </div>
-          ))}
-        </section>
-      )}
-      {remaining.length > 0 && <Collection key={id} items={remaining} />}
-      {o.regionUrl && !o.inspection.length && (
-        <p className="regionalLink">
-          <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
-        </p>
-      )}
-      {!o.hasPicture && !o.pastId && !o.regionUrl && (
-        <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
-      )}
-      {extra && (
-        <button className="extraPhoto" data-extra={extra[0]} onClick={() => show('extra', { f: extra })}>
-          <PictureInline f={extra} />
-          {extra[3]} · {extra[2]}
-        </button>
-      )}
-      {img && !inPair(img) && (
-        <>
-          <strong>{o.shot || 'Дата снимка неизвестна'}</strong>
-          <img className="catalogPhoto" src={img} alt={o.title} />
-          {m?.[3] && <p>{m[3]}</p>}
-          <p className="hsource">
-            {m && (
-              <>
-                {m[0]} · <Link url={m[2]}>{m[1]}</Link> ·{' '}
-              </>
+            <h2>{o.title}</h2>
+            {(o.era || o.yearUrl) && (
+              <div className="recordEra">
+                <EraBadge value={o.era} />
+                <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
+                {o.yearUrl ? (
+                  <Link url={o.yearUrl}>{o.yearNote}</Link>
+                ) : (
+                  o.kind !== 'Архитектура' && (
+                    <small>
+                      Период по первой дате в каталоге. У памятников это может быть дата события.
+                    </small>
+                  )
+                )}
+              </div>
             )}
-            <Link url={catalogueSource(o)}>Открыть фото</Link>
-          </p>
-        </>
-      )}
-      {o.neighbours.length > 0 && (
-        <details className="linked">
-          <summary>PastVu · снимки поблизости ({o.neighbours.length})</summary>
-          <p>Точки съёмки в радиусе 100 м по координатам каталога. Объект может не попадать в кадр.</p>
-          {o.neighbours.map(([cid, d]) => (
-            <PastLink key={cid} cid={cid} meters={d} />
-          ))}
-        </details>
-      )}
-      {related[id]?.length > 0 && (
-        <details className="linked">
-          <summary>Связанные объекты · {related[id].length}</summary>
-          <div className="hphotos">
-            {related[id].map((k) => (
-              <ObjectLink id={k} key={k}>
-                {idMap.get(k).title}
-              </ObjectLink>
-            ))}
+            <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
+            {o.note && !descriptions[id].includes(o.note) && <p className="hFlag">{o.note}</p>}
+            <div className="hphotos">
+              {o.pos && (
+                <button data-showpoint={id} onClick={() => locate(o)}>
+                  <Icon name="map-pin" />
+                  На карте
+                </button>
+              )}
+              {o.photo != null && <StoryLink id={o.photo} label="Фотоистория" />}
+            </div>
           </div>
-        </details>
-      )}
-      {o.pos ? (
-        <>
-          <MiniMap o={o} />
-          <p>
-            <Link
-              url={
-                'https://www.openstreetmap.org/?mlat=' +
-                o.lat +
-                '&mlon=' +
-                o.lon +
-                '#map=17/' +
-                o.lat +
-                '/' +
-                o.lon
-              }
-            >
-              Карта OSM · {o.lat}, {o.lon}
-            </Link>{' '}
-            ·{' '}
-            {o.precise === 'no'
-              ? 'Приблизительно'
-              : o.precise === 'yes'
-                ? 'По данным каталога'
-                : 'Точность не указана'}
-          </p>
-        </>
-      ) : (
-        <p>Координаты неизвестны или требуют проверки.</p>
-      )}
-      {events
-        .filter((x) => x.objectId === id)
-        .map((x, i) => (
-          <div key={i}>
-            <p>
-              {x.date} · {x.title}
-            </p>
-            <p>{x.text}</p>
-            <Refs items={x.sources} />
+          {hasMedia && (
+            <div id="recordMedia" tabIndex={-1}>
+              {o.comparison && <Comparison open={open} items={o.comparison} />}
+              {storyFrames.length > 0 && (
+                <div className="timeViews">
+                  {storyFrames.map((f, i) => (
+                    <button key={i} onClick={() => open(photos[f[0]].url)}>
+                      <PictureInline f={f} />
+                      <strong>{f[2]}</strong> {f[3]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {otherPast.length > 0 && (
+                <section>
+                  <strong>PastVu · по названию и месту</strong>
+                  {otherPast.map((cid) => (
+                    <div key={cid}>
+                      {personal[cid] && (
+                        <button className="openSingle" onClick={() => open(personal[cid])}>
+                          <img
+                            className="catalogPhoto"
+                            loading="lazy"
+                            src={personal[cid]}
+                            alt={past.frames[cid][0]}
+                          />
+                        </button>
+                      )}
+                      <PastLink cid={cid} />
+                    </div>
+                  ))}
+                </section>
+              )}
+              {remaining.length > 0 && <Collection open={open} key={id} items={remaining} />}
+              {o.regionUrl && !o.inspection.length && (
+                <p className="regionalLink">
+                  <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
+                </p>
+              )}
+              {!o.hasPicture && !o.pastId && !o.regionUrl && (
+                <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
+              )}
+              {extra && !inPair(photos[extra[0]].url) && (
+                <button
+                  className="extraPhoto"
+                  data-extra={extra[0]}
+                  onClick={() => open(photos[extra[0]].url)}
+                >
+                  <PictureInline f={extra} />
+                  {extra[3]} · {extra[2]}
+                </button>
+              )}
+              {img && !inPair(img) && (
+                <>
+                  <strong>{o.shot || 'Дата снимка неизвестна'}</strong>
+                  <button className="openSingle" onClick={() => open(img)}>
+                    <img className="catalogPhoto" src={img} alt={o.title} />
+                  </button>
+                  {m?.[3] && <p>{m[3]}</p>}
+                  <p className="hsource">
+                    {m && (
+                      <>
+                        {m[0]} · <Link url={m[2]}>{m[1]}</Link> ·{' '}
+                      </>
+                    )}
+                    <Link url={catalogueSource(o)}>Открыть фото</Link>
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+          <div className="recordMore">
+            {!hasMedia && <p className="hFlag">В атласе пока нет изображений этого объекта.</p>}
+            {o.neighbours.length > 0 && (
+              <details className="linked">
+                <summary>PastVu · снимки поблизости ({o.neighbours.length})</summary>
+                <p>
+                  Точки съёмки в радиусе 100 м по координатам каталога. Объект может не попадать в кадр.
+                </p>
+                {o.neighbours.map(([cid, d]) => (
+                  <PastLink key={cid} cid={cid} meters={d} />
+                ))}
+              </details>
+            )}
+            {related[id]?.length > 0 && (
+              <details className="linked">
+                <summary>Связанные объекты · {related[id].length}</summary>
+                <div className="hphotos">
+                  {related[id].map((k) => (
+                    <ObjectLink id={k} key={k}>
+                      {idMap.get(k).title}
+                    </ObjectLink>
+                  ))}
+                </div>
+              </details>
+            )}
+            {o.pos ? (
+              <>
+                <MiniMap o={o} />
+                <p>
+                  <Link
+                    url={
+                      'https://www.openstreetmap.org/?mlat=' +
+                      o.lat +
+                      '&mlon=' +
+                      o.lon +
+                      '#map=17/' +
+                      o.lat +
+                      '/' +
+                      o.lon
+                    }
+                  >
+                    Карта OSM · {o.lat}, {o.lon}
+                  </Link>{' '}
+                  ·{' '}
+                  {o.precise === 'no'
+                    ? 'Приблизительно'
+                    : o.precise === 'yes'
+                      ? 'По данным каталога'
+                      : 'Точность не указана'}
+                </p>
+              </>
+            ) : (
+              <p>Координаты неизвестны или требуют проверки.</p>
+            )}
+            {events
+              .filter((x) => x.objectId === id)
+              .map((x, i) => (
+                <div key={i}>
+                  <p>
+                    {x.date} · {x.title}
+                  </p>
+                  <p>{x.text}</p>
+                  <Refs items={x.sources} />
+                </div>
+              ))}
+
+            <section tabIndex={-1} id="recordRefs">
+              <h3>Источники</h3>{' '}
+              <div className="extraRefs">
+                {o.category && (
+                  <Link
+                    url={'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(o.category)}
+                  >
+                    Галерея Викисклада
+                  </Link>
+                )}
+                {o.wiki && (
+                  <Link url={'https://ru.wikipedia.org/wiki/' + encodeURIComponent(o.wiki)}>Статья</Link>
+                )}
+                {o.wd && (
+                  <Link url={'https://www.wikidata.org/wiki/' + encodeURIComponent(o.wd)}>
+                    Викиданные
+                  </Link>
+                )}
+              </div>
+              <p className="hsource">
+                № {id} {o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
+                <br />
+                <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
+                <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+              </p>
+            </section>
           </div>
-        ))}
-      <div className="extraRefs">
-        {o.category && (
-          <Link url={'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(o.category)}>
-            Галерея Викисклада
-          </Link>
-        )}
-        {o.wiki && (
-          <Link url={'https://ru.wikipedia.org/wiki/' + encodeURIComponent(o.wiki)}>Статья</Link>
-        )}
-        {o.wd && (
-          <Link url={'https://www.wikidata.org/wiki/' + encodeURIComponent(o.wd)}>Викиданные</Link>
-        )}
+        </div>
       </div>
-      <p className="hsource">
-        № {id} {o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
-        <br />
-        <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
-        <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
-      </p>
+      {view !== null && <PhotoViewer items={pictures} start={view} close={() => setView(null)} />}
     </section>
   );
 }

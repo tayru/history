@@ -194,7 +194,14 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('dialog .thenNow img').count(), 2);
   assert.equal(await page.locator('dialog .timeViews img').count(), 1);
   await click('dialog .thenNow button');
-  assert.equal(await page.locator('dialog .thenNow .focusPicture').count(), 1);
+  await page.waitForSelector('#photoViewer[open]');
+  await page.keyboard.press('ArrowRight');
+  assert.match(await page.innerText('.viewerBar'), /^2 из 3/);
+  await click('.viewerImage');
+  assert.equal(await page.getAttribute('.viewerImage', 'aria-pressed'), 'true');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  assert.equal(await page.isVisible('.recordDialog'), true);
   await page
     .locator('dialog .thenNow img,dialog .timeViews img')
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));

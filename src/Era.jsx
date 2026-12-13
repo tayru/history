@@ -11,6 +11,7 @@ export function EraSymbol({ value }) {
       aria-hidden="true"
     >
       <path d={item.shape} />
+      {item.shield && <path d={item.shield} fill="#f3c657" />}
     </svg>
   ) : null;
 }
@@ -42,7 +43,7 @@ export function EraSwitch({ value, change }) {
           onClick={() => change(value === k ? '' : k)}
         >
           <EraSymbol value={k} />
-          {eras[k]?.name || 'Все эпохи'}
+          <span>{eras[k]?.name || 'Все эпохи'}</span>
         </button>
       ))}
     </div>

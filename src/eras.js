@@ -1,10 +1,12 @@
 // The symbol and its name are shared by the canvas and the catalogue.
 export const eras = {
   Имперский: {
-    name: 'Империя',
-    color: '#865600',
-    soft: '#faedc8',
-    shape: 'M-11 -7 L-5 -2 0 -10 5 -2 11 -7 8 4 H-8 Z M-8 6 H8 V9 H-8 Z',
+    name: 'Российская Империя',
+    color: '#282732',
+    soft: '#f6e5ad',
+    shape:
+      'M0 -3 L-2 -6 -2 -8 -4 -9 -6 -8 -7 -6 -4 -6 -3 -3 -5 -3 -10 -8 -12 -9 -11 -3 -8 -1 -11 -2 -10 1 -7 2 -10 2 -9 5 -5 3 -3 4 -7 7 -8 6 -9 8 -6 9 -3 6 -1 6 -4 10 0 12 4 10 1 6 3 6 6 9 9 8 8 6 7 7 3 4 5 3 9 5 10 2 7 2 10 1 11 -2 8 -1 11 -3 12 -9 10 -8 5 -3 3 -3 4 -6 7 -6 6 -8 4 -9 2 -8 2 -6 Z M-1.6 -8 -2.4 -11 0 -10 2.4 -11 1.6 -8Z',
+    shield: 'M-2.6 -1.6H2.6V1Q2.6 3 0 4Q-2.6 3 -2.6 1Z',
   },
   Советский: {
     name: 'Советская эпоха',
@@ -13,6 +15,13 @@ export const eras = {
     shape: 'M0 -11 L3 -3.4 11 -3 4.7 2.1 6.7 10 0 5.5 -6.7 10 -4.7 2.1 -11 -3 -3 -3.4Z',
   },
 };
+const eagle = eras.Имперский;
+export const imperialPin =
+  'url("data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 28 28"><path d="${eagle.shape}" fill="${eagle.color}" stroke="#fffaf0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="${eagle.shield}" fill="#f3c657"/></svg>`
+  ) +
+  '")';
 export const neutral = '#756d5c';
 export function mark(ctx, era, x, y, radius) {
   const item = eras[era];
@@ -27,6 +36,10 @@ export function mark(ctx, era, x, y, radius) {
   ctx.strokeStyle = '#fffcf2';
   ctx.stroke(glyph);
   ctx.fill(glyph);
+  if (item?.shield) {
+    ctx.fillStyle = '#f3c657';
+    ctx.fill(new Path2D(item.shield));
+  }
   ctx.restore();
 }
 export const leadPlaces = [
