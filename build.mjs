@@ -120,6 +120,11 @@ data.images = Object.fromEntries(
   Object.entries(index).map(([name, id]) => [name, image('images/' + id)])
 );
 const ids = new Set([
+  1694,
+  1760,
+  1773,
+  1774,
+  1866,
   1871,
   1910,
   1989,

@@ -360,8 +360,39 @@ function Walk({ done }) {
   );
 }
 function Sheet({ year }) {
-  const [large, set] = useState(false),
-    scheme = year === 1989;
+  const [scale, setScale] = useState(1);
+  const viewport = useRef(null),
+    drag = useRef(null),
+    center = useRef([0.5, 0.5]);
+  const scheme = year === 1989;
+  const title = scheme ? 'Электротранспорт Воронежа, 1989' : planSheets[year].name;
+  function zoom(next) {
+    const v = viewport.current;
+    center.current = [
+      (v.scrollLeft + v.clientWidth / 2) / v.scrollWidth,
+      (v.scrollTop + v.clientHeight / 2) / v.scrollHeight,
+    ];
+    setScale(next);
+  }
+  useLayoutEffect(() => {
+    const v = viewport.current;
+    const image = v.querySelector('img');
+    function size() {
+      if (!image.naturalWidth || !v.offsetWidth) return;
+      const fit = Math.min(v.offsetWidth / image.naturalWidth, v.offsetHeight / image.naturalHeight);
+      image.style.width = Math.floor(image.naturalWidth * fit * scale) + 'px';
+      v.scrollLeft = center.current[0] * v.scrollWidth - v.clientWidth / 2;
+      v.scrollTop = center.current[1] * v.scrollHeight - v.clientHeight / 2;
+    }
+    const observer = new ResizeObserver(size);
+    observer.observe(v, { box: 'border-box' });
+    image.addEventListener('load', size);
+    size();
+    return () => {
+      observer.disconnect();
+      image.removeEventListener('load', size);
+    };
+  }, [scale]);
   return (
     <>
       {scheme && (
@@ -370,13 +401,52 @@ function Sheet({ year }) {
           <span>Маршруты на 1989 год · Схема 2006 года</span>
         </div>
       )}
-      <div className={'sheetFull ' + (large ? 'large' : '')}>
-        <img src={photos[year].url} alt={'План ' + year} />
+      <div
+        className="sheetFull"
+        ref={viewport}
+        tabIndex={0}
+        aria-label={title}
+        onKeyDown={(e) => {
+          if (['+', '=', '-', '0'].includes(e.key)) {
+            e.preventDefault();
+            zoom(e.key === '0' ? 1 : e.key === '-' ? Math.max(1, scale / 2) : Math.min(8, scale * 2));
+          }
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || scale === 1) return;
+          const v = e.currentTarget;
+          drag.current = [e.clientX + v.scrollLeft, e.clientY + v.scrollTop];
+          v.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (!drag.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+          e.currentTarget.scrollLeft = drag.current[0] - e.clientX;
+          e.currentTarget.scrollTop = drag.current[1] - e.clientY;
+        }}
+        onLostPointerCapture={() => {
+          drag.current = null;
+        }}
+        onDoubleClick={() => zoom(scale === 1 ? 2 : 1)}
+      >
+        <img src={photos[year].url} draggable={false} alt={title} />
       </div>
       <div className="sheetBottom">
-        <button id={scheme ? 'schemeZoom' : 'enlargePlan'} onClick={() => set(!large)}>
-          Масштаб
-        </button>
+        <div className="sheetTools">
+          <button disabled={scale === 1} onClick={() => zoom(scale / 2)} aria-label="Уменьшить план">
+            <Icon name="minus" />
+          </button>
+          <button disabled={scale === 1} onClick={() => zoom(1)}>
+            Весь лист
+          </button>
+          <button
+            id={scheme ? 'schemeZoom' : 'enlargePlan'}
+            disabled={scale >= 8}
+            onClick={() => zoom(scale * 2)}
+            aria-label="Увеличить план"
+          >
+            <Icon name="plus" />
+          </button>
+        </div>
         <span>
           <Link url={photos[year].source}>{scheme ? 'Антон Буслов' : planSheets[year].name}</Link> ·{' '}
           {scheme ? (

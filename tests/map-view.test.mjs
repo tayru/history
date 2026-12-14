@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+
+test('Возврат из областного каталога сохраняет вид карты без записи геолокации', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, viewport: { width: 1366, height: 800 } });
+  page.setDefaultTimeout(7500);
+  page.setDefaultNavigationTimeout(30000);
+  await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+  const persist = () =>
+    page.evaluate(() => {
+      window.dispatchEvent(new Event('pagehide'));
+      return JSON.parse(sessionStorage.getItem('atlas-view-v1'));
+    });
+  const offset = () => page.locator('#rgRows').evaluate((rows) => rows.scrollTop);
+
+  await page.click('#cityOnly');
+  await page.click('#rgZoomIn');
+  await page.locator('#rgRows').evaluate((rows) => (rows.scrollTop = 320));
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  const before = await persist();
+  const scroll = await offset();
+  assert.ok(before?.S > 0 && scroll > 0);
+  await page.click('nav [data-nav=region]');
+  await page.click('[data-rg=catalog]');
+  await page.fill('#rgQuery', '3610013002');
+  await page.click('[data-rid="3610013002"]');
+  await page.click('dialog [data-showpoint="3610013002"]');
+  await page.click('#atlasBack');
+  assert.deepEqual(await persist(), before);
+  assert.equal(await offset(), scroll);
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'geolocation', {
+      value: {
+        getCurrentPosition: (ok) => ok({ coords: { latitude: 51.6661, longitude: 39.201 } }),
+      },
+    });
+  });
+  await page.click('.layerMenu summary');
+  await page.click('#locateUser');
+  await page.waitForSelector('.layerMenu[open]', { state: 'detached' });
+  assert.deepEqual(await persist(), before);
+  await page.locator('.placePin').first().click();
+  await page.click('#atlasBack');
+  assert.deepEqual(await persist(), before);
+  await page.click('#atlasAll');
+  assert.deepEqual(await persist(), before);
+  await page.click('#whole');
+  assert.ok((await persist()).overview);
+});

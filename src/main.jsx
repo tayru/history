@@ -15,6 +15,7 @@ import './finder.css';
 import './atlas.css';
 import './gallery-links.css';
 import './heritage.css';
+import './adaptive.css';
 
 const tabs = {
   atlas: 'Карта',

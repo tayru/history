@@ -232,6 +232,9 @@ export function Directory({ mode, request }) {
     otherTrail = useRef([]),
     trail = atlas ? mapTrail : otherTrail,
     restore = useRef(null);
+  useLayoutEffect(() => {
+    if (mode === 'region') root.current.scrollTop = 0;
+  }, [mode]);
   const mapScroll = useRef({ scroll: 0, outer: 0 });
   const parked = useRef(null);
   const hasSavedView = useRef(false);
@@ -320,7 +323,8 @@ export function Directory({ mode, request }) {
         if (request.togglePin) back();
         else {
           root.current.scrollTop = 0;
-          root.current.querySelector('#rgFit').click();
+          if (engine.current) engine.current.fit();
+          else parked.current = { ...parked.current, view: null, outer: 0 };
         }
         return;
       }
@@ -328,9 +332,10 @@ export function Directory({ mode, request }) {
         trail.current.push({
           paged,
           ...s,
-          view: engine.current?.position(),
-          scroll: panelScroll.current || rows.current.scrollTop,
-          outer: root.current.scrollTop,
+          // When returning from another directory the map engine mounts after this effect.
+          view: parked.current?.view ?? engine.current?.position(),
+          scroll: parked.current?.scroll ?? (panelScroll.current || rows.current.scrollTop),
+          outer: parked.current?.outer ?? root.current.scrollTop,
         });
       if (atlas && hasFilters) explore({ focus: point });
       else setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
@@ -389,7 +394,7 @@ export function Directory({ mode, request }) {
     if (!atlas) return;
     function persist() {
       const view = engine.current?.position();
-      if (view?.S > 0 && !engine.current?.hasUserPoint())
+      if (view?.S > 0 && !view.userPoint)
         try {
           sessionStorage.setItem('atlas-view-v1', JSON.stringify(view));
         } catch {}

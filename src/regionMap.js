@@ -24,7 +24,8 @@ export function mountRegion(
     area = $('rgArea'),
     kind = $('rgKind'),
     state = $('rgState');
-  let userPoint = null;
+  // In-memory navigation restores the marker and keeps this viewport out of sessionStorage.
+  let userPoint = view?.userPoint ?? null;
   let stackPending = atlas && subset && !focus;
   function dismissStack() {
     stackPending = false;
@@ -841,6 +842,7 @@ export function mountRegion(
     X,
     Y,
     S,
+    ...(userPoint && { userPoint }),
     overview: S === base && X === 7490 && Y === 11780 - (atlas ? 13 / base : 0),
   });
   const unwatch = watchTiles(redraw);
@@ -851,7 +853,6 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
-    hasUserPoint: () => !!userPoint,
     locateUser({ latitude, longitude }) {
       const [x, y] = toPoint({ lat: latitude, lon: longitude });
       if (!(x >= 450 && x <= 14550 && y >= 5800 && y <= 17700)) return false;

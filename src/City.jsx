@@ -5,7 +5,6 @@ import {
   photoObjects,
   routeHints,
   routeStops,
-  photos,
   planSheets,
   pairs,
   details,
@@ -17,80 +16,105 @@ import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
-function Plans({ open, close, plan, setPlan, alpha, setAlpha, hidden, setHidden, walking }) {
+function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   return (
     <div id="plans" hidden={!open}>
       <div className="row">
-        <h3>План города</h3>
+        <h3>Исторические карты</h3>
         <Button id="planClose" name="x" label="Закрыть панель" onClick={close} />
       </div>
       <div className="planChoices">
         {[0, 1871, 1910].map((y) => (
-          <button
-            key={y}
-            data-plan={y}
-            aria-pressed={plan === y}
-            onClick={() => {
-              setPlan(y);
-              if (!y) setHidden(false);
-            }}
-          >
+          <button key={y} data-plan={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
             {y || 'Сегодня'}
           </button>
         ))}
       </div>
+      <p id="sheetNote">Планы совмещены по улицам центра. У реки и на окраинах возможны смещения.</p>
+      <label id="pinSwitch">
+        <input
+          type="checkbox"
+          id="hidePins"
+          checked={hidden}
+          onChange={(e) => setHidden(e.target.checked)}
+        />
+        {walking ? 'Скрыть маршрут и фото' : 'Скрыть фото и метки'}
+      </label>
       {!!plan && (
-        <div id="planSettings">
-          <label htmlFor="opacity">
-            Видимость плана <output id="opacityValue">{alpha}%</output>
-          </label>
-          <input
-            id="opacity"
-            type="range"
-            min="0"
-            max="100"
-            value={alpha}
-            onChange={(e) => setAlpha(+e.target.value)}
-          />
-          {!walking && (
-            <label id="pinSwitch">
-              <input
-                type="checkbox"
-                id="hidePins"
-                checked={hidden}
-                onChange={(e) => setHidden(e.target.checked)}
-              />
-              Скрыть фото и метки
-            </label>
-          )}
-          <p id="sheetNote">План совмещён по улицам центра. У реки и на окраинах возможны смещения.</p>
-          <button id="sheetFull" onClick={() => show('sheet', { year: plan })}>
-            <Icon name="maximize-2" /> Весь план {plan}
-          </button>
-          <Link url={photos[plan].source}>{planSheets[plan].name}</Link>
-        </div>
+        <button id="sheetFull" onClick={() => show('sheet', { year: plan })}>
+          <Icon name="maximize-2" /> Весь план {plan}
+        </button>
       )}
-      <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
-        <img id="schemeThumb" src={photos[1989].url} alt="" />
-        <span>
-          <strong>Транспорт · 1989</strong>
-          <small>Схема маршрутов</small>
-        </span>
+      <div className="archiveSheets">
+        <strong>Отдельные листы</strong>
+        {Object.entries(planSheets)
+          .filter(([, v]) => !v.m)
+          .map(([year, v]) => (
+            <button key={year} data-sheet={year} onClick={() => show('sheet', { year: Number(year) })}>
+              {v.name}
+              <Icon name="maximize-2" />
+            </button>
+          ))}
+        <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
+          1989 · Электротранспорт
+          <Icon name="maximize-2" />
+        </button>
+      </div>
+    </div>
+  );
+}
+function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking }) {
+  const { show } = useApp();
+  return (
+    <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
+      <div className="planChoices">
+        {[1871, 1910, 0].map((y) => (
+          <button key={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
+            {y || 'Сегодня'}
+          </button>
+        ))}
+      </div>
+      <div className="fadePlan">
+        <label htmlFor="opacity">Видимость</label>
+        <input
+          id="opacity"
+          aria-label="Видимость старого плана"
+          type="range"
+          min="0"
+          max="100"
+          disabled={!plan}
+          value={plan ? alpha : 0}
+          onChange={(e) => setAlpha(+e.target.value)}
+        />
+        <output htmlFor="opacity">{plan ? alpha : 0}%</output>
+      </div>
+      <button
+        className="viewSheet"
+        disabled={!plan}
+        onClick={() => show('sheet', { year: plan })}
+        aria-label="Открыть весь план"
+      >
         <Icon name="maximize-2" />
+        <span>Весь план</span>
+      </button>
+      <button className="leavePlan" onClick={exit}>
+        {walking ? 'К прогулке' : 'К фото'}
       </button>
     </div>
   );
 }
 export function City() {
   const { go, period, show, location, select, walk, stack } = useApp();
+  const engine = useRef();
   const root = useRef(),
     view = useRef(),
     prev = useRef(period);
-  const [panel, setPanel] = useState(location.action === 'plans'),
-    [plan, setPlan] = useState(0),
+  const startPlans = location.action === 'plans';
+  const [panel, setPanel] = useState(false),
+    [plan, changePlan] = useState(startPlans ? 1871 : 0),
     [alpha, setAlpha] = useState(72),
-    [hidden, setHidden] = useState(false),
+    [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
   const walking = location.walking;
   const list = walking
@@ -106,6 +130,15 @@ export function City() {
   const i =
     location.p === p && (!period || p.frames[location.i]?.[1] === period) ? location.i : first(p);
   const f = p.frames[i];
+  function setPlan(year) {
+    changePlan(year);
+    setHidden(true);
+  }
+  function exitPlan() {
+    changePlan(0);
+    setHidden(false);
+    setPanel(false);
+  }
   function choose(x) {
     setHidden(false);
     setFolded(false);
@@ -124,24 +157,34 @@ export function City() {
       current: p,
       list,
       walking,
+      hidden,
       plan,
       alpha: alpha / 100,
       view: changed ? null : view.current,
       fitAll: changed && !!period,
     });
+    engine.current = dispose;
     return () => {
+      engine.current = null;
       view.current = dispose();
     };
-  }, [p, i, period, walking, plan, alpha, folded, hidden, panel]);
+  }, [p, i, period, walking, plan, folded, hidden]);
+  useLayoutEffect(() => {
+    engine.current?.setAlpha(alpha / 100);
+  }, [alpha]);
   useEffect(() => {
-    setHidden(false);
+    if (location.action !== 'plans') exitPlan();
     setFolded(false);
   }, [location, period]);
   useEffect(() => {
     function keys(e) {
-      if (stack.length || e.target.matches('input,select,textarea,canvas') || e.ctrlKey || e.altKey)
+      if (stack.length || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape') {
+        if (panel) setPanel(false);
+        else if (hidden) exitPlan();
         return;
-      if (e.key === 'Escape') setPanel(false);
+      }
+      if (hidden || panel || e.target.matches('input,select,textarea,canvas')) return;
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);
     }
@@ -198,10 +241,11 @@ export function City() {
               onClick={() => setPanel(!panel)}
             >
               <Icon name="layers" />
-              <span id="planLabel">{plan ? 'План ' + plan : 'Старые планы'}</span>
+              <span id="planLabel">{hidden ? 'Все планы' : plan ? 'План ' + plan : 'Старые планы'}</span>
             </button>
             <button
               id="walk"
+              hidden={hidden}
               className={walking ? 'on' : ''}
               onClick={() => {
                 setPanel(false);
@@ -215,7 +259,7 @@ export function City() {
           <Plans
             open={panel}
             close={() => setPanel(false)}
-            {...{ plan, setPlan, alpha, setAlpha, hidden, setHidden, walking }}
+            {...{ plan, setPlan, hidden, setHidden, walking }}
           />
         </div>
         <div className="tools">
@@ -295,41 +339,45 @@ export function City() {
           © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> · OpenFreeMap
         </small>
       </section>
-      <Timeline>
-        {walking && (
-          <div id="walkBar">
-            <button id="walkList" onClick={() => show('walk')}>
-              <Icon name="list-ordered" />
-              <span>Остановка </span>
-              {pos + 1} из {list.length}
-            </button>
-            <div className="walkText">{routeHints[pos]}</div>
-            <div className="walkSteps">
-              <Button
-                className="previousStop"
-                label="Назад"
-                name="chevron-left"
-                disabled={!pos}
-                onClick={() => step(-1)}
-              />
-              <button
-                className="primary"
-                onClick={() => (pos === 7 ? show('walk', { done: true }) : step(1))}
-              >
-                {pos === 7 ? 'Завершить' : 'Дальше'}
-                <Icon name="arrow-right" />
+      {hidden ? (
+        <PlanBar {...{ plan, setPlan, alpha, setAlpha, walking }} exit={exitPlan} />
+      ) : (
+        <Timeline>
+          {walking && (
+            <div id="walkBar">
+              <button id="walkList" onClick={() => show('walk')}>
+                <Icon name="list-ordered" />
+                <span>Остановка </span>
+                {pos + 1} из {list.length}
               </button>
-              <Button
-                data-action="endwalk"
-                className="exit"
-                name="x"
-                label="Выйти из прогулки"
-                onClick={() => select(p, i)}
-              />
+              <div className="walkText">{routeHints[pos]}</div>
+              <div className="walkSteps">
+                <Button
+                  className="previousStop"
+                  label="Назад"
+                  name="chevron-left"
+                  disabled={!pos}
+                  onClick={() => step(-1)}
+                />
+                <button
+                  className="primary"
+                  onClick={() => (pos === 7 ? show('walk', { done: true }) : step(1))}
+                >
+                  {pos === 7 ? 'Завершить' : 'Дальше'}
+                  <Icon name="arrow-right" />
+                </button>
+                <Button
+                  data-action="endwalk"
+                  className="exit"
+                  name="x"
+                  label="Выйти из прогулки"
+                  onClick={() => select(p, i)}
+                />
+              </div>
             </div>
-          </div>
-        )}
-      </Timeline>
+          )}
+        </Timeline>
+      )}
     </>
   );
 }

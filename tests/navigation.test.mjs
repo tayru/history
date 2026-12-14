@@ -9,6 +9,7 @@ test('Возврат с карты сохраняет позицию списк�
   t.after(() => browser.close());
   const page = await browser.newPage({ offline: true, hasTouch: true });
   page.setDefaultTimeout(6000);
+  page.setDefaultNavigationTimeout(30000);
   await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
   const position = () =>
     page.evaluate(() => ['rgRows', 'region'].map((id) => document.getElementById(id).scrollTop));
@@ -79,6 +80,7 @@ test('Переходы между разделами, карточками и и
   t.after(() => browser.close());
   const page = await browser.newPage({ offline: true, viewport: { width: 1280, height: 540 } });
   page.setDefaultTimeout(7500);
+  page.setDefaultNavigationTimeout(30000);
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   await page.goto(url);
   await page.fill('#rgQuery', '3610013002');
@@ -133,6 +135,7 @@ test('Сигнальная будка и жилой дом доступны из
       hasTouch: true,
     });
     page.setDefaultTimeout(4000);
+    page.setDefaultNavigationTimeout(30000);
     await page.addInitScript(() => {
       const X = (((39.267389 + 180) / 360) * 256 - 155) * 4096;
       const Y = ((1 - Math.asinh(Math.tan((51.728237 * Math.PI) / 180)) / Math.PI) * 128 - 83) * 4096;

@@ -1,6 +1,6 @@
 import { planSheets, photos } from './data';
 import { paintTiles } from './geometry';
-export function mountCity(root, { current, list, walking, plan, alpha, view, fitAll }) {
+export function mountCity(root, { current, list, walking, hidden, plan, alpha, view, fitAll }) {
   const $ = (id) => root.ownerDocument.getElementById(id);
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
@@ -180,6 +180,7 @@ export function mountCity(root, { current, list, walking, plan, alpha, view, fit
       );
     }
     paintSheet();
+    if (hidden) return;
     paintWalk();
     const toolbarRect = toolbar.getBoundingClientRect(),
       top = cv.getBoundingClientRect().top;
@@ -337,7 +338,8 @@ export function mountCity(root, { current, list, walking, plan, alpha, view, fit
     Y = view.Y;
     S = view.S;
   }
-  if (fitAll) home(true);
+  if (hidden) draw();
+  else if (fitAll) home(true);
   else if (walking) {
     X = current.x;
     Y = current.y;
@@ -351,10 +353,10 @@ export function mountCity(root, { current, list, walking, plan, alpha, view, fit
   }
   const observer = new ResizeObserver(() => {
     resize(false);
-    reveal(current);
+    if (!hidden) reveal(current);
   });
   observer.observe(root);
-  return () => {
+  function dispose() {
     observer.disconnect();
     cancelAnimationFrame(frame);
     if (plan && planSheets[plan].im) planSheets[plan].im.onload = null;
@@ -368,5 +370,10 @@ export function mountCity(root, { current, list, walking, plan, alpha, view, fit
       cv.ondblclick =
         null;
     return { X, Y, S };
+  }
+  dispose.setAlpha = (value) => {
+    alpha = value;
+    draw();
   };
+  return dispose;
 }

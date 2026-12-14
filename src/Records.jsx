@@ -750,7 +750,10 @@ export function Record({ id, snapshot }) {
                   ))}
                 </section>
               )}
-              {o.contextPhotos.length > 0 && (
+              {o.contextPhotos.length > 0 && o.id !== '3600379000' && (
+                <p className="hFlag">Музейная иллюстрация к истории стоянок Костёнок.</p>
+              )}
+              {o.contextPhotos.length > 0 && o.id === '3600379000' && (
                 <p className="hFlag">На снимках новый храм 2016 года. Историческая церковь утрачена.</p>
               )}
               {o.article && (
