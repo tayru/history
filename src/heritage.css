@@ -1614,3 +1614,83 @@ span.viewerMessage {
     max-height: min(230px, calc(100dvh - 160px));
   }
 }
+
+.atlas .mapStack {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(34px, calc(50% - 211px));
+  width: min(340px, calc(100% - 32px));
+  max-height: min(164px, calc(100% - 148px));
+  display: flex;
+  flex-direction: column;
+  background: #fffcf5;
+  color: #342821;
+  border-radius: 7px;
+  box-shadow: 0 2px 14px #35241538;
+  overflow: hidden;
+}
+.mapStack .stackTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 13px;
+  font-size: 13px;
+  color: #792234;
+}
+.mapStack button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+}
+.mapStack .stackTitle button {
+  font-size: 22px;
+  text-align: center;
+  width: 40px;
+  height: 36px;
+}
+.mapStack .stackList {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.mapStack .stackList button {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  font-size: 14px;
+  padding: 7px 13px;
+  border-top: 1px solid #e4dacb;
+  overflow-wrap: anywhere;
+}
+.mapStack small {
+  color: #655747;
+  font-size: 12px;
+}
+.mapStack button:is(:hover, :focus-visible) {
+  background: #f5ead6;
+}
+.atlas #rgScene:has(.mapStack) #rgLegend {
+  display: none;
+}
+@media (max-width: 850px), (max-height: 580px) {
+  .atlas .mapStack {
+    bottom: 20px;
+    max-height: min(122px, calc(100% - 126px));
+    width: min(340px, calc(100% - 76px));
+    left: 10px;
+    transform: none;
+  }
+  .mapStack .stackTitle button {
+    height: 32px;
+  }
+  .mapStack .stackList button {
+    min-height: 44px;
+    padding: 5px 12px;
+    text-align: left;
+  }
+  .mapStack .stackList[data-distinct='true'] button small {
+    display: none;
+  }
+}

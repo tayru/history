@@ -3,7 +3,19 @@ import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
 export function mountRegion(
   region,
-  { atlas, section, filtered, focus, subset, open, openHeritage, drillInto, view, centre: initialCentre }
+  {
+    atlas,
+    section,
+    filtered,
+    focus,
+    subset,
+    open,
+    openHeritage,
+    drillInto,
+    onStack,
+    view,
+    centre: initialCentre,
+  }
 ) {
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
@@ -13,6 +25,11 @@ export function mountRegion(
     kind = $('rgKind'),
     state = $('rgState');
   let userPoint = null;
+  let stackPending = atlas && subset && !focus;
+  function dismissStack() {
+    stackPending = false;
+    if (atlas && subset) onStack(null);
+  }
   const previews = new Map();
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
@@ -322,6 +339,16 @@ export function mountRegion(
           bubbles.splice(j, 1);
         }
       }
+      // Fitting the selection cannot separate coincident or very close coordinates.
+      if (stackPending) {
+        stackPending = false;
+        const stack = bubbles.find(
+          (b) =>
+            b.items.length >= subset.size &&
+            b.items.filter((item) => subset.has(item)).length === subset.size
+        );
+        onStack(stack ? subset : null);
+      }
       // Keep the selected object independent of clusters. Neighbours remain clickable.
       if (focus)
         bubbles.push({ x: px(focus.pos[0]), y: py(focus.pos[1]), items: [focus], featured: true });
@@ -605,6 +632,7 @@ export function mountRegion(
 
   function zoom(f, x = W / 2, y = H / 2) {
     if (!S || !Number.isFinite(f) || f <= 0) return;
+    dismissStack();
     const n = Math.max(base, Math.min(atlas ? 36 : 12, S * f));
     X += (x - W / 2) * (1 / S - 1 / n);
     Y += (y - H / 2) * (1 / S - 1 / n);
@@ -644,6 +672,7 @@ export function mountRegion(
     const last = previousTap;
     previousTap = null;
     if (!h) {
+      dismissStack();
       if (last && time - last.time < 350 && Math.hypot(x - last.x, y - last.y) < (touch ? 26 : 8))
         zoom(2, x, y);
       else previousTap = { x, y, time };
@@ -657,10 +686,15 @@ export function mountRegion(
       openHeritage(h.items[0]);
       return;
     }
+    if (atlas && subset && h.items.length === subset.size && h.items.every((item) => subset.has(item))) {
+      onStack(subset);
+      return;
+    }
     drillInto(h.items);
   }
   const pointers = new Map();
   function pan(dx, dy) {
+    dismissStack();
     X = Math.min(14550, Math.max(450, X - dx / S));
     Y = Math.min(17700, Math.max(5800, Y - dy / S));
     redraw();
@@ -744,6 +778,7 @@ export function mountRegion(
     zoomIn = $('rgZoomIn'),
     zoomOut = $('rgZoomOut');
   fitButton.onclick = () => {
+    dismissStack();
     if (atlas) {
       if (focus) {
         fit();
@@ -820,6 +855,7 @@ export function mountRegion(
     locateUser({ latitude, longitude }) {
       const [x, y] = toPoint({ lat: latitude, lon: longitude });
       if (!(x >= 450 && x <= 14550 && y >= 5800 && y <= 17700)) return false;
+      dismissStack();
       userPoint = [x, y];
       X = x;
       Y = y;

@@ -236,6 +236,7 @@ export function Directory({ mode, request }) {
   const parked = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
+  const [stack, setStack] = useState(null);
   const panelScroll = useRef(0);
   function toggleMap() {
     if (!wide) panelScroll.current = rows.current.scrollTop;
@@ -423,6 +424,7 @@ export function Directory({ mode, request }) {
       open: select,
       openHeritage: (x) => show('record', { id: x.id }),
       drillInto: drill,
+      onStack: setStack,
       view:
         prev?.view || (atlas && !s.focus && !s.subset && !hasSavedView.current ? savedMapView() : null),
     });
@@ -909,6 +911,30 @@ export function Directory({ mode, request }) {
             tabIndex={0}
             aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
+          {atlas && stack && stack === s.subset && !s.focus && (
+            <section className="mapStack" aria-label="Объекты в группе">
+              <div className="stackTitle">
+                <strong>Выберите место · {fmt(stack.size)}</strong>
+                <button aria-label="Скрыть список группы" onClick={() => setStack(null)}>
+                  ×
+                </button>
+              </div>
+              <div
+                className="stackList"
+                data-distinct={new Set([...stack].map((o) => o.title)).size === stack.size}
+              >
+                {[...stack].map((o) => (
+                  <button key={o.id} data-stack-id={o.id} onClick={() => show('record', { id: o.id })}>
+                    <strong>{o.title}</strong>
+                    <small>
+                      {[o.year, o.address || o.town || o.area].filter(Boolean).join(' · ') ||
+                        '№ ' + o.id}
+                    </small>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
               <button
