@@ -18,18 +18,46 @@ import { Timeline } from './Gallery';
 
 function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
+  const menu = useRef(null);
+  useLayoutEffect(() => {
+    if (open) menu.current.scrollTop = 0;
+  }, [open]);
   return (
-    <div id="plans" hidden={!open}>
+    <div id="plans" ref={menu} hidden={!open}>
       <div className="row">
         <h3>Исторические карты</h3>
         <Button id="planClose" name="x" label="Закрыть панель" onClick={close} />
       </div>
+      <strong className="planGroupLabel">Сравнить с современной картой</strong>
       <div className="planChoices">
-        {[0, 1871, 1910].map((y) => (
-          <button key={y} data-plan={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
+        {[1871, 1910, 0].map((y) => (
+          <button
+            key={y}
+            data-plan={y}
+            aria-pressed={plan === y}
+            onClick={() => {
+              setPlan(y);
+              close();
+            }}
+          >
             {y || 'Сегодня'}
           </button>
         ))}
+      </div>
+      <div className="archiveSheets">
+        <strong>Открыть отдельный лист</strong>
+        {Object.entries(planSheets)
+          .filter(([, v]) => !v.m)
+          .map(([year, v]) => (
+            <button key={year} data-sheet={year} onClick={() => show('sheet', { year: Number(year) })}>
+              {v.name}
+              <Icon name="maximize-2" />
+            </button>
+          ))}
+        <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
+          1989 · Электротранспорт
+          <Icon name="maximize-2" />
+        </button>
       </div>
       <p id="sheetNote">Планы совмещены по улицам центра. У реки и на окраинах возможны смещения.</p>
       <label id="pinSwitch">
@@ -46,21 +74,6 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
           <Icon name="maximize-2" /> Весь план {plan}
         </button>
       )}
-      <div className="archiveSheets">
-        <strong>Отдельные листы</strong>
-        {Object.entries(planSheets)
-          .filter(([, v]) => !v.m)
-          .map(([year, v]) => (
-            <button key={year} data-sheet={year} onClick={() => show('sheet', { year: Number(year) })}>
-              {v.name}
-              <Icon name="maximize-2" />
-            </button>
-          ))}
-        <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
-          1989 · Электротранспорт
-          <Icon name="maximize-2" />
-        </button>
-      </div>
     </div>
   );
 }
@@ -111,7 +124,7 @@ export function City() {
     view = useRef(),
     prev = useRef(period);
   const startPlans = location.action === 'plans';
-  const [panel, setPanel] = useState(false),
+  const [panel, setPanel] = useState(startPlans),
     [plan, changePlan] = useState(startPlans ? 1871 : 0),
     [alpha, setAlpha] = useState(72),
     [hidden, setHidden] = useState(startPlans),
@@ -241,7 +254,9 @@ export function City() {
               onClick={() => setPanel(!panel)}
             >
               <Icon name="layers" />
-              <span id="planLabel">{hidden ? 'Все планы' : plan ? 'План ' + plan : 'Старые планы'}</span>
+              <span id="planLabel">
+                {hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}
+              </span>
             </button>
             <button
               id="walk"

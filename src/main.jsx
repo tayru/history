@@ -34,7 +34,10 @@ function linkedOverlay() {
   return result;
 }
 function App() {
-  const [mode, setMode] = useState('atlas'),
+  const [startPlans] = useState(
+    () => !window.location.hash && new URLSearchParams(window.location.search).get('plans') === 'all'
+  );
+  const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
   const [stack, renderStack] = useState(linkedOverlay);
@@ -67,9 +70,16 @@ function App() {
   }, []);
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
-  const [location, setLocation] = useState({ p: places[0], i: 0 });
+  const [location, setLocation] = useState({ p: places[0], i: 0, action: startPlans ? 'plans' : '' });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   function go(mode, params) {
+    if (startPlans) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('plans') === 'all') {
+        url.searchParams.delete('plans');
+        history.replaceState(history.state, '', url);
+      }
+    }
     clearOverlays();
     setMode(mode);
     if (['atlas', 'region', 'history'].includes(mode)) {

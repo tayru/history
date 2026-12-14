@@ -1695,7 +1695,14 @@ span.viewerMessage {
   }
 }
 #plans {
-  width: 340px;
+  width: 350px;
+}
+#plans .planChoices {
+  margin-top: 5px;
+}
+#plans .planGroupLabel {
+  display: block;
+  margin-top: 8px;
 }
 #plans #pinSwitch {
   display: flex;
@@ -1708,10 +1715,11 @@ span.viewerMessage {
   margin-top: 14px;
   padding-top: 12px;
 }
+.planGroupLabel,
 .archiveSheets > strong {
   display: block;
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--claret);
+  font-size: 13px;
   margin-bottom: 4px;
 }
 #plans .archiveSheets button {

@@ -118,6 +118,10 @@ test('Автономный атлас в браузере', async (t) => {
   await click('nav [data-nav=atlas]');
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
+  await click('#atlasPlans');
+  assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
+  await click('.backAtlas');
+  await click('.layerMenu summary');
   await click('#storyMap');
   assert.equal(await page.locator('.pin').count(), 25);
   assert.equal(await page.locator('[data-save]').count(), 0);
@@ -151,6 +155,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#schemeZoom');
   await close();
   await click('[data-plan="1910"]');
+  await click('#layers');
   await click('#hidePins');
   await click('#hidePins');
   await click('#planClose');
@@ -159,7 +164,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-stop="0"]');
   await click('#layers');
   await click('[data-plan="1871"]');
-  await click('#planClose');
+  assert.equal(await page.isVisible('#plans'), false);
   assert.equal(await page.isVisible('#pins'), false);
   assert.equal(await page.isVisible('#walkBar'), false);
   await click('.planBar .planChoices button:nth-child(2)');
