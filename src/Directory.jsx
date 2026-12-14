@@ -669,6 +669,29 @@ export function Directory({ mode, request }) {
       </button>
     </>
   );
+  const groupList = atlas && stack && stack === s.subset && !s.focus && (
+    <section className="mapStack" aria-label="Объекты в группе">
+      <div className="stackTitle">
+        <strong>Места в группе · {fmt(stack.size)}</strong>
+        <button aria-label="Скрыть список группы" onClick={() => setStack(null)}>
+          {wide ? 'Закрыть' : 'К каталогу'}
+        </button>
+      </div>
+      <div className="stackList">
+        {[...stack].map((o) => (
+          <button key={o.id} data-stack-id={o.id} onClick={() => show('record', { id: o.id })}>
+            <span>
+              <strong>{o.title}</strong>
+              <small>
+                {[o.year, o.address || o.town || o.area].filter(Boolean).join(' · ') || '№ ' + o.id}
+              </small>
+            </span>
+            <Icon name="chevron-right" />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
   if (history)
     return (
       <section id="chronicle" ref={root}>
@@ -811,7 +834,8 @@ export function Directory({ mode, request }) {
                 </div>
               )}
           </div>
-          {atlas && (s.focus || s.subset) && (
+          {!wide && groupList}
+          {atlas && !groupList && (s.focus || s.subset) && (
             <div className="selectionRow">
               <button onClick={back} aria-label="Вернуться к списку">
                 <Icon name="chevron-left" />
@@ -916,30 +940,7 @@ export function Directory({ mode, request }) {
             tabIndex={0}
             aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
-          {atlas && stack && stack === s.subset && !s.focus && (
-            <section className="mapStack" aria-label="Объекты в группе">
-              <div className="stackTitle">
-                <strong>Выберите место · {fmt(stack.size)}</strong>
-                <button aria-label="Скрыть список группы" onClick={() => setStack(null)}>
-                  ×
-                </button>
-              </div>
-              <div
-                className="stackList"
-                data-distinct={new Set([...stack].map((o) => o.title)).size === stack.size}
-              >
-                {[...stack].map((o) => (
-                  <button key={o.id} data-stack-id={o.id} onClick={() => show('record', { id: o.id })}>
-                    <strong>{o.title}</strong>
-                    <small>
-                      {[o.year, o.address || o.town || o.area].filter(Boolean).join(' · ') ||
-                        '№ ' + o.id}
-                    </small>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
+          {wide && groupList}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
               <button

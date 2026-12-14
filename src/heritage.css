@@ -1645,82 +1645,92 @@ span.viewerMessage {
 }
 
 .atlas .mapStack {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: max(34px, calc(50% - 211px));
-  width: min(340px, calc(100% - 32px));
-  max-height: min(164px, calc(100% - 148px));
   display: flex;
   flex-direction: column;
+  min-height: 0;
   background: #fffcf5;
   color: #342821;
-  border-radius: 7px;
+}
+#rgPanel:has(> .mapStack) :is(#rgRows, #atlasPages) {
+  display: none;
+}
+#rgPanel > .mapStack {
+  flex: 1 1 auto;
+}
+.mapWide .mapStack {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  bottom: 12px;
+  width: min(390px, calc(100% - 78px));
+  max-height: calc(100% - 130px);
+  border-radius: 8px;
   box-shadow: 0 2px 14px #35241538;
   overflow: hidden;
 }
-.mapStack .stackTitle {
+.mapStack .stackTitle,
+.mapStack .stackList button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-left: 13px;
-  font-size: 13px;
+  gap: 12px;
+  padding: 10px 18px;
+}
+.mapStack .stackTitle {
+  background: #f5eedf;
   color: #792234;
+  padding-block: 0;
+  font-size: 15px;
 }
 .mapStack button {
   background: transparent;
   border: 0;
   color: inherit;
   text-align: left;
+  cursor: pointer;
 }
 .mapStack .stackTitle button {
-  font-size: 22px;
-  text-align: center;
-  width: 40px;
-  height: 36px;
+  min-height: 44px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mapStack .stackList {
   overflow: auto;
   overscroll-behavior: contain;
 }
 .mapStack .stackList button {
-  display: grid;
   width: 100%;
-  gap: 2px;
-  font-size: 14px;
-  padding: 7px 13px;
+  min-height: 52px;
+  font-size: 15px;
+  line-height: 1.35;
   border-top: 1px solid #e4dacb;
   overflow-wrap: anywhere;
 }
+.mapStack .stackList svg {
+  flex: none;
+  width: 16px;
+  color: #792234;
+}
 .mapStack small {
+  display: block;
+  margin-top: 3px;
   color: #655747;
-  font-size: 12px;
+  font-size: 13px;
 }
 .mapStack button:is(:hover, :focus-visible) {
   background: #f5ead6;
 }
-.atlas #rgScene:has(.mapStack) #rgLegend {
-  display: none;
-}
-@media (max-width: 850px), (max-height: 580px) {
-  .atlas .mapStack {
-    bottom: 20px;
-    max-height: min(122px, calc(100% - 126px));
-    width: min(340px, calc(100% - 76px));
-    left: 10px;
-    transform: none;
+@media (max-width: 850px) {
+  #rgPanel > .mapStack {
+    order: -1;
+    flex: none;
   }
-  .mapStack .stackTitle button {
-    height: 32px;
+  #rgPanel > .mapStack .stackList {
+    overflow: visible;
   }
   .mapStack .stackList button {
-    min-height: 44px;
-    padding: 5px 12px;
-    text-align: left;
-  }
-  .mapStack .stackList[data-distinct='true'] button small {
-    display: none;
+    padding: 8px 14px;
   }
 }
 #plans {

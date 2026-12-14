@@ -85,13 +85,6 @@
     gap: 5px;
     padding-inline: 5px;
   }
-  .atlas:not(.mapWide) .mapStack {
-    max-height: 90px;
-    width: min(320px, calc(100% - 155px));
-    left: auto;
-    right: 100px;
-    bottom: 8px;
-  }
 }
 @media (min-width: 480px) and (max-width: 596px) and (max-height: 500px) {
   header .brand h1 {
