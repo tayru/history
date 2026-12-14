@@ -528,6 +528,15 @@ function PastLink({ cid, meters }) {
     </p>
   );
 }
+const contextNotes = {
+  3600379000: 'На снимках новый храм 2016 года. Историческая церковь утрачена.',
+  3600037000:
+    'На снимке Викисклада показан вход на завод. Исторические мастерские находятся на его территории.',
+  3600106000: 'Купеческий дом утрачен. На снимках 2014 года видно современное здание по тому же адресу.',
+  3600000248: 'Музейная иллюстрация к истории стоянок Костёнок.',
+  3610083001: 'Музейная иллюстрация к истории стоянок Костёнок.',
+};
+
 export function Record({ id, snapshot }) {
   const { locate } = useApp(),
     o = idMap.get(id);
@@ -762,11 +771,8 @@ export function Record({ id, snapshot }) {
                   ))}
                 </section>
               )}
-              {o.contextPhotos.length > 0 && o.id !== '3600379000' && (
-                <p className="hFlag">Музейная иллюстрация к истории стоянок Костёнок.</p>
-              )}
-              {o.contextPhotos.length > 0 && o.id === '3600379000' && (
-                <p className="hFlag">На снимках новый храм 2016 года. Историческая церковь утрачена.</p>
+              {o.contextPhotos.length > 0 && (
+                <p className="hFlag">{contextNotes[o.id] || 'Иллюстрация к истории места.'}</p>
               )}
               {o.article && (
                 <RegionalGallery
@@ -792,7 +798,7 @@ export function Record({ id, snapshot }) {
                   <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
                 </p>
               )}
-              {!o.hasPicture && !o.pastId && !o.regionUrl && !o.gallery && (
+              {!o.hasPicture && !o.pastId && !o.regionUrl && !o.gallery && !o.contextPhotos.length && (
                 <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
               )}
               {extra && !inPair(photos[extra[0]].url) && (
