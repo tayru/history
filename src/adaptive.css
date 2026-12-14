@@ -133,3 +133,97 @@
     min-width: 44px;
   }
 }
+
+header #info span {
+  display: none;
+}
+@media (min-width: 1000px) {
+  header #info {
+    width: auto;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 17px;
+  }
+  header #info span {
+    display: inline;
+  }
+  header #info svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 700px) and (min-height: 501px) {
+  header #info {
+    width: 78px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  header #info span {
+    display: inline;
+  }
+  header #info svg {
+    display: none;
+  }
+  header #findAll {
+    right: 84px;
+  }
+  header .brand {
+    gap: 6px;
+  }
+  header .brand h1 {
+    font-size: clamp(16px, 5vw, 22px);
+  }
+}
+@media (max-width: 350px) and (min-height: 501px) {
+  header .brand .pitcher {
+    width: 28px;
+  }
+  header #info {
+    font-size: 12px;
+    width: 68px;
+  }
+  header #findAll {
+    right: 74px;
+  }
+}
+.about .byline {
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 10px 0 12px;
+}
+.about .byline a:first-child {
+  font-weight: 750;
+  white-space: nowrap;
+}
+.about h3 + .keyLine {
+  margin-top: 12px;
+}
+
+.about .byline a:last-child {
+  display: inline-block;
+  margin-left: 6px;
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  header #info {
+    width: 76px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  header #info span {
+    display: inline;
+  }
+  header #info svg {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .about .byline a:last-child {
+    display: block;
+    width: fit-content;
+    margin-left: 0;
+  }
+}

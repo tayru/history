@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState, useRef } from 'react';
 import { idMap, places, routeStops } from './data';
-import { AppContext, Button, Icon } from './ui';
+import { AppContext, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
 import { Gallery } from './Gallery';
@@ -206,7 +206,10 @@ function App() {
           <Icon name="search" />
           <span>Поиск</span>
         </button>
-        <Button id="info" name="info" label="О проекте" onClick={() => show('info')} />
+        <button id="info" aria-label="О проекте" onClick={() => show('info')}>
+          <Icon name="info" />
+          <span>О проекте</span>
+        </button>
       </header>
       <main id="content" tabIndex={-1}>
         <div hidden={mode !== directory}>

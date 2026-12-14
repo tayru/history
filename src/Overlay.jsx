@@ -477,7 +477,16 @@ function About() {
   }
   return (
     <div className="article about">
-      <h2>Как читать карту</h2>
+      <h2>О проекте</h2>
+      <p className="byline">
+        Автор проекта — <Link url="https://denisbrudanin.ru/">Денис Бруданин</Link>{' '}
+        <Link url="https://zawb.ru/portfolio/">Портфолио</Link>
+      </p>
+      <p>
+        Исторический атлас Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
+        {idMap.size.toLocaleString('ru-RU')} объектах.
+      </p>
+      <h3>Как читать карту</h3>
       <div className="keyLine">
         {Object.entries(eras).map(([value, item]) => (
           <div key={value}>
@@ -563,10 +572,6 @@ function About() {
         <summary>Шрифты и значки</summary>
         <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
       </details>
-      <p>
-        Автор проекта — <Link url="https://denisbrudanin.ru/">Денис Бруданин</Link> ·{' '}
-        <Link url="https://zawb.ru/portfolio/">Портфолио</Link>
-      </p>
       <SupportFooter />
     </div>
   );
