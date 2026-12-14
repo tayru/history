@@ -188,7 +188,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /16 из 888/);
+  assert.match(await page.innerText('#matchCount'), /17 из 888/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
@@ -295,7 +295,7 @@ test('Автономный атлас в браузере', async (t) => {
     ['Без изображений', 3329],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 838],
-    ['До 1990 и после 1999', 16],
+    ['До 1990 и после 1999', 17],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
