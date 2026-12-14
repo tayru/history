@@ -43,8 +43,8 @@ test('Ссылки на областной каталог и дополните�
       pictures.add(id);
     }
   }
-  assert.equal(articles.size, 897);
-  assert.equal(pictures.size, 2892);
+  assert.equal(articles.size, 908);
+  assert.equal(pictures.size, 2931);
   const first = data('past-matches'),
     { frames } = data('nearby');
   const ids = new Set(Object.values(first));
@@ -62,4 +62,15 @@ test('Общедоступная сборка не подключает лока
   assert.equal(html.includes('atlas-files/'), false);
   assert.equal(html.includes('"personal":{}'), true);
   assert.equal(html.includes('"copies":['), false);
+});
+
+test('У исторических справок есть карточка и ссылка на источник', () => {
+  const keys = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));
+  const stories = data('stories');
+  assert.ok(Object.keys(stories).length >= 57);
+  for (const [id, story] of Object.entries(stories)) {
+    assert.ok(keys.has(id), id);
+    assert.ok(story.text.trim() && story.source.trim(), id);
+    assert.equal(new URL(story.url).protocol, 'https:', id);
+  }
 });

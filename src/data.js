@@ -1,3 +1,4 @@
+import stories from '../data/stories.json';
 import registry from '../data/registry.json';
 import galleries from '../data/galleries.json';
 import research from '../data/research.json';
@@ -108,6 +109,7 @@ const locKey = (a, n) => a + '|' + lite(n);
 for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
+  o.story = stories[o.id];
   o.registry = registry[o.reg];
   if (o.registry) {
     if (!o.address && research.addresses[o.reg]) {

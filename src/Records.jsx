@@ -707,6 +707,14 @@ export function Record({ id, snapshot }) {
             )}
             <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
 
+            {o.story && (
+              <div className="recordStory">
+                <p>{o.story.text}</p>
+                <p className="hsource">
+                  <Link url={o.story.url}>{o.story.source}</Link>
+                </p>
+              </div>
+            )}
             {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН · {o.address}</p>}
             <div className="hphotos">
               {o.pos && (
