@@ -1,3 +1,4 @@
+import { recordPhotos } from './src/sharedHouses.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -78,7 +79,7 @@ for (const o of items) {
       title
     );
   }
-  for (const v of collection[o.id] || [])
+  for (const v of recordPhotos(collection, o.id))
     add(
       'collection/' + v.file + '.jpg',
       o.id,

@@ -1,3 +1,4 @@
+import { individualPlaces } from './sharedHouses.mjs';
 import { eagle, mark, eras, neutral, featured } from './eras';
 import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
@@ -364,7 +365,8 @@ export function mountRegion(
           ctx.lineWidth = 2.5;
           ctx.stroke();
         }
-        const n = items.length,
+        const visibleItems = individualPlaces(items),
+          n = visibleItems.length,
           r = n === 1 ? (nodes.length === 1 ? 8 : 5) : n < 10 ? 12 : n < 100 ? 14 : 17;
         if (picked || (!focus && nodes.length === 1)) {
           const t = items[0].title;
@@ -391,7 +393,7 @@ export function mountRegion(
         if (n === 1) mark(ctx, items[0].era, x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
           const counts = new Map();
-          for (const item of items) {
+          for (const item of visibleItems) {
             const color = eras[item.era]?.color || neutral;
             counts.set(color, (counts.get(color) || 0) + 1);
           }
@@ -713,14 +715,15 @@ export function mountRegion(
     if (!p) {
       const h = locate(x, y);
       cv.style.cursor = h ? 'pointer' : 'grab';
-      cv.title = h?.items
+      const visible = h?.items && individualPlaces(h.items);
+      cv.title = visible
         ? h.items.length === 1
           ? [h.items[0].title, eras[h.items[0].era]?.name].filter(Boolean).join(' · ')
           : [
-              'Всего ' + h.items.length,
+              'Всего ' + visible.length,
               ...Object.keys(eras)
-                .filter((v) => h.items.some((o) => o.era === v))
-                .map((v) => eras[v].name + ' ' + h.items.filter((o) => o.era === v).length),
+                .filter((v) => visible.some((o) => o.era === v))
+                .map((v) => eras[v].name + ' ' + visible.filter((o) => o.era === v).length),
             ].join(' · ')
         : h?.d?.center || '';
       return;

@@ -1,3 +1,4 @@
+import { recordPhotos } from './sharedHouses.mjs';
 import stories from '../data/stories.json';
 import registry from '../data/registry.json';
 import galleries from '../data/galleries.json';
@@ -106,6 +107,15 @@ const dating = {
   3600022002: ['1820-е гг.', heritageLink(2599), 'Начало строительства комплекса'],
 };
 const locKey = (a, n) => a + '|' + lite(n);
+// Separate buildings can have identical names and street addresses.
+const byAddress = new Map();
+for (const o of cat) {
+  if (!o.address) continue;
+  const key = JSON.stringify([o.district, o.town, o.address, o.title]);
+  const first = byAddress.get(key);
+  if (first) first.showCatalogId = o.showCatalogId = true;
+  else byAddress.set(key, o);
+}
 for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
@@ -119,7 +129,7 @@ for (const o of cat) {
     o.registryHistory = research.historyNotes[o.reg];
   }
   o.gallery = galleries[o.id];
-  const images = collection[o.id] || [];
+  const images = recordPhotos(collection, o.id);
   o.contextPhotos = images.filter((v) => v.context);
   const source = heritage[o.id];
   const date = research.years[o.id];

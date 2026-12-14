@@ -1,3 +1,4 @@
+import { isOverview } from './sharedHouses.mjs';
 import { satellite1964 } from './satellite';
 import { useArticle, RegionalGallery } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
@@ -80,7 +81,10 @@ export function Row({ x, section, atlas = false, history = false, selected = fal
             {img && <img loading="lazy" src={img} alt="" />}
             <span>
               <strong>{lead?.title || x.title}</strong>
+
               <span className="rowAddress">
+                {isOverview(x.id) && 'Общая карточка · '}
+                {x.showCatalogId && '№ ' + x.id + ' · '}
                 {x.area === city
                   ? x.address || place
                   : [x.town || x.area, x.address || x.kind].join(' · ')}

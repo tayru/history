@@ -123,45 +123,58 @@ test('Переходы между разделами, карточками и и
   assert.equal(await title.innerText(), 'Каменный мост');
 });
 
-test('Сигнальная будка и жилой дом доступны из одной метки на предельном масштабе', async (t) => {
+test('Два места в группе и доступ к общей записи', async (t) => {
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
   );
   t.after(() => browser.close());
-  for (const width of [1366, 360]) {
-    const page = await browser.newPage({
-      offline: true,
-      viewport: { width, height: 800 },
-      hasTouch: true,
-    });
-    page.setDefaultTimeout(4000);
-    page.setDefaultNavigationTimeout(30000);
-    await page.addInitScript(() => {
-      const X = (((39.267389 + 180) / 360) * 256 - 155) * 4096;
-      const Y = ((1 - Math.asinh(Math.tan((51.728237 * Math.PI) / 180)) / Math.PI) * 128 - 83) * 4096;
-      sessionStorage.setItem('atlas-view-v1', JSON.stringify({ X, Y, S: 36 }));
-    });
-    await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
-    const canvas = page.locator('#rgCanvas');
-    await canvas.hover();
-    await page.waitForFunction(() => document.querySelector('#rgCanvas').width > 300);
-    if (width === 360) await canvas.tap();
-    else await canvas.click();
-    await page.waitForSelector('.mapStack');
-    assert.equal(await page.locator('[data-stack-id]').count(), 2);
-    for (const id of ['3640015001', '3640015002']) {
-      await page.click('[data-stack-id="' + id + '"]');
-      await page.waitForSelector('dialog[open]');
-      assert.equal(await page.evaluate(() => location.hash), '#place=' + id);
-      await page.click('dialog .close');
+  for (const [lon, lat, ids, joint] of [
+    [39.267389, 51.728237, ['3640015001', '3640015002'], null],
+    [39.2001924, 51.6690419, ['3630120001', '3630120002'], '3630120000'],
+  ])
+    for (const width of [1366, 360]) {
+      const page = await browser.newPage({
+        offline: true,
+        viewport: { width, height: 800 },
+        hasTouch: true,
+      });
+      page.setDefaultTimeout(4000);
+      page.setDefaultNavigationTimeout(30000);
+      await page.addInitScript(
+        ([lng, latitude]) => {
+          const X = (((lng + 180) / 360) * 256 - 155) * 4096;
+          const Y = ((1 - Math.asinh(Math.tan((latitude * Math.PI) / 180)) / Math.PI) * 128 - 83) * 4096;
+          sessionStorage.setItem('atlas-view-v1', JSON.stringify({ X, Y, S: 36 }));
+        },
+        [lon, lat]
+      );
+      await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+      const canvas = page.locator('#rgCanvas');
+      await canvas.hover();
+      await page.waitForFunction(() => document.querySelector('#rgCanvas').width > 300);
+      if (width === 360) await canvas.tap();
+      else await canvas.click();
+      await page.waitForSelector('.mapStack');
+      assert.equal(await page.locator('[data-stack-id]').count(), 2);
+      if (joint) {
+        await page.click('.overviewLink:has-text("Оба дома")');
+        await page.waitForSelector('dialog[open]');
+        assert.equal(await page.evaluate(() => location.hash), '#place=' + joint);
+        await page.click('dialog .close');
+      }
+      for (const id of ids) {
+        await page.click('[data-stack-id="' + id + '"]');
+        await page.waitForSelector('dialog[open]');
+        assert.equal(await page.evaluate(() => location.hash), '#place=' + id);
+        await page.click('dialog .close');
+      }
+      await page.click('.stackTitle button[aria-label="Скрыть список группы"]');
+      await page.waitForSelector('.mapStack', { state: 'detached' });
+      const box = await canvas.boundingBox();
+      await canvas.click({ position: { x: box.width / 2, y: box.height / 2 + 18 } });
+      await page.waitForSelector('.mapStack');
+      await page.click('#atlasBack');
+      await page.waitForSelector('.mapStack', { state: 'detached' });
+      await page.close();
     }
-    await page.click('.stackTitle button');
-    await page.waitForSelector('.mapStack', { state: 'detached' });
-    const box = await canvas.boundingBox();
-    await canvas.click({ position: { x: box.width / 2, y: box.height / 2 + 18 } });
-    await page.waitForSelector('.mapStack');
-    await page.click('#atlasBack');
-    await page.waitForSelector('.mapStack', { state: 'detached' });
-    await page.close();
-  }
 });

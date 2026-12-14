@@ -1916,3 +1916,10 @@ dialog.sheetDialog .sheetFull img {
     height: calc(90dvh - 220px);
   }
 }
+
+.mapStack .stackList .overviewLink {
+  color: #792234;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

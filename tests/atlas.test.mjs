@@ -188,13 +188,13 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /17 из 888/);
+  assert.match(await page.innerText('#matchCount'), /17 из 890/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
   await close();
   await page.selectOption('#wikiArea', 'city');
-  assert.match(await page.innerText('#matchCount'), /465/);
+  assert.match(await page.innerText('#matchCount'), /467/);
   await start();
   assert.equal(await page.locator('[data-nav=saved], [data-save]').count(), 0);
   await page.setViewportSize({ width: 360, height: 740 });
@@ -292,7 +292,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   for (const [label, total] of [
     ['Фото областного каталога', 908],
-    ['Без изображений', 3329],
+    ['Без изображений', 3327],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 838],
     ['До 1990 и после 1999', 17],
@@ -336,7 +336,7 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'Фото в атласе');
-  assert.equal(await n(), 888);
+  assert.equal(await n(), 890);
   await click('#unmapped');
   assert.equal(await n(), 103);
   await click('.placeDetails');

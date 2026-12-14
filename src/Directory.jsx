@@ -1,3 +1,4 @@
+import { individualPlaces, splitPlaces } from './sharedHouses.mjs';
 import { SupportFooter } from './SupportFooter';
 import { memo, useMemo, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -383,7 +384,7 @@ export function Directory({ mode, request }) {
   );
   const listItems = useMemo(() => {
     if (!atlas || (!s.subset && !(s.focus && s.fromFilter))) return filtered;
-    const first = s.subset || new Set([s.focus]);
+    const first = s.subset ? new Set(individualPlaces([...s.subset])) : new Set([s.focus]);
     return [...filtered.filter((x) => first.has(x)), ...filtered.filter((x) => !first.has(x))];
   }, [filtered, atlas, s.subset, s.focus, s.fromFilter]);
   const mapped = result.filter((o) => o.pos).length,
@@ -669,21 +670,29 @@ export function Directory({ mode, request }) {
       </button>
     </>
   );
+  const { places: groupItems, overview } = splitPlaces(stack ? [...stack] : []);
   const groupList = atlas && stack && stack === s.subset && !s.focus && (
     <section className="mapStack" aria-label="Объекты в группе">
       <div className="stackTitle">
-        <strong>Места в группе · {fmt(stack.size)}</strong>
+        <strong>Места в группе · {fmt(groupItems.length)}</strong>
         <button aria-label="Скрыть список группы" onClick={() => setStack(null)}>
           {wide ? 'Закрыть' : 'К каталогу'}
         </button>
       </div>
       <div className="stackList">
-        {[...stack].map((o) => (
+        {overview.map((o) => (
+          <button key={o.id} className="overviewLink" onClick={() => show('record', { id: o.id })}>
+            {o.id === '3630120000' ? 'Оба дома' : 'Общая карточка · ' + o.title}
+          </button>
+        ))}
+        {groupItems.map((o) => (
           <button key={o.id} data-stack-id={o.id} onClick={() => show('record', { id: o.id })}>
             <span>
               <strong>{o.title}</strong>
               <small>
-                {[o.year, o.address || o.town || o.area].filter(Boolean).join(' · ') || '№ ' + o.id}
+                {[o.showCatalogId && '№ ' + o.id, o.year, o.address || o.town || o.area]
+                  .filter(Boolean)
+                  .join(' · ') || '№ ' + o.id}
               </small>
             </span>
             <Icon name="chevron-right" />
@@ -846,7 +855,7 @@ export function Directory({ mode, request }) {
                   {s.focus.title}
                 </button>
               ) : (
-                <span>В начале списка · {fmt(s.subset.size)}</span>
+                <span>В начале списка · {fmt(individualPlaces([...s.subset]).length)}</span>
               )}
             </div>
           )}
