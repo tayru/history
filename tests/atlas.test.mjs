@@ -47,6 +47,12 @@ test('Автономный атлас в браузере', async (t) => {
   const start = () => page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
   await start();
   assert.equal(await n(), 4217);
+  await click('#info');
+  assert.equal(await page.evaluate(() => location.hash), '#about');
+  await page.reload();
+  await page.waitForSelector('.about h2 + .byline');
+  await close();
+  await page.waitForFunction(() => !location.hash);
   await click('#toggleMap');
   assert.equal(await page.isVisible('#rgPanel'), false);
   await click('#listReturn');
@@ -247,7 +253,8 @@ test('Автономный атлас в браузере', async (t) => {
   const author = page.locator('dialog .about a[href="https://denisbrudanin.ru/"]');
   assert.match(await author.innerText(), /Денис Бруданин/);
   assert.equal(await author.getAttribute('rel'), 'noopener noreferrer');
-  assert.ok(await page.isVisible('dialog .about a[href="https://zawb.ru/portfolio/"]'));
+  assert.equal(await page.locator('dialog .byline a').count(), 1);
+  assert.equal(await page.locator('dialog .about a[href="https://zawb.ru/portfolio/"]').count(), 0);
   const support = page.locator('dialog .foot-support');
   assert.equal(await support.getAttribute('href'), 'https://xn----9sbbcmcea7ed5amrb4fk.xn--p1ai/');
   await support.scrollIntoViewIfNeeded();
@@ -275,6 +282,10 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('dialog .thenNow img').count(), 2);
   assert.equal(await page.locator('dialog .timeViews img').count(), 1);
   assert.equal(await page.isVisible('#recordMedia'), false);
+  assert.equal(
+    await page.locator('.recordDialog .byline a[href="https://denisbrudanin.ru/"]').count(),
+    1
+  );
   await click('.recordCover');
   await page.waitForSelector('#photoViewer[open]');
   await page.keyboard.press('Escape');

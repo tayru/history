@@ -1,5 +1,5 @@
 import { useArticle, RegionalGallery, RegionalText } from './Regional';
-import { SupportFooter } from './SupportFooter';
+import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
 import {
   archiveData,
@@ -714,6 +714,7 @@ export function Record({ id, snapshot }) {
               )}
               {o.photo != null && <StoryLink id={o.photo} label="Фотоистория" />}
             </div>
+            <ProjectAuthor />
             <SupportFooter />
           </div>
           {hasMedia && (

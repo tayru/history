@@ -134,13 +134,27 @@
   }
 }
 
+header #info {
+  color: var(--gold);
+  border: 1px solid #ffda918c;
+  border-radius: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+header #info:hover {
+  background: #ffffff12;
+}
 header #info span {
+  display: inline;
+}
+header #info svg {
   display: none;
 }
 @media (min-width: 1000px) {
   header #info {
     width: auto;
     gap: 7px;
+    padding-inline: 10px;
     white-space: nowrap;
     font-size: 14px;
     font-weight: 700;
@@ -150,11 +164,12 @@ header #info span {
     display: inline;
   }
   header #info svg {
+    display: block;
     width: 19px;
     height: 19px;
   }
 }
-@media (max-width: 700px) and (min-height: 501px) {
+@media (max-width: 700px) and (min-height: 501px), (max-width: 479px) {
   header #info {
     width: 78px;
     font-size: 13px;
@@ -177,34 +192,65 @@ header #info span {
     font-size: clamp(16px, 5vw, 22px);
   }
 }
-@media (max-width: 350px) and (min-height: 501px) {
+@media (max-width: 350px) {
   header .brand .pitcher {
     width: 28px;
   }
   header #info {
     font-size: 12px;
-    width: 68px;
+    width: 70px;
   }
   header #findAll {
-    right: 74px;
+    right: 76px;
   }
 }
-.about .byline {
-  font-size: 15px;
-  line-height: 1.75;
-  margin: 10px 0 12px;
+.byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.45;
 }
-.about .byline a:first-child {
+.byline > span {
+  color: var(--muted);
+}
+.byline a {
   font-weight: 750;
+  color: var(--claret);
   white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.byline a span {
+  font:
+    600 0.85em Manrope,
+    sans-serif;
+}
+.about .byline {
+  display: grid;
+  justify-items: start;
+  padding: 12px 16px;
+  border-left: 3px solid var(--claret);
+  background: #f6efdf;
+}
+.about .byline > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #70573b;
+}
+.about .byline a {
+  font: 700 clamp(20px, 4.8vw, 25px)/1.3 var(--serif);
+  text-decoration: none;
+}
+.about .byline a:hover {
+  text-decoration: underline;
 }
 .about h3 + .keyLine {
   margin-top: 12px;
-}
-
-.about .byline a:last-child {
-  display: inline-block;
-  margin-left: 6px;
 }
 @media (min-width: 701px) and (max-width: 999px) {
   header #info {
@@ -220,10 +266,13 @@ header #info span {
     display: none;
   }
 }
-@media (max-width: 480px) {
-  .about .byline a:last-child {
-    display: block;
-    width: fit-content;
-    margin-left: 0;
+
+@media (min-width: 480px) and (max-width: 700px) and (max-height: 500px) {
+  header #info {
+    width: 70px;
+    font-size: 12px;
+  }
+  header nav {
+    gap: 7px;
   }
 }

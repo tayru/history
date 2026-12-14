@@ -1,5 +1,5 @@
 import { completeGeometry } from './geometry';
-import { SupportFooter } from './SupportFooter';
+import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
 import { eras } from './eras';
 import { EraBadge } from './Era';
@@ -478,10 +478,7 @@ function About() {
   return (
     <div className="article about">
       <h2>О проекте</h2>
-      <p className="byline">
-        Автор проекта — <Link url="https://denisbrudanin.ru/">Денис Бруданин</Link>{' '}
-        <Link url="https://zawb.ru/portfolio/">Портфолио</Link>
-      </p>
+      <ProjectAuthor />
       <p>
         Исторический атлас Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
         {idMap.size.toLocaleString('ru-RU')} объектах.

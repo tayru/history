@@ -23,7 +23,8 @@ const tabs = {
   history: 'История',
   photos: 'Фотоархив',
 };
-function linkedRecord() {
+function linkedOverlay() {
+  if (window.location.hash === '#about') return [{ type: 'info' }];
   const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
   if (!idMap.has(id)) return [];
   const result = [{ type: 'record', id }];
@@ -36,7 +37,7 @@ function App() {
   const [mode, setMode] = useState('atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
-  const [stack, renderStack] = useState(linkedRecord);
+  const [stack, renderStack] = useState(linkedOverlay);
   // Canvas callbacks can outlive a render. Keep their navigation state current.
   const overlays = useRef(stack);
   function setStack(next) {
@@ -45,7 +46,7 @@ function App() {
     renderStack(value);
   }
   function clearOverlays() {
-    if (overlays.current.some((x) => x.type === 'record'))
+    if (window.location.hash === '#about' || overlays.current.some((x) => x.type === 'record'))
       history.replaceState(null, '', locationWithoutHash());
     setStack([]);
   }
@@ -54,7 +55,7 @@ function App() {
   }
   useEffect(() => {
     function navigate() {
-      const linked = linkedRecord();
+      const linked = linkedOverlay();
       const current = overlays.current;
       const index = current.findLastIndex((x) => x.type === 'record' && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
@@ -97,6 +98,8 @@ function App() {
     }
     if (type === 'story' && parent?.type === 'record')
       history.pushState({ atlasStory: parent.id }, '', window.location.href);
+    if (type === 'info' && !parent && window.location.hash !== '#about')
+      history.pushState({ atlasAbout: true }, '', '#about');
     if (type === 'record') {
       const hash = '#place=' + encodeURIComponent(options.id);
       if (window.location.hash !== hash) history.pushState({ atlasRecord: true }, '', hash);
@@ -104,6 +107,10 @@ function App() {
     setStack([...base, { type, ...options }]);
   }
   function close() {
+    if (overlays.current.at(-1)?.type === 'info' && window.location.hash === '#about') {
+      if (history.state?.atlasAbout) return history.back();
+      history.replaceState(null, '', locationWithoutHash());
+    }
     if (history.state?.atlasStory && ['story', 'compare'].includes(overlays.current.at(-1)?.type)) {
       history.back();
       return;

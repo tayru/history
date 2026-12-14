@@ -41,3 +41,14 @@ export function SupportFooter({ compact = false }) {
     </footer>
   );
 }
+
+export function ProjectAuthor() {
+  return (
+    <div className="byline">
+      <span>Автор проекта</span>
+      <a href="https://denisbrudanin.ru/" {...external}>
+        Денис Бруданин <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  );
+}
