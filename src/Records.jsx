@@ -615,6 +615,12 @@ export function Record({ id, snapshot }) {
     o.regionUrl ||
     o.gallery
   );
+  const timeline = events.filter((x) => x.objectId === id);
+  const hasHistory = !!(timeline.length || o.article || o.note);
+  const [section, setSection] = useState(snapshot?.section || 'intro');
+  const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
+  const [failedCover, failCover] = useState(null);
+  const preview = cover && failedCover !== cover.src;
   const scroll = useRef(null);
   useLayoutEffect(() => {
     if (!snapshot) return;
@@ -628,27 +634,45 @@ export function Record({ id, snapshot }) {
     });
     return () => cancelAnimationFrame(frame);
   }, [snapshot]);
-  function jump(id) {
-    const el = document.getElementById(id);
-    el.focus({ preventScroll: true });
-    scroll.current.scrollTop =
-      id === 'recordIntro'
-        ? 0
-        : el.getBoundingClientRect().top -
-          scroll.current.getBoundingClientRect().top +
-          scroll.current.scrollTop -
-          12;
+  function jump(next) {
+    setSection(next);
+    scroll.current.scrollTop = 0;
   }
+  const tabs = [
+    ['intro', 'Об объекте'],
+    ...(hasMedia ? [['photos', 'Фото']] : []),
+    ...(hasHistory ? [['history', 'История']] : []),
+  ];
   return (
     <section className="hdetail recordSheet" data-period={o.era}>
       <nav className="recordNav" aria-label="Разделы карточки">
-        <button onClick={() => jump('recordIntro')}>Об объекте</button>
-        {hasMedia && <button onClick={() => jump('recordMedia')}>Фото</button>}
-        <button onClick={() => jump('recordRefs')}>Источники</button>
+        {tabs.map(([key, label]) => (
+          <button key={key} data-section={key} aria-pressed={section === key} onClick={() => jump(key)}>
+            {label}
+          </button>
+        ))}
       </nav>
-      <div className="recordScroll" ref={scroll}>
-        <div className="recordGrid" data-media={hasMedia}>
-          <div tabIndex={-1} id="recordIntro">
+      <div className="recordScroll" ref={scroll} data-section={section}>
+        <div className="recordGrid" data-media={!!preview && section === 'intro'}>
+          {section === 'intro' && preview && (
+            <button
+              className="recordCover"
+              onClick={() => open(cover.src)}
+              aria-label="Увеличить фотографию"
+            >
+              <img
+                src={cover.src}
+                alt={cover.title || o.title}
+                referrerPolicy="no-referrer"
+                onError={() => failCover(cover.src)}
+              />
+              <span>
+                <Icon name="images" />
+                Увеличить
+              </span>
+            </button>
+          )}
+          <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
             {o.era === 'Имперский' && (
               <a
                 className="recordArms"
@@ -680,8 +704,7 @@ export function Record({ id, snapshot }) {
               </div>
             )}
             <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
-            <RegionalText article={article} source={o.article} />
-            {o.note && !descriptions[id].includes(o.note) && <p className="hFlag">{o.note}</p>}
+
             <div className="hphotos">
               {o.pos && (
                 <button data-showpoint={id} onClick={() => locate(o)}>
@@ -694,7 +717,8 @@ export function Record({ id, snapshot }) {
             <SupportFooter />
           </div>
           {hasMedia && (
-            <div id="recordMedia" tabIndex={-1}>
+            <div id="recordMedia" tabIndex={-1} hidden={section !== 'photos'}>
+              <h2>{o.title}</h2>
               {o.comparison && <Comparison open={open} items={o.comparison} />}
               {storyFrames.length > 0 && (
                 <div className="timeViews">
@@ -779,7 +803,39 @@ export function Record({ id, snapshot }) {
               )}
             </div>
           )}
-          <div className="recordMore">
+          {hasHistory && (
+            <div id="recordHistory" hidden={section !== 'history'}>
+              <h2>{o.title}</h2>
+              {o.note && <p>{o.note}</p>}
+              {o.photo != null && (
+                <div className="hphotos">
+                  <StoryLink id={o.photo} label="Фотоистория" />
+                </div>
+              )}
+              {timeline.map((x, i) => (
+                <div key={i}>
+                  <p>
+                    {x.date} · {x.title}
+                  </p>
+                  <p>{x.text}</p>
+                  <Refs items={x.sources} />
+                </div>
+              ))}
+
+              {o.article &&
+                (!article ? (
+                  <p role="status">Загружаем историю…</p>
+                ) : article.paragraphs?.length ? (
+                  <RegionalText article={article} source={o.article} />
+                ) : (
+                  <p>
+                    {article.failed && <button onClick={retryArticle}>Повторить загрузку</button>}{' '}
+                    <Link url={o.regionUrl}>Областной каталог</Link>
+                  </p>
+                ))}
+            </div>
+          )}
+          <div className="recordMore" hidden={section !== 'intro'}>
             {!hasMedia && <p className="hFlag">В атласе пока нет изображений этого объекта.</p>}
             {o.neighbours.length > 0 && (
               <details className="linked">
@@ -852,51 +908,37 @@ export function Record({ id, snapshot }) {
             ) : (
               <p>Координаты неизвестны или требуют проверки.</p>
             )}
-            {events
-              .filter((x) => x.objectId === id)
-              .map((x, i) => (
-                <div key={i}>
-                  <p>
-                    {x.date} · {x.title}
-                  </p>
-                  <p>{x.text}</p>
-                  <Refs items={x.sources} />
-                </div>
-              ))}
-
-            <section tabIndex={-1} id="recordRefs">
-              <h3>Источники</h3>
-              {o.registry && (
-                <p>
-                  {o.registry.join(' ')} ·{' '}
-                  <Link url="https://opendata.mkrf.ru/opendata/7705851331-egrkn/">ЕГРОКН № {o.reg}</Link>
-                </p>
-              )}{' '}
-              <div className="extraRefs">
-                {o.category && (
-                  <Link
-                    url={'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(o.category)}
-                  >
-                    Галерея Викисклада
-                  </Link>
-                )}
-                {o.wiki && (
-                  <Link url={'https://ru.wikipedia.org/wiki/' + encodeURIComponent(o.wiki)}>Статья</Link>
-                )}
-                {o.wd && (
-                  <Link url={'https://www.wikidata.org/wiki/' + encodeURIComponent(o.wd)}>
-                    Викиданные
-                  </Link>
-                )}
-              </div>
-              <p className="hsource">
-                № {id} {!o.registry && o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
-                <br />
-                <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
-                <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
-              </p>
-            </section>
           </div>
+          <details id="recordRefs">
+            <summary>Источники</summary>
+            {o.registry && (
+              <p>
+                {o.registry.join(' ')} ·{' '}
+                <Link url="https://opendata.mkrf.ru/opendata/7705851331-egrkn/">ЕГРОКН № {o.reg}</Link>
+              </p>
+            )}{' '}
+            <div className="extraRefs">
+              {o.category && (
+                <Link
+                  url={'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(o.category)}
+                >
+                  Галерея Викисклада
+                </Link>
+              )}
+              {o.wiki && (
+                <Link url={'https://ru.wikipedia.org/wiki/' + encodeURIComponent(o.wiki)}>Статья</Link>
+              )}
+              {o.wd && (
+                <Link url={'https://www.wikidata.org/wiki/' + encodeURIComponent(o.wd)}>Викиданные</Link>
+              )}
+            </div>
+            <p className="hsource">
+              № {id} {!o.registry && o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
+              <br />
+              <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
+              <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+            </p>
+          </details>
         </div>
       </div>
       {selected && (

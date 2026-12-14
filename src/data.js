@@ -76,7 +76,7 @@ const cat = archiveData.catalog.concat(regionData.catalog),
   all = { districts, local, catalog: cat, events, library, renames };
 const areaOf = (o) => (o.town === undefined ? city : o.district);
 const areaLabel = (n) => (['Воронеж', 'Борисоглебск', 'Нововоронеж'].includes(n) ? n : n + ' район');
-const toPoint = (o) => [
+export const toPoint = (o) => [
   (((o.lon + 180) / 360) * 256 - 155) * 4096,
   ((1 - Math.asinh(Math.tan((o.lat * Math.PI) / 180)) / Math.PI) * 128 - 83) * 4096,
 ];

@@ -1,5 +1,5 @@
 import { eagle, mark, eras, neutral, featured } from './eras';
-import { regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
+import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
 export function mountRegion(
   region,
@@ -12,6 +12,7 @@ export function mountRegion(
     area = $('rgArea'),
     kind = $('rgKind'),
     state = $('rgState');
+  let userPoint = null;
   const previews = new Map();
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
@@ -488,6 +489,17 @@ export function mountRegion(
     }
     labelStreets(closeUp, used);
     if (atlas && !focus) atlasLabels(bubbles, used);
+    if (userPoint) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px(userPoint[0]), py(userPoint[1]), 7, 0, Math.PI * 2);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.fillStyle = '#1964ad';
+      ctx.fill();
+      ctx.restore();
+    }
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
   function landmarkLabels(bubbles, used, small) {
@@ -804,6 +816,17 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    hasUserPoint: () => !!userPoint,
+    locateUser({ latitude, longitude }) {
+      const [x, y] = toPoint({ lat: latitude, lon: longitude });
+      if (!(x >= 450 && x <= 14550 && y >= 5800 && y <= 17700)) return false;
+      userPoint = [x, y];
+      X = x;
+      Y = y;
+      S = covered(x, y) ? 12 : 3;
+      redraw();
+      return true;
+    },
     centre,
     fit,
     position,

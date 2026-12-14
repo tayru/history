@@ -1452,3 +1452,165 @@ span.viewerMessage {
 .regionalGallery figcaption {
   margin-top: 5px;
 }
+.atlas .layerMenu {
+  pointer-events: auto;
+  position: relative;
+  z-index: 12;
+  margin: 0;
+  color: var(--ink);
+  font:
+    700 14px Manrope,
+    sans-serif;
+}
+.layerMenu summary,
+.layerOptions {
+  background: var(--paper);
+  box-shadow: 0 2px 6px #37230b29;
+  border-radius: 6px;
+}
+.layerMenu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.layerMenu summary::-webkit-details-marker {
+  display: none;
+}
+.layerMenu[open] summary {
+  background: var(--charcoal);
+  color: white;
+}
+.layerOptions {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  padding: 5px;
+  width: 192px;
+  max-height: min(260px, calc(100dvh - 180px));
+  overflow: auto;
+}
+.atlas .layerOptions button,
+.atlas .layerOptions #mapKey {
+  display: flex;
+  position: static;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 10px;
+  width: 100%;
+  height: 40px;
+  font-size: 13px;
+  box-shadow: none;
+  background: transparent;
+}
+.layerOptions small {
+  display: block;
+  padding: 6px 10px;
+}
+.atlas .layerMenu svg {
+  display: block;
+  width: 17px;
+}
+.atlas #rgLegend {
+  left: 12px;
+}
+.atlas #rgLegend.quietLegend {
+  display: none;
+}
+.recordGrid [hidden] {
+  display: none !important;
+}
+.recordNav button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px currentColor;
+}
+.recordGrid[data-media='true'] {
+  grid-template-rows: auto auto 1fr;
+}
+.recordCover {
+  grid-row: 1/4;
+  grid-column: 1;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background: #eeeae0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.recordCover img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  max-height: 62dvh;
+}
+.recordCover span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #1f1b18e8;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font:
+    700 13px Manrope,
+    sans-serif;
+}
+.recordCover svg {
+  width: 16px;
+}
+.recordGrid #recordMedia,
+.recordGrid #recordHistory {
+  grid-column: 1/-1;
+  grid-row: auto;
+  min-width: 0;
+  width: 100%;
+}
+.recordGrid #recordHistory {
+  max-width: 720px;
+  margin: auto;
+}
+#recordHistory h2,
+#recordMedia h2 {
+  padding: 0;
+  margin: 0 0 16px;
+  font-size: clamp(20px, 3vw, 30px);
+}
+#recordRefs {
+  grid-column: -2/-1;
+  min-width: 0;
+  padding: 14px 0 0;
+}
+#recordRefs summary {
+  cursor: pointer;
+  color: var(--claret);
+  font-weight: 700;
+}
+.recordScroll:not([data-section='intro']) .recordGrid {
+  max-width: 940px;
+  margin: auto;
+}
+.recordScroll[data-section='photos'] .catalogPhoto {
+  max-height: 55dvh;
+  object-fit: contain;
+}
+@media (max-width: 800px) {
+  .recordCover {
+    margin-bottom: 16px;
+  }
+  .recordCover img {
+    max-height: 27dvh;
+  }
+  .layerMenu summary {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .layerOptions {
+    max-height: min(230px, calc(100dvh - 160px));
+  }
+}

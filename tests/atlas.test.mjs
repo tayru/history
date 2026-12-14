@@ -109,6 +109,8 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#rMode');
   await click('#hMore');
   await click('nav [data-nav=atlas]');
+  await click('.layerMenu summary');
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
   await click('#storyMap');
   assert.equal(await page.locator('.pin').count(), 25);
   assert.equal(await page.locator('[data-save]').count(), 0);
@@ -214,6 +216,8 @@ test('Автономный атлас в браузере', async (t) => {
   }
   await click('.epochPicker button');
   assert.equal(await n(), 4217);
+  await click('.layerMenu summary');
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
   await click('#mapKey');
   const support = page.locator('dialog .foot-support');
   assert.equal(await support.getAttribute('href'), 'https://xn----9sbbcmcea7ed5amrb4fk.xn--p1ai/');
@@ -241,6 +245,12 @@ test('Автономный атлас в браузере', async (t) => {
   await click('[data-rid="3630346000"]');
   assert.equal(await page.locator('dialog .thenNow img').count(), 2);
   assert.equal(await page.locator('dialog .timeViews img').count(), 1);
+  assert.equal(await page.isVisible('#recordMedia'), false);
+  await click('.recordCover');
+  await page.waitForSelector('#photoViewer[open]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  await click('.recordNav [data-section=photos]');
   await click('dialog .thenNow button');
   await page.waitForSelector('#photoViewer[open]');
   await page.keyboard.press('ArrowRight');
@@ -269,6 +279,8 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.placeDetails');
   await close();
   await click('#rgClear');
+  await click('.layerMenu summary');
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
   await click('#storyMap');
   await click('[data-period="5"]');
   await click('#all');

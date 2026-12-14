@@ -17,11 +17,105 @@ import {
 } from './data';
 import { epochKey } from './period.mjs';
 import { EraSwitch } from './Era';
-import { Compass } from './Brand';
+
 import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox } from './ui';
 import { mountRegion } from './regionMap';
+function LayerMenu({ openMap, show, engine }) {
+  const menu = useRef(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  useLayoutEffect(() => {
+    function outside(e) {
+      if (menu.current && !menu.current.contains(e.target)) menu.current.open = false;
+    }
+    function escape(e) {
+      if (e.key === 'Escape' && menu.current?.open) {
+        e.preventDefault();
+        menu.current.open = false;
+        menu.current.querySelector('summary').focus();
+      }
+    }
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
+  function locate() {
+    const instance = engine.current;
+    if (!navigator.geolocation) {
+      setMessage('Браузер не поддерживает геолокацию.');
+      return;
+    }
+    setBusy(true);
+    setMessage('Определяем местоположение…');
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setBusy(false);
+        if (!menu.current?.open || instance !== engine.current) {
+          setMessage('');
+          return;
+        }
+        if (!instance.locateUser(coords)) {
+          setMessage('Вы за пределами карты.');
+          return;
+        }
+        setMessage('');
+        menu.current.open = false;
+        menu.current.querySelector('summary').focus();
+      },
+      (e) => {
+        setBusy(false);
+        setMessage(
+          e.code === 1 ? 'Нет доступа к геолокации.' : 'Местоположение недоступно. Попробуйте ещё раз.'
+        );
+      },
+      { timeout: 10000, maximumAge: 60000 }
+    );
+  }
+  return (
+    <details className="layerMenu" ref={menu}>
+      <summary>
+        <Icon name="layers" />
+        Слои
+      </summary>
+      <div
+        className="layerOptions"
+        onClick={(e) => {
+          const button = e.target.closest('button');
+          if (button && button.id !== 'locateUser') menu.current.open = false;
+        }}
+      >
+        <button id="atlasPlans" onClick={() => openMap('plans')}>
+          <Icon name="layers" />
+          Старые планы
+        </button>
+        <button id="storyMap" data-nav="map" onClick={() => openMap()}>
+          <Icon name="images" />
+          Фотоистории
+        </button>
+        <button id="atlasWalk" onClick={() => openMap('walk')}>
+          <Icon name="footprints" />
+          Прогулка
+        </button>
+        <button id="locateUser" disabled={busy} onClick={locate}>
+          <Icon name="map-pin" />
+          Где я
+        </button>
+        <button id="mapKey" onClick={() => show('info')}>
+          <Icon name="map" />
+          Легенда
+        </button>
+        {message && <small role="status">{message}</small>}
+      </div>
+    </details>
+  );
+}
 const labels = {
   districts: 'Территории',
   local: 'Города и сёла',
@@ -294,7 +388,7 @@ export function Directory({ mode, request }) {
     if (!atlas) return;
     function persist() {
       const view = engine.current?.position();
-      if (view?.S > 0)
+      if (view?.S > 0 && !engine.current?.hasUserPoint())
         try {
           sessionStorage.setItem('atlas-view-v1', JSON.stringify(view));
         } catch {}
@@ -840,22 +934,8 @@ export function Directory({ mode, request }) {
                 Область
               </button>
             </div>
-            <div className="atlasStories">
-              <button id="storyMap" data-nav="map" onClick={() => openMap()}>
-                <Icon name="images" />
-                Фотоистории
-              </button>
-              <button id="atlasPlans" onClick={() => openMap('plans')}>
-                <Icon name="layers" />
-                Старые планы
-              </button>
-              <button id="atlasWalk" onClick={() => openMap('walk')}>
-                <Icon name="footprints" />
-                Прогулка
-              </button>
-            </div>
+            {atlas && <LayerMenu openMap={openMap} show={show} engine={engine} />}
           </div>
-          {atlas && <Compass />}
           <div className="rgBtns">
             <Button
               name="scan"
@@ -875,18 +955,10 @@ export function Directory({ mode, request }) {
               />
             )}
           </div>
-          <div id="rgLegend" />
+          <div id="rgLegend" className={atlas && n && mapped && !clear ? 'quietLegend' : undefined} />
           {atlas && wide && (
             <button id="listReturn" onClick={toggleMap}>
               <Icon name="list-ordered" />К списку · {fmt(n)}
-            </button>
-          )}
-          {atlas && (
-            <button id="mapKey" onClick={() => show('info')} aria-label="Обозначения на карте">
-              <span aria-hidden="true" className="keySample">
-                3
-              </span>
-              Легенда
             </button>
           )}
           {atlas && (clear || s.focus) && (

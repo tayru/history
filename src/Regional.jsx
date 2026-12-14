@@ -89,8 +89,7 @@ export function useArticle(source) {
 export function RegionalText({ article, source }) {
   if (!article?.paragraphs?.length) return null;
   return (
-    <details className="regionText">
-      <summary>Описание из областного каталога</summary>
+    <section className="regionText">
       <p className="hsource">
         <Link url={source.url}>
           Государственная инспекция историко-культурного наследия Воронежской области
@@ -99,7 +98,7 @@ export function RegionalText({ article, source }) {
       {article.paragraphs.map((text, i) => (
         <p key={i}>{text}</p>
       ))}
-    </details>
+    </section>
   );
 }
 

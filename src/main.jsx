@@ -86,6 +86,7 @@ function App() {
         base[base.length - 1] = {
           ...parent,
           snapshot: {
+            section: el.dataset.section,
             scroll: el.scrollTop,
             details: Array.from(el.querySelectorAll('details'), (d) => d.open),
             limit: el.querySelectorAll('.morePictures figure').length,
