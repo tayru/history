@@ -15,6 +15,7 @@ import {
   archiveData,
   supplement,
 } from './data';
+import { epochKey } from './period.mjs';
 import { EraSwitch } from './Era';
 import { Compass } from './Brand';
 import { featured } from './eras';
@@ -77,7 +78,6 @@ const initial = {
   limit: 24,
 };
 function fits(x, s, m, history, atlas) {
-  if (s.epoch && x.era !== s.epoch) return false;
   if (!atlas && s.subset && !s.subset.has(x)) return false;
   if (s.town && lite(x.town ?? city) !== lite(s.town)) return false;
   if (s.related != null && !x.places?.includes(s.related)) return false;
@@ -170,17 +170,6 @@ export function Directory({ mode, request }) {
     if (history) root.current.scrollTop = 0;
   }
   const change = (patch) => {
-    if (
-      atlas &&
-      'epoch' in patch &&
-      patch.epoch !== s.epoch &&
-      !s.subset &&
-      !s.focus &&
-      !s.q &&
-      !s.k &&
-      !s.t
-    )
-      restore.current = { view: engine.current?.position() };
     trail.current = [];
     update({ subset: null, ...patch });
   };
@@ -254,7 +243,7 @@ export function Directory({ mode, request }) {
     } else if (section) select(section, a, params);
   }, [request, mode]);
   const source = history ? (m === 'catalog' ? archiveData.catalog : archiveData.events) : all[m];
-  const result = useMemo(() => {
+  const matches = useMemo(() => {
     const words = lite(s.q).split(' ');
     const filtered = source.filter(
       (x) =>
@@ -272,7 +261,22 @@ export function Directory({ mode, request }) {
           Number(b.hasPicture) - Number(a.hasPicture)
       );
     return filtered;
-  }, [source, m, atlas, history, s.epoch, s.a, s.q, s.k, s.t, s.town, s.subset, s.related]);
+  }, [source, m, atlas, history, s.a, s.q, s.k, s.t, s.town, s.subset, s.related]);
+  const epochCounts = useMemo(() => {
+    const counts = { '': 0 };
+    if (atlas)
+      for (const o of matches) {
+        if (s.coverage && !!o.pos !== (s.coverage === 'mapped')) continue;
+        const k = epochKey(o);
+        counts[k] = (counts[k] || 0) + 1;
+        counts['']++;
+      }
+    return counts;
+  }, [matches, s.coverage, atlas]);
+  const result = useMemo(
+    () => (s.epoch ? matches.filter((o) => epochKey(o) === s.epoch) : matches),
+    [matches, s.epoch]
+  );
   const filtered = useMemo(
     () => (s.coverage ? result.filter((x) => !!x.pos === (s.coverage === 'mapped')) : result),
     [s.coverage, result]
@@ -312,7 +316,15 @@ export function Directory({ mode, request }) {
       filtered,
       focus: s.focus,
       centre:
-        atlas && !s.overview && (!s.a || s.a === city) && !s.subset && !s.q && !s.k && !s.t && !s.town,
+        atlas &&
+        !s.epoch &&
+        !s.overview &&
+        (!s.a || s.a === city) &&
+        !s.subset &&
+        !s.q &&
+        !s.k &&
+        !s.t &&
+        !s.town,
       subset: s.subset,
       open: select,
       openHeritage: (x) => show('record', { id: x.id }),
@@ -449,7 +461,7 @@ export function Directory({ mode, request }) {
         value={s.q}
         change={(q) => change({ q })}
       />
-      {atlas && <EraSwitch value={s.epoch} change={(epoch) => change({ epoch })} />}
+      {atlas && <EraSwitch counts={epochCounts} value={s.epoch} change={(epoch) => change({ epoch })} />}
       <Select
         id={history ? 'hFirst' : 'rgArea'}
         label="Территория или эпоха"

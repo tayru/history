@@ -39,29 +39,56 @@ export function EraBadge({ value, large = false }) {
       className="eraBadge"
       data-era={value}
       style={{ '--tint': item.soft, '--period': item.color }}
-      title={value + ' период по датировке объекта'}
+      title={item.name + ' · ' + item.range}
     >
       {large && value === 'Имперский' ? <ImperialFlag /> : <EraSymbol value={value} />}
       {item.name}
     </span>
   );
 }
-export function EraSwitch({ value, change }) {
+export function EraSwitch({ value, change, counts }) {
+  const choices = {
+    '': 'Все эпохи',
+    ...Object.fromEntries(Object.entries(eras).map(([k, v]) => [k, v.name])),
+    uncertain: 'Эпоха не определена',
+    undated: 'Без датировки',
+  };
   return (
-    <div className="eraSwitch" role="group" aria-label="Эпоха объекта">
-      {['', ...Object.keys(eras)].map((k) => (
-        <button
-          type="button"
-          key={k}
-          data-period-filter={k}
-          style={k ? { '--period': eras[k].color } : undefined}
-          aria-pressed={value === k}
-          onClick={() => change(value === k ? '' : k)}
-        >
-          {k === 'Имперский' ? <ImperialFlag /> : <EraSymbol value={k} />}
-          <span>{eras[k]?.name || 'Все эпохи'}</span>
+    <div className="epochPicker">
+      <label>
+        <span aria-hidden="true">
+          {eras[value] ? (
+            <EraSymbol value={value} />
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+            >
+              <circle cx="10" cy="10" r="8" />
+              <path d="M10 5v5l4 2" />
+            </svg>
+          )}
+        </span>
+        <strong aria-hidden="true">
+          {choices[value]} · {(counts[value] || 0).toLocaleString('ru-RU')}
+        </strong>
+        <select aria-label="Эпоха объекта" value={value} onChange={(e) => change(e.target.value)}>
+          {Object.entries(choices).map(([k, label]) => (
+            <option key={k} value={k} disabled={!!k && !counts[k]}>
+              {label} · {(counts[k] || 0).toLocaleString('ru-RU')}
+            </option>
+          ))}
+        </select>
+      </label>
+      {value && (
+        <button aria-label="Сбросить эпоху" title="Все эпохи" onClick={() => change('')}>
+          ×
         </button>
-      ))}
+      )}
     </div>
   );
 }

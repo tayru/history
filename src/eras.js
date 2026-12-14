@@ -2,16 +2,62 @@ import arms from './imperial-1883.png';
 export { arms };
 // The symbol and its name are shared by the canvas and the catalogue.
 export const eras = {
+  Археология: {
+    name: 'До нашей эры',
+    range: 'Включая каменный и бронзовый века',
+    color: '#815331',
+    soft: '#f6e8d6',
+    shape:
+      'M-10 8V-1Q-9-10 0-8Q8-9 9-2L10 6Q10 10 5 8L6 5L7 6L6 0L3 1V8H-1V3H-5V8Z M3-5a1 1 0 1 0 .1 0Z',
+  },
+  Древность: {
+    name: 'Древность',
+    range: 'I–VIII века',
+    color: '#ae521e',
+    soft: '#ffecdd',
+    shape:
+      'M-5-10H5L3-6H8Q12-3 6 2L4 3L1 8L3 10H-3L-1 8L-4 3Q-13-3-8-6H-3Z M4-4L6 0Q10-5 4-4 M-4-4Q-10-5-6 0Z',
+  },
+  Средневековье: {
+    name: 'Средневековье',
+    range: 'IX век — 1546 год',
+    color: '#53438a',
+    soft: '#eee9fb',
+    shape: 'M-10 9V-7H-7V-4H-4V-10H4V-4H7V-7H10V9H3V4A3 3 0 0 0-3 4V9Z',
+  },
+  Царство: {
+    name: 'Русское царство',
+    range: '1547–1721',
+    color: '#186351',
+    soft: '#e0f2e7',
+    shape: 'M-10-6L-5-1L0-10L5-1L10-6L8 4H-8Z M-8 6H8V9H-8Z',
+  },
   Имперский: {
+    range: '1721–1917',
     name: 'Российская Империя',
     color: '#242321',
     soft: '#fff2cc',
   },
+  Революция: {
+    name: 'Революция и Гражданская война',
+    range: '1917–1922',
+    color: '#89284e',
+    soft: '#f8e3ee',
+    shape: 'M-8 10V-10H-5V-9H10L5-4L10 1H-5V10Z',
+  },
   Советский: {
+    range: '1923–1991',
     name: 'Советская эпоха',
     color: '#ac372b',
     soft: '#fae8df',
     shape: 'M0 -11 L3 -3.4 11 -3 4.7 2.1 6.7 10 0 5.5 -6.7 10 -4.7 2.1 -11 -3 -3 -3.4Z',
+  },
+  Современный: {
+    name: 'Российская Федерация',
+    range: 'С 1992 года',
+    color: '#1d5692',
+    soft: '#e6effc',
+    shape: 'M-9-9H9V-1Q9 6 0 11Q-9 6-9-1Z',
   },
 };
 export const imperialPin = 'url("' + arms + '")';

@@ -125,7 +125,7 @@ header button:focus-visible {
 .atlas #rgTools input {
   height: 40px;
 }
-.atlas:not(.moreFilters) #rgTools select,
+.atlas:not(.moreFilters) #rgTools > select,
 .atlas:not(.moreFilters) .rgMeta {
   display: none;
 }
@@ -160,51 +160,78 @@ header button:focus-visible {
   grid-column: 1/-1;
   margin: -4px 0 -7px;
 }
-.eraSwitch {
+
+.epochPicker {
   grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 0.78fr 1.45fr 1.26fr;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 6px;
-  background: #eeeae0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.eraSwitch button {
-  font-size: clamp(12px, 0.93vw, 14px);
-  font-weight: 700;
-  gap: 3px;
-  border-radius: 4px;
-  min-height: 39px;
-  white-space: normal;
-  line-height: 1.15;
-  text-wrap: balance;
-  padding: 2px;
-}
-.eraSwitch button span:last-child {
-  flex: 0 1 auto;
+#rgTools .epochPicker label {
+  display: flex;
   min-width: 0;
+  align-items: center;
+  flex: 1;
+  color: var(--red);
+  background: #fffdfa;
 }
-.eraSwitch button:hover {
-  background: #fffaf0;
+#rgTools .epochPicker span {
+  display: flex;
+  flex: none;
+}
+#rgTools .epochPicker label {
+  position: relative;
+  gap: 9px;
+  min-height: 42px;
+  padding-right: 12px;
+}
+#rgTools .epochPicker strong {
   color: var(--ink);
+  font-size: 13px;
+  line-height: 1.35;
+  flex: 1;
+  padding-block: 5px;
 }
-.eraSwitch [aria-pressed='true'],
-.eraSwitch [aria-pressed='true']:hover {
-  background: var(--charcoal);
-  color: white;
-  box-shadow: 0 1px 3px #31261724;
+#rgTools .epochPicker label::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
-.eraSwitch [data-period-filter]:not([data-period-filter=''])[aria-pressed='true'] {
-  background: var(--period);
+#rgTools .epochPicker label:focus-within {
+  outline: 2px solid var(--red);
 }
-.eraSwitch [data-period-filter='Имперский']:not([aria-pressed='true']) {
-  color: var(--period);
+#rgTools .epochPicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  opacity: 0;
+  font-size: 16px;
+}
+.epochPicker button {
+  min-width: 40px;
+  height: 40px;
+  font-size: 24px;
+  background: #eeeae0;
+  border-radius: 6px;
+}
+.about .keyLine {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 10px;
+}
+.keyLine small {
+  display: block;
+  font-size: 12px;
+  margin: 3px 0;
 }
 .eraBadge[data-era='Имперский'] {
   box-shadow: inset 0 0 0 1px #bc8e3b42;
-}
-.eraSwitch [aria-pressed='true'] svg {
-  fill: white;
 }
 .eraSymbol {
   width: 16px;
@@ -223,7 +250,8 @@ header button:focus-visible {
     750 11.5px/1.4 Manrope,
     sans-serif;
   padding: 3px 7px 3px 4px;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
   letter-spacing: 0;
 }
 .eraBadge svg {
@@ -540,9 +568,6 @@ header button:focus-visible {
     width: 76px;
     height: 76px;
   }
-  .eraSwitch button {
-    font-size: 11.5px;
-  }
 }
 @media (max-width: 355px) {
   header {
@@ -571,13 +596,6 @@ header button:focus-visible {
   }
   .placeDetails strong {
     font-size: 17px;
-  }
-  .eraSwitch button {
-    font-size: 11px;
-    gap: 1px;
-  }
-  .eraSwitch svg {
-    width: 13px;
   }
   .atlas #rgLegend {
     font-size: 10px;
@@ -1115,27 +1133,12 @@ span.viewerMessage {
   background: #fac839;
   padding: 2px;
 }
-.eraSwitch [data-period-filter='Имперский'] {
-  justify-content: center;
-  gap: 6px;
-}
-.eraSwitch [data-period-filter='Имперский'] span {
-  max-width: 6.7em;
-}
-.eraSwitch .imperialFlag,
 .recordEra .imperialFlag {
   width: 42px;
   height: 21px;
   flex: none;
   outline: 1px solid #34250626;
   border-radius: 1px;
-}
-.eraSwitch .imperialFlag {
-  box-shadow: 0 1px 3px #31261724;
-}
-.eraSwitch [data-period-filter='Имперский'][aria-pressed='true'] {
-  background: #272727;
-  box-shadow: inset 0 -2px #f8c332;
 }
 .recordSheet[data-period='Имперский'] .recordNav {
   background: #272727;
@@ -1170,15 +1173,6 @@ span.viewerMessage {
 .recordEra .imperialFlag {
   width: 44px;
   height: 22px;
-}
-@media (max-width: 365px) {
-  .eraSwitch .imperialFlag {
-    width: 34px;
-    height: 17px;
-  }
-  .eraSwitch [data-period-filter='Имперский'] {
-    gap: 3px;
-  }
 }
 
 .recordArms {

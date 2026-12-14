@@ -1,18 +1,56 @@
-// Classify the first catalogue date, never the upload or shooting year.
+// Calendar bands for this atlas. A boundary year without a month is ambiguous.
+const bands = [
+  [1, 800, 'Древность'],
+  [801, 1546, 'Средневековье'],
+  [1548, 1720, 'Царство'],
+  [1722, 1916, 'Имперский'],
+  [1917, 1922, 'Революция'],
+  [1923, 1990, 'Советский'],
+  [1992, new Date().getFullYear(), 'Современный'],
+];
+function band(start, end) {
+  return bands.find(([min, max]) => start >= min && end <= max)?.[2] || '';
+}
+const centuries = 'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(
+  ' '
+);
 export function period(value = '') {
-  const first = value.split(/[,;]/)[0].trim().replace(/[–—]/g, '-');
-  if (!first || /до н|тыс|археол/i.test(first)) return '';
-  const years = first.match(/\d{4}/g)?.map(Number) || [];
-  if (!years.length) {
-    if (/\bXIX\b/.test(first) && !/\b(?:XVIII|XX|XVII)\b/.test(first)) return 'Имперский';
-    if (/(?:сер|кон|2 пол).*XVIII/.test(first) && !first.includes('-')) return 'Имперский';
-    if (/сер.*\bXX\b/.test(first) && !first.includes('-')) return 'Советский';
-    return '';
+  // The first listed dating describes the object or event. Never use image metadata.
+  const first = (value || '').split(/[,;]/)[0].trim().replace(/[–—−]/g, '-').replace(/Х/g, 'X');
+  if (!first || /многослой|не определ|не ясна|под вопросом|\?/i.test(first)) return '';
+  const bc = /до\s*н\.?\s*э\.?/i;
+  if (bc.test(first)) {
+    if (
+      /средневек|новое время/i.test(first) ||
+      bc.test(first.replace(bc, '')) ||
+      /н\.?\s*э\.?/i.test(first.replace(bc, '')) ||
+      /\d{4}/.test(first)
+    )
+      return '';
+    return 'Археология';
   }
-  if (/[IVX]{2}|\d{4}\s*-\s*\d{1,3}\b/.test(first)) return '';
-  const start = Math.min(...years),
-    end = Math.max(...years) + (/\d{4}-[ех]/.test(first) ? 9 : 0);
-  if (start >= 1722 && end <= 1916) return 'Имперский';
-  if (start >= 1918 && end <= 1990) return 'Советский';
-  return '';
+  if (/палеолит|мезолит|неолит|бронз/i.test(first)) {
+    return /средневек|железн|н\.\s*э|\d{4}/i.test(first) ? '' : 'Археология';
+  }
+  if (/тыс|археол|железн/i.test(first)) return '';
+  if (/средневек/i.test(first))
+    return /^(?:позднее |раннее )?средневековье$/i.test(first) ? 'Средневековье' : '';
+  const years = first.match(/\d{4}/g)?.map(Number) || [];
+  const roman = first.match(/\b[IVX]+\b/g) || [];
+  if (years.length) {
+    if (roman.length || /\d{4}\s*-\s*\d{1,3}\b|\d{5}/.test(first)) return '';
+    const end = Math.max(...years) + (/\d{4}-[ех]/.test(first) ? 9 : 0);
+    return band(Math.min(...years), end);
+  }
+  if (!roman.length || !roman.every((v) => centuries.includes(v))) return '';
+  const nums = roman.map((v) => centuries.indexOf(v) + 1);
+  if (nums.length === 1) {
+    if (nums[0] === 18 && /(?:сер|кон|2 пол|[34] четв)/i.test(first)) return 'Имперский';
+    if (nums[0] === 20 && /сер/i.test(first)) return 'Советский';
+    if (nums[0] === 21) return 'Современный';
+  }
+  return band((Math.min(...nums) - 1) * 100 + 1, Math.max(...nums) * 100);
+}
+export function epochKey(o) {
+  return o.era || (o.year ? 'uncertain' : 'undated');
 }

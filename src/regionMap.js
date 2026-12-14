@@ -668,12 +668,12 @@ export function mountRegion(
       cv.style.cursor = h ? 'pointer' : 'grab';
       cv.title = h?.items
         ? h.items.length === 1
-          ? [h.items[0].title, h.items[0].era && h.items[0].era + ' период'].filter(Boolean).join(' · ')
+          ? [h.items[0].title, eras[h.items[0].era]?.name].filter(Boolean).join(' · ')
           : [
               'Всего ' + h.items.length,
-              ...Object.keys(eras).map(
-                (v) => eras[v].name + ' ' + h.items.filter((o) => o.era === v).length
-              ),
+              ...Object.keys(eras)
+                .filter((v) => h.items.some((o) => o.era === v))
+                .map((v) => eras[v].name + ' ' + h.items.filter((o) => o.era === v).length),
             ].join(' · ')
         : h?.d?.center || '';
       return;

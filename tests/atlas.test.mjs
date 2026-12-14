@@ -178,11 +178,17 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   for (const [value, total] of [
-    ['Имперский', 1431],
-    ['Советский', 466],
+    ['Археология', 895],
+    ['Древность', 2],
+    ['Средневековье', 16],
+    ['Царство', 14],
+    ['Имперский', 1423],
+    ['Революция', 106],
+    ['Советский', 354],
+    ['Современный', 10],
     ['', 4217],
   ]) {
-    await click('[data-period-filter="' + value + '"]');
+    await page.selectOption('.epochPicker select', value);
     assert.equal(await n(), total);
     if (value) {
       await click('.placeDetails');
@@ -199,6 +205,15 @@ test('Автономный атлас в браузере', async (t) => {
     }
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
+  for (const [value, total] of [
+    ['uncertain', 765],
+    ['undated', 632],
+  ]) {
+    await page.selectOption('.epochPicker select', value);
+    assert.equal(await n(), total);
+  }
+  await click('.epochPicker button');
+  assert.equal(await n(), 4217);
   await click('#mapKey');
   const support = page.locator('dialog .foot-support');
   assert.equal(await support.getAttribute('href'), 'https://xn----9sbbcmcea7ed5amrb4fk.xn--p1ai/');
@@ -210,7 +225,7 @@ test('Автономный атлас в браузере', async (t) => {
     }),
     177
   );
-  assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 2);
+  assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 8);
   await close();
   await click('#atlasOptions');
   for (const [label, total] of [
