@@ -18,6 +18,14 @@ export function EraSymbol({ value }) {
       </svg>
     );
   const item = eras[value];
+  if (item?.stripes)
+    return (
+      <svg className="eraSymbol rfFlag" viewBox="0 0 27 18" aria-hidden="true">
+        {item.stripes.map((fill, i) => (
+          <rect key={fill} y={i * 6} width="27" height={18 - i * 6} fill={fill} />
+        ))}
+      </svg>
+    );
   return item ? (
     <svg
       width="16"

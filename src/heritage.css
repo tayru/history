@@ -391,7 +391,26 @@ header button:focus-visible {
 .pin.dot[data-era='Имперский']:after {
   bottom: -1px;
 }
-.pin:not([data-era='Советский']):not([data-era='Имперский']):after {
+.eraSymbol.rfFlag,
+.pin[data-era='Современный']:after {
+  width: 18px;
+  height: 12px;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px #263d5a70;
+}
+.recordEra .rfFlag {
+  width: 27px;
+  height: 18px;
+}
+.pin[data-era='Современный']:after {
+  background: linear-gradient(to bottom, #fff 33.333%, #0039a6 33.333% 66.667%, #d52b1e 66.667%);
+  bottom: -17px;
+  border: 0;
+}
+.pin.dot[data-era='Современный']:after {
+  bottom: 3px;
+}
+.pin:not([data-era='Советский']):not([data-era='Имперский']):not([data-era='Современный']):after {
   background: #756d5c;
 }
 .pin[aria-pressed='true'][data-era='Имперский'] img {

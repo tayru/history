@@ -238,6 +238,15 @@ test('Автономный атлас в браузере', async (t) => {
       await click('.placeDetails');
       assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
       await checkSupport();
+      if (value === 'Современный') {
+        for (const target of ['.epochPicker', '.recordDialog .recordEra']) {
+          const stripes = page.locator(target + ' .rfFlag rect');
+          assert.deepEqual(
+            await stripes.evaluateAll((nodes) => nodes.map((el) => el.getAttribute('fill'))),
+            ['#ffffff', '#0039a6', '#d52b1e']
+          );
+        }
+      }
       const arms = page.locator('.recordArms img');
       assert.equal(await arms.count(), value === 'Имперский' ? 1 : 0);
       if (value === 'Имперский') await arms.evaluate((img) => img.decode());

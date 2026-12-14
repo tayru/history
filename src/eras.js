@@ -57,7 +57,7 @@ export const eras = {
     range: 'С 1992 года',
     color: '#1d5692',
     soft: '#e6effc',
-    shape: 'M-9-9H9V-1Q9 6 0 11Q-9 6-9-1Z',
+    stripes: ['#ffffff', '#0039a6', '#d52b1e'],
   },
 };
 export const imperialPin = 'url("' + arms + '")';
@@ -78,6 +78,23 @@ export function mark(ctx, era, x, y, radius) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(radius / 10, radius / 10);
+  if (item?.stripes) {
+    ctx.strokeStyle = '#fffcf2';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-10.5, -7, 21, 14);
+    // Paint over a solid base to avoid hairlines at fractional zoom.
+    item.stripes.forEach((color, i) => {
+      ctx.fillStyle = color;
+      const top = -7 + (i * 14) / 3;
+      ctx.fillRect(-10.5, top, 21, 7 - top);
+    });
+    ctx.strokeStyle = '#263d5a';
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(-10.5, -7, 21, 14);
+    ctx.restore();
+    return;
+  }
   const glyph = item?.shape ? new Path2D(item.shape) : new Path2D();
   if (!item?.shape) glyph.arc(0, 0, 6.4, 0, Math.PI * 2);
   ctx.fillStyle = item?.color || neutral;
