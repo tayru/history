@@ -69,7 +69,9 @@ export function Credit({ f }) {
       {f[3]} · {f[2]}
       <br />
       {a} · <Link url={photos[f[0]].source}>Wikimedia Commons</Link> ·{' '}
-      {l ? (
+      {l === 'pd' ? (
+        'Общественное достояние'
+      ) : l ? (
         <Link
           url={
             'https://creativecommons.org/' +
@@ -81,7 +83,7 @@ export function Credit({ f }) {
           {l.startsWith('zero') ? 'CC0' : 'CC ' + l.replace('/', ' ').toUpperCase()}
         </Link>
       ) : (
-        'Общественное достояние'
+        'Условия уточняются'
       )}
     </span>
   );

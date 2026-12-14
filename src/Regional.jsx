@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from './ui';
 
 const origin = 'https://vrn-heritage.ru';
-const cache = new Map();
+
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
 // Parse in an inert template. Never insert remote markup into the page.
@@ -30,23 +30,20 @@ export function readArticle(payload, source) {
     );
     pictures.push({ src: url.href, title: caption || source.title, url: source.url, remote: true });
   }
-  root.querySelectorAll('table,figure,figcaption').forEach((el) => el.remove());
-  root.querySelectorAll('br').forEach((el) => el.replaceWith('\n'));
-  const paragraphs = [...root.querySelectorAll('p,li,h2,h3,h4')]
-    .flatMap((el) => el.textContent.split(/\n\s*\n/))
-    .map(clean)
-    .filter((s) => s && s !== source.title);
-  if (paragraphs[0]?.length < 60 && /^(?:[гсдхп]\.\s*|ул\.|пос\.|р\.п\.)/i.test(paragraphs[0]))
-    paragraphs.shift();
-  if (!pictures.length && !paragraphs.length) throw Error('empty');
-  return { pictures, paragraphs: [...new Set(paragraphs)] };
+  if (!pictures.length) throw Error('empty');
+  return { pictures };
 }
 
+// Each card starts with a link only. Loading a previous card never opts in another one.
 export function useArticle(source) {
-  const [state, set] = useState(() => cache.get(source?.id));
-  const [attempt, retry] = useState(0);
+  const [request, setRequest] = useState(null);
+  const [result, setResult] = useState(null);
   useEffect(() => {
-    if (!source || cache.has(source.id)) return;
+    if (!request) return;
+    if (request.source !== source) {
+      setRequest(null);
+      return;
+    }
     const ctrl = new AbortController();
     let active = true;
     const timeout = setTimeout(() => ctrl.abort(), 12000);
@@ -63,12 +60,10 @@ export function useArticle(source) {
       .then((payload) => {
         if (!active) return;
         const next = readArticle(payload, source);
-        if (cache.size >= 30) cache.delete(cache.keys().next().value);
-        cache.set(source.id, next);
-        set(next);
+        setResult({ request, ...next });
       })
       .catch(() => {
-        if (active) set({ failed: true });
+        if (active) setResult({ request, failed: true });
       })
       .finally(() => clearTimeout(timeout));
     return () => {
@@ -76,45 +71,31 @@ export function useArticle(source) {
       ctrl.abort();
       clearTimeout(timeout);
     };
-  }, [source, attempt]);
-  return [
-    state,
-    () => {
-      set(undefined);
-      retry((n) => n + 1);
-    },
-  ];
-}
-
-export function RegionalText({ article, source }) {
-  if (!article?.paragraphs?.length) return null;
-  return (
-    <section className="regionText">
-      <p className="hsource">
-        <Link url={source.url}>
-          Государственная инспекция историко-культурного наследия Воронежской области
-        </Link>
-      </p>
-      {article.paragraphs.map((text, i) => (
-        <p key={i}>{text}</p>
-      ))}
-    </section>
-  );
+  }, [source, request]);
+  const article =
+    request?.source !== source || !request
+      ? null
+      : result?.request === request
+        ? result
+        : { loading: true };
+  return [article, () => setRequest({ source })];
 }
 
 export function RegionalGallery({ article, source, retry, open }) {
   const [failed, setFailed] = useState(new Set());
-  if (!article) return <p role="status">Загружаем областной каталог…</p>;
-  if (article.failed || !article.pictures.length)
+  if (!article || article.loading || article.failed)
     return (
-      <p className="regionalLink" role="status">
-        {article.failed && (
-          <>
-            Областной каталог не загрузился. <button onClick={retry}>Повторить</button>{' '}
-          </>
+      <div className="regionalRequest">
+        {article?.failed && <p role="status">Сайт источника не ответил или фото недоступны.</p>}
+        {article?.loading ? (
+          <span role="status">Загружаем фото…</span>
+        ) : (
+          <button type="button" onClick={retry}>
+            {article?.failed ? 'Попробовать ещё раз' : 'Показать фото с сайта источника'}
+          </button>
         )}
-        <Link url={source.url}>Открыть источник</Link>
-      </p>
+        <Link url={source.url}>Статья в областном каталоге</Link>
+      </div>
     );
   return (
     <section className="regionalGallery">
@@ -151,7 +132,7 @@ export function RegionalGallery({ article, source, retry, open }) {
           </figure>
         ))}
       </div>
-      <Link url={source.url}>Источник · Воронежская область</Link>
+      <Link url={source.url}>Источник · Областной каталог наследия</Link>
     </section>
   );
 }

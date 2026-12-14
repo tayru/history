@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 
-test('Областной каталог отделяет текст и подписи от внешнего HTML', async (t) => {
+test('Областной каталог извлекает фото и подписи без текста статьи и скриптов', async (t) => {
   const b = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
   );
@@ -47,7 +47,7 @@ test('Областной каталог отделяет текст и подп�
     return { ...article, bad: !!window.bad };
   });
   assert.equal(data.bad, false);
-  assert.deepEqual(data.paragraphs, ['Храм на окраине.']);
+  assert.ok(!('paragraphs' in data));
   assert.equal(data.pictures.length, 1);
   assert.equal(data.pictures[0].title, 'Фото 2020 года');
 });

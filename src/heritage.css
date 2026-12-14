@@ -1417,17 +1417,27 @@ span.viewerMessage {
   color: #802333;
 }
 
-.regionText {
+.regionalRequest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin: 14px 0;
-  line-height: 1.55;
+  font-size: 14px;
 }
-.regionText summary {
+.regionalRequest button {
+  padding: 11px 14px;
+  background: #782233;
+  color: white;
   font-weight: 700;
+  border-radius: 5px;
   cursor: pointer;
-  color: #782233;
 }
-.regionText[open] {
-  border-bottom: 1px solid #ded5c4;
+.regionalRequest button:hover {
+  background: #5b1826;
+}
+.regionalRequest a {
+  color: var(--red);
 }
 .regionalGallery {
   margin: 14px 0 20px;

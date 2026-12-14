@@ -1,5 +1,5 @@
 import { satellite1964 } from './satellite';
-import { useArticle, RegionalGallery, RegionalText } from './Regional';
+import { useArticle, RegionalGallery } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
 import {
@@ -578,7 +578,7 @@ export function Record({ id, snapshot }) {
             title: extra[3],
             date: extra[2],
             url: photos[extra[0]].source,
-            credit: [extra[6], extra[7] || 'Общественное достояние', extra[8]],
+            credit: [extra[6], extra[7] || 'Условия уточняются', extra[8]],
           },
         ]
       : []),
@@ -618,7 +618,7 @@ export function Record({ id, snapshot }) {
     o.gallery
   );
   const timeline = events.filter((x) => x.objectId === id);
-  const hasHistory = !!(timeline.length || o.article || o.note || o.registryHistory);
+  const hasHistory = !!(timeline.length || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || 'intro');
   const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
   const [failedCover, failCover] = useState(null);
@@ -769,7 +769,13 @@ export function Record({ id, snapshot }) {
                 <p className="hFlag">На снимках новый храм 2016 года. Историческая церковь утрачена.</p>
               )}
               {o.article && (
-                <RegionalGallery source={o.article} article={article} retry={retryArticle} open={open} />
+                <RegionalGallery
+                  key={id}
+                  source={o.article}
+                  article={article}
+                  retry={retryArticle}
+                  open={open}
+                />
               )}
               {o.gallery && (
                 <p className="regionalLink">
@@ -844,18 +850,6 @@ export function Record({ id, snapshot }) {
                   <Refs items={x.sources} />
                 </div>
               ))}
-
-              {o.article &&
-                (!article ? (
-                  <p role="status">Загружаем историю…</p>
-                ) : article.paragraphs?.length ? (
-                  <RegionalText article={article} source={o.article} />
-                ) : (
-                  <p>
-                    {article.failed && <button onClick={retryArticle}>Повторить загрузку</button>}{' '}
-                    <Link url={o.regionUrl}>Областной каталог</Link>
-                  </p>
-                ))}
             </div>
           )}
           <div className="recordMore" hidden={section !== 'intro'}>
@@ -946,6 +940,7 @@ export function Record({ id, snapshot }) {
               </p>
             )}{' '}
             <div className="extraRefs">
+              {o.regionUrl && <Link url={o.regionUrl}>Областной каталог наследия</Link>}
               {o.category && (
                 <Link
                   url={'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(o.category)}

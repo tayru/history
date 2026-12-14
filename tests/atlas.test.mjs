@@ -367,3 +367,20 @@ test('Подробная карта покрывает точки города �
     assert.ok(tiles[[x, y]]?.data.length, place.title + ' ' + place.address);
   }
 });
+
+test('У кадров фотоисторий и дополнительных фотографий явно указаны автор и условия', () => {
+  const data = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
+  const { places, credits } = data('photos');
+  for (const { frames } of places) {
+    for (const [id] of frames) {
+      const [author, license] = credits[id] || [];
+      assert.ok(author && license, String(id));
+    }
+  }
+  for (const [id, , , , , , author, license, url] of data('supplement').extra) {
+    assert.ok(
+      author && license && (license === 'Public domain' || url?.startsWith('https://')),
+      String(id)
+    );
+  }
+});
