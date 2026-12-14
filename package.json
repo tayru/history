@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "test": "node --test",
+    "rights": "node rights.mjs",
     "dev": "node build.mjs --dev",
     "build": "node build.mjs",
     "format": "prettier --write src/*.js src/*.jsx tests/*.mjs build.mjs",
