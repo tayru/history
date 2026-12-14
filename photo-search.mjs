@@ -138,7 +138,9 @@ const report = [],
   approved = [];
 await batches([...candidates.values()], 30, async (group) => {
   const res = await commons({
-    prop: 'imageinfo',
+    prop: 'imageinfo|revisions',
+    rvprop: 'content',
+    rvslots: 'main',
     titles: group.map((x) => 'File:' + x.title).join('|'),
     iiprop: 'url|mime|extmetadata',
     iiurlwidth: 960,
@@ -156,7 +158,7 @@ await batches([...candidates.values()], 30, async (group) => {
     ) {
       approved.push({ ...v, id: o.id });
       known.add(v.item.file);
-    } else report.push({ ...entry, skip: v.skip || 'Повтор или неоднозначный объект' });
+    } else report.push({ ...entry, ids: v.ids, skip: v.skip || 'Повтор или неоднозначный объект' });
   }
 });
 write(

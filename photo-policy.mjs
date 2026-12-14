@@ -26,21 +26,43 @@ export function inspectPhoto(o, candidate, page) {
   if (
     o.kind !== 'Архитектура' ||
     o.lost ||
-    !o.reg ||
+    (!o.reg && !/^36\d{8}$/.test(o.id)) ||
     !o.address ||
     /памятник|скульптур|бюст|мемориал/i.test(o.title)
   )
     return { skip: 'Вне автоподбора' };
   const desc = field('ImageDescription').replace(/<[^>]*>/g, ' ');
+  const text = page.revisions?.[0]?.slots?.main?.['*'] ?? '';
+  const ids = new Set(desc.match(/(?<!\d)36(?:\d{13}|\d{8})(?!\d)/g) || []);
+  // Only parse heritage templates, never arbitrary numbers in upload history.
+  const markup = text.replace(/<!--[\s\S]*?-->|<nowiki>[\s\S]*?<\/nowiki>/gi, '');
+  for (const match of markup.matchAll(
+    /\{\{\s*(?:Cultural[ _]+heritage[ _]+Russia|WLM-RU|ОКН)\s*\|\s*(?:1\s*=\s*)?(36(?:\d{13}|\d{8}))\s*(?=[|}])/gi
+  ))
+    ids.add(match[1]);
+  if (!ids.size) return { skip: 'Нет номера памятника' };
+  if ([...ids].some((id) => id !== o.reg && id !== o.id))
+    return { skip: 'Другой номер памятника', ids: [...ids] };
   const norm = (s) =>
     s
       .toLowerCase()
       .replaceAll('ё', 'е')
+      .replace(/(?<![а-я])ул\.(?=\s|[а-я])/g, 'улица ')
+      .replace(/(?<![а-я])пер\.(?=\s|[а-я])/g, 'переулок ')
+      .replace(/(\d)\s*\/\s*(?=\d)/g, '$1дробь')
       .replace(/[^а-яa-z0-9]+/g, ' ')
       .trim();
-  const has = (s) => (' ' + norm(desc) + ' ').includes(' ' + norm(s) + ' ');
-  if (![o.reg, o.address, o.town || 'Воронеж', o.title].every(has))
-    return { skip: 'Не совпадают реестр, название и адрес' };
+  const normalized = ' ' + norm(desc) + ' ';
+  const has = (s) => !!norm(s) && normalized.includes(' ' + norm(s) + ' ');
+  const town = o.town || 'Воронеж';
+  const names = [o.title];
+  if (o.wiki) {
+    const suffix = ' (' + town + ')';
+    const alias = o.wiki.replaceAll('_', ' ');
+    names.push(alias.endsWith(suffix) ? alias.slice(0, -suffix.length) : alias);
+  }
+  if (!has(town) || !names.some(has)) return { skip: 'Не совпадают название или населённый пункт' };
+  if (!has(o.address)) return { skip: 'Не совпадает адрес' };
   if (
     !Number.isSafeInteger(page.pageid) ||
     info.mime !== 'image/jpeg' ||

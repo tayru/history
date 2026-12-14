@@ -14,7 +14,7 @@ const fields = {
   Artist: 'Фотограф',
   ImageDescription: 'Дом купца, Бобров, улица Кирова, 30. 361410064300005',
 };
-function check(changes = {}, object = o) {
+function check(changes = {}, object = o, text = '') {
   const extmetadata = Object.fromEntries(
     Object.entries({ ...fields, ...changes }).map(([k, value]) => [k, { value }])
   );
@@ -23,6 +23,7 @@ function check(changes = {}, object = o) {
     { sources: ['geo'] },
     {
       pageid: 123,
+      revisions: [{ slots: { main: { '*': text } } }],
       imageinfo: [
         {
           extmetadata,
@@ -50,4 +51,25 @@ test('Совпадение координат не отменяет провер
     assert.ok(check(patch).skip);
   for (const patch of [{ lost: true }, { kind: 'Монументы' }, { reg: '' }])
     assert.ok(check({}, { ...o, ...patch }).skip);
+});
+test('Старый номер из шаблона и название из связанной статьи подтверждают объект', () => {
+  const object = {
+    ...o,
+    id: '3600106000',
+    title: 'Купеческий дом с лавкой',
+    wiki: 'Дом купца (Бобров)',
+  };
+  const description = 'Дом купца, Бобров, ул. Кирова, 30';
+  const template = '{{Cultural Heritage Russia|3600106000}}';
+  const run = (text, desc = description, extra = {}) =>
+    check({ ImageDescription: desc, ...extra }, object, text);
+  assert.ok(run(template).item);
+  assert.ok(run('{{Cultural_heritage_Russia|1=361410064300005}}').item);
+  assert.ok(run(template, description, { Restrictions: 'restricted' }).skip);
+  assert.ok(run(template, description.replace('30', '31')).skip);
+  assert.ok(run(template, description.replace('30', '30/1')).skip);
+  assert.ok(run(template, description.replace('Дом купца', 'Дом соседей')).skip);
+  assert.ok(run('<!--' + template + '-->').skip);
+  assert.ok(run(template + '{{Cultural Heritage Russia|3600107000}}').skip);
+  assert.ok(run('{{Cultural Heritage Russia|3600090000}}', description + ' ' + object.reg).skip);
 });
