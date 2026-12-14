@@ -1,3 +1,4 @@
+import { satellite1964 } from './satellite';
 import { useArticle, RegionalGallery, RegionalText } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
@@ -532,6 +533,7 @@ export function Record({ id, snapshot }) {
     o = idMap.get(id);
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
+  const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
   const remaining = [...o.views.filter((v) => !inPair(v.src)), ...o.contextPhotos];
   const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
@@ -616,7 +618,7 @@ export function Record({ id, snapshot }) {
     o.gallery
   );
   const timeline = events.filter((x) => x.objectId === id);
-  const hasHistory = !!(timeline.length || o.article || o.note);
+  const hasHistory = !!(timeline.length || o.article || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || 'intro');
   const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
   const [failedCover, failCover] = useState(null);
@@ -705,6 +707,7 @@ export function Record({ id, snapshot }) {
             )}
             <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
 
+            {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН · {o.address}</p>}
             <div className="hphotos">
               {o.pos && (
                 <button data-showpoint={id} onClick={() => locate(o)}>
@@ -811,6 +814,14 @@ export function Record({ id, snapshot }) {
             <div id="recordHistory" hidden={section !== 'history'}>
               <h2>{o.title}</h2>
               {o.note && <p>{o.note}</p>}
+              {o.registryHistory && (
+                <>
+                  <p>{o.registryHistory}</p>
+                  <Link url="https://opendata.mkrf.ru/opendata/7705851331-egrkn/">
+                    ЕГРОКН № {o.reg} · Предмет охраны
+                  </Link>
+                </>
+              )}
               {o.photo != null && (
                 <div className="hphotos">
                   <StoryLink id={o.photo} label="Фотоистория" />
@@ -867,6 +878,11 @@ export function Record({ id, snapshot }) {
             {o.pos ? (
               <>
                 <MiniMap o={o} />
+                {satellite && (
+                  <p>
+                    <Link url={satellite}>Это место на снимке 27 сентября 1964 года</Link>
+                  </p>
+                )}
                 <p>
                   <Link
                     url={

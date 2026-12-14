@@ -109,6 +109,13 @@ for (const o of cat) {
   const a = areaOf(o);
   o.area = a;
   o.registry = registry[o.reg];
+  if (o.registry) {
+    if (!o.address && research.addresses[o.reg]) {
+      o.address = research.addresses[o.reg];
+      o.registryAddress = true;
+    }
+    o.registryHistory = research.historyNotes[o.reg];
+  }
   o.gallery = galleries[o.id];
   const images = collection[o.id] || [];
   o.contextPhotos = images.filter((v) => v.context);

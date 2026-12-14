@@ -120,6 +120,10 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
   await click('#atlasPlans');
   assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
+  assert.equal(
+    await page.getAttribute('.archiveSheets a', 'href'),
+    'https://etomesto.com/map-voronezh_sputnik-1964/?y=51.662257&x=39.198071'
+  );
   await click('.backAtlas');
   await click('.layerMenu summary');
   await click('#storyMap');
@@ -184,7 +188,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /15 из 886/);
+  assert.match(await page.innerText('#matchCount'), /15 из 887/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
@@ -204,6 +208,10 @@ test('Автономный атлас в браузере', async (t) => {
   await page.fill('#fdQuery', 'Каменный мост');
   await page.selectOption('#fdFilters', 'catalog');
   await click('.fdRow');
+  const sat = new URL(await page.getAttribute('dialog a[href*="map-voronezh_sputnik-1964"]', 'href'));
+  const osm = new URL(await page.getAttribute('dialog a[href*="mlat="]', 'href'));
+  assert.equal(sat.searchParams.get('y'), osm.searchParams.get('mlat'));
+  assert.equal(sat.searchParams.get('x'), osm.searchParams.get('mlon'));
   await click('dialog [data-showpoint]');
   assert.equal(await page.inputValue('#rgQuery'), '');
   assert.equal(await n(), 4217);
@@ -218,9 +226,9 @@ test('Автономный атлас в браузере', async (t) => {
     ['Древность', 2],
     ['Средневековье', 16],
     ['Царство', 14],
-    ['Имперский', 1423],
-    ['Революция', 106],
-    ['Советский', 354],
+    ['Имперский', 1425],
+    ['Революция', 107],
+    ['Советский', 359],
     ['Современный', 10],
     ['', 4217],
   ]) {
@@ -242,8 +250,8 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   for (const [value, total] of [
-    ['uncertain', 765],
-    ['undated', 632],
+    ['uncertain', 766],
+    ['undated', 623],
   ]) {
     await page.selectOption('.epochPicker select', value);
     assert.equal(await n(), total);
@@ -275,7 +283,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   for (const [label, total] of [
     ['Фото областного каталога', 897],
-    ['Без изображений', 3331],
+    ['Без изображений', 3330],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 838],
     ['До 1990 и после 1999', 15],
@@ -284,6 +292,7 @@ test('Автономный атлас в браузере', async (t) => {
     assert.equal(await n(), total);
   }
   await click('[data-rid="3630346000"]');
+  assert.equal(await page.locator('dialog a[href*="map-voronezh_sputnik-1964"]').count(), 0);
   assert.equal(await page.locator('dialog .thenNow img').count(), 2);
   assert.equal(await page.locator('dialog .timeViews img').count(), 1);
   assert.equal(await page.isVisible('#recordMedia'), false);
@@ -318,9 +327,9 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'Фото в атласе');
-  assert.equal(await n(), 886);
+  assert.equal(await n(), 887);
   await click('#unmapped');
-  assert.equal(await n(), 105);
+  assert.equal(await n(), 102);
   await click('.placeDetails');
   await close();
   await click('#rgClear');

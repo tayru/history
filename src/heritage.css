@@ -1722,6 +1722,7 @@ span.viewerMessage {
   font-size: 13px;
   margin-bottom: 4px;
 }
+#plans .archiveSheets a,
 #plans .archiveSheets button {
   display: flex;
   width: 100%;

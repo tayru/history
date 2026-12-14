@@ -15,6 +15,14 @@ test('Уточнения с источниками не перезаписыва
     assert.ok(item.lat > 48 && item.lat < 53 && item.lon > 37 && item.lon < 44);
     if (landmarks[id]) assert.ok(!coordinates[id] && item.precise === 'no');
   }
+  const { addresses, historyNotes } = data('research');
+  const registry = data('registry');
+  for (const reg of Object.keys({ ...addresses, ...historyNotes })) {
+    const matches = [...records.values()].filter((o) => o.reg === reg);
+    assert.ok(registry[reg]);
+    assert.equal(matches.length, 1);
+    if (addresses[reg]) assert.ok(!matches[0].address);
+  }
   const meta = data('supplement').meta;
   for (const [id, parts] of Object.entries(ensembles)) {
     assert.ok(records.has(id));

@@ -1,3 +1,4 @@
+import { satellite1964 } from './satellite';
 import { imperialPin, eras } from './eras';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -54,6 +55,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
               <Icon name="maximize-2" />
             </button>
           ))}
+        <Link url={satellite1964()}>1964 · Спутниковый снимок · ЭтоМесто</Link>
         <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
           1989 · Электротранспорт
           <Icon name="maximize-2" />
@@ -254,9 +256,7 @@ export function City() {
               onClick={() => setPanel(!panel)}
             >
               <Icon name="layers" />
-              <span id="planLabel">
-                {hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}
-              </span>
+              <span id="planLabel">{hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}</span>
             </button>
             <button
               id="walk"
