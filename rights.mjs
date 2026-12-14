@@ -220,6 +220,7 @@ function csv(name, values) {
   );
 }
 mkdirSync(out, { recursive: true });
+writeFileSync(out + 'covered.json', JSON.stringify([...local]));
 csv('photos', rows);
 csv('authors', [
   ['Автор по метаданным', 'Разных страниц источника', 'Пример'],

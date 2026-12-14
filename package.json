@@ -4,6 +4,7 @@
   "scripts": {
     "test": "node --test",
     "rights": "node rights.mjs",
+    "photos:find": "npm run rights && node photo-search.mjs && npm run rights",
     "dev": "node build.mjs --dev",
     "build": "node build.mjs",
     "format": "prettier --write src/*.js src/*.jsx tests/*.mjs build.mjs",
