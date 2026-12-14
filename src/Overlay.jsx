@@ -493,6 +493,10 @@ function About() {
         <summary>Шрифты и значки</summary>
         <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
       </details>
+      <p>
+        Автор проекта — <Link url="https://denisbrudanin.ru/">Денис Бруданин</Link> ·{' '}
+        <Link url="https://zawb.ru/portfolio/">Портфолио</Link>
+      </p>
       <SupportFooter />
     </div>
   );

@@ -219,6 +219,10 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
   await click('#mapKey');
+  const author = page.locator('dialog .about a[href="https://denisbrudanin.ru/"]');
+  assert.match(await author.innerText(), /Денис Бруданин/);
+  assert.equal(await author.getAttribute('rel'), 'noopener noreferrer');
+  assert.ok(await page.isVisible('dialog .about a[href="https://zawb.ru/portfolio/"]'));
   const support = page.locator('dialog .foot-support');
   assert.equal(await support.getAttribute('href'), 'https://xn----9sbbcmcea7ed5amrb4fk.xn--p1ai/');
   await support.scrollIntoViewIfNeeded();
