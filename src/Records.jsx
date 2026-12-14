@@ -783,6 +783,11 @@ export function Record({ id, snapshot }) {
                   open={open}
                 />
               )}
+              {o.story?.photoLink && (
+                <p className="regionalLink">
+                  <Link url={o.story.photoLink}>Открыть фотографию на Викискладе</Link>
+                </p>
+              )}
               {o.gallery && (
                 <p className="regionalLink">
                   <Link url={'https://sobory.ru/article/?object=' + o.gallery}>

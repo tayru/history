@@ -3,6 +3,7 @@ import additions from './additions.json';
 import { period } from './period.mjs';
 
 function frameYear({ date }) {
+  if (date === 'Конец XIX — начало XX века') return 1900;
   if (date === 'Начало XX века') return 1900;
   if (date === 'до 7 ноября 1917') return 1917;
   if (date === 'до 1917') return 1916;
@@ -42,7 +43,7 @@ export function indexEvidence(
   }
   // A part of an estate is not a comparable view of the entire ensemble.
   for (const v of o.views)
-    if (!v.part)
+    if (!v.part && !v.interior)
       add(
         frameYear(v),
         v.src,
