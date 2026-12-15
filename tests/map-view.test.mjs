@@ -3,6 +3,58 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 
+test('Приближение к 2-й Девицкой сохраняет обе строки у курсора', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  for (const width of [1600, 375]) {
+    const page = await browser.newPage({
+      offline: true,
+      viewport: { width, height: width > 600 ? 810 : 760 },
+    });
+    await page.addInitScript(() => {
+      sessionStorage.setItem(
+        'atlas-view-v1',
+        JSON.stringify({ X: 3584 - 1570 / 64, Y: 7936 + 3480 / 64, S: 23 })
+      );
+      const proto = CanvasRenderingContext2D.prototype,
+        text = proto.fillText,
+        fill = proto.fillRect;
+      window.pair = {};
+      proto.fillRect = function (x, y, w, h) {
+        if (this.canvas.id === 'rgCanvas' && x === 0 && y === 0 && w > 300) window.pair = {};
+        return fill.call(this, x, y, w, h);
+      };
+      proto.fillText = function (label, ...args) {
+        if (this.canvas.id === 'rgCanvas' && ['2-я Девицкая', 'ул. Свободы'].includes(label)) {
+          const m = this.getTransform();
+          window.pair[label] = [m.e, m.f];
+        }
+        return text.call(this, label, ...args);
+      };
+    });
+    await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+    await page.waitForFunction(() => Object.keys(window.pair).length === 2);
+    await page.evaluate(async () => {
+      const c = document.querySelector('#rgCanvas'),
+        b = c.getBoundingClientRect();
+      const [x, y] = window.pair['2-я Девицкая'];
+      for (let i = 0; i < 5; i++) {
+        c.dispatchEvent(
+          new WheelEvent('wheel', { clientX: b.x + x, clientY: b.y + y, deltaY: -36, cancelable: true })
+        );
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        for (const label of ['2-я Девицкая', 'ул. Свободы']) {
+          const at = window.pair[label];
+          if (!at || Math.hypot(at[0] - x, at[1] - y) > 3) throw new Error(label + ' · шаг ' + i);
+        }
+      }
+    });
+    await page.close();
+  }
+});
+
 test('Подписи улиц при перетаскивании смещаются вместе с картой', async (t) => {
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }

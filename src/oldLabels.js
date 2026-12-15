@@ -9,6 +9,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   if (s * 64 < 3) return;
   const small = width < 500;
   const names = new Set();
+  const displaced = new Map();
   const modern = new Set();
   const padding = paired ? 14 : 8;
   const modernFont = '600 11px Manrope,Arial';
@@ -29,9 +30,16 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   // but must never slide it along the road or flip it to the other side.
   for (const [label, pin] of historic) {
     if (pin.callout) continue;
-    if (paired) modern.add(pin.name);
-    place(label, pin);
+    if (!place(label, pin) && layer.zoomingIn) {
+      // A marker may have split, or the text may now cross the viewport edge.
+      // Let the normal placement pass find another visible part of this road.
+      displaced.set(pin.road, { label, pin });
+      historic.delete(label);
+    } else if (paired) modern.add(pin.name);
   }
+  // Nearby candidates on the same road come before unrelated segments at the
+  // far end of a long street. Keep the historical boundary checks below.
+  for (const road of displaced.keys()) draw([road], true);
   if (selected) {
     const priority = streetKeyForMap(selected.after);
     const first = [],
@@ -48,7 +56,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   ctx.restore();
   return modern;
 
-  function draw(ordered) {
+  function draw(ordered, retry = false) {
     for (const r of ordered) {
       if (!r.line || r.len * s < 48 || (paired && singles.has(r.name))) continue;
       const pad = (r.len * s) / 2 + 25;
@@ -89,8 +97,12 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
         const p = segments.find((v) => v.end >= d) || segments.at(-1);
         return [p.x + (d - p.end) * p.dx, p.y + (d - p.end) * p.dy];
       };
-      for (let k = 0; k * 8 < length - 32; k++) {
-        const t = length / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 16;
+      const previous = retry ? displaced.get(r) : null;
+      const center = previous ? previous.pin.distance * s : length / 2;
+      const step = retry ? 8 : 16;
+      for (let k = 0; retry ? k <= 16 : k * 8 < length - 32; k++) {
+        const t = center + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step;
+        if (t < 0 || t > length) continue;
         const [cx, cy] = at(t);
         if (cx < 0 || cx > width || cy < 0 || cy > height) continue;
         const { lat, lon } = geographicPoint(3584 + (cx - x) / s / 64, 7936 + (cy - y) / s / 64);
@@ -98,22 +110,29 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
         const candidates = formerNames(r.name, lat, lon);
         if (candidates?.length !== 1) continue;
         const label = candidates[0].before;
-        if (historic.has(label)) continue;
+        if (historic.has(label) || (retry && label !== previous.label)) continue;
         const half = Math.max(modernWidth, ctx.measureText(label).width) / 2 + 3;
         if (t < half || length - t < half) continue;
         const [ax, ay] = at(t - half),
           [bx, by] = at(t + half);
         if (Math.hypot(bx - ax, by - ay) < half * 1.93) continue;
-        const angle = Math.atan((by - ay) / (bx - ax)),
-          cos = Math.cos(angle),
-          sin = Math.sin(angle);
+        const angle = Math.atan((by - ay) / (bx - ax));
         // Check the thin strip occupied by the rotated text, not its bounding square.
         for (const offset of [0, 14, -14, 23, -23]) {
-          const tx = cx - sin * offset,
-            ty = cy + cos * offset;
-          const pin = { x: (tx - x) / s, y: (ty - y) / s, angle, half, today, name: r.name };
+          const pin = {
+            x: (cx - x) / s,
+            y: (cy - y) / s,
+            offset,
+            angle,
+            half,
+            today,
+            name: r.name,
+            road: r,
+            distance: t / s,
+          };
           if (place(label, pin)) {
             historic.set(label, pin);
+            if (retry) return;
             break;
           }
         }
@@ -122,10 +141,10 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   }
   function place(label, pin) {
     const { angle, half, today } = pin;
-    const tx = x + pin.x * s,
-      ty = y + pin.y * s,
-      cos = Math.cos(angle),
-      sin = Math.sin(angle);
+    const cos = Math.cos(angle),
+      sin = Math.sin(angle),
+      tx = x + pin.x * s - sin * pin.offset,
+      ty = y + pin.y * s + cos * pin.offset;
     const cells = [];
     for (let v = -half; v <= half; v += 7) {
       const a = tx + v * cos,
