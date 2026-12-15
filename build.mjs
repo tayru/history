@@ -84,6 +84,8 @@ if (web) {
     const path = 'tiles/' + createHash('sha256').update(content).digest('hex').slice(0, 20) + '.js';
     expected.add(path);
     write('dist/web/' + path, content);
+    // Keep the complete tile manifest and preload the central overview for first paint.
+    if ('r1247,679' in group) data.geo.preview = group;
     for (const key in group) data.geo.blocks[key] = path;
   }
 }

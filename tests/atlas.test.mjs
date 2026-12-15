@@ -128,6 +128,20 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.layerMenu summary');
   await click('#storyMap');
   assert.equal(await page.locator('.pin').count(), 25);
+  const photoPin = page.locator('.pin:not(.dot):not([aria-pressed=true]) img').first();
+  await photoPin.hover();
+  const initial = await photoPin.boundingBox();
+  const selected = () => page.locator('.pin[aria-pressed=true]').getAttribute('aria-label');
+  const name = await selected();
+  await page.mouse.down();
+  await page.mouse.move(initial.x + initial.width / 2 + 40, initial.y + initial.height / 2 + 30, {
+    steps: 6,
+  });
+  await page.mouse.up();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  assert.equal(await selected(), name);
+  const moved = await photoPin.boundingBox();
+  assert.ok(Math.abs(moved.x + moved.width / 2 - (initial.x + initial.width / 2) - 40) < 2);
   assert.equal(await page.locator('[data-save]').count(), 0);
   async function checkSupport() {
     const links = page.locator('dialog .supportSocial a');

@@ -160,7 +160,7 @@ nav{position:absolute;top:54px;height:44px;left:16px;right:16px;justify-content:
 }
 @media(max-height:600px){#card{max-height:calc(100% - var(--bar) - 45px)}.hero{min-height:125px}.tools{gap:5px}.tools button{height:33px;width:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.pin{pointer-events:none}
+.pin{pointer-events:none;touch-action:none;user-select:none}
 .pin img{translate:var(--dx) var(--dy);pointer-events:auto}
 .pin:before{bottom:-11px;height:var(--len);transform-origin:bottom center;transform:rotate(var(--ang));background:#7d5942;width:1.5px}
 .pin:after,.dot{pointer-events:auto}

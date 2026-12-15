@@ -164,6 +164,17 @@ test('Подложка обновляется после задержки, пл�
   await page.click('#cityRetry');
   await page.waitForSelector('#cityRetry', { state: 'hidden' });
   await page.waitForSelector('#cityBusy');
+  // The overview must already be visible even when all detail requests are stalled.
+  await page.fill('#opacity', '0');
+  await page.waitForFunction(() => {
+    const c = document.querySelector('#canvas');
+    const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let roads = 0;
+    for (let i = 0; i < pixels.length; i += 4)
+      if (pixels[i] > 248 && pixels[i + 1] > 246 && pixels[i + 2] > 234) roads++;
+    return roads > 100;
+  });
+  await page.fill('#opacity', '72');
   const bitmap = () => page.locator('#canvas').evaluate((canvas) => canvas.toDataURL());
   const before = await bitmap();
   release();

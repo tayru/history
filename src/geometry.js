@@ -33,6 +33,10 @@ function compile(geo) {
 // Local z14 coordinates relative to tile 9976,5436. The original 5 × 6
 // centre is one continuous layer, with additional blocks on every side.
 const unit = 4096;
+if (geo.preview) {
+  Object.assign(geo.blocks, geo.preview);
+  delete geo.preview;
+}
 let core, extraStreets;
 const cache = new Map();
 const central = (x, y) => x >= -2 && x < 3 && y >= -3 && y < 3;
@@ -49,16 +53,28 @@ export function watchTiles(callback) {
   return () => listeners.delete(callback);
 }
 const external = (path) => /^tiles\/[a-f0-9]{20}\.js$/.test(path);
+const groupsByPath = new Map();
+for (const [key, path] of Object.entries(geo.blocks)) {
+  if (!external(path)) continue;
+  if (!groupsByPath.has(path)) groupsByPath.set(path, []);
+  groupsByPath.get(path).push(key);
+}
+const pathsByKey = new Map([...groupsByPath].flatMap(([path, keys]) => keys.map((key) => [key, path])));
 function requestGroup(path) {
   if (pending.has(path)) return pending.get(path);
   const job = new Promise((resolve, reject) => {
     // A local script also works when opening a web export directly from disk.
     const script = document.createElement('script');
     script.src = path;
+    const keys = groupsByPath.get(path);
     const timeout = setTimeout(() => script.onerror(), 15000);
     script.onload = () => {
       clearTimeout(timeout);
-      if (!script.tiles) {
+      if (
+        !script.tiles ||
+        keys.length !== Object.keys(script.tiles).length ||
+        !keys.every((key) => typeof script.tiles[key] === 'string' && !external(script.tiles[key]))
+      ) {
         script.remove();
         reject(new Error(path));
         return;
@@ -71,6 +87,7 @@ function requestGroup(path) {
     };
     script.onerror = () => {
       clearTimeout(timeout);
+      script.onload = script.onerror = null;
       script.remove();
       reject(new Error(path));
     };
@@ -133,7 +150,7 @@ function decode(key, status) {
       if (!pending.has(source)) {
         requestGroup(source).catch(() => {
           const previous = retryAfter.has(source);
-          retryAfter.set(source, Date.now() + 2500);
+          retryAfter.set(source, previous ? Infinity : Date.now() + 2500);
           for (const listener of listeners) listener();
           if (!previous)
             setTimeout(() => {
@@ -143,7 +160,16 @@ function decode(key, status) {
       }
       return null;
     }
-    b = compile(unpack(source));
+    try {
+      b = compile(unpack(source));
+    } catch (error) {
+      const path = pathsByKey.get(key);
+      if (!path) throw error;
+      for (const part of groupsByPath.get(path)) geo.blocks[part] = path;
+      retryAfter.set(path, Infinity);
+      status.failed = true;
+      return null;
+    }
     if (cache.size >= 128) cache.delete(cache.keys().next().value);
   }
   cache.set(key, b);
@@ -171,8 +197,16 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = fa
     paint(tile.paths);
     ctx.restore();
     painted = true;
-    for (const r of tile.streets)
+    for (const r of tile.streets) {
+      // Fallback labels must not compete with labels on top of a loaded detail tile.
+      if (
+        width === 8 * unit &&
+        detail.length &&
+        detail.some(([tx, ty, tw, th]) => r.x >= tx && r.x < tx + tw && r.y >= ty && r.y < ty + th)
+      )
+        continue;
       if (extended || (r.x >= left && r.x <= right && r.y >= top && r.y <= bottom)) streets.push(r);
+    }
   }
   // z11 and z14 share the same world coordinates. Fill gaps while detail loads.
   const detail = [];

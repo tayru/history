@@ -44,7 +44,6 @@ export function mountRegion(
   }
   const previews = new Map();
   const landmarkOffsets = new Map();
-  let landmarkLayout;
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
   for (const [id, x, y, ...p] of regionBase) {
@@ -110,10 +109,6 @@ export function mountRegion(
           (nodes.length ? '' : ' · нет координат')
         : 'Центры районов и городских округов';
     if (!W || !H) return;
-    const d = Math.min(2, devicePixelRatio || 1);
-    cv.width = W * d;
-    cv.height = H * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
     base = atlas
       ? Math.min((W - (W < 500 ? 56 : 90)) / 14500, (H - 116) / 12000)
       : Math.min((W - 42) / 14500, (H - 55) / 12000);
@@ -226,7 +221,9 @@ export function mountRegion(
     );
     showStatus(status);
     const pins = anchors(x, y, s, W, H, !!streetNames?.current);
-    return streets ? { x, y, s, streets, ...pins } : null;
+    if (!streets) return null;
+    const ordered = oldCity ? streets : anchoredStreets(streets, pins.modern);
+    return { x, y, s, streets, ordered, ...pins };
   }
   function labelStreets(d, used, names = new Set()) {
     if (!d) return;
@@ -234,7 +231,7 @@ export function mountRegion(
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const r of anchoredStreets(d.streets, d.modern)) {
+    for (const r of d.ordered) {
       if (r.place ? S > 8 : S < 4) continue;
       const x = d.x + r.x * d.s,
         y = d.y + r.y * d.s;
@@ -269,9 +266,23 @@ export function mountRegion(
     }
   }
 
+  const centreOffsets = new Map(),
+    objectOffsets = new Map();
+  let labelLayout;
   function paint() {
     frame = 0;
     if (!W || !H || scene.hidden || region.hidden) return;
+    const d = Math.min(2, devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
+    if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const layout = [W, H, S, !!streetNames?.current].join('/');
+    if (layout !== labelLayout) {
+      centreOffsets.clear();
+      objectOffsets.clear();
+      landmarkOffsets.clear();
+      labelLayout = layout;
+    }
     hits = [];
     ctx.fillStyle = '#efe9dc';
     ctx.fillRect(0, 0, W, H);
@@ -347,11 +358,11 @@ export function mountRegion(
           ? 76
           : atlas
             ? small
-              ? S >= 4 && S < 10
-                ? 77
+              ? S < 10
+                ? Math.max(40, Math.min(77, (S * 77) / 4))
                 : 40
-              : S >= 4 && S < 14
-                ? 75
+              : S < 14
+                ? Math.max(45, Math.min(75, (S * 75) / 4))
                 : 45
             : small
               ? 29
@@ -360,7 +371,9 @@ export function mountRegion(
         if (o === focus) continue;
         const x = px(o.pos[0]),
           y = py(o.pos[1]);
-        if (x < 0 || x > W || y < 0 || y > H) continue;
+        // Include neighbours beyond the edge so groups do not split on every pan.
+        const margin = gap * 2;
+        if (x < -margin || x > W + margin || y < -margin || y > H + margin) continue;
         let b = bubbles.find((v) => Math.hypot(v.x - x, v.y - y) < gap);
         if (!b) {
           b = { x, y, items: [] };
@@ -396,6 +409,7 @@ export function mountRegion(
       if (focus)
         bubbles.push({ x: px(focus.pos[0]), y: py(focus.pos[1]), items: [focus], featured: true });
       for (const { x, y, items } of bubbles) {
+        if (x < -24 || x > W + 24 || y < -24 || y > H + 24) continue;
         const picked = items[0] === focus;
         if (picked) {
           ctx.beginPath();
@@ -530,7 +544,8 @@ export function mountRegion(
           for (const dx of [24, 36, 48, 60]) opts.push([x - w - dx, y + dy], [x + dx, y + dy]);
         }
       }
-      for (const [xx, yy] of opts) {
+      const anchor = centreOffsets.get(o);
+      for (const [xx, yy] of anchor ? [[x + anchor[0], y + anchor[1]]] : opts) {
         const b = [xx - 1, yy - 8, xx + w + 1, yy + 8];
         if (
           b[0] < 2 ||
@@ -559,6 +574,7 @@ export function mountRegion(
         ctx.lineWidth = 3.2;
         ctx.strokeText(o.center, xx + 2, yy);
         ctx.fillText(o.center, xx + 2, yy);
+        centreOffsets.set(o, [xx - x, yy - y]);
         used.push(b);
         if (overview) hits.push({ box: b, d: o });
         break;
@@ -580,11 +596,6 @@ export function mountRegion(
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
   function landmarkLabels(bubbles, used, small) {
-    const layout = [W, H, S, !!streetNames?.current].join('/');
-    if (layout !== landmarkLayout) {
-      landmarkOffsets.clear();
-      landmarkLayout = layout;
-    }
     const limit = small ? 2 : W < 720 ? 3 : 5;
     let count = 0,
       photographs = 0;
@@ -599,7 +610,7 @@ export function mountRegion(
     ctx.font = 'bold ' + (small ? 12 : 14) + 'px "PT Serif",Georgia,serif';
     for (const { b, o, title, photo } of ordered) {
       if (count >= limit) break;
-      if (b.featured || b.y < 60 || b.y > H - 42) continue;
+      if (b.featured || b.x < 0 || b.x > W || b.y < 60 || b.y > H - 42) continue;
       const x = Math.round(b.x),
         y = Math.round(b.y);
       const short = small ? title.replace(/^Дом «|^Гостиница «|»$/g, '') : title;
@@ -772,7 +783,10 @@ export function mountRegion(
     if (e.button !== 0 || pointers.size >= 2) return;
     cv.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, drag: false });
-    if (pointers.size === 2) for (const p of pointers.values()) p.drag = true;
+    if (pointers.size === 2) {
+      previousTap = null;
+      for (const p of pointers.values()) p.drag = true;
+    }
   };
   cv.onpointermove = (e) => {
     const p = pointers.get(e.pointerId),
@@ -885,8 +899,11 @@ export function mountRegion(
       if (t !== label) t = t.trim() + '…';
       const w = ctx.measureText(t).width / 2 + 5,
         x = b.x;
-      for (const y of [b.y + 25, b.y - 25]) {
+      const offset = objectOffsets.get(o);
+      for (const y of offset ? [b.y + offset] : [b.y + 25, b.y - 25]) {
         if (
+          y < 10 ||
+          y > H - 10 ||
           x - w < 4 ||
           x + w > W - 4 ||
           used.some(([l, u, r, d]) => x + w > l && x - w < r && y + 10 > u && y - 10 < d)
@@ -896,6 +913,7 @@ export function mountRegion(
         ctx.fillStyle = '#534839';
         ctx.strokeText(t, x, y);
         ctx.fillText(t, x, y);
+        objectOffsets.set(o, y - b.y);
         const box = [x - w, y - 10, x + w, y + 10];
         used.push(box);
         hits.push({ box, items: b.items });

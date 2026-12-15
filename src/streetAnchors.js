@@ -24,12 +24,16 @@ export function streetAnchors() {
 
 // Tile order can change as new tiles arrive. Give visible segments priority.
 export function anchoredStreets(streets, anchors) {
+  if (!anchors.size) return streets;
+  // A coarse road can be replaced by a differently shaped detail road on load.
+  const available = new Set(streets);
+  for (const [name, r] of anchors) if (!available.has(r)) anchors.delete(name);
   const pinned = [],
     fresh = [];
   for (const r of streets) {
     const anchor = anchors.get(r.name);
     if (!anchor) fresh.push(r);
-    else if (anchor.x === r.x && anchor.y === r.y && anchor.angle === r.angle) pinned.push(r);
+    else if (anchor === r) pinned.push(r);
   }
   return pinned.concat(fresh);
 }

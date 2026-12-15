@@ -36,11 +36,6 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     W = m.clientWidth;
     H = m.clientHeight;
     mobile = W <= 900;
-    const d = Math.min(2, window.devicePixelRatio || 1),
-      el = $('canvas');
-    el.width = W * d;
-    el.height = H * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
     const b = $('timebar').offsetTop - (mobile && !$('card').hidden ? $('card').offsetHeight + 10 : 0);
     originX = mobile ? W * 0.49 : (W + ($('card').hidden ? 0 : $('card').offsetWidth)) / 2;
     originY = (b + 76) / 2;
@@ -87,6 +82,12 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
   function paint() {
     frame = 0;
     if (!W || !H) return;
+    // Resizing clears the bitmap, even when assigning the same dimensions.
+    // Do it only inside the frame that replaces it.
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
+    if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
     if (fitOnLoad && planSheets[plan].im?.naturalWidth) {
       fitOnLoad = false;
       fitSheet();
@@ -141,8 +142,15 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
         status
       ) || [];
     const failed = plan && planSheets[plan].failed;
-    $('cityBusy').hidden =
-      !!failed || status.failed || !(status.loading || (plan && !planSheets[plan].im?.naturalWidth));
+    const busy = $('cityBusy');
+    if (failed || status.failed || !(status.loading || (plan && !planSheets[plan].im?.naturalWidth))) {
+      clearTimeout(busyTimer);
+      busyTimer = null;
+      busy.hidden = true;
+    } else if (!busyTimer && busy.hidden)
+      busyTimer = setTimeout(() => {
+        busy.hidden = false;
+      }, 300);
     $('cityRetry').hidden = !(failed || status.failed);
     if (!$('cityRetry').hidden)
       $('cityRetry').textContent = failed
@@ -219,6 +227,11 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     const toolbarRect = toolbar.getBoundingClientRect(),
       top = cv.getBoundingClientRect().top;
     const placed = [];
+    const layout = [W, H, S].join('/');
+    if (layout !== pinLayout) {
+      pinOffsets.clear();
+      pinLayout = layout;
+    }
     for (let el of [...objects].sort((a, b) => (b.p === current) - (a.p === current))) {
       const p = el.p,
         x = sx(p.x),
@@ -235,7 +248,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
         [-1.35, -4],
         [1.35, -4],
       ];
-      let offset = candidates.find(([unit, dy]) => {
+      const saved = pinOffsets.get(p);
+      const offset = (saved ? [saved] : candidates).find(([unit, dy]) => {
         const cx = x + w * unit,
           cy = y - h / 2 - 11 + dy;
         if (cy < h / 2 + 6 || cx < w / 2 + 6 || cx > W - w / 2 - 6) return false;
@@ -252,8 +266,10 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
             o !== el && Math.abs(sx(o.p.x) - cx) < w / 2 + 11 && Math.abs(sy(o.p.y) - cy) < h / 2 + 11
         );
       });
+      if (offset) pinOffsets.set(p, offset);
+      if (x < 0 || y < 0 || x > W || y > H) pinOffsets.delete(p);
       const dot = !offset && p !== current;
-      const [unit, dy] = offset || [0, 0],
+      const [unit, dy] = offset || saved || [0, 0],
         dx = unit * w;
       if (!dot) placed.push([x + dx, y - h / 2 - 11 + dy]);
       el.style.setProperty('--dx', dx + 'px');
@@ -294,6 +310,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
   $('minus').onclick = () => zoom(1 / 1.38);
   const cv = $('canvas'),
     points = new Map();
+  const pinOffsets = new Map();
+  let pinLayout, busyTimer;
   function wheel(e) {
     e.preventDefault();
     const rect = cv.getBoundingClientRect();
@@ -303,17 +321,25 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
   const pins = $('pins');
   for (const layer of [cv, pins]) layer.addEventListener('wheel', wheel, { passive: false });
   cv.ondblclick = (e) => zoom(1.5, e.offsetX, e.offsetY);
-  cv.onpointerdown = (e) => {
-    if (e.button !== 0) return;
+  function down(e) {
+    if (e.button !== 0 || points.size >= 2) return;
     fitOnLoad = false;
-    cv.setPointerCapture(e.pointerId);
-    points.set(e.pointerId, [e.offsetX, e.offsetY]);
-  };
-  cv.onpointermove = (e) => {
+    const target = e.target.closest('.pin') || cv;
+    target.setPointerCapture(e.pointerId);
+    const rect = cv.getBoundingClientRect();
+    points.set(e.pointerId, [e.clientX - rect.left, e.clientY - rect.top]);
+    if (points.size === 1) suppressed.clear();
+    else suppressed.delete(e.pointerId);
+    if (points.size === 2) for (const id of points.keys()) suppressed.add(id);
+  }
+  function move(e) {
     if (!points.has(e.pointerId)) return;
+    const rect = cv.getBoundingClientRect();
     const [x, y] = points.get(e.pointerId),
-      a = e.offsetX,
-      b = e.offsetY;
+      a = e.clientX - rect.left,
+      b = e.clientY - rect.top;
+    if (!suppressed.has(e.pointerId) && Math.hypot(a - x, b - y) < 5) return;
+    suppressed.add(e.pointerId);
     points.set(e.pointerId, [a, b]);
     if (points.size === 1) {
       X -= (a - x) / S;
@@ -321,10 +347,29 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
       draw();
     } else {
       const [u, v] = [...points].find(([k]) => k !== e.pointerId)[1];
-      zoom(Math.hypot(u - a, v - b) / Math.max(1, Math.hypot(u - x, v - y)), u, v);
+      const distance = (cx, cy) => Math.max(12, Math.hypot(u - cx, v - cy));
+      zoom(distance(a, b) / distance(x, y), (u + x) / 2, (v + y) / 2);
+      X -= (a - x) / (2 * S);
+      Y -= (b - y) / (2 * S);
     }
-  };
-  cv.onlostpointercapture = cv.onpointerup = cv.onpointercancel = (e) => points.delete(e.pointerId);
+  }
+  const suppressed = new Set();
+  function end(e) {
+    if (!points.delete(e.pointerId)) return;
+    if (e.type === 'pointercancel') suppressed.delete(e.pointerId);
+  }
+  function preventDragClick(e) {
+    if (e.detail && suppressed.delete(e.pointerId)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }
+  pins.addEventListener('click', preventDragClick, true);
+  for (const layer of [cv, pins]) {
+    layer.onpointerdown = down;
+    layer.onpointermove = move;
+    layer.onlostpointercapture = layer.onpointerup = layer.onpointercancel = end;
+  }
   cv.onkeydown = (e) => {
     let d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (d) {
@@ -421,28 +466,33 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     reveal(current);
   }
   const observer = new ResizeObserver(() => {
+    if (root.clientWidth === W && root.clientHeight === H) return;
     resize(false);
-    if (!hidden) reveal(current);
   });
   observer.observe(root);
   function dispose() {
+    clearTimeout(busyTimer);
+    $('cityBusy').hidden = true;
+    $('cityRetry').hidden = true;
     unsubscribe();
     observer.disconnect();
-    for (const layer of [cv, pins]) layer.removeEventListener('wheel', wheel);
+    pins.removeEventListener('click', preventDragClick, true);
+    for (const layer of [cv, pins]) {
+      layer.removeEventListener('wheel', wheel);
+      layer.onpointerdown =
+        layer.onpointermove =
+        layer.onpointerup =
+        layer.onpointercancel =
+        layer.onlostpointercapture =
+          null;
+    }
     cancelAnimationFrame(frame);
     if (sheet?.im) {
       sheet.im.onload = sheet.im.onerror = null;
       if (!sheet.im.naturalWidth) sheet.im = null;
     }
     $('cityRetry').onclick = null;
-    cv.onpointerdown =
-      cv.onpointermove =
-      cv.onpointerup =
-      cv.onpointercancel =
-      cv.onlostpointercapture =
-      cv.onkeydown =
-      cv.ondblclick =
-        null;
+    cv.onkeydown = cv.ondblclick = null;
     return { X, Y, S };
   }
   dispose.setAlpha = (value, position) => {
