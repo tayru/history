@@ -381,18 +381,6 @@ header button:focus-visible {
   bottom: 22px;
   font-size: 12px;
 }
-.pin[data-era='Имперский']:after {
-  width: 24px;
-  height: 24px;
-  bottom: -23px;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  background: center / contain no-repeat var(--imperialPin);
-}
-.pin.dot[data-era='Имперский']:after {
-  bottom: -1px;
-}
 .pin:not([data-era='Имперский']):after {
   background: #756d5c;
 }
@@ -1163,38 +1151,13 @@ span.viewerMessage {
   left: 2px;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  padding: 6px;
-  border: 1px solid #967445;
-  outline: 1px solid #b69357;
-  outline-offset: -4px;
-  background: radial-gradient(circle at 44% 34%, #fffdf5 10%, #f8ebcd 78%, #c89950);
-  box-shadow:
-    inset 0 0 0 1px #ffedba,
-    0 1px 2px #68421126;
-}
-.about .keyLine .eraBadge[data-era='Имперский'] .eraSymbol {
-  background: radial-gradient(circle, #fff4a8, #f5bd3b);
+  width: 48px;
+  height: 48px;
+  padding: 0;
 }
 .epochPicker .eraSymbol {
-  width: 20px;
-  height: 20px;
-}
-.eraBadge[data-era='Имперский'] .eraSymbol {
-  width: 27px;
-  height: 28px;
-  object-fit: contain;
-  background: #fac839;
-  padding: 2px;
-}
-.recordEra .imperialFlag {
-  width: 42px;
-  height: 21px;
-  flex: none;
-  outline: 1px solid #34250626;
-  border-radius: 1px;
+  width: 24px;
+  height: 24px;
 }
 .recordSheet[data-period='Имперский'] .recordNav {
   background: #272727;
@@ -1225,10 +1188,6 @@ span.viewerMessage {
   padding: 5px 10px 5px 6px;
   gap: 9px;
   font-size: 13px;
-}
-.recordEra .imperialFlag {
-  width: 44px;
-  height: 22px;
 }
 
 .recordArms {

@@ -1,4 +1,4 @@
-import { imperialPin, eras } from './eras';
+import { eras } from './eras';
 import { EraSymbol } from './Era';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { places, photoObjects, routeHints, routeStops, pairs, details, material } from './data';
@@ -300,7 +300,7 @@ export function City() {
             </span>
           </div>
         )}
-        <div id="pins" style={{ '--imperialPin': imperialPin }} hidden={hidden}>
+        <div id="pins" hidden={hidden}>
           {list.map((x, j) => (
             <button
               className="pin"
@@ -313,9 +313,7 @@ export function City() {
               onClick={() => choose(x)}
             >
               <Picture f={x === p ? f : x.frames[first(x)]} />
-              {photoObjects.get(x.id)?.era !== 'Имперский' && (
-                <EraSymbol value={photoObjects.get(x.id)?.era} />
-              )}
+              <EraSymbol value={photoObjects.get(x.id)?.era} />
               <span>
                 {x.title}
                 {photoObjects.get(x.id)?.era && ' · ' + eras[photoObjects.get(x.id).era].name}

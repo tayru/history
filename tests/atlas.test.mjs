@@ -278,22 +278,19 @@ test('Автономный атлас в браузере', async (t) => {
       await click('.placeDetails');
       assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
       await checkSupport();
-      if (value === 'Современный') {
-        for (const target of ['.epochPicker', '.recordDialog .recordEra']) {
-          const stripes = page.locator(target + ' .rfFlag rect');
-          assert.deepEqual(
-            await stripes.evaluateAll((nodes) => nodes.map((el) => el.getAttribute('fill'))),
-            ['#ffffff', '#0039a6', '#d52b1e']
-          );
-        }
+      for (const target of ['.epochPicker', `.recordDialog .recordEra [data-era="${value}"]`]) {
+        const badge = page.locator(target + ' .eraSymbol').first();
+        assert.equal(await badge.getAttribute('viewBox'), '0 0 64 64');
+        assert.equal(await badge.locator(':scope > path').count(), 2);
+        assert.equal(
+          await badge.locator(value === 'Имперский' ? 'image' : 'g path').count(),
+          1,
+          target + value
+        );
       }
       const arms = page.locator('.recordArms img');
       assert.equal(await arms.count(), value === 'Имперский' ? 1 : 0);
       if (value === 'Имперский') await arms.evaluate((img) => img.decode());
-      assert.equal(
-        await page.locator('.recordEra .imperialFlag').count(),
-        value === 'Имперский' ? 1 : 0
-      );
       await close();
     }
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);

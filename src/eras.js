@@ -1,4 +1,4 @@
-import { symbols, shield } from './eraSymbols';
+import { symbols, shield, ink, gold, paper } from './eraSymbols';
 import arms from './imperial-1883.png';
 export { arms };
 // The symbol and its name are shared by the canvas and the catalogue.
@@ -50,73 +50,55 @@ export const eras = {
     range: 'С 1992 года',
     color: '#1d5692',
     soft: '#e6effc',
-    stripes: ['#ffffff', '#0039a6', '#d52b1e'],
   },
 };
-const paths = new Map();
 const shieldPath = new Path2D(shield);
-function symbolPaths(era) {
-  if (!paths.has(era))
-    paths.set(
-      era,
-      symbols[era].map(([color, d]) => [color, new Path2D(d)])
-    );
-  return paths.get(era);
-}
-export const imperialPin = 'url("' + arms + '")';
+const paths = new Map(
+  Object.entries(symbols)
+    .filter(([, v]) => v.d)
+    .map(([k, v]) => [k, new Path2D(v.d)])
+);
 export const eagle = new Image();
 eagle.src = arms;
 export const neutral = '#756d5c';
 export function mark(ctx, era, x, y, radius) {
   const item = eras[era];
-  if (item === eras.Имперский && eagle.naturalWidth) {
-    const h = radius * 2.5,
-      w = (h * eagle.naturalWidth) / eagle.naturalHeight;
-    ctx.save();
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(eagle, x - w / 2, y - h / 2, w, h);
-    ctx.restore();
-    return;
-  }
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(radius / 10, radius / 10);
-  if (item?.stripes) {
-    ctx.scale(0.68, 0.68);
-    ctx.translate(-16, -16);
-    ctx.strokeStyle = '#fffcf2';
+  const symbol = symbols[era];
+  if (symbol) {
+    ctx.scale(radius / 25, radius / 25);
+    ctx.translate(-32, -32);
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 6;
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#fffcf2';
+    ctx.stroke(shieldPath);
+    ctx.fillStyle = symbol.fill;
+    ctx.fill(shieldPath);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.3;
     ctx.stroke(shieldPath);
     ctx.save();
-    ctx.clip(shieldPath);
-    // Paint over a solid base to avoid hairlines at fractional zoom.
-    item.stripes.forEach((color, i) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(3, 3 + i * 8, 26, 27 - i * 8);
-    });
-    ctx.restore();
-    ctx.strokeStyle = '#1b3961';
-    ctx.lineWidth = 2;
+    ctx.translate(4, 4);
+    ctx.scale(0.875, 0.875);
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 1;
     ctx.stroke(shieldPath);
     ctx.restore();
-    return;
-  }
-  if (symbols[era]) {
-    ctx.scale(0.68, 0.68);
-    ctx.translate(-16, -16);
-    ctx.strokeStyle = '#fffcf2';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 4;
-    const layers = symbolPaths(era);
-    ctx.stroke(layers[0][1]);
-    for (const [color, path] of layers) {
-      ctx.fillStyle = color;
-      ctx.fill(path, 'evenodd');
+    ctx.translate(32, 29);
+    ctx.scale(1.13, 1.13);
+    if (symbol.d) {
+      ctx.translate(-16, -16);
+      ctx.fillStyle = paper;
+      ctx.fill(paths.get(era), 'evenodd');
+    } else if (eagle.naturalWidth) {
+      const w = (34 * eagle.naturalWidth) / eagle.naturalHeight;
+      ctx.drawImage(eagle, -w / 2, -17, w, 34);
     }
     ctx.restore();
     return;
   }
+  ctx.scale(radius / 10, radius / 10);
   const glyph = new Path2D();
   glyph.arc(0, 0, 6.4, 0, Math.PI * 2);
   ctx.fillStyle = item?.color || neutral;
