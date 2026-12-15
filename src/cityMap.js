@@ -41,7 +41,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     const b = $('timebar').offsetTop - (mobile && !$('card').hidden ? $('card').offsetHeight + 10 : 0);
     originX = mobile ? W * 0.49 : (W + ($('card').hidden ? 0 : $('card').offsetWidth)) / 2;
     originY = (b + 76) / 2;
-    minS = Math.max(W / 20360, H / 24400, 0.012);
+    // Keep the viewport inside the available city tiles, including the overview layer.
+    minS = hidden ? Math.max(W / 64000, H / 72000, 0.008) : Math.max(W / 20360, H / 24400, 0.012);
     normal = Math.max(minS, Math.min((b - 42) / 5350, (mobile ? W : W - 410) / 5400, 0.19));
     if (reset || !S) home();
     else draw();
@@ -84,6 +85,9 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     frame = 0;
     if (!W || !H) return;
     S = clamp(S, minS, 0.66);
+    $('minus').disabled = S <= minS;
+    $('plus').disabled = S >= 0.66;
+    $('home').disabled = !!(hidden && plan && !planSheets[plan].im?.naturalWidth);
     const safeLeft = 0;
     const safeBottom = Math.min(H, 2 * originY - 76);
     X = clamp(X, -32740 + (originX - safeLeft) / S, 40940 - (W - originX) / S);
@@ -239,7 +243,22 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     S = s;
     draw();
   }
-  $('home').onclick = () => home(true);
+  function fitSheet() {
+    const sheet = planSheets[plan];
+    const im = sheet?.im;
+    if (!im?.naturalWidth) return;
+    const [a, b, c, d, e, f] = sheet.m;
+    const h = (1000 * im.naturalHeight) / im.naturalWidth;
+    // Use the rotated sheet bounds in the same coordinates as paintSheet.
+    X = (500 * a + (h * c) / 2 + e - 420) / 0.12;
+    Y = (500 * b + (h * d) / 2 + f - 420) / 0.12;
+    S = Math.min(
+      ((W - 48) * 0.12) / (1000 * Math.abs(a) + h * Math.abs(c)),
+      ((2 * originY - 184) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
+    );
+    draw();
+  }
+  $('home').onclick = hidden && plan ? fitSheet : () => home(true);
   $('plus').onclick = () => zoom(1.38);
   $('minus').onclick = () => zoom(1 / 1.38);
   const cv = $('canvas'),

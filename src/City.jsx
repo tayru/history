@@ -283,7 +283,11 @@ export function City() {
             <Button name="plus" id="plus" label="Приблизить" />
             <Button name="minus" id="minus" label="Отдалить" />
           </div>
-          <Button id="home" name="scan" label="Показать все места" />
+          <Button
+            id="home"
+            name="scan"
+            label={hidden && plan ? 'Вписать план в карту' : 'Показать все места'}
+          />
         </div>
         <aside id="card" hidden={hidden || folded} aria-label="Выбранная история">
           <div className={'hero ' + ([75, 77, 78].includes(f[0]) ? 'art' : '')}>
