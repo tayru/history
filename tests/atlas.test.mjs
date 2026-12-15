@@ -119,7 +119,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#atlasPlans');
-  assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
+  assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 7);
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
   const maps = page.locator('.archiveSheets [data-retro]:visible');
   assert.equal(await maps.count(), 8);
@@ -204,7 +204,10 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.isVisible('#plans'), false);
   assert.equal(await page.isVisible('#pins'), false);
   assert.equal(await page.isVisible('#walkBar'), false);
-  await click('.planBar .planChoices button:nth-child(2)');
+  for (const year of [1760, 1773, 1774, 1866, 1871, 1910]) {
+    await page.selectOption('.planBar .planChoices select', String(year));
+    assert.equal(await page.isVisible('.earlyPlan'), year <= 1774);
+  }
   await page.fill('#opacity', '40');
   assert.equal(await page.innerText('.fadePlan output'), '40%');
   await click('.leavePlan');
@@ -437,11 +440,11 @@ test('Карты RetroMap загружаются по одной только п
   const click = (selector) => page.locator(selector).click();
   const maps = page.locator('.archiveSheets [data-retro]:visible');
   assert.equal(await page.locator('iframe').count(), 0);
-  assert.equal(await page.locator('.overlayTag').count(), 3);
+  assert.equal(await page.locator('.overlayTag').count(), 7);
   await maps.first().click();
   for (let i = 0; i < 16; i++) {
     await page.selectOption('.archiveNav select', String(i));
-    assert.equal(await page.isVisible('.sheetMode button'), [6, 7, 15].includes(i));
+    assert.equal(await page.isVisible('.sheetMode button'), [1, 2, 3, 5, 6, 7, 15].includes(i));
   }
   const codes = [
     '14186023',

@@ -8,7 +8,7 @@ import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
-import { mapArchive, planChoices } from './mapArchive';
+import { mapArchive, planChoices, yearLabel, planNote } from './mapArchive';
 function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
@@ -35,13 +35,13 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
               close();
             }}
           >
-            {y || 'Сегодня'}
+            {yearLabel(y)}
           </button>
         ))}
       </div>
       <small className="transportHint">
-        1871 и 1910 — центр города. 1989 — трамваи и троллейбусы. Внизу можно менять видимость или
-        выбрать «Шторку».
+        1760-е и 1774 — проекты улиц. 1989 — электротранспорт. Для сравнения выберите внизу «Видимость»
+        или «Шторка».
       </small>
       <label id="pinSwitch">
         <input
@@ -59,7 +59,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
           <button
             key={year}
             id={year === 1989 ? 'scheme' : undefined}
-            data-sheet={!code && !overlay && year !== 1989 ? year : undefined}
+            data-sheet={!code && year !== 1989 ? year : undefined}
             data-retro={code}
             aria-haspopup="dialog"
             aria-current={last === year ? 'true' : undefined}
@@ -78,7 +78,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
       </p>
       {!!plan && (
         <button id="sheetFull" onClick={() => show('sheet', { year: plan, onCompare: setPlan })}>
-          <Icon name="maximize-2" /> Весь план {plan}
+          <Icon name="maximize-2" /> Весь план {yearLabel(plan)}
         </button>
       )}
     </div>
@@ -89,11 +89,31 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe,
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
       <div className="planChoices">
-        {planChoices.map((y) => (
-          <button key={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
-            {y || 'Сегодня'}
-          </button>
-        ))}
+        <button
+          aria-label="Предыдущий слой"
+          disabled={plan === planChoices[0]}
+          onClick={() => setPlan(planChoices[planChoices.indexOf(plan) - 1])}
+        >
+          ‹
+        </button>
+        <select
+          aria-label="Год наложения"
+          value={plan}
+          onChange={(e) => setPlan(Number(e.target.value))}
+        >
+          {planChoices.map((y) => (
+            <option key={y} value={y}>
+              {yearLabel(y)}
+            </option>
+          ))}
+        </select>
+        <button
+          aria-label="Следующий слой"
+          disabled={!plan}
+          onClick={() => setPlan(planChoices[planChoices.indexOf(plan) + 1])}
+        >
+          ›
+        </button>
       </div>
       <div className="fadePlan">
         <select
@@ -137,11 +157,11 @@ export function City() {
   const { go, period, setPeriod, show, location, select, walk, stack } = useApp();
   const engine = useRef();
   const root = useRef(),
-    view = useRef(location.transport ? { X: 1000, Y: 500, S: 0.039 } : undefined),
+    view = useRef(location.initialYear === 1989 ? { X: 1000, Y: 500, S: 0.039 } : undefined),
     prev = useRef(period);
   const startPlans = location.action === 'plans';
-  const [panel, setPanel] = useState(startPlans && !location.transport),
-    [plan, changePlan] = useState(location.transport ? 1989 : startPlans ? 1871 : 0),
+  const [panel, setPanel] = useState(startPlans && !location.initialYear),
+    [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
     [alpha, setAlpha] = useState(72),
     [wipe, setWipe] = useState(false),
     [edge, setEdge] = useState(50),
@@ -416,6 +436,7 @@ export function City() {
         <button id="reopen" hidden={hidden || !folded} onClick={() => setFolded(false)}>
           <Icon name="book-open" />О месте
         </button>
+        {plan > 0 && plan <= 1774 && <span className="transportBy earlyPlan">{planNote(plan)}</span>}
         {plan === 1989 && (
           <span className="transportBy">
             Маршруты 1989 ·{' '}

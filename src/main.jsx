@@ -1,3 +1,4 @@
+import { overlayYears } from './mapArchive';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState, useRef } from 'react';
 import { idMap, places, routeStops } from './data';
@@ -41,7 +42,8 @@ function App() {
   const [requestedPlan] = useState(
     () => !window.location.hash && new URLSearchParams(window.location.search).get('plans')
   );
-  const startPlans = ['all', '1989'].includes(requestedPlan);
+  const initialYear = overlayYears.find((year) => String(year) === requestedPlan);
+  const startPlans = requestedPlan === 'all' || !!initialYear;
   const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
@@ -82,7 +84,7 @@ function App() {
     p: places[0],
     i: 0,
     action: startPlans ? 'plans' : '',
-    transport: requestedPlan === '1989',
+    initialYear,
   });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   function go(mode, params) {

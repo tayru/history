@@ -1809,6 +1809,10 @@ span.viewerMessage {
   width: 350px;
 }
 #plans .planChoices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 13px;
+
   margin-top: 5px;
 }
 #plans .planGroupLabel {
@@ -1824,6 +1828,23 @@ span.viewerMessage {
   padding: 3px 6px;
   background: var(--paper);
   border-radius: 4px;
+}
+.transportBy.earlyPlan {
+  max-width: calc(100% - 76px);
+  pointer-events: none;
+}
+.planBar .planChoices select {
+  background: var(--paper);
+  color: var(--claret);
+  border: none;
+  min-width: 0;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  flex: 2;
+}
+.planBar .planChoices button {
+  font-size: 23px;
 }
 .transportBy a {
   color: inherit;
@@ -2018,7 +2039,7 @@ dialog.sheetDialog {
 }
 .planBar .planChoices {
   margin: 0;
-  flex: 0 0 256px;
+  flex: 0 0 205px;
 }
 .planBar .fadePlan {
   display: flex;
@@ -2121,7 +2142,7 @@ dialog.sheetDialog {
   .planBar .planChoices button {
     padding: 0 4px;
     min-width: 0;
-    font-size: 12px;
+    font-size: 22px;
   }
   .planBar .viewSheet,
   .planBar .leavePlan {

@@ -14,7 +14,7 @@ const online = [
 export const mapArchive = [
   ...Object.entries(planSheets).map(([year, plan]) => ({
     year: Number(year),
-    title: plan.m && year !== '1989' ? year + ' · План Воронежа' : plan.name,
+    title: plan.src ? year + ' · План Воронежа' : plan.name,
     overlay: !!plan.m,
   })),
   ...online.map(([code, title]) => ({ code, title, year: Number(title.slice(0, 4)) })),
@@ -22,3 +22,11 @@ export const mapArchive = [
 
 export const overlayYears = mapArchive.filter((m) => m.overlay).map((m) => m.year);
 export const planChoices = [...overlayYears, 0];
+export const yearLabel = (y) => (y === 1760 ? '1760-е' : y || 'Сегодня');
+export function planNote(year) {
+  if (year === 1760) return 'Проект улиц · дата и привязка приблизительные';
+  if (year === 1774) return 'Проект планировки · привязка приблизительная';
+  if (year === 1773) return 'После пожара · привязка приблизительная';
+  if (year === 1989) return 'Маршруты · привязка приблизительная';
+  return 'Центр Воронежа · привязка приблизительная';
+}

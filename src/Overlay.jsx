@@ -1,4 +1,4 @@
-import { mapArchive } from './mapArchive';
+import { mapArchive, planNote } from './mapArchive';
 import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
@@ -448,11 +448,7 @@ function ArchiveViewer({ year, onSelect, onCompare }) {
       <div className="sheetMode">
         {current.overlay && onCompare ? (
           <>
-            <span>
-              {current.year === 1989
-                ? 'Маршруты · привязка приблизительная'
-                : 'Центр Воронежа · привязка приблизительная'}
-            </span>
+            <span>{planNote(current.year)}</span>
             <button
               onClick={() => {
                 onCompare(current.year);
@@ -715,10 +711,10 @@ function About() {
       <details>
         <summary>Как читать даты и планы</summary>
         <p>
-          Шкала отбирает снимки по датировке. Ракурсы парных видов могут отличаться. Планы 1871 и 1910
-          годов совмещены приблизительно по улицам центра. Схему электротранспорта на 1989 год составил в
-          2006 году Антон Буслов. Для наложения убран светлый фон и скорректирована привязка по
-          перекрёсткам и мостам. На окраинах возможны смещения.
+          Шкала отбирает снимки по датировке. Ракурсы парных видов могут отличаться. Планы XVIII и XIX
+          веков и план 1910 года совмещены приблизительно по улицам центра. Схему электротранспорта на
+          1989 год составил в 2006 году Антон Буслов. Для наложения убран светлый фон и скорректирована
+          привязка по перекрёсткам и мостам. На окраинах возможны смещения.
         </p>
       </details>
       <details>
