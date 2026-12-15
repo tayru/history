@@ -22,6 +22,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     originX,
     originY,
     frame = 0,
+    fitOnLoad = !!(hidden && plan && !view),
     minS,
     normal,
     objects = [];
@@ -42,7 +43,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     originX = mobile ? W * 0.49 : (W + ($('card').hidden ? 0 : $('card').offsetWidth)) / 2;
     originY = (b + 76) / 2;
     // Keep the viewport inside the available city tiles, including the overview layer.
-    minS = hidden ? Math.max(W / 64000, H / 72000, 0.008) : Math.max(W / 20360, H / 24400, 0.012);
+    minS = Math.max(W / 192000, H / 192000, 0.003);
     normal = Math.max(minS, Math.min((b - 42) / 5350, (mobile ? W : W - 410) / 5400, 0.19));
     if (reset || !S) home();
     else draw();
@@ -59,6 +60,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
       X = (Math.min(...xs) + Math.max(...xs)) / 2;
       Y = (Math.min(...ys) + Math.max(...ys)) / 2;
       S = Math.max(
+        (fitOnLoad = !!(hidden && plan && !view)),
         minS,
         Math.min(
           0.22,
@@ -84,14 +86,21 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
   function paint() {
     frame = 0;
     if (!W || !H) return;
+    if (fitOnLoad && planSheets[plan].im?.naturalWidth) {
+      fitOnLoad = false;
+      fitSheet();
+    }
     S = clamp(S, minS, 0.66);
     $('minus').disabled = S <= minS;
     $('plus').disabled = S >= 0.66;
     $('home').disabled = !!(hidden && plan && !planSheets[plan].im?.naturalWidth);
     const safeLeft = 0;
     const safeBottom = Math.min(H, 2 * originY - 76);
-    X = clamp(X, -32740 + (originX - safeLeft) / S, 40940 - (W - originX) / S);
-    Y = clamp(Y, -40940 + (originY - 58) / S, 40940 - (safeBottom - originY) / S);
+    // At overview scales the z11 layer extends beyond the street-level tile bounds.
+    const extraX = Math.max(0, W / S - 64000) / 2;
+    const extraY = Math.max(0, H / S - 72000) / 2;
+    X = clamp(X, -32740 - extraX + (originX - safeLeft) / S, 40940 + extraX - (W - originX) / S);
+    Y = clamp(Y, -40940 - extraY + (originY - 58) / S, 40940 + extraY - (safeBottom - originY) / S);
     ctx.fillStyle = '#eee8d8';
     ctx.fillRect(0, 0, W, H);
     const streets =
@@ -237,7 +246,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     }
   }
   function zoom(f, x = originX, y = originY) {
-    let s = clamp(S * f, minS, 0.66);
+    fitOnLoad = false;
+    const s = clamp(S * f, minS, 0.66);
     X += (x - originX) * (1 / S - 1 / s);
     Y += (y - originY) * (1 / S - 1 / s);
     S = s;
@@ -263,13 +273,18 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
   $('minus').onclick = () => zoom(1 / 1.38);
   const cv = $('canvas'),
     points = new Map();
-  cv.onwheel = (e) => {
+  function wheel(e) {
     e.preventDefault();
-    zoom(Math.exp(clamp(-e.deltaY * 0.0025, -0.35, 0.35)), e.offsetX, e.offsetY);
-  };
+    const rect = cv.getBoundingClientRect();
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1);
+    zoom(Math.exp(clamp(-pixels * 0.0025, -0.35, 0.35)), e.clientX - rect.left, e.clientY - rect.top);
+  }
+  const pins = $('pins');
+  for (const layer of [cv, pins]) layer.addEventListener('wheel', wheel, { passive: false });
   cv.ondblclick = (e) => zoom(1.5, e.offsetX, e.offsetY);
   cv.onpointerdown = (e) => {
     if (e.button !== 0) return;
+    fitOnLoad = false;
     cv.setPointerCapture(e.pointerId);
     points.set(e.pointerId, [e.offsetX, e.offsetY]);
   };
@@ -377,6 +392,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
   observer.observe(root);
   function dispose() {
     observer.disconnect();
+    for (const layer of [cv, pins]) layer.removeEventListener('wheel', wheel);
     cancelAnimationFrame(frame);
     if (plan && planSheets[plan].im) planSheets[plan].im.onload = null;
     cv.onpointerdown =
@@ -384,7 +400,6 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
       cv.onpointerup =
       cv.onpointercancel =
       cv.onlostpointercapture =
-      cv.onwheel =
       cv.onkeydown =
       cv.ondblclick =
         null;

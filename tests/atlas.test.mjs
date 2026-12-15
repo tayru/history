@@ -159,6 +159,9 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#schemeZoom');
   await close();
   await click('[data-plan="1910"]');
+  for (let i = 0; i < 6; i++) await click('#minus');
+  assert.ok(await page.isEnabled('#minus'));
+  await click('#plus');
   await click('#layers');
   await click('#hidePins');
   await click('#hidePins');
