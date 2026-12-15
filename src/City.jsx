@@ -202,6 +202,7 @@ export function City() {
   const [panel, setPanel] = useState(startPlans && !location.initialYear),
     [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
     [alpha, setAlpha] = useState(72),
+    [tram, setTram] = useState('both'),
     [comparison, setComparison] = useState('fade'),
     [lastPlan, setLastPlan] = useState(location.initialYear || 1871),
     [edge, setEdge] = useState(50),
@@ -270,6 +271,7 @@ export function City() {
       alpha: alpha / 100,
       split,
       ink,
+      tram,
       view: changed ? null : camera,
       fitAll: changed && !!period,
     });
@@ -278,7 +280,7 @@ export function City() {
       engine.current = null;
       view.current = dispose();
     };
-  }, [p, i, period, walking, plan, folded, hidden]);
+  }, [p, i, period, walking, plan, folded, hidden, tram]);
   useLayoutEffect(() => {
     engine.current?.setAlpha(alpha / 100, split, ink);
   }, [alpha, split, ink]);
@@ -483,8 +485,41 @@ export function City() {
         </button>
         {plan > 0 && plan <= 1774 && <span className="transportBy earlyPlan">{planNote(plan)}</span>}
         {plan === 1989 && (
-          <span className="transportBy">
-            Маршруты 1989 ·{' '}
+          <span className="transportBy tramBy">
+            <span className="tramSwitch" role="group" aria-label="Сеть 1989 года">
+              {['tram', 'trolley'].map((mode) => (
+                <button
+                  key={mode}
+                  className={mode}
+                  aria-pressed={tram === mode || tram === 'both'}
+                  onClick={() =>
+                    setTram(
+                      tram === 'both'
+                        ? mode === 'tram'
+                          ? 'trolley'
+                          : 'tram'
+                        : tram === mode || tram === 'scan'
+                          ? mode
+                          : 'both'
+                    )
+                  }
+                >
+                  {mode === 'tram' ? 'Трамвай' : 'Троллейбус'}
+                </button>
+              ))}
+              <button
+                aria-pressed={tram === 'scan'}
+                onClick={() => setTram(tram === 'scan' ? 'both' : 'scan')}
+              >
+                Скан
+              </button>
+            </span>
+            {tram !== 'scan' && (
+              <span className="tramNote">
+                ○ Конечная{tram !== 'trolley' ? ' · Пунктир — к ВПИ (примерно)' : ''}
+              </span>
+            )}
+            1989 ·{' '}
             <a
               href="https://commons.wikimedia.org/wiki/File:Voronezh-old.jpg"
               target="_blank"

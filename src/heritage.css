@@ -2225,3 +2225,43 @@ dialog.sheetDialog .sheetFull img {
     grid-column: 3;
   }
 }
+.tramBy {
+  max-width: calc(100% - 76px);
+  box-shadow: 0 2px 6px #361e161a;
+}
+.tramSwitch {
+  display: flex;
+  gap: 2px;
+  margin: 2px 0 4px;
+}
+.tramSwitch button {
+  color: var(--claret);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 7px;
+  min-height: 34px;
+  border-radius: 4px;
+}
+.tramSwitch button[aria-pressed='true'] {
+  background: var(--claret);
+  color: white;
+}
+.tramNote {
+  display: block;
+}
+@media (max-width: 380px) {
+  .tramSwitch button {
+    padding: 3px;
+    font-size: 11px;
+  }
+}
+.tramSwitch .tram[aria-pressed='true'] {
+  background: #ae1720;
+}
+.tramSwitch .trolley[aria-pressed='true'] {
+  background: #076338;
+}
+.tramSwitch button[aria-pressed='false'] {
+  background: #f3ece1;
+  color: #514941;
+}

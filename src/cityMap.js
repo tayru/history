@@ -1,12 +1,15 @@
+import { tramSheet, drawTrams } from './trams';
 import { routeLayer } from './routeLayer';
 import { planSheets, photos } from './data';
 import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { paintTiles, watchTiles, retryTiles } from './geometry';
 export function mountCity(
   root,
-  { current, list, walking, hidden, plan, alpha, split, ink, view, fitAll }
+  { current, list, walking, hidden, plan, alpha, split, ink, tram, view, fitAll }
 ) {
   const $ = (id) => root.ownerDocument.getElementById(id);
+  const vector = plan === 1989 && tram !== 'scan';
+  const sheet = vector ? tramSheet : planSheets[plan];
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
     filtered = () => list;
@@ -99,7 +102,7 @@ export function mountCity(
     if (checkBounds && sheet?.im?.naturalWidth) {
       checkBounds = false;
       // Keep the focus across years unless the centre lies outside the new sheet.
-      const [a, b, c, d, e, f] = planSheets[plan].m;
+      const [a, b, c, d, e, f] = sheet.m;
       const x = X * 0.12 + 420 - e,
         y = Y * 0.12 + 420 - f,
         det = a * d - b * c;
@@ -113,14 +116,14 @@ export function mountCity(
         v < 0 ||
         v > (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
     }
-    if (fitOnLoad && planSheets[plan].im?.naturalWidth) {
+    if (fitOnLoad && sheet.im?.naturalWidth) {
       fitOnLoad = false;
       fitSheet();
     }
     S = clamp(S, minS, 0.66);
     $('minus').disabled = S <= minS;
     $('plus').disabled = S >= 0.66;
-    $('home').disabled = !!(hidden && plan && !planSheets[plan].im?.naturalWidth);
+    $('home').disabled = !!(hidden && plan && !sheet.im?.naturalWidth);
     const safeLeft = 0;
     const safeBottom = Math.min(H, 2 * originY - 76);
     // At overview scales the z11 layer extends beyond the street-level tile bounds.
@@ -166,9 +169,9 @@ export function mountCity(
         },
         status
       ) || [];
-    const failed = plan && planSheets[plan].failed;
+    const failed = plan && sheet.failed;
     const busy = $('cityBusy');
-    if (failed || status.failed || !(status.loading || (plan && !planSheets[plan].im?.naturalWidth))) {
+    if (failed || status.failed || !(status.loading || (plan && !sheet.im?.naturalWidth))) {
       clearTimeout(busyTimer);
       busyTimer = null;
       busy.hidden = true;
@@ -316,16 +319,20 @@ export function mountCity(
     S = s;
     draw();
   }
+  function tramInset() {
+    if (!vector || W > 620) return 0;
+    const panel = root.querySelector('.tramBy');
+    return Math.max(0, Math.min((panel?.offsetHeight || 0) + 6, (2 * originY - 184) * 0.4));
+  }
   function fitScale() {
     const [a, b, c, d] = sheet.m;
     const h = (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
     return Math.min(
       ((W - 48) * 0.12) / (1000 * Math.abs(a) + h * Math.abs(c)),
-      ((2 * originY - 184) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
+      ((2 * originY - 184 - tramInset()) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
     );
   }
   function fitSheet() {
-    const sheet = planSheets[plan];
     const im = sheet?.im;
     if (!im?.naturalWidth) return;
     const [a, b, c, d, e, f] = sheet.m;
@@ -335,6 +342,7 @@ export function mountCity(
     Y = (500 * b + (h * d) / 2 + f - 420) / 0.12;
     fitted = true;
     S = fitScale();
+    if (S > 0) Y -= tramInset() / (2 * S);
     draw();
   }
   $('home').onclick = hidden && plan ? fitSheet : () => home(true);
@@ -417,7 +425,6 @@ export function mountCity(
     if (e.key === '-') zoom(1 / 1.38);
   };
   const unsubscribe = watchTiles(draw);
-  const sheet = planSheets[plan];
   function loadSheet() {
     if (!sheet || sheet.im?.naturalWidth) return;
     const im = sheet.failed || !sheet.im ? new Image() : sheet.im;
@@ -443,6 +450,13 @@ export function mountCity(
       ctx.beginPath();
       ctx.rect(0, 0, W * split, H);
       ctx.clip();
+    }
+    if (vector) {
+      ctx.globalAlpha = split == null ? alpha : 1;
+      if (ink) ctx.globalCompositeOperation = 'multiply';
+      drawTrams(ctx, sx, sy, S, W, H, tram);
+      ctx.restore();
+      return;
     }
     ctx.translate(sx(0), sy(0));
     ctx.scale(S / 0.12, S / 0.12);
@@ -524,7 +538,7 @@ export function mountCity(
           null;
     }
     cancelAnimationFrame(frame);
-    if (sheet?.im) {
+    if (!vector && sheet?.im) {
       sheet.im.onload = sheet.im.onerror = null;
       if (!sheet.im.naturalWidth) sheet.im = null;
     }

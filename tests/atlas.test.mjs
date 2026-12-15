@@ -180,6 +180,14 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.sheetMode button');
   assert.equal(await page.isVisible('#plans'), false);
   await page.waitForSelector('.transportBy');
+  const tram = page.locator('.tramSwitch button').first();
+  assert.equal(await tram.getAttribute('aria-pressed'), 'true');
+  await click('.tramSwitch button:last-child');
+  assert.equal(await tram.getAttribute('aria-pressed'), 'false');
+  await tram.click();
+  assert.equal(await tram.getAttribute('aria-pressed'), 'true');
+  await click('.tramSwitch .trolley');
+  assert.equal(await page.getAttribute('.tramSwitch .trolley', 'aria-pressed'), 'true');
   await page.selectOption('.planCompare', 'split');
   await page.fill('#opacity', '55');
   assert.equal(await page.innerText('.fadePlan output'), '55%');

@@ -26,3 +26,30 @@ test('Хользунова пересекает 60-й Армии западне�
   assert.ok(Math.abs(west - 256.5) < 1 && Math.abs(east - 304.25) < 1);
   assert.ok(Math.abs(y - z) < 5);
 });
+
+import { paths, terminals, inset, wires, trolleyStops } from '../src/trams.js';
+
+test('Трамвай 1989 года — 20 маршрутов, по две конечные на линиях сети', () => {
+  const vertices = new Set();
+  for (const line of [...paths, inset]) {
+    assert.equal(line.length % 2, 0);
+    for (let i = 0; i < line.length; i += 2) vertices.add(line.slice(i, i + 2).join(','));
+  }
+  const numbers = [];
+  for (const [x, y, name, routes] of terminals) {
+    assert.ok(vertices.has([x, y].join(',')), name);
+    numbers.push(...routes.split(', ').map(Number));
+  }
+  assert.deepEqual(
+    numbers.sort((a, b) => a - b),
+    Array.from({ length: 42 }, (_, i) => 1 + Math.floor(i / 2)).filter((n) => n !== 17)
+  );
+});
+
+test('Троллейбусные конечные лежат на линиях сети', () => {
+  for (const [x, y, name] of trolleyStops)
+    assert.ok(
+      wires.some((line) => line.some((u, i) => i % 2 === 0 && u === x && line[i + 1] === y)),
+      name
+    );
+});
