@@ -59,11 +59,18 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
       </div>
       <div className="archiveSheets">
         <details className="retroMaps">
-          <summary>Ещё {retroMaps.length} карт на RetroMap</summary>
-          {retroMaps.map(([id, title]) => (
-            <Link key={id} url={`https://retromap.ru/${id}_51.657968,39.197845&w=sm`}>
+          <summary>Ещё {retroMaps.length} карт · RetroMap</summary>
+          {retroMaps.map(([id, title], index) => (
+            <button
+              key={id}
+              aria-haspopup="dialog"
+              onClick={() =>
+                show('retro', { maps: retroMaps, index, title: 'Исторические карты · RetroMap' })
+              }
+            >
               {title}
-            </Link>
+              <Icon name="maximize-2" />
+            </button>
           ))}
         </details>
         <strong>Открыть отдельный лист</strong>

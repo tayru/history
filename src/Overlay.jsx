@@ -411,6 +411,61 @@ function Walk({ done }) {
     </div>
   );
 }
+function RetroViewer({ maps, index }) {
+  const [selected, setSelected] = useState(index);
+  const [loaded, setLoaded] = useState(false);
+  const [online, setOnline] = useState(navigator.onLine);
+  useLayoutEffect(() => {
+    function update() {
+      setOnline(navigator.onLine);
+      setLoaded(false);
+    }
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  const [code, title] = maps[selected];
+  // Single-pane embed from RetroMap's Share menu. w=sm would reserve space for its sidebar.
+  const url = `https://retromap.ru/${code}_51.657968,39.197845`;
+  return (
+    <div className="retroViewer">
+      <select
+        aria-label="Карта RetroMap"
+        value={selected}
+        onChange={(e) => {
+          setLoaded(false);
+          setSelected(Number(e.target.value));
+        }}
+      >
+        {maps.map(([id, name], i) => (
+          <option key={id} value={i}>
+            {name}
+          </option>
+        ))}
+      </select>
+      {online ? (
+        <iframe
+          key={code}
+          title={title}
+          src={url + '&p=50&h=0'}
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          referrerPolicy="no-referrer"
+          onLoad={() => setLoaded(true)}
+        />
+      ) : (
+        <p style={{ margin: 'auto', padding: 18 }}>Для просмотра RetroMap нужен интернет.</p>
+      )}
+      <footer>
+        <span role="status">{online && !loaded ? 'Загрузка…' : ''}</span>
+        <Link url={url + '&w=sm'}>Открыть на RetroMap</Link>
+      </footer>
+    </div>
+  );
+}
+
 function Sheet({ year }) {
   const [scale, setScale] = useState(1);
   const viewport = useRef(null),
@@ -914,6 +969,7 @@ export function Overlay({ item }) {
     record: 'recordDialog',
     story: 'storyDialog',
     compare: 'comparison',
+    retro: 'retroDialog',
     full: 'full',
     sheet: 'full sheetDialog' + (item.year === 1989 ? ' transport' : ''),
   };
@@ -989,6 +1045,7 @@ export function Overlay({ item }) {
       )}
       {type === 'walk' && <Walk done={item.done} />}
       {type === 'sheet' && <Sheet year={item.year} />}
+      {type === 'retro' && <RetroViewer maps={item.maps} index={item.index} />}
       {type === 'info' && <About />}
     </Dialog>
   );

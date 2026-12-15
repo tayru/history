@@ -124,15 +124,15 @@ test('Автономный атлас в браузере', async (t) => {
     await page.getAttribute('.archiveSheets > a', 'href'),
     'https://etomesto.com/map-voronezh_sputnik-1964/?y=51.662257&x=39.198071'
   );
-  assert.equal(await page.locator('.retroMaps a:visible').count(), 0);
+  assert.equal(await page.locator('.retroViewer iframe').count(), 0);
   await click('.retroMaps summary');
-  const links = page.locator('.retroMaps a:visible');
-  assert.deepEqual(
-    await links.evaluateAll((items) => items.map((a) => [a.href, a.target])),
-    ['14186023', '14191920', '14192824', '14193712', '14194210', '141950', '14198217'].map(
-      (id) => [`https://retromap.ru/${id}_51.657968,39.197845&w=sm`, '_blank']
-    )
-  );
+  const maps = page.locator('.retroMaps button:visible');
+  assert.equal(await maps.count(), 7);
+  await maps.first().click();
+  assert.equal(await page.locator('.retroViewer iframe').count(), 0);
+  assert.match(await page.innerText('.retroViewer'), /нужен интернет/);
+  await click('.retroDialog .close');
+  assert.equal(await maps.count(), 7);
   await click('.retroMaps summary');
   await click('.backAtlas');
   await click('.layerMenu summary');
@@ -415,4 +415,32 @@ test('У кадров фотоисторий и дополнительных ф�
       String(id)
     );
   }
+});
+
+test('Карты RetroMap загружаются по одной только после выбора', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 760 } });
+  page.setDefaultTimeout(8000);
+  await page.route('https://retromap.ru/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: 'map' })
+  );
+  await page.goto(new URL('../dist/Voronezh.html?plans=all', import.meta.url).href);
+  const click = (selector) => page.locator(selector).click();
+  await click('.retroMaps summary');
+  const maps = page.locator('.retroMaps button:visible');
+  assert.equal(await page.locator('iframe').count(), 0);
+  await maps.first().click();
+  const codes = ['14186023', '14191920', '14192824', '14193712', '14194210', '141950', '14198217'];
+  for (const [i, code] of codes.entries()) {
+    await page.selectOption('.retroViewer select', String(i));
+    const url = `https://retromap.ru/${code}_51.657968,39.197845`;
+    assert.equal(await page.getAttribute('.retroViewer iframe', 'src'), url + '&p=50&h=0');
+    assert.equal(await page.getAttribute('.retroViewer a', 'href'), url + '&w=sm');
+  }
+  await click('.retroDialog .close');
+  assert.equal(await page.locator('.retroViewer iframe').count(), 0);
+  assert.equal(await maps.count(), 7);
 });
