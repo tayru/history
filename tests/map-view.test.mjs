@@ -3,6 +3,66 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 
+test('Подписи улиц при перетаскивании смещаются вместе с картой', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  for (const width of [1280, 375]) {
+    const page = await browser.newPage({
+      offline: true,
+      viewport: { width, height: 760 },
+      hasTouch: width < 600,
+    });
+    await page.goto(new URL('../dist/Voronezh.html#old-voronezh', import.meta.url).href);
+    await page.click('#showOldCity');
+    await page.evaluate(() => {
+      const proto = CanvasRenderingContext2D.prototype,
+        text = proto.fillText,
+        fill = proto.fillRect;
+      window.labels = {};
+      proto.fillRect = function (x, y, w, h) {
+        if (this.canvas.id === 'rgCanvas' && x === 0 && y === 0 && w > 300) window.labels = {};
+        return fill.call(this, x, y, w, h);
+      };
+      proto.fillText = function (label, x, y, ...rest) {
+        if (this.canvas.id === 'rgCanvas' && this.font.includes('Georgia')) {
+          const point = this.getTransform().transformPoint({ x, y });
+          window.labels[label] = [point.x, point.y];
+        }
+        return text.call(this, label, x, y, ...rest);
+      };
+    });
+    await page.click('#rgZoomIn');
+    await page.waitForFunction(() => Object.keys(window.labels).length > 0);
+    const box = await page.locator('#rgCanvas').boundingBox();
+    const x = Math.floor(box.x + box.width * 0.35),
+      y = Math.floor(box.y + box.height * 0.52);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    let prev = {},
+      count = 0;
+    for (let i = 0; i < 24; i++) {
+      await page.mouse.move(x + i * 8, y + i * 3);
+      const next = await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.labels)))
+          )
+      );
+      for (const [name, [a, b]] of Object.entries(next)) {
+        if (!prev[name]) continue;
+        count++;
+        assert.ok(Math.hypot(a - prev[name][0] - 8, b - prev[name][1] - 3) < 1, name + ' ' + width);
+      }
+      prev = next;
+    }
+    await page.mouse.up();
+    assert.ok(count > 10);
+    await page.close();
+  }
+});
+
 test('Возврат из областного каталога сохраняет вид карты без записи геолокации', async (t) => {
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }

@@ -1,4 +1,5 @@
 import { planSheets, photos } from './data';
+import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { paintTiles, watchTiles, retryTiles } from './geometry';
 export function mountCity(root, { current, list, walking, hidden, plan, alpha, split, view, fitAll }) {
   const $ = (id) => root.ownerDocument.getElementById(id);
@@ -13,6 +14,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     dg.fillRect(Math.random() * 190, Math.random() * 190, 1, 1);
   }
   const grain = ctx.createPattern(dust, 'repeat');
+  const anchors = streetAnchors();
   let W,
     H,
     mobile,
@@ -185,7 +187,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     ])
       if (S < 0.19 && sx(x) > 75 && sx(x) < W - 75)
         label(sx(x), sy(y), t, 0, '600 12px Manrope', '#8f826b', '#eee8d8', 10);
-    for (const r of streets) {
+    const { modern } = anchors(sx(0), sy(0), S, W, H);
+    for (const r of anchoredStreets(streets, modern)) {
       const x = sx(r.x),
         y = sy(r.y);
       if (
@@ -208,6 +211,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
         '#faf7eafa',
         10
       );
+      if (used.has(r.name)) modern.set(r.name, r);
     }
     paintSheet();
     if (hidden) return;

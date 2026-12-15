@@ -5,7 +5,7 @@ import { streetView } from './streetLines.mjs';
 
 // Keep names on the actual street, even if its midpoint is outside the viewport.
 export function paintOldLabels(ctx, layer, occupied, width, height, paired = false, selected) {
-  const { x, y, s, streets } = layer;
+  const { x, y, s, streets, historic, modern: singles } = layer;
   if (s * 64 < 3) return;
   const small = width < 500;
   const names = new Set();
@@ -25,13 +25,24 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   ctx.lineWidth = 4;
   ctx.lineJoin = 'round';
   ctx.fillStyle = '#792234';
+  // Replay accepted placements first. A collision can temporarily hide a name,
+  // but must never slide it along the road or flip it to the other side.
+  for (const [label, pin] of historic) {
+    if (pin.callout) continue;
+    if (paired) modern.add(pin.name);
+    place(label, pin);
+  }
   if (selected) {
     const priority = streetKeyForMap(selected.after);
     const first = [],
       rest = [];
     for (const r of streets) (streetKeyForMap(r.name) === priority ? first : rest).push(r);
     draw(first);
-    if (!names.has(selected.before)) drawShortName();
+    if (
+      !names.has(selected.before) &&
+      (!historic.has(selected.before) || historic.get(selected.before).callout)
+    )
+      drawShortName();
     draw(rest);
   } else draw(streets);
   ctx.restore();
@@ -39,7 +50,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
 
   function draw(ordered) {
     for (const r of ordered) {
-      if (!r.line || r.len * s < 48) continue;
+      if (!r.line || r.len * s < 48 || (paired && singles.has(r.name))) continue;
       const pad = (r.len * s) / 2 + 25;
       if (
         x + r.x * s < -pad ||
@@ -87,7 +98,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
         const candidates = formerNames(r.name, lat, lon);
         if (candidates?.length !== 1) continue;
         const label = candidates[0].before;
-        if (names.has(label)) continue;
+        if (historic.has(label)) continue;
         const half = Math.max(modernWidth, ctx.measureText(label).width) / 2 + 3;
         if (t < half || length - t < half) continue;
         const [ax, ay] = at(t - half),
@@ -100,46 +111,54 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
         for (const offset of [0, 14, -14, 23, -23]) {
           const tx = cx - sin * offset,
             ty = cy + cos * offset;
-          const cells = [];
-          for (let v = -half; v <= half; v += 7) {
-            const a = tx + v * cos,
-              b = ty + v * sin;
-            if (
-              a < padding + 2 ||
-              a > width - padding - 2 ||
-              b < padding + 2 ||
-              b > height - padding - 2 ||
-              occupied.some(
-                (box) =>
-                  a + padding > box[0] &&
-                  a - padding < box[2] &&
-                  b + padding > box[1] &&
-                  b - padding < box[3]
-              )
-            )
-              break;
-            cells.push([a - padding, b - padding, a + padding, b + padding]);
+          const pin = { x: (tx - x) / s, y: (ty - y) / s, angle, half, today, name: r.name };
+          if (place(label, pin)) {
+            historic.set(label, pin);
+            break;
           }
-          if (cells.length < Math.floor((half * 2) / 7) + 1) continue;
-          occupied.push(...cells);
-          names.add(label);
-          ctx.save();
-          ctx.translate(tx, ty);
-          ctx.rotate(angle);
-          ctx.strokeText(label, 0, paired ? -7 : 0);
-          ctx.fillText(label, 0, paired ? -7 : 0);
-          if (paired) {
-            modern.add(r.name);
-            ctx.font = modernFont;
-            ctx.fillStyle = '#655e51';
-            ctx.strokeText(today, 0, 7);
-            ctx.fillText(today, 0, 7);
-          }
-          ctx.restore();
-          break;
         }
       }
     }
+  }
+  function place(label, pin) {
+    const { angle, half, today } = pin;
+    const tx = x + pin.x * s,
+      ty = y + pin.y * s,
+      cos = Math.cos(angle),
+      sin = Math.sin(angle);
+    const cells = [];
+    for (let v = -half; v <= half; v += 7) {
+      const a = tx + v * cos,
+        b = ty + v * sin;
+      if (
+        a < padding + 2 ||
+        a > width - padding - 2 ||
+        b < padding + 2 ||
+        b > height - padding - 2 ||
+        occupied.some(
+          (box) =>
+            a + padding > box[0] && a - padding < box[2] && b + padding > box[1] && b - padding < box[3]
+        )
+      )
+        return false;
+      cells.push([a - padding, b - padding, a + padding, b + padding]);
+    }
+    occupied.push(...cells);
+    names.add(label);
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.rotate(angle);
+    ctx.strokeText(label, 0, paired ? -7 : 0);
+    ctx.fillText(label, 0, paired ? -7 : 0);
+    if (paired) {
+      modern.add(pin.name);
+      ctx.font = modernFont;
+      ctx.fillStyle = '#655e51';
+      ctx.strokeText(today, 0, 7);
+      ctx.fillText(today, 0, 7);
+    }
+    ctx.restore();
+    return true;
   }
   // Give short lanes room for a callout before placing neighbouring labels.
   function drawShortName() {
@@ -148,8 +167,9 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
     const ay = y + (point.Y - 7936) * 64 * s;
     const half = ctx.measureText(selected.before).width / 2 + 5;
     if (ax >= 0 && ax <= width && ay >= 0 && ay <= height) {
-      const tx = Math.min(width - half - 6, Math.max(half + 6, ax));
-      for (const delta of [-22, 22, -42, 42, -64, 64, -86, 86]) {
+      const saved = historic.get(selected.before);
+      const tx = saved ? x + saved.x * s : Math.min(width - half - 6, Math.max(half + 6, ax));
+      for (const delta of saved ? [saved.delta] : [-22, 22, -42, 42, -64, 64, -86, 86]) {
         const ty = ay + delta;
         if (
           ty < 14 ||
@@ -169,6 +189,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
         ctx.fillText(selected.before, tx, ty);
         occupied.push([tx - half, ty - 11, tx + half, ty + 11]);
         names.add(selected.before);
+        historic.set(selected.before, { callout: true, x: (tx - x) / s, y: (ty - y) / s, delta });
         break;
       }
     }

@@ -1,6 +1,7 @@
 import { individualPlaces } from './sharedHouses.mjs';
 import { geographicPoint } from './nearby.mjs';
 import { paintOldLabels } from './oldLabels';
+import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { eagle, mark, eras, neutral, featured } from './eras';
 import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
@@ -42,6 +43,8 @@ export function mountRegion(
     if (atlas && subset) onStack(null);
   }
   const previews = new Map();
+  const landmarkOffsets = new Map();
+  let landmarkLayout;
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
   for (const [id, x, y, ...p] of regionBase) {
@@ -177,6 +180,7 @@ export function mountRegion(
         busy.hidden = false;
       }, 350);
   }
+  const anchors = streetAnchors();
   function cityDetail() {
     const status = {};
     if (S < 0.7) {
@@ -221,7 +225,8 @@ export function mountRegion(
       oldCity || streetNames?.current
     );
     showStatus(status);
-    return streets ? { x, y, s, streets } : null;
+    const pins = anchors(x, y, s, W, H, !!streetNames?.current);
+    return streets ? { x, y, s, streets, ...pins } : null;
   }
   function labelStreets(d, used, names = new Set()) {
     if (!d) return;
@@ -229,7 +234,7 @@ export function mountRegion(
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const r of d.streets) {
+    for (const r of anchoredStreets(d.streets, d.modern)) {
       if (r.place ? S > 8 : S < 4) continue;
       const x = d.x + r.x * d.s,
         y = d.y + r.y * d.s;
@@ -251,6 +256,7 @@ export function mountRegion(
         continue;
       used.push(b);
       names.add(label);
+      d.modern.set(label, r);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(r.angle);
@@ -574,6 +580,11 @@ export function mountRegion(
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
   function landmarkLabels(bubbles, used, small) {
+    const layout = [W, H, S, !!streetNames?.current].join('/');
+    if (layout !== landmarkLayout) {
+      landmarkOffsets.clear();
+      landmarkLayout = layout;
+    }
     const limit = small ? 2 : W < 720 ? 3 : 5;
     let count = 0,
       photographs = 0;
@@ -621,7 +632,9 @@ export function mountRegion(
             ? [-1, 1].flatMap((k) => [-0.45, -0.22, 0.22, 0.45].map((i) => [i * w, k * (rise + 9)]))
             : []),
         ];
-        for (const [a, d] of positions) {
+        const pinned = landmarkOffsets.get(o.id);
+        for (const [a, d] of pinned?.size === size ? [pinned.offset] : positions) {
+          if (pinned?.size && !size) break;
           const cx = Math.round(x + a),
             cy = Math.round(y + d);
           const box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
@@ -668,6 +681,7 @@ export function mountRegion(
           );
           ctx.fillStyle = '#322a26';
           ctx.fillText(short, box[0] + (small ? 19 : 23) + (size ? size + 3 : 0), cy);
+          landmarkOffsets.set(o.id, { size, offset: [a, d] });
           hits.push({ box, items: [o] });
           used.push(box);
           count++;
