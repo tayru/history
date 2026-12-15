@@ -306,7 +306,7 @@ test('Автономный атлас в браузере', async (t) => {
           assert.equal(await badge.locator('path').count(), 0);
           continue;
         }
-        assert.equal(await badge.locator(':scope > path').count(), 2);
+        assert.equal(await badge.locator('path').count(), value === 'Имперский' ? 0 : 1);
         assert.equal(
           await badge.locator(value === 'Имперский' ? 'image' : 'g path').count(),
           1,

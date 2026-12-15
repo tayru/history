@@ -1,5 +1,5 @@
 import { eras, arms } from './eras';
-import { shield, symbols, ink, gold, paper } from './eraSymbols';
+import { symbols } from './eraSymbols';
 
 export function EraSymbol({ value }) {
   const item = symbols[value];
@@ -30,17 +30,13 @@ export function EraSymbol({ value }) {
           />
         </g>
       ) : (
-        <>
-          <path d={shield} fill={item.fill} stroke={ink} strokeWidth="1.3" />
-          <path d={shield} transform="translate(4 4) scale(.875)" fill="none" stroke={gold} />
-          <g transform="translate(32 29) scale(1.13) translate(-16 -16)">
-            {item.d ? (
-              <path fill={paper} fillRule="evenodd" d={item.d} />
-            ) : (
-              <image href={arms} x="-1" y="-1" width="34" height="34" />
-            )}
-          </g>
-        </>
+        <g transform="translate(32 32) scale(1.58) translate(-16 -16)">
+          {item.d ? (
+            <path fill={item.fill} fillRule="evenodd" d={item.d} />
+          ) : (
+            <image href={arms} x="-1" y="-1" width="34" height="34" />
+          )}
+        </g>
       )}
     </svg>
   );

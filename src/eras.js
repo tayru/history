@@ -1,4 +1,4 @@
-import { symbols, shield, ink, gold, paper } from './eraSymbols';
+import { symbols } from './eraSymbols';
 import arms from './imperial-1883.png';
 export { arms };
 // The symbol and its name are shared by the canvas and the catalogue.
@@ -52,7 +52,6 @@ export const eras = {
     soft: '#e6effc',
   },
 };
-const shieldPath = new Path2D(shield);
 const paths = new Map(
   Object.entries(symbols)
     .filter(([, v]) => v.d)
@@ -80,35 +79,25 @@ export function mark(ctx, era, x, y, radius) {
     ctx.restore();
     return;
   }
-  if (symbol) {
-    ctx.scale(radius / 25, radius / 25);
-    ctx.translate(-32, -32);
+  if (symbol?.d) {
+    ctx.scale(radius / 16, radius / 16);
+    ctx.translate(-16, -16);
+    const path = paths.get(era);
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 7;
     ctx.strokeStyle = '#fffcf2';
-    ctx.stroke(shieldPath);
+    ctx.lineWidth = 3.5;
+    ctx.stroke(path);
     ctx.fillStyle = symbol.fill;
-    ctx.fill(shieldPath);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 1.3;
-    ctx.stroke(shieldPath);
-    ctx.save();
-    ctx.translate(4, 4);
-    ctx.scale(0.875, 0.875);
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = 1;
-    ctx.stroke(shieldPath);
+    ctx.fill(path, 'evenodd');
     ctx.restore();
-    ctx.translate(32, 29);
-    ctx.scale(1.13, 1.13);
-    if (symbol.d) {
-      ctx.translate(-16, -16);
-      ctx.fillStyle = paper;
-      ctx.fill(paths.get(era), 'evenodd');
-    } else if (eagle.naturalWidth) {
-      const w = (34 * eagle.naturalWidth) / eagle.naturalHeight;
-      ctx.drawImage(eagle, -w / 2, -17, w, 34);
-    }
+    return;
+  }
+  if (era === 'Имперский' && eagle.naturalWidth) {
+    const h = radius * 2.15,
+      w = (h * eagle.naturalWidth) / eagle.naturalHeight;
+    ctx.shadowColor = '#fffdf4';
+    ctx.shadowBlur = 2;
+    ctx.drawImage(eagle, -w / 2, -h / 2, w, h);
     ctx.restore();
     return;
   }

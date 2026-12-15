@@ -1,8 +1,4 @@
-// Shared by the SVG badges and canvas map markers. Coordinates use a 64px square.
-export const shield = 'M8 8Q32 0 56 8V32Q56 49 32 61Q8 49 8 32Z';
-export const ink = '#472e20',
-  gold = '#ffdf94',
-  paper = '#fff8e6';
+// SVG and canvas silhouettes share a 32-unit design grid.
 export const symbols = {
   Археология: {
     fill: '#804627',
@@ -20,7 +16,7 @@ export const symbols = {
     fill: '#136251',
     d: 'M15 0H17V2H20V4H17V6L19 8C25 10 28 14 28 20Q32 24 29 28Q16 32 3 28Q0 24 4 20Q5 11 13 8L15 6V4H12V2H15Z M5 21Q16 17 27 21V23Q16 19 5 23Z M16 10L19 14L16 18L13 14Z',
   },
-  Имперский: { fill: '#f7ce67', d: null },
+  Имперский: { d: null },
   Революция: {
     fill: '#922042',
     d: 'M2 30L8 6L7 4L11 1L12 5L11 6C18 0 22 12 32 6L27 13L29 21C19 25 17 14 8 20L5 31Z M12 9L17 8L16 13L11 14Z',
