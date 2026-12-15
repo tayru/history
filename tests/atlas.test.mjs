@@ -121,9 +121,19 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasPlans');
   assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
   assert.equal(
-    await page.getAttribute('.archiveSheets a', 'href'),
+    await page.getAttribute('.archiveSheets > a', 'href'),
     'https://etomesto.com/map-voronezh_sputnik-1964/?y=51.662257&x=39.198071'
   );
+  assert.equal(await page.locator('.retroMaps a:visible').count(), 0);
+  await click('.retroMaps summary');
+  const links = page.locator('.retroMaps a:visible');
+  assert.deepEqual(
+    await links.evaluateAll((items) => items.map((a) => [a.href, a.target])),
+    ['14186023', '14191920', '14192824', '14193712', '14194210', '141950', '14198217'].map(
+      (id) => [`https://retromap.ru/${id}_51.657968,39.197845&w=sm`, '_blank']
+    )
+  );
+  await click('.retroMaps summary');
   await click('.backAtlas');
   await click('.layerMenu summary');
   await click('#storyMap');

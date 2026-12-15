@@ -18,6 +18,17 @@ import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
+// Dates describe the source sheets, not necessarily the year of the survey.
+const retroMaps = [
+  ['14186023', '1846–1863 · Карта Шуберта, M-37'],
+  ['14191920', '1919–1921 · Шуберт, переиздание'],
+  ['14192824', '1928 · Воронежская губерния'],
+  ['14193712', '1937 · План Воронежа'],
+  ['14194210', '1942 · Немецкая карта окрестностей Воронежа'],
+  ['141950', '1950 · Схема города на июль 1949 года'],
+  ['14198217', '1982 · Спутниковый снимок, 6 июня'],
+];
+
 function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
@@ -47,6 +58,14 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
         ))}
       </div>
       <div className="archiveSheets">
+        <details className="retroMaps">
+          <summary>Ещё {retroMaps.length} карт на RetroMap</summary>
+          {retroMaps.map(([id, title]) => (
+            <Link key={id} url={`https://retromap.ru/${id}_51.657968,39.197845&w=sm`}>
+              {title}
+            </Link>
+          ))}
+        </details>
         <strong>Открыть отдельный лист</strong>
         {Object.entries(planSheets)
           .filter(([, v]) => !v.m)

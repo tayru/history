@@ -1848,6 +1848,20 @@ span.viewerMessage {
   padding: 7px 0;
   min-height: 38px;
 }
+.retroMaps {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+}
+.retroMaps summary {
+  color: var(--claret);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 11px 0;
+}
+.retroMaps summary:hover {
+  text-decoration: underline;
+}
 .archiveSheets svg {
   width: 16px;
   height: 16px;
