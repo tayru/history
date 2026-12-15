@@ -97,14 +97,21 @@ function App() {
   function show(type, options = {}) {
     const s = overlays.current;
     const parent = s.at(-1);
-    const keep = type === 'full' || ['search', 'record', 'street', 'nearby'].includes(parent?.type);
+    const keep =
+      type === 'full' || ['search', 'record', 'street', 'nearby', 'oldCity'].includes(parent?.type);
     const base = keep ? [...s] : s.filter((x) => x.type === 'search');
-    if (['street', 'nearby'].includes(parent?.type)) {
+    if (['street', 'nearby', 'oldCity'].includes(parent?.type)) {
       const el = document.getElementById('dialog');
       if (el)
         base[base.length - 1] = {
           ...parent,
           scroll: el.scrollTop,
+          ...(parent.type === 'oldCity'
+            ? {
+                tab: el.querySelector('[data-old-tab][aria-pressed=true]')?.dataset.oldTab,
+                query: el.querySelector('#oldQuery')?.value ?? parent.query,
+              }
+            : {}),
           focusId: options.id,
           comparisons: el.querySelector('#onlyPairs')?.checked,
           timeline: el.querySelector('.streetHistory')?.open,

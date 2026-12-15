@@ -669,6 +669,7 @@ export function Record({ id, snapshot, sequence, activeEra }) {
     o.story?.photoLink ||
     o.externalPhotos?.length ||
     o.templeLinks?.length ||
+    o.imperialPhotos?.length ||
     o.regionUrl ||
     o.gallery
   );
@@ -857,6 +858,16 @@ export function Record({ id, snapshot, sequence, activeEra }) {
               </div>
             )}
             {!hasMedia && references}
+            {!!o.imperialPhotos?.length && (
+              <div className="templeLinks imperialLinks">
+                <strong>Дореволюционные виды в архивах</strong>
+                {o.imperialPhotos.map(({ title, url }) => (
+                  <Link key={url} url={url}>
+                    {title}
+                  </Link>
+                ))}
+              </div>
+            )}
             {o.templeLinks?.length > 0 && (
               <div className="templeLinks">
                 {o.templeLinks.map(({ title, url }) => (

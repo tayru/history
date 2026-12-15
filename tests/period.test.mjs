@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { period } from '../src/period.mjs';
+test('Оба конца интервала внутри Российской империи', () => {
+  for (const date of ['кон. XVIII — нач. XIX вв.', 'кон. XVIII - XIX вв.'])
+    assert.equal(period(date), 'Имперский');
+  for (const date of ['XVIII–XIX вв.', 'кон. XIX – нач. XX вв.']) assert.equal(period(date), '');
+});
 test('Не приписываем спорные даты одной эпохе', () => {
   for (const date of [
     '1721 г.',

@@ -183,7 +183,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-action=endwalk]');
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
-  assert.equal(await page.locator('.tile').count(), 63);
+  assert.equal(await page.locator('.tile').count(), 83);
   assert.equal(await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count(), 6);
   await click('#rail [data-period="6"]');
   assert.ok((await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count()) > 0);
@@ -195,7 +195,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /17 из 886/);
+  assert.match(await page.innerText('#matchCount'), /18 из 886/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
@@ -233,7 +233,7 @@ test('Автономный атлас в браузере', async (t) => {
     ['Древность', 2],
     ['Средневековье', 16],
     ['Царство', 14],
-    ['Имперский', 1426],
+    ['Имперский', 1438],
     ['Революция', 113],
     ['Советский', 380],
     ['Современный', 12],
@@ -266,7 +266,7 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   for (const [value, total] of [
-    ['uncertain', 765],
+    ['uncertain', 753],
     ['undated', 623],
   ]) {
     await page.selectOption('.epochPicker select', value);
@@ -302,7 +302,8 @@ test('Автономный атлас в браузере', async (t) => {
     ['Без изображений', 3331],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 803],
-    ['До 1990 и после 1999', 17],
+    ['Архивные фото по ссылке', 7],
+    ['До 1990 и после 1999', 18],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);

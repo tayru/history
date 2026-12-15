@@ -262,23 +262,99 @@
   color: #625341;
   margin: 10px 0;
 }
-.historicView {
-  margin: 16px 0 20px;
+.oldMast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 36px 14px 0;
+  border-bottom: 4px double #b5975a;
 }
-.historicView img {
-  width: 100%;
-  max-height: 310px;
+.oldMast img {
+  object-fit: contain;
+}
+.historicDirectory .oldMast h2 {
+  margin: 3px 0 0;
+  padding: 0;
+  color: var(--claret);
+}
+.oldTabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.oldTabs button {
+  flex: 1;
+  min-height: 44px;
+  font-weight: 700;
+  gap: 6px;
+  border-bottom: 3px solid transparent;
+}
+.oldTabs button[aria-pressed='true'] {
+  color: var(--claret);
+  border-color: currentColor;
+  background: #f6eedc;
+}
+.oldTabs small {
+  font-weight: 400;
+}
+.oldViews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 22px 16px;
+}
+.oldViews figure {
+  margin: 0;
+  min-width: 0;
+}
+.oldViews button,
+.oldViews img {
   display: block;
-  object-fit: cover;
-  border-radius: 4px;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: #eee7d9;
 }
-.historicView figcaption {
-  line-height: 1.4;
-  margin-top: 8px;
+.oldViews figcaption,
+.oldViews .src {
+  display: block;
+  color: #625341;
+  line-height: 1.45;
+  margin-top: 7px;
   font-size: 13px;
 }
-.historicView .src {
-  color: #625341;
+.imperialEvent {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.imperialEvent summary {
+  cursor: pointer;
+  padding: 12px 0 4px;
+}
+.imperialEvent b {
+  color: var(--claret);
+  margin-right: 8px;
+}
+@media (max-width: 500px) {
+  .oldTabs button {
+    font-size: 13px;
+    padding: 0 3px;
+    gap: 3px;
+  }
+  .oldMast {
+    gap: 8px;
+  }
+  .oldMast img {
+    width: 37px;
+    height: 46px;
+  }
+  .oldMast .etop {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .historicDirectory .oldMast h2 {
+    font-size: 22px;
+  }
 }
 .historicActions {
   display: flex;
@@ -316,7 +392,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 6px 0;
+  padding: 6px 44px 6px 0;
   display: flex;
   align-items: center;
   gap: 12px;

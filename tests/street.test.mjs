@@ -21,6 +21,7 @@ test('Номер дома учитывает литеры и старые наз
     'пр-т Революции, д. 18',
     'Воронеж, Революции 18',
     'Большая Дворянская, 18',
+    'Воронежъ, Б. Дворянская ул., 18',
   ]) {
     assert.deepEqual(ids(q), ['3630023000'], q);
   }
@@ -41,6 +42,17 @@ test('Номер дома учитывает литеры и старые наз
   }
 });
 const dataSources = data('history').sources;
+test('Дореволюционные фото сторонних архивов остаются ссылками на конкретные материалы', () => {
+  const ids = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));
+  for (const [id, links] of Object.entries(data('imperial-photos'))) {
+    assert.ok(ids.has(id));
+    assert.equal(new Set(links.map((l) => l.url)).size, links.length);
+    for (const { title, url } of links) {
+      assert.ok(title);
+      assert.match(url, /^https:\/\/(?:pastvu\.com\/p|russiainphoto\.ru\/photos)\/\d+\/?$/);
+    }
+  }
+});
 test('Улицы с привязкой открываются в пределах своего участка, спорные остаются в справочнике', () => {
   const rows = data('old-streets');
   const lines = streetLines(rows, [
@@ -48,7 +60,7 @@ test('Улицы с привязкой открываются в предела�
     ...data('street-geometry').features.map((f) => f.label),
   ]);
   const former = oldNamesIndex(rows);
-  assert.ok(rows.length >= 142);
+  assert.ok(rows.length >= 157);
   assert.equal(new Set(rows.map((r) => r.after + '|' + r.before)).size, rows.length);
   for (const [i, row] of rows.entries()) {
     assert.ok(row.note && new URL(row.url).protocol === 'https:');
@@ -172,11 +184,13 @@ test('Подложка обновляется после задержки, пл�
   await page.click('#findAll');
   await page.fill('#fdQuery', 'проспект Революции 18');
   assert.equal(await page.locator('#fdItems [data-result]').count(), 1);
+  await page.fill('#fdQuery', 'Б. Дворянская, 18');
+  assert.equal(await page.locator('#fdItems .fdOld').count(), 1);
   await page.fill('#fdQuery', 'Большая Дворянская');
   await page.click('#fdItems .streetLink');
   assert.equal(await page.locator('.streetRow').count(), 45);
   await page.check('#onlyPairs');
-  assert.equal(await page.locator('.streetRow').count(), 7);
+  assert.equal(await page.locator('.streetRow').count(), 8);
   await page.click('.streetRow [data-rid="3630023000"]');
   assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
   await page.click('[data-section="history"]');
@@ -208,6 +222,22 @@ test('Подложка обновляется после задержки, пл�
   await page.goto('https://atlas.test/#old-voronezh');
   await page.waitForSelector('#showOldCity');
   assert.equal(await page.locator('.historicDirectory article').count(), data('old-streets').length);
+  await page.click('[data-old-tab="views"]');
+  assert.equal(await page.locator('.oldViews figure').count(), 41);
+  await page.locator('.oldViews button').first().click();
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.oldViews');
+  await page.click('[data-old-tab="events"]');
+  assert.equal(await page.locator('.imperialEvent').count(), 46);
+  await page.click('[data-old-tab="streets"]');
+  await page.fill('#oldQuery', 'Большая Девицкая');
+  await page.click('article:has-text("Платонова") .historicFilter');
+  await page.click('#listReturn');
+  assert.equal(await page.innerText('#placeCount'), '11');
+  await page.selectOption('.epochPicker select', 'Имперский');
+  assert.equal(await page.innerText('#placeCount'), '11');
+  await page.click('#toggleMap');
+  await page.click('.oldListButton');
   await page.fill('#oldQuery', 'Декабристов');
   assert.equal(await page.locator('.historicDirectory article').count(), 2);
   await page.fill('#oldQuery', 'Соборная гора');

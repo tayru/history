@@ -166,6 +166,7 @@ const filters = {
   'Без изображений': (x) => !x.hasPicture && !x.article,
   'Ссылка на областной каталог': (x) => x.regionUrl,
   'Галереи храмов': (x) => x.gallery || x.templeLinks?.length,
+  'Архивные фото по ссылке': (x) => x.imperialPhotos?.length,
   'Архивные фото на PastVu': (x) => x.pastId,
   'Снимки в радиусе 100 м': (x) => x.hasNearby,
   'Несколько изображений': (x) => x.pictureCount + (x.article?.count || 0) > 1,
@@ -317,7 +318,13 @@ export function Directory({ mode, request }) {
   }
   const change = (patch) => {
     trail.current = [];
-    update({ subset: null, street: null, ...patch });
+    const leaving = 'a' in patch || patch.oldCity === false;
+    update({
+      subset: null,
+      ...(leaving || 'q' in patch ? { street: null } : {}),
+      ...(leaving && s.street && s.q === s.street.before ? { q: '' } : {}),
+      ...patch,
+    });
   };
   function select(section, a = '', params = {}) {
     if (atlas) {

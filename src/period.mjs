@@ -44,6 +44,7 @@ export function period(value = '') {
   }
   if (!roman.length || !roman.every((v) => centuries.includes(v))) return '';
   const nums = roman.map((v) => centuries.indexOf(v) + 1);
+  if (/^кон\.\s*XVIII\s*-\s*(?:нач\.\s*)?XIX\s*вв\.?$/i.test(first)) return 'Имперский';
   if (nums.length === 1) {
     if (nums[0] === 18 && /(?:сер|кон|2 пол|[34] четв)/i.test(first)) return 'Имперский';
     if (nums[0] === 20 && /сер/i.test(first)) return 'Советский';

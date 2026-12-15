@@ -1,8 +1,15 @@
 // A number is a house number only when the street is present in the catalogue.
-const clean = (s) =>
+export const modernSpelling = (s) =>
   s
     .toLowerCase()
-    .replaceAll('ё', 'е')
+    .replace(/[ёѣ]/g, 'е')
+    .replaceAll('і', 'и')
+    .replaceAll('ѳ', 'ф')
+    .replace(/ъ(?!\p{L})/gu, '')
+    .replace(/(^|\s)б\.\s*(?=дворянская|девицкая|московская)/g, '$1большая ')
+    .replace(/(^|\s)м\.\s*(?=дворянская)/g, '$1малая ');
+const clean = (s) =>
+  modernSpelling(s)
     .replace(/(^|[\s,])(?:пр[- ]?т|пр-кт|просп|пр)(?=[.,\s]|$)/g, '$1проспект')
     .replace(/(^|[\s,])ул(?=[.,\s]|$)/g, '$1улица')
     .replace(/(^|[\s,])пер(?=[.,\s]|$)/g, '$1переулок')
@@ -21,6 +28,14 @@ function streetKey(s) {
   const type = s.match(types)?.[1];
   const short = s.replace(types, '').trim();
   return type ? [type + ' ' + short, short] : [short];
+}
+export function historicAddress(query, object) {
+  const street = clean(query).match(withHouse)?.[1];
+  if (!street || !object.streetAliases) return false;
+  const alias = streetKey(street.replace(/^воронеж /, '')).at(-1);
+  return (
+    !!alias && clean(object.streetAliases).includes(alias) && !clean(object.address).includes(alias)
+  );
 }
 
 export function streetKeyForMap(s) {
@@ -83,7 +98,11 @@ export function addressIndex(catalog, renames, city, older) {
             for (const alias of aliases) {
               const keys = streetKey(clean(alias));
               names.push(...keys);
-              if (keys.length === 1 && names[0].startsWith('улица ')) names.push('улица ' + keys[0]);
+              if (
+                keys.length === 1 &&
+                (names[0].startsWith('улица ') || keys[0] === 'большая дворянская')
+              )
+                names.push('улица ' + keys[0]);
             }
           }
         }

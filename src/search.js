@@ -92,6 +92,7 @@ for (const x of library)
   add('library', x, x.title, [x.period, x.org].filter(Boolean).join(' · '), x.access);
 
 export { labels, entries };
+import { historicAddress } from './address.mjs';
 export function search(query) {
   const key = lite(query),
     words = key.split(' ');
@@ -100,7 +101,7 @@ export function search(query) {
   if (exact)
     return entries
       .filter((e) => e.m === 'catalog' && exact.has(e.x))
-      .map((e) => ({ e, rank: 0, indirect: false }));
+      .map((e) => ({ e, rank: 0, indirect: historicAddress(query, e.x) }));
   const found = [];
   const match = (s) => words.every((w) => s.includes(w));
   for (const e of entries) {

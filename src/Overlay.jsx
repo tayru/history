@@ -1,7 +1,7 @@
 import { completeGeometry } from './geometry';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
-import { eras } from './eras';
+import { eras, arms } from './eras';
 import { EraBadge, RecordDates } from './Era';
 import { search, labels } from './search';
 import { StreetLink } from './StreetLink';
@@ -11,6 +11,8 @@ import {
   idMap,
   avenue,
   historicStreets,
+  allFrames,
+  extraFrames,
   oldVoronezh,
   avenueRename,
   cat,
@@ -38,6 +40,11 @@ import { useApp, Icon, Button, Picture, Credit, Dialog, Link, ObjectLink, Refs, 
 import { Row, Record } from './Records';
 import { Reading } from './Gallery';
 
+function oldWords(query) {
+  const words = lite(query).split(' ');
+  const names = words.filter((w) => !['ул', 'улица', 'пер', 'переулок', 'пл', 'площадь'].includes(w));
+  return names.length ? names : words;
+}
 function Finder() {
   const { show, close, searchState, setSearchState } = useApp();
   const { q, group, limit } = searchState;
@@ -51,7 +58,7 @@ function Finder() {
     !group &&
     !avenueMatch &&
     lite(q).length >= 4 &&
-    historicStreets.some((row) => row.lookup.includes(lite(q)));
+    historicStreets.some((row) => oldWords(q).every((word) => row.lookup.includes(word)));
   const oldMatch =
     streetMatch ||
     (!group &&
@@ -752,8 +759,21 @@ function PlaceList({ item }) {
     </section>
   );
 }
-function OldCity({ query = '' }) {
+const earlyViews = [...allFrames, ...extraFrames].filter(({ f }) => f[1] === 1 || f[1] === 2);
+const imperialHistory = archiveData.events
+  .filter((x) => x.year > 1721 && x.year < 1917)
+  .sort((a, b) => a.year - b.year);
+function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
   const { go, openMap, show } = useApp();
+  const [active, setActive] = useState(tab);
+  useLayoutEffect(() => {
+    if (!scroll) return;
+    const frame = requestAnimationFrame(() => {
+      const node = document.getElementById('dialog');
+      if (node) node.scrollTop = scroll;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [scroll]);
   const [filter, setFilter] = useState(query);
   const mapped = useMemo(() => [...oldVoronezh].filter((o) => o.pos), []);
   const counts = useMemo(() => {
@@ -762,11 +782,10 @@ function OldCity({ query = '' }) {
       for (const row of o.former || []) result.set(row, (result.get(row) || 0) + 1);
     return result;
   }, [mapped]);
-  const words = lite(filter).split(' ');
+  const words = oldWords(filter);
   const streets = historicStreets
     .filter((row) => words.every((word) => row.lookup.includes(word)))
     .sort((a, b) => a.before.localeCompare(b.before, 'ru', { numeric: true }));
-  const frame = places[0].frames.find((f) => f[1] === 2);
   const onMap = (street) =>
     go('atlas', {
       section: 'catalog',
@@ -777,70 +796,110 @@ function OldCity({ query = '' }) {
     });
   return (
     <section className="placeList historicDirectory">
-      <div className="etop">Исторические названия</div>
-      <h2>Воронеж до 1917 года</h2>
-      {frame && !query && !filter && (
-        <figure className="historicView">
-          <Picture f={frame} />
-          <figcaption>
-            <Credit f={frame} />
-          </figcaption>
-        </figure>
-      )}
-      <p>
-        На современной карте отмечено {mapped.length} из {oldVoronezh.size} мест с дореволюционной
-        датировкой. Старые названия относятся к разным годам. Границы участков приблизительны, нумерация
-        домов современная.
-      </p>
+      <div className="oldMast">
+        <img src={arms} width="52" height="62" alt="" />
+        <div>
+          <div className="etop">Губернский город · Воронежъ</div>
+          <h2>Воронеж до 1917 года</h2>
+        </div>
+      </div>
       <div className="historicActions">
         <button onClick={() => onMap()} id="showOldCity">
           <Icon name="map-pin" />
-          На карту
+          На карту · {mapped.length}
         </button>
         <button onClick={() => openMap('plans')}>Старые планы</button>
       </div>
-      <h3>Как назывались улицы</h3>
-      <div className="oldLookup">
-        <input
-          id="oldQuery"
-          aria-label="Старое или современное название"
-          type="search"
-          value={filter}
-          placeholder="Улица или переулок"
-          onFocus={(event) => event.currentTarget.parentElement.scrollIntoView({ block: 'start' })}
-          onChange={(e) => setFilter(e.target.value)}
-        />
-        <small role="status">
-          {streets.length} из {historicStreets.length}
-        </small>
+      <div className="oldTabs" role="group" aria-label="Разделы дореволюционного Воронежа">
+        {[
+          ['streets', 'Улицы', historicStreets.length],
+          ['views', 'Виды', earlyViews.length],
+          ['events', 'Хроника', imperialHistory.length],
+        ].map(([key, title, count]) => (
+          <button
+            key={key}
+            data-old-tab={key}
+            aria-pressed={active === key}
+            onClick={() => setActive(key)}
+          >
+            {title} <small>{count}</small>
+          </button>
+        ))}
       </div>
-      {!streets.length && <p>Совпадений нет. Попробуйте часть названия.</p>}
-      {streets.map((row) => (
-        <article key={row.after + row.before}>
-          <strong>{row.before}</strong>
-          <span>{row.after}</span>
-          {!!row.aliases?.length && (
-            <small className="streetAliases">Другие названия · {row.aliases.join(', ')}</small>
-          )}
+      {active === 'events' ? (
+        <>
+          <h3>Российская Империя</h3>
+          {imperialHistory.map((x) => (
+            <details key={x.date + x.title} className="imperialEvent">
+              <summary>
+                <b>{x.date}</b> {x.title}
+              </summary>
+              <p>{x.text}</p>
+              <Refs items={x.sources.map((k) => archiveData.sources[k])} />
+            </details>
+          ))}
+        </>
+      ) : active === 'views' ? (
+        <div className="oldViews">
+          {earlyViews.map(({ f }) => (
+            <figure key={f[0]}>
+              <button onClick={() => show('full', { f })}>
+                <img loading="lazy" src={photos[f[0]].url} alt={f[3]} />
+              </button>
+              <figcaption>
+                <Credit f={f} />
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <>
           <p>
-            {row.note} <Link url={row.url}>Источник</Link>
+            Названия разных лет. Границы участков приблизительны, номера домов современные. На карте{' '}
+            {mapped.length} из {oldVoronezh.size} мест.
           </p>
-          {row.paths.length > 0 ? (
-            <button className="historicFilter" onClick={() => onMap(row)}>
-              Показать на карте{counts.has(row) && ' · ' + counts.get(row)}
-              <Icon name="chevron-right" />
-            </button>
-          ) : (
-            <small className="streetAliases">Без привязки к карте</small>
-          )}
-          {row.after === streetName && (
-            <button className="historicFilter" onClick={() => show('street')}>
-              Улица сквозь время
-              <Icon name="chevron-right" />
-            </button>
-          )}
-        </article>
-      ))}
+          <div className="oldLookup">
+            <input
+              id="oldQuery"
+              aria-label="Старое или современное название"
+              type="search"
+              value={filter}
+              placeholder="Улица или переулок"
+              onChange={(e) => setFilter(e.target.value)}
+            />
+            <small role="status">
+              {streets.length} из {historicStreets.length}
+            </small>
+          </div>
+          {!streets.length && <p>Совпадений нет. Попробуйте часть названия.</p>}
+          {streets.map((row) => (
+            <article key={row.after + row.before}>
+              <strong>{row.before}</strong>
+              <span>{row.after}</span>
+              {!!row.aliases?.length && (
+                <small className="streetAliases">Другие названия · {row.aliases.join(', ')}</small>
+              )}
+              <p>
+                {row.note} <Link url={row.url}>Источник</Link>
+              </p>
+              {row.paths.length > 0 ? (
+                <button className="historicFilter" onClick={() => onMap(row)}>
+                  Показать на карте{counts.has(row) && ' · ' + counts.get(row)}
+                  <Icon name="chevron-right" />
+                </button>
+              ) : (
+                <small className="streetAliases">Без привязки к карте</small>
+              )}
+              {row.after === streetName && (
+                <button className="historicFilter" onClick={() => show('street')}>
+                  Улица сквозь время
+                  <Icon name="chevron-right" />
+                </button>
+              )}
+            </article>
+          ))}
+        </>
+      )}
     </section>
   );
 }
@@ -872,7 +931,7 @@ export function Overlay({ item }) {
       css={css[type]}
       close={close}
     >
-      {type === 'oldCity' && <OldCity query={item.query} />}
+      {type === 'oldCity' && <OldCity {...item} />}
       {type === 'record' && (
         <Record
           key={id}

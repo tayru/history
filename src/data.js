@@ -8,7 +8,9 @@ import galleries from '../data/galleries.json';
 import research from '../data/research.json';
 import dates from './dates.json';
 import { indexEvidence } from './evidence';
-import { addressIndex, oldNamesIndex } from './address.mjs';
+import { addressIndex, oldNamesIndex, modernSpelling } from './address.mjs';
+import imperialPhotos from '../data/imperial-photos.json';
+import { eras } from './eras';
 import oldStreets from '../data/old-streets.json';
 import { streetRecords, streetName } from './street.mjs';
 const source = document.getElementById('data');
@@ -33,7 +35,7 @@ export const {
   photos: album,
 } = JSON.parse(source.textContent);
 source.remove();
-const normalize = (s) => s.toLowerCase().trim().replaceAll('ё', 'е');
+const normalize = (s) => modernSpelling(s).trim();
 const city = 'Воронеж';
 const fmt = (n) => n.toLocaleString('ru');
 const { places, periods, credits, kindLabel, pairs, details, outside } = album;
@@ -139,6 +141,7 @@ for (const o of cat) {
   }
   o.gallery = galleries[o.id];
   o.templeLinks = templeLinks[o.id];
+  o.imperialPhotos = imperialPhotos[o.id];
   o.catalogYear = o.year;
   const images = recordPhotos(collection, o.id);
   o.contextPhotos = images.filter((v) => v.context);
@@ -183,7 +186,11 @@ for (const o of cat) {
   o.epochs = [...new Set(o.dates.map((item) => item.era).filter(Boolean))];
   o.pastId = matched[o.id];
   o.pastIds = o.pastId ? [o.pastId, ...(extraPast[o.id] || [])] : [];
-  o.neighbours = (past.nearby[o.id] || []).filter(([cid]) => !o.pastIds.includes(cid));
+  o.neighbours = (past.nearby[o.id] || []).filter(
+    ([cid]) =>
+      !o.pastIds.includes(cid) &&
+      !o.imperialPhotos?.some(({ url }) => url === 'https://pastvu.com/p/' + cid)
+  );
   o.hasNearby = o.neighbours.length > 0;
   o.personal = personal[o.pastId];
   const parts = (research.ensembles[o.id] || []).map(({ id, title }) => {
@@ -220,7 +227,9 @@ for (const o of cat) {
         o.district,
         o.kind,
         o.year,
-        o.era,
+        ...o.epochs.flatMap((key) => [key, eras[key]?.name]),
+        o.epochs.includes('Имперский') ? 'Российской империи' : '',
+        ...(o.imperialPhotos || []).map((link) => link.title),
         o.style,
         o.author,
         o.story?.text,
