@@ -1848,55 +1848,109 @@ span.viewerMessage {
   padding: 7px 0;
   min-height: 38px;
 }
-dialog.retroDialog {
+
+#plans > .row {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  background: var(--paper);
+  padding: 12px 0;
+  margin-top: -12px;
+}
+#plans .archiveSheets button[aria-current] {
+  color: var(--claret);
+  background: #f5ebd9;
+}
+#plans .archiveSheets button > span {
+  min-width: 0;
+}
+.sheetDialog .sheetTools button {
+  min-width: 42px;
+  padding: 0 10px;
+}
+dialog.sheetDialog {
   max-width: min(96vw, 1280px);
   max-height: 96dvh;
 }
-.retroViewer {
-  display: grid;
-  width: 100%;
-  height: 92dvh;
-  grid-template-rows: 64px minmax(0, 1fr) 46px;
+.archiveViewer,
+.retroViewer,
+.localSheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
-.retroViewer select {
-  align-self: center;
-  width: calc(100% - 78px);
+.archiveViewer {
+  height: 94dvh;
+}
+.localSheet,
+.retroViewer {
+  flex: 1;
+}
+.archiveNav {
+  display: flex;
+  align-items: center;
+  margin: 10px 60px 10px 10px;
+  gap: 4px;
+}
+.archiveNav button {
+  font: 26px Georgia;
+  height: 42px;
+  width: 38px;
+  flex-shrink: 0;
+  color: var(--claret);
+  background: #f4eadb;
+  border-radius: 4px;
+}
+.archiveNav button:disabled {
+  opacity: 0.35;
+}
+.archiveNav select {
+  flex: 1;
   min-width: 0;
-  height: 40px;
-  margin-left: 12px;
-  padding: 0 8px;
-  font: inherit;
+  height: 42px;
   font-size: 15px;
   color: var(--claret);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 4px;
+  padding: 0 6px;
+}
+.localSheet {
+  background: #292420;
+  color: white;
+}
+.localSheet a {
+  color: white;
+}
+.localSheet .schemeInfo {
+  padding: 5px 12px;
+}
+.localSheet .schemeInfo h3 {
+  display: none;
 }
 .retroViewer iframe {
   width: 100%;
-  height: 100%;
-  border: 0;
+  flex: 1;
+  min-height: 0;
+  border: none;
 }
 .retroViewer footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 10px;
+  gap: 5px;
   font-size: 13px;
+  flex-wrap: wrap;
 }
-.retroMaps {
+.archiveSheets small {
+  color: var(--muted);
+  font-size: 11px;
+}
+#plans .archiveSheets button {
+  align-items: center;
+  min-height: 42px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-}
-.retroMaps summary {
-  color: var(--claret);
-  cursor: pointer;
-  font-weight: 700;
-  padding: 11px 0;
-}
-.retroMaps summary:hover {
-  text-decoration: underline;
 }
 .archiveSheets svg {
   width: 16px;
@@ -2033,8 +2087,10 @@ dialog.retroDialog {
   }
 }
 dialog.sheetDialog .sheetFull {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  width: min(94vw, 1300px);
+  width: 100%;
   height: calc(88dvh - 100px);
   max-height: none;
   overscroll-behavior: contain;

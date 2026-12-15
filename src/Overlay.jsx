@@ -1,3 +1,5 @@
+import { mapArchive } from './mapArchive';
+import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
@@ -411,8 +413,48 @@ function Walk({ done }) {
     </div>
   );
 }
-function RetroViewer({ maps, index }) {
-  const [selected, setSelected] = useState(index);
+function ArchiveViewer({ year, onSelect }) {
+  const [index, setIndex] = useState(() => mapArchive.findIndex((m) => m.year === year));
+  const current = mapArchive[index];
+  useLayoutEffect(() => {
+    onSelect?.(current.year);
+  }, [current, onSelect]);
+  return (
+    <div className="archiveViewer">
+      <div className="archiveNav">
+        <button aria-label="Предыдущая карта" disabled={!index} onClick={() => setIndex(index - 1)}>
+          ‹
+        </button>
+        <select
+          aria-label="Карта или снимок"
+          value={index}
+          onChange={(e) => setIndex(Number(e.target.value))}
+        >
+          {mapArchive.map(({ year, title }, i) => (
+            <option key={year} value={i}>
+              {title}
+            </option>
+          ))}
+        </select>
+        <button
+          aria-label="Следующая карта"
+          disabled={index === mapArchive.length - 1}
+          onClick={() => setIndex(index + 1)}
+        >
+          ›
+        </button>
+      </div>
+      {current.code ? (
+        <RetroViewer key={current.code} {...current} />
+      ) : (
+        <div key={current.year} className="localSheet">
+          <Sheet year={current.year} />
+        </div>
+      )}
+    </div>
+  );
+}
+function RetroViewer({ code, title, year }) {
   const [loaded, setLoaded] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   useLayoutEffect(() => {
@@ -427,25 +469,11 @@ function RetroViewer({ maps, index }) {
       window.removeEventListener('offline', update);
     };
   }, []);
-  const [code, title] = maps[selected];
+
   // Single-pane embed from RetroMap's Share menu. w=sm would reserve space for its sidebar.
   const url = `https://retromap.ru/${code}_51.657968,39.197845`;
   return (
     <div className="retroViewer">
-      <select
-        aria-label="Карта RetroMap"
-        value={selected}
-        onChange={(e) => {
-          setLoaded(false);
-          setSelected(Number(e.target.value));
-        }}
-      >
-        {maps.map(([id, name], i) => (
-          <option key={id} value={i}>
-            {name}
-          </option>
-        ))}
-      </select>
       {online ? (
         <iframe
           key={code}
@@ -460,6 +488,7 @@ function RetroViewer({ maps, index }) {
       )}
       <footer>
         <span role="status">{online && !loaded ? 'Загрузка…' : ''}</span>
+        {year === 1964 && <Link url={satellite1964()}>ЭтоМесто</Link>}
         <Link url={url + '&w=sm'}>Открыть на RetroMap</Link>
       </footer>
     </div>
@@ -473,13 +502,21 @@ function Sheet({ year }) {
     center = useRef([0.5, 0.5]);
   const scheme = year === 1989;
   const title = scheme ? 'Электротранспорт Воронежа, 1989' : planSheets[year].name;
-  function zoom(next) {
+  function zoom(next, event) {
     const v = viewport.current;
+    const rect = v.getBoundingClientRect();
+    const image = v.querySelector('img').getBoundingClientRect();
+    if (!image.width || !image.height) return;
+    const x = event ? event.clientX : rect.left + v.clientWidth / 2;
+    const y = event ? event.clientY : rect.top + v.clientHeight / 2;
+    const clamp = (n) => Math.min(1, Math.max(0, n));
     center.current = [
-      (v.scrollLeft + v.clientWidth / 2) / v.scrollWidth,
-      (v.scrollTop + v.clientHeight / 2) / v.scrollHeight,
+      clamp((x - image.left) / image.width),
+      clamp((y - image.top) / image.height),
+      x - rect.left,
+      y - rect.top,
     ];
-    setScale(next);
+    setScale(Math.max(1, Math.min(8, next)));
   }
   useLayoutEffect(() => {
     const v = viewport.current;
@@ -488,15 +525,25 @@ function Sheet({ year }) {
       if (!image.naturalWidth || !v.offsetWidth) return;
       const fit = Math.min(v.offsetWidth / image.naturalWidth, v.offsetHeight / image.naturalHeight);
       image.style.width = Math.floor(image.naturalWidth * fit * scale) + 'px';
-      v.scrollLeft = center.current[0] * v.scrollWidth - v.clientWidth / 2;
-      v.scrollTop = center.current[1] * v.scrollHeight - v.clientHeight / 2;
+      const [x, y, px, py] = center.current;
+      v.scrollLeft = x * image.offsetWidth - (px ?? v.clientWidth / 2);
+      v.scrollTop = y * image.offsetHeight - (py ?? v.clientHeight / 2);
     }
+    function wheel(event) {
+      if (event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      const delta =
+        event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? v.clientHeight : 1);
+      zoom(scale * Math.exp(-Math.max(-0.45, Math.min(0.45, delta * 0.002))), event);
+    }
+    v.addEventListener('wheel', wheel, { passive: false });
     const observer = new ResizeObserver(size);
     observer.observe(v, { box: 'border-box' });
     image.addEventListener('load', size);
     size();
     return () => {
       observer.disconnect();
+      v.removeEventListener('wheel', wheel);
       image.removeEventListener('load', size);
     };
   }, [scale]);
@@ -520,7 +567,7 @@ function Sheet({ year }) {
           }
         }}
         onPointerDown={(e) => {
-          if (e.pointerType !== 'mouse' || e.button !== 0 || scale === 1) return;
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
           const v = e.currentTarget;
           drag.current = [e.clientX + v.scrollLeft, e.clientY + v.scrollTop];
           v.setPointerCapture(e.pointerId);
@@ -533,7 +580,7 @@ function Sheet({ year }) {
         onLostPointerCapture={() => {
           drag.current = null;
         }}
-        onDoubleClick={() => zoom(scale === 1 ? 2 : 1)}
+        onDoubleClick={(e) => zoom(scale === 1 ? 2 : 1, e)}
       >
         <img src={photos[year].url} draggable={false} alt={title} />
       </div>
@@ -969,20 +1016,22 @@ export function Overlay({ item }) {
     record: 'recordDialog',
     story: 'storyDialog',
     compare: 'comparison',
-    retro: 'retroDialog',
+
     full: 'full',
-    sheet: 'full sheetDialog' + (item.year === 1989 ? ' transport' : ''),
+    sheet: 'sheetDialog',
   };
   return (
     <Dialog
       label={
-        type === 'oldCity'
-          ? 'Воронеж до 1917 года'
-          : type === 'street'
-            ? 'Проспект Революции'
-            : type === 'nearby'
-              ? 'Что здесь было?'
-              : p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'
+        type === 'sheet'
+          ? 'Исторические карты'
+          : type === 'oldCity'
+            ? 'Воронеж до 1917 года'
+            : type === 'street'
+              ? 'Проспект Революции'
+              : type === 'nearby'
+                ? 'Что здесь было?'
+                : p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'
       }
       css={css[type]}
       close={close}
@@ -1044,8 +1093,8 @@ export function Overlay({ item }) {
         </section>
       )}
       {type === 'walk' && <Walk done={item.done} />}
-      {type === 'sheet' && <Sheet year={item.year} />}
-      {type === 'retro' && <RetroViewer maps={item.maps} index={item.index} />}
+      {type === 'sheet' && <ArchiveViewer year={item.year} onSelect={item.onSelect} />}
+
       {type === 'info' && <About />}
     </Dialog>
   );

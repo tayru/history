@@ -1,0 +1,22 @@
+import { planSheets } from './data';
+// Dates describe the source sheets, not necessarily the year of the survey.
+const online = [
+  ['14186023', '1846–1863 · Карта Шуберта, M-37'],
+  ['14191920', '1919–1921 · Шуберт, переиздание'],
+  ['14192824', '1928 · Воронежская губерния'],
+  ['14193712', '1937 · План Воронежа'],
+  ['14194210', '1942 · Немецкая карта окрестностей Воронежа'],
+  ['141950', '1950 · Схема города на июль 1949 года'],
+  ['1419648', '1964 · Спутниковый снимок'],
+  ['14198217', '1982 · Спутниковый снимок, 6 июня'],
+];
+
+export const mapArchive = [
+  ...Object.entries(planSheets).map(([year, plan]) => ({
+    year: Number(year),
+    title: plan.m ? year + ' · План Воронежа' : plan.name,
+    overlay: !!plan.m,
+  })),
+  ...online.map(([code, title]) => ({ code, title, year: Number(title.slice(0, 4)) })),
+  { year: 1989, title: '1989 · Электротранспорт' },
+].sort((a, b) => a.year - b.year);

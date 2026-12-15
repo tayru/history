@@ -1,37 +1,18 @@
-import { satellite1964 } from './satellite';
 import { imperialPin, eras } from './eras';
 import { EraSymbol } from './Era';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import {
-  places,
-  photoObjects,
-  routeHints,
-  routeStops,
-  planSheets,
-  pairs,
-  details,
-  material,
-} from './data';
+import { places, photoObjects, routeHints, routeStops, pairs, details, material } from './data';
 import { mountCity } from './cityMap';
-import { useApp, Icon, Picture, Button, Link, MapCredit } from './ui';
+import { useApp, Icon, Picture, Button, MapCredit } from './ui';
 import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
-// Dates describe the source sheets, not necessarily the year of the survey.
-const retroMaps = [
-  ['14186023', '1846–1863 · Карта Шуберта, M-37'],
-  ['14191920', '1919–1921 · Шуберт, переиздание'],
-  ['14192824', '1928 · Воронежская губерния'],
-  ['14193712', '1937 · План Воронежа'],
-  ['14194210', '1942 · Немецкая карта окрестностей Воронежа'],
-  ['141950', '1950 · Схема города на июль 1949 года'],
-  ['14198217', '1982 · Спутниковый снимок, 6 июня'],
-];
-
+import { mapArchive } from './mapArchive';
 function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
+  const [last, setLast] = useState(null);
   useLayoutEffect(() => {
     if (open) menu.current.scrollTop = 0;
   }, [open]);
@@ -57,38 +38,6 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
           </button>
         ))}
       </div>
-      <div className="archiveSheets">
-        <details className="retroMaps">
-          <summary>Ещё {retroMaps.length} карт · RetroMap</summary>
-          {retroMaps.map(([id, title], index) => (
-            <button
-              key={id}
-              aria-haspopup="dialog"
-              onClick={() =>
-                show('retro', { maps: retroMaps, index, title: 'Исторические карты · RetroMap' })
-              }
-            >
-              {title}
-              <Icon name="maximize-2" />
-            </button>
-          ))}
-        </details>
-        <strong>Открыть отдельный лист</strong>
-        {Object.entries(planSheets)
-          .filter(([, v]) => !v.m)
-          .map(([year, v]) => (
-            <button key={year} data-sheet={year} onClick={() => show('sheet', { year: Number(year) })}>
-              {v.name}
-              <Icon name="maximize-2" />
-            </button>
-          ))}
-        <Link url={satellite1964()}>1964 · Спутниковый снимок · ЭтоМесто</Link>
-        <button id="scheme" onClick={() => show('sheet', { year: 1989 })}>
-          1989 · Электротранспорт
-          <Icon name="maximize-2" />
-        </button>
-      </div>
-      <p id="sheetNote">Планы совмещены по улицам центра. У реки и на окраинах возможны смещения.</p>
       <label id="pinSwitch">
         <input
           type="checkbox"
@@ -98,6 +47,27 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
         />
         {walking ? 'Скрыть маршрут и фото' : 'Скрыть фото и метки'}
       </label>
+      <div className="archiveSheets">
+        <strong>Карты и снимки · {mapArchive.length}</strong>
+        {mapArchive.map(({ year, code, title, overlay }) => (
+          <button
+            key={year}
+            id={year === 1989 ? 'scheme' : undefined}
+            data-sheet={!code && !overlay && year !== 1989 ? year : undefined}
+            data-retro={code}
+            aria-haspopup="dialog"
+            aria-current={last === year ? 'true' : undefined}
+            onClick={() => show('sheet', { year, onSelect: setLast })}
+          >
+            <span>{title}</span>
+            {code ? <small>RetroMap</small> : <Icon name="maximize-2" />}
+          </button>
+        ))}
+      </div>
+      <p id="sheetNote">
+        Для RetroMap нужен интернет. Планы совмещены по улицам центра. У реки и на окраинах возможны
+        смещения.
+      </p>
       {!!plan && (
         <button id="sheetFull" onClick={() => show('sheet', { year: plan })}>
           <Icon name="maximize-2" /> Весь план {plan}

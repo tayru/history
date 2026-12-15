@@ -120,20 +120,14 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#atlasPlans');
   assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
-  assert.equal(
-    await page.getAttribute('.archiveSheets > a', 'href'),
-    'https://etomesto.com/map-voronezh_sputnik-1964/?y=51.662257&x=39.198071'
-  );
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
-  await click('.retroMaps summary');
-  const maps = page.locator('.retroMaps button:visible');
-  assert.equal(await maps.count(), 7);
+  const maps = page.locator('.archiveSheets [data-retro]:visible');
+  assert.equal(await maps.count(), 8);
   await maps.first().click();
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
   assert.match(await page.innerText('.retroViewer'), /нужен интернет/);
-  await click('.retroDialog .close');
-  assert.equal(await maps.count(), 7);
-  await click('.retroMaps summary');
+  await click('.sheetDialog .close');
+  assert.equal(await maps.count(), 8);
   await click('.backAtlas');
   await click('.layerMenu summary');
   await click('#storyMap');
@@ -429,18 +423,30 @@ test('Карты RetroMap загружаются по одной только п
   );
   await page.goto(new URL('../dist/Voronezh.html?plans=all', import.meta.url).href);
   const click = (selector) => page.locator(selector).click();
-  await click('.retroMaps summary');
-  const maps = page.locator('.retroMaps button:visible');
+  const maps = page.locator('.archiveSheets [data-retro]:visible');
   assert.equal(await page.locator('iframe').count(), 0);
   await maps.first().click();
-  const codes = ['14186023', '14191920', '14192824', '14193712', '14194210', '141950', '14198217'];
+  const codes = [
+    '14186023',
+    '14191920',
+    '14192824',
+    '14193712',
+    '14194210',
+    '141950',
+    '1419648',
+    '14198217',
+  ];
   for (const [i, code] of codes.entries()) {
-    await page.selectOption('.retroViewer select', String(i));
+    await page.selectOption('.archiveNav select', String([4, 8, 9, 10, 11, 12, 13, 14][i]));
     const url = `https://retromap.ru/${code}_51.657968,39.197845`;
     assert.equal(await page.getAttribute('.retroViewer iframe', 'src'), url + '&p=50&h=0');
-    assert.equal(await page.getAttribute('.retroViewer a', 'href'), url + '&w=sm');
+    assert.equal(await page.getAttribute('.retroViewer a:last-child', 'href'), url + '&w=sm');
   }
-  await click('.retroDialog .close');
+  await click('.archiveNav button:last-child');
+  await page.locator('#schemeZoom').waitFor();
+  await click('.archiveNav button:first-child');
+  await page.locator('.retroViewer iframe').waitFor();
+  await click('.sheetDialog .close');
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
-  assert.equal(await maps.count(), 7);
+  assert.equal(await maps.count(), 8);
 });
