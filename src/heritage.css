@@ -222,13 +222,9 @@ header button:focus-visible {
 }
 .about .keyLine {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-  gap: 10px;
-}
-.keyLine small {
-  display: block;
-  font-size: 12px;
-  margin: 3px 0;
+  gap: 0 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  border-bottom: 1px solid var(--line);
 }
 .eraBadge[data-era='Имперский'] {
   box-shadow: inset 0 0 0 1px #bc8e3b42;
@@ -1130,14 +1126,57 @@ span.viewerMessage {
 .eraBadge .eraSymbol {
   width: 27px;
   height: 28px;
-  padding: 3px;
-  background: color-mix(in srgb, var(--period) 10%, var(--tint));
+  padding: 2px;
 }
 .eraBadge:not([data-era='Имперский']) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--period) 18%, transparent);
 }
-.keyLine .eraBadge {
-  font-size: 12px;
+.keyLine > div {
+  position: relative;
+  min-height: 72px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0 12px 58px;
+}
+.about .keyLine .eraBadge[data-era] {
+  display: block;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  color: #392e25;
+  text-wrap: balance;
+  font: 700 16px/1.26 var(--serif);
+  box-shadow: none;
+}
+.about .keyLine small {
+  color: #766451;
+  font:
+    550 12px/1.4 Manrope,
+    Arial;
+  margin: 3px 0 0;
+}
+.about .keyLine .eraBadge .eraSymbol {
+  position: absolute;
+  overflow: visible;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 6px;
+  border: 1px solid #967445;
+  outline: 1px solid #b69357;
+  outline-offset: -4px;
+  background: radial-gradient(circle at 44% 34%, #fffdf5 10%, #f8ebcd 78%, #c89950);
+  box-shadow:
+    inset 0 0 0 1px #ffedba,
+    0 1px 2px #68421126;
+}
+.about .keyLine .eraBadge[data-era='Имперский'] .eraSymbol {
+  background: radial-gradient(circle, #fff4a8, #f5bd3b);
 }
 .epochPicker .eraSymbol {
   width: 20px;
