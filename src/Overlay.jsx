@@ -413,7 +413,8 @@ function Walk({ done }) {
     </div>
   );
 }
-function ArchiveViewer({ year, onSelect }) {
+function ArchiveViewer({ year, onSelect, onCompare }) {
+  const { close } = useApp();
   const [index, setIndex] = useState(() => mapArchive.findIndex((m) => m.year === year));
   const current = mapArchive[index];
   useLayoutEffect(() => {
@@ -443,6 +444,29 @@ function ArchiveViewer({ year, onSelect }) {
         >
           ›
         </button>
+      </div>
+      <div className="sheetMode">
+        {current.overlay && onCompare ? (
+          <>
+            <span>
+              {current.year === 1989
+                ? 'Маршруты · привязка приблизительная'
+                : 'Центр Воронежа · привязка приблизительная'}
+            </span>
+            <button
+              onClick={() => {
+                onCompare(current.year);
+                close();
+              }}
+            >
+              Наложить на карту
+            </button>
+          </>
+        ) : current.code ? (
+          'RetroMap · отдельный просмотр без наложения'
+        ) : (
+          'Отдельный лист без наложения'
+        )}
       </div>
       {current.code ? (
         <RetroViewer key={current.code} {...current} />
@@ -1094,7 +1118,9 @@ export function Overlay({ item }) {
         </section>
       )}
       {type === 'walk' && <Walk done={item.done} />}
-      {type === 'sheet' && <ArchiveViewer year={item.year} onSelect={item.onSelect} />}
+      {type === 'sheet' && (
+        <ArchiveViewer year={item.year} onSelect={item.onSelect} onCompare={item.onCompare} />
+      )}
 
       {type === 'info' && <About />}
     </Dialog>

@@ -25,6 +25,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     originX,
     originY,
     frame = 0,
+    checkBounds = !!(hidden && plan && view),
     fitOnLoad = !!(hidden && plan && !view),
     minS,
     normal,
@@ -89,6 +90,18 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
     if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (checkBounds && sheet?.im?.naturalWidth) {
+      checkBounds = false;
+      // Keep the focus across years unless the centre lies outside the new sheet.
+      const [a, b, c, d, e, f] = planSheets[plan].m;
+      const x = X * 0.12 + 420 - e,
+        y = Y * 0.12 + 420 - f,
+        det = a * d - b * c;
+      const u = (x * d - y * c) / det,
+        v = (y * a - x * b) / det;
+      fitOnLoad =
+        u < 0 || u > 1000 || v < 0 || v > (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
+    }
     if (fitOnLoad && planSheets[plan].im?.naturalWidth) {
       fitOnLoad = false;
       fitSheet();
@@ -284,6 +297,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     }
   }
   function zoom(f, x = originX, y = originY) {
+    checkBounds = false;
     fitOnLoad = false;
     const s = clamp(S * f, minS, 0.66);
     X += (x - originX) * (1 / S - 1 / s);

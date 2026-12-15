@@ -8,7 +8,7 @@ import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
-import { mapArchive } from './mapArchive';
+import { mapArchive, planChoices } from './mapArchive';
 function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
@@ -22,9 +22,9 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
         <h3>Исторические карты</h3>
         <Button id="planClose" name="x" label="Закрыть панель" onClick={close} />
       </div>
-      <strong className="planGroupLabel">Сравнить с современной картой</strong>
+      <strong className="planGroupLabel">Наложить на современную карту</strong>
       <div className="planChoices">
-        {[1871, 1910, 1989, 0].map((y) => (
+        {planChoices.map((y) => (
           <button
             key={y}
             data-plan={y}
@@ -39,7 +39,10 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
           </button>
         ))}
       </div>
-      <small className="transportHint">1989 · Трамваи и троллейбусы</small>
+      <small className="transportHint">
+        1871 и 1910 — центр города. 1989 — трамваи и троллейбусы. Внизу можно менять видимость или
+        выбрать «Шторку».
+      </small>
       <label id="pinSwitch">
         <input
           type="checkbox"
@@ -51,6 +54,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
       </label>
       <div className="archiveSheets">
         <strong>Карты и снимки · {mapArchive.length}</strong>
+        <p className="archiveKey">«Лист» и RetroMap — отдельный просмотр без наложения.</p>
         {mapArchive.map(({ year, code, title, overlay }) => (
           <button
             key={year}
@@ -59,10 +63,12 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
             data-retro={code}
             aria-haspopup="dialog"
             aria-current={last === year ? 'true' : undefined}
-            onClick={() => show('sheet', { year, onSelect: setLast })}
+            onClick={() => show('sheet', { year, onSelect: setLast, onCompare: setPlan })}
           >
             <span>{title}</span>
-            {code ? <small>RetroMap</small> : <Icon name="maximize-2" />}
+            <small className={overlay ? 'overlayTag' : ''}>
+              {overlay ? 'Наложение' : code ? 'RetroMap' : 'Лист'}
+            </small>
           </button>
         ))}
       </div>
@@ -71,7 +77,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
         смещения.
       </p>
       {!!plan && (
-        <button id="sheetFull" onClick={() => show('sheet', { year: plan })}>
+        <button id="sheetFull" onClick={() => show('sheet', { year: plan, onCompare: setPlan })}>
           <Icon name="maximize-2" /> Весь план {plan}
         </button>
       )}
@@ -83,7 +89,7 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe,
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
       <div className="planChoices">
-        {[1871, 1910, 1989, 0].map((y) => (
+        {planChoices.map((y) => (
           <button key={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
             {y || 'Сегодня'}
           </button>
@@ -115,7 +121,7 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe,
       <button
         className="viewSheet"
         disabled={!plan}
-        onClick={() => show('sheet', { year: plan })}
+        onClick={() => show('sheet', { year: plan, onCompare: setPlan })}
         aria-label="Открыть весь план"
       >
         <Icon name="maximize-2" />
@@ -164,6 +170,9 @@ export function City() {
       : first(p);
   const f = p.frames[i];
   function setPlan(year) {
+    setPanel(false);
+    if (year && !alpha) setAlpha(72);
+    if (year && (edge === 0 || edge === 100)) setEdge(50);
     changePlan(year);
     setHidden(true);
   }

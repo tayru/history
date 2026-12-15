@@ -176,7 +176,9 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#scheme');
   await click('#schemeZoom');
   await close();
-  await click('[data-plan="1989"]');
+  await click('#scheme');
+  await click('.sheetMode button');
+  assert.equal(await page.isVisible('#plans'), false);
   await page.waitForSelector('.transportBy');
   await page.selectOption('.planCompare', 'split');
   await page.fill('#opacity', '55');
@@ -435,7 +437,12 @@ test('Карты RetroMap загружаются по одной только п
   const click = (selector) => page.locator(selector).click();
   const maps = page.locator('.archiveSheets [data-retro]:visible');
   assert.equal(await page.locator('iframe').count(), 0);
+  assert.equal(await page.locator('.overlayTag').count(), 3);
   await maps.first().click();
+  for (let i = 0; i < 16; i++) {
+    await page.selectOption('.archiveNav select', String(i));
+    assert.equal(await page.isVisible('.sheetMode button'), [6, 7, 15].includes(i));
+  }
   const codes = [
     '14186023',
     '14191920',

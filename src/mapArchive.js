@@ -19,3 +19,6 @@ export const mapArchive = [
   })),
   ...online.map(([code, title]) => ({ code, title, year: Number(title.slice(0, 4)) })),
 ].sort((a, b) => a.year - b.year);
+
+export const overlayYears = mapArchive.filter((m) => m.overlay).map((m) => m.year);
+export const planChoices = [...overlayYears, 0];

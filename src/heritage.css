@@ -1962,6 +1962,33 @@ dialog.sheetDialog {
   font-size: 13px;
   flex-wrap: wrap;
 }
+.sheetMode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sheetMode button {
+  background: var(--claret);
+  color: white;
+  min-height: 40px;
+  padding: 0 10px;
+  white-space: nowrap;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.archiveKey {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+.archiveSheets small.overlayTag {
+  color: var(--claret);
+  font-weight: 700;
+}
 .archiveSheets small {
   color: var(--muted);
   font-size: 11px;
