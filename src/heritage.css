@@ -1951,6 +1951,27 @@ dialog.sheetDialog {
   font-size: 13px;
   color: var(--muted);
 }
+.sketchLinks,
+.retroPosition {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+.sketchLinks a {
+  color: var(--claret);
+  font-weight: 700;
+  padding: 5px 0;
+}
+.retroPosition select {
+  height: 36px;
+  border-radius: 4px;
+  padding: 0 6px;
+  background: var(--paper);
+  color: var(--claret);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
 .sheetMode button {
   background: var(--claret);
   color: white;

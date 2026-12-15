@@ -9,7 +9,7 @@ import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 
 import { mapArchive, planChoices, yearLabel, planNote } from './mapArchive';
-function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
+function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
   const [last, setLast] = useState(null);
@@ -63,7 +63,14 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
             data-retro={code}
             aria-haspopup="dialog"
             aria-current={last === year ? 'true' : undefined}
-            onClick={() => show('sheet', { year, onSelect: setLast, onCompare: setPlan })}
+            onClick={() =>
+              show('sheet', {
+                year,
+                onSelect: setLast,
+                center: engine.current?.center(),
+                onCompare: setPlan,
+              })
+            }
           >
             <span>{title}</span>
             <small className={overlay ? 'overlayTag' : ''}>
@@ -77,14 +84,31 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
         смещения.
       </p>
       {!!plan && (
-        <button id="sheetFull" onClick={() => show('sheet', { year: plan, onCompare: setPlan })}>
+        <button
+          id="sheetFull"
+          onClick={() =>
+            show('sheet', { year: plan, center: engine.current?.center(), onCompare: setPlan })
+          }
+        >
           <Icon name="maximize-2" /> Весь план {yearLabel(plan)}
         </button>
       )}
     </div>
   );
 }
-function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe, edge, setEdge }) {
+function PlanBar({
+  engine,
+  plan,
+  setPlan,
+  alpha,
+  setAlpha,
+  exit,
+  walking,
+  wipe,
+  setWipe,
+  edge,
+  setEdge,
+}) {
   const { show } = useApp();
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
@@ -141,7 +165,9 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe,
       <button
         className="viewSheet"
         disabled={!plan}
-        onClick={() => show('sheet', { year: plan, onCompare: setPlan })}
+        onClick={() =>
+          show('sheet', { year: plan, center: engine.current?.center(), onCompare: setPlan })
+        }
         aria-label="Открыть весь план"
       >
         <Icon name="maximize-2" />
@@ -354,7 +380,7 @@ export function City() {
           <Plans
             open={panel}
             close={() => setPanel(false)}
-            {...{ plan, setPlan, hidden, setHidden, walking }}
+            {...{ engine, plan, setPlan, hidden, setHidden, walking }}
           />
         </div>
         <div className="tools">
@@ -461,7 +487,7 @@ export function City() {
       </section>
       {hidden ? (
         <PlanBar
-          {...{ plan, setPlan, alpha, setAlpha, walking, wipe, setWipe, edge, setEdge }}
+          {...{ engine, plan, setPlan, alpha, setAlpha, walking, wipe, setWipe, edge, setEdge }}
           exit={exitPlan}
         />
       ) : (

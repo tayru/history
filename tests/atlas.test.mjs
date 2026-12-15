@@ -441,6 +441,11 @@ test('Карты RetroMap загружаются по одной только п
   await maps.first().click();
   for (let i = 0; i < 16; i++) {
     await page.selectOption('.archiveNav select', String(i));
+    if (i === 0)
+      assert.deepEqual(await page.locator('.sketchLinks a').evaluateAll((a) => a.map((l) => l.hash)), [
+        '#place=3631313000',
+        '#place=3610010000',
+      ]);
     assert.equal(await page.isVisible('.sheetMode button'), [1, 2, 3, 5, 6, 7, 15].includes(i));
   }
   const codes = [
@@ -459,6 +464,16 @@ test('Карты RetroMap загружаются по одной только п
     assert.equal(await page.getAttribute('.retroViewer iframe', 'src'), url + '&p=50&h=0');
     assert.equal(await page.getAttribute('.retroViewer a:last-child', 'href'), url + '&w=sm');
   }
+  await page.selectOption('.retroPosition select', 'atlas');
+  const pos = await page.getAttribute('.retroViewer iframe', 'src');
+  assert.match(pos, /14198217_51\.\d{5},39\.\d{5}&p=50/);
+  await click('.archiveNav button:first-child');
+  assert.equal(
+    await page.getAttribute('.retroViewer iframe', 'src'),
+    pos.replace('14198217', '1419648')
+  );
+  await page.selectOption('.retroPosition select', 'city');
+  await click('.archiveNav button:last-child');
   await click('.archiveNav button:last-child');
   await page.locator('#schemeZoom').waitFor();
   await click('.archiveNav button:first-child');

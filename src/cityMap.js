@@ -511,6 +511,12 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     cv.onkeydown = cv.ondblclick = null;
     return { X, Y, S };
   }
+  // Pixel coordinates relative to the z14 tile origin, in 4096 units per tile.
+  dispose.center = () => {
+    const lon = ((9976 + X / 4096) / 16384) * 360 - 180;
+    const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (5436 + Y / 4096)) / 16384))) * 180) / Math.PI;
+    return { lat, lon };
+  };
   dispose.setAlpha = (value, position) => {
     alpha = value;
     split = position;

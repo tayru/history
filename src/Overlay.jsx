@@ -413,7 +413,9 @@ function Walk({ done }) {
     </div>
   );
 }
-function ArchiveViewer({ year, onSelect, onCompare }) {
+function ArchiveViewer({ year, onSelect, onCompare, center }) {
+  const [useCenter, setUseCenter] = useState(false);
+  const position = useCenter && center ? center : null;
   const { close } = useApp();
   const [index, setIndex] = useState(() => mapArchive.findIndex((m) => m.year === year));
   const current = mapArchive[index];
@@ -459,13 +461,33 @@ function ArchiveViewer({ year, onSelect, onCompare }) {
             </button>
           </>
         ) : current.code ? (
-          'RetroMap · отдельный просмотр без наложения'
+          <label className="retroPosition">
+            RetroMap · открыть в точке
+            <select
+              aria-label="Начальная точка RetroMap"
+              value={position ? 'atlas' : 'city'}
+              onChange={(e) => setUseCenter(e.target.value === 'atlas')}
+            >
+              <option value="city">Центр Воронежа</option>
+              {center && <option value="atlas">Центр карты атласа</option>}
+            </select>
+          </label>
+        ) : current.year === 1694 ? (
+          <div className="sketchLinks">
+            <span>Рисунок без масштаба · места в атласе</span>
+            <a target="_blank" rel="noopener noreferrer" href="#place=3631313000">
+              Городище крепости ↗
+            </a>
+            <a target="_blank" rel="noopener noreferrer" href="#place=3610010000">
+              Успенский храм ↗
+            </a>
+          </div>
         ) : (
           'Отдельный лист без наложения'
         )}
       </div>
       {current.code ? (
-        <RetroViewer key={current.code} {...current} />
+        <RetroViewer key={current.code + useCenter} {...current} position={position} />
       ) : (
         <div key={current.year} className="localSheet">
           <Sheet year={current.year} />
@@ -474,7 +496,7 @@ function ArchiveViewer({ year, onSelect, onCompare }) {
     </div>
   );
 }
-function RetroViewer({ code, title, year }) {
+function RetroViewer({ code, title, year, position }) {
   const [loaded, setLoaded] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   useLayoutEffect(() => {
@@ -491,7 +513,10 @@ function RetroViewer({ code, title, year }) {
   }, []);
 
   // Single-pane embed from RetroMap's Share menu. w=sm would reserve space for its sidebar.
-  const url = `https://retromap.ru/${code}_51.657968,39.197845`;
+  const coords = position
+    ? position.lat.toFixed(5) + ',' + position.lon.toFixed(5)
+    : '51.657968,39.197845';
+  const url = `https://retromap.ru/${code}_${coords}`;
   return (
     <div className="retroViewer">
       {online ? (
@@ -508,7 +533,9 @@ function RetroViewer({ code, title, year }) {
       )}
       <footer>
         <span role="status">{online && !loaded ? 'Загрузка…' : ''}</span>
-        {year === 1964 && <Link url={satellite1964()}>ЭтоМесто</Link>}
+        {year === 1964 && satellite1964(position || undefined) && (
+          <Link url={satellite1964(position || undefined)}>ЭтоМесто</Link>
+        )}
         <Link url={url + '&w=sm'}>Открыть на RetroMap</Link>
       </footer>
     </div>
@@ -1115,7 +1142,12 @@ export function Overlay({ item }) {
       )}
       {type === 'walk' && <Walk done={item.done} />}
       {type === 'sheet' && (
-        <ArchiveViewer year={item.year} onSelect={item.onSelect} onCompare={item.onCompare} />
+        <ArchiveViewer
+          center={item.center}
+          year={item.year}
+          onSelect={item.onSelect}
+          onCompare={item.onCompare}
+        />
       )}
 
       {type === 'info' && <About />}
