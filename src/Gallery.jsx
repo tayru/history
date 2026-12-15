@@ -82,6 +82,7 @@ export function Timeline({ children }) {
               <button
                 key={text}
                 data-period={i + 1}
+                disabled={!!children && !allFrames.some(({ f }) => f[1] === i + 1)}
                 aria-pressed={i + 1 === period}
                 onClick={() => setPeriod(i + 1)}
               >
@@ -108,7 +109,12 @@ export function Reading({ items }) {
       <h3>Фотографии в других архивах</h3>
       {items.map(([id, n, title, url], i) => (
         <Link key={i} url={archiveUrl(url)}>
-          {title} · {url.startsWith('https:') ? 'PastVu' : 'Фотохронограф'}
+          {title} ·{' '}
+          {url.startsWith('https://commons.wikimedia.org/')
+            ? 'Викисклад'
+            : url.startsWith('https:')
+              ? 'PastVu'
+              : 'Фотохронограф'}
         </Link>
       ))}
     </div>
@@ -347,7 +353,7 @@ export function Gallery() {
               ))}
             </div>
           )}
-          {!rows.length && (
+          {!rows.length && (isWiki || q || !outside.some((r) => !period || r[1] === period)) && (
             <div className="empty">
               <h2>Совпадений нет</h2>
               <button className="primary" data-action="reset" onClick={reset}>

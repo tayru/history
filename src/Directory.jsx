@@ -21,7 +21,7 @@ import { EraSwitch } from './Era';
 
 import { featured } from './eras';
 import { Row } from './Records';
-import { useApp, Select, Button, Icon, SearchBox } from './ui';
+import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
 function LayerMenu({ openMap, show, engine }) {
   const menu = useRef(null);
@@ -1018,13 +1018,7 @@ export function Directory({ mode, request }) {
             </div>
           )}
           <div className="rgAttribution">
-            <a href="https://openfreemap.org/" target="_blank" rel="noopener">
-              OpenFreeMap
-            </a>{' '}
-            © OpenMapTiles · ©{' '}
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-              OpenStreetMap
-            </a>
+            <MapCredit />
           </div>
         </div>
       </div>

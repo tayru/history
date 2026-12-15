@@ -14,7 +14,8 @@ const fields = {
   Artist: 'Фотограф',
   ImageDescription: 'Дом купца, Бобров, улица Кирова, 30. 361410064300005',
 };
-function check(changes = {}, object = o, text = '') {
+const own = '|source={{own}}\n{{self|cc-by-sa-4.0}}';
+function check(changes = {}, object = o, text = '', rights = own) {
   const extmetadata = Object.fromEntries(
     Object.entries({ ...fields, ...changes }).map(([k, value]) => [k, { value }])
   );
@@ -23,7 +24,7 @@ function check(changes = {}, object = o, text = '') {
     { sources: ['geo'] },
     {
       pageid: 123,
-      revisions: [{ slots: { main: { '*': text } } }],
+      revisions: [{ slots: { main: { '*': text + '\n' + rights } } }],
       imageinfo: [
         {
           extmetadata,
@@ -39,11 +40,23 @@ test('Точная привязка фото сохраняет авторств
   assert.equal(check().item.author, fields.Artist);
   assert.equal(check().item.terms, fields.LicenseUrl.slice(0, -1));
 });
+test('Автоподбор не импортирует копии из стороннего архива и спорные лицензии', () => {
+  for (const rights of [
+    '',
+    own.replace('{{own}}', 'https://example.org/'),
+    own.replace('4.0', '3.0'),
+    '<!--' + own + '-->',
+    own + '\n|source=архив',
+  ])
+    assert.ok(check({}, o, '', rights).skip, rights);
+});
 test('Совпадение координат не отменяет проверку здания и лицензии', () => {
   for (const patch of [
     { ImageDescription: '' },
     { ImageDescription: fields.ImageDescription.replace('30.', '31.') },
     { Restrictions: 'personality rights' },
+    { Attribution: 'Особое указание авторства' },
+    { Permission: 'Только по запросу' },
     { Artist: '' },
     { LicenseUrl: 'https://example.com' },
     { LicenseShortName: 'Public domain' },
@@ -51,6 +64,17 @@ test('Совпадение координат не отменяет провер
     assert.ok(check(patch).skip);
   for (const patch of [{ lost: true }, { kind: 'Монументы' }, { reg: '' }])
     assert.ok(check({}, { ...o, ...patch }).skip);
+});
+test('Предупреждения на странице файла блокируют автоматическую загрузку', () => {
+  for (const tag of [
+    'NoFoP-Russia',
+    'non-free content',
+    'No permission since',
+    'Copyvio',
+    'Delete',
+    'Disputed',
+  ])
+    assert.ok(check({}, o, '{{' + tag + '}}').skip, tag);
 });
 test('Старый номер из шаблона и название из связанной статьи подтверждают объект', () => {
   const object = {

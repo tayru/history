@@ -1,4 +1,4 @@
-import { geo } from './data';
+import { geo, regionBase, districts } from './data';
 import { inflateSync } from 'fflate';
 
 function compile(geo) {
@@ -86,7 +86,22 @@ export async function completeGeometry() {
     for (const path of queue) await requestGroup(path);
   }
   await Promise.all(Array.from({ length: Math.min(groups.size, 8) }, worker));
-  return geo;
+  if (Object.values(geo.blocks).some(external)) throw Error('Неполная выгрузка карты');
+  return {
+    ...geo,
+    regionBase,
+    centers: districts.map(({ center, pos }) => ({ center, pos })),
+    attribution: '© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles',
+    license: 'ODbL 1.0',
+    terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    sources: [
+      'https://www.openstreetmap.org/copyright',
+      'https://openfreemap.org/',
+      'https://openmaptiles.org/',
+    ],
+    format:
+      'Геометрия отобрана и упрощена для атласа. Блоки карты в blocks содержат JSON в кодировке UTF-8, сжатый DEFLATE (raw) и закодированный Base64. Координаты regionBase и centers заданы в сетке Web Mercator для масштаба 8 с началом в тайле (155, 83), 4096 единиц на тайл.',
+  };
 }
 export function retryTiles() {
   retryAfter.clear();

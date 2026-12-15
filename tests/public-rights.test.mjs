@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { checkCredit, checkWebTree } from '../public-rights.mjs';
+import { archiveCredit } from '../src/photoCredits.mjs';
+import { permissionsFor } from '../regional-access.mjs';
+import { inventory } from '../media-inventory.mjs';
+
+const load = (k) => JSON.parse(readFileSync(new URL('../' + k + '.json', import.meta.url)));
+const base = {
+  file: 'test.jpg',
+  author: 'Автор',
+  url: 'https://commons.wikimedia.org/wiki/File:Test.jpg',
+  license: 'CC BY-SA 4.0',
+  terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
+test('Для публикации нужны автор, источник и точная версия лицензии', () => {
+  assert.doesNotThrow(() => checkCredit(base));
+  for (const patch of [
+    { author: ' ' },
+    { author: 'Автор неизвестен' },
+    { license: 'CC BY 4.0' },
+    { license: 'CC BY-NC 4.0' },
+    { license: 'CC BY-ND 4.0' },
+    { terms: base.url },
+    { terms: '' },
+    { license: 'Attribution', terms: base.url },
+    { url: 'https://commons.wikimedia.org.example.org/wiki/File:Test.jpg' },
+    { terms: base.terms.replace('4.0', '3.0') },
+    { url: 'https://ru.wikivoyage.org/wiki/Файл:Test.jpg' },
+    { url: load('data/links-only')['83.jpg'].url },
+  ])
+    assert.throws(() => checkCredit({ ...base, ...patch }), /Права/);
+  assert.deepEqual(archiveCredit([1], { 1: ['Автор', 'by-sa/4.0'] }), [
+    base.author,
+    base.license,
+    base.terms,
+  ]);
+});
+test('Публичная папка содержит только материалы из реестра и используемые карты', () => {
+  const { photos, linked } = inventory(load);
+  const html = readFileSync(new URL('../dist/web/index.html', import.meta.url), 'utf8');
+  const built = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
+  const expected = new Set(['index.html', ...Object.values(built.geo.blocks)]);
+  const links = new Set([
+    ...built.photos.outside.map((row) => row[3]),
+    ...[...built.history.catalog, ...built.region.catalog].flatMap(
+      (o) => o.externalPhotos?.map((pair) => pair[1]) || []
+    ),
+  ]);
+  for (const [file, item] of photos) {
+    if (file.startsWith('embedded/')) continue;
+    if (!linked[file]) expected.add(file);
+    else {
+      assert.equal(existsSync(new URL('../data/' + file, import.meta.url)), false);
+      assert.ok(item.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
+      assert.ok(links.has(item.url), file);
+    }
+  }
+  assert.equal(Object.keys(built.heritage).length, 908);
+  assert.ok(
+    Object.values(built.heritage).every((v) => !v.permissions && !v.images && !v.copies && !v.liveCount)
+  );
+  assert.deepEqual(built.personal, {});
+  assert.doesNotMatch(html, /atlas-files\/|VrnHeritage\/|PastVu\//);
+  for (const p of built.photos.places) {
+    assert.ok(p.frames.length);
+    const pair = built.photos.pairs[p.id];
+    if (pair) assert.ok(p.frames[pair[0]] && p.frames[pair[1]] && pair[0] !== pair[1]);
+  }
+  for (const file of expected) assert.ok(existsSync('dist/web/' + file), file);
+  checkWebTree('dist/web', expected);
+  expected.delete('index.html');
+  assert.throws(() => checkWebTree('dist/web', expected), /index.html/);
+});
+test('Допуск к снимку требует точного URL и ссылки на основание без передачи документа в браузер', () => {
+  const src = 'https://vrn-heritage.ru/wp-content/uploads/2022/09/1.jpg';
+  const grant = { id: 1, src, author: 'Автор', proof: 'проверено' };
+  assert.deepEqual(permissionsFor(2, [grant]), []);
+  assert.deepEqual(permissionsFor(1, [grant]), [{ src, author: 'Автор' }]);
+  for (const change of [
+    { proof: '' },
+    { author: '' },
+    { src: src + '?next' },
+    { src: src.replace('/09/', '/../') },
+    { src: src.replace('.ru', '.ru.evil') },
+  ])
+    assert.throws(() => permissionsFor(1, [{ ...grant, ...change }]));
+});

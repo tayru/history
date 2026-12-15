@@ -1,5 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useRef } from 'react';
 import { icons, places, photos, credits } from './data';
+import { archiveCredit, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
 export function Icon({ name }) {
@@ -62,29 +63,44 @@ export function Refs({ items = [] }) {
 export function Picture({ f }) {
   return <img src={photos[f[0]].url} alt={f[3]} draggable={false} />;
 }
+export function MapCredit() {
+  return (
+    <>
+      <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">
+        OpenFreeMap
+      </a>{' '}
+      ©{' '}
+      <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">
+        OpenMapTiles
+      </a>{' '}
+      ©{' '}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+        OpenStreetMap
+      </a>
+    </>
+  );
+}
+export function PhotoCredit({ credit, url }) {
+  if (!credit?.[0]) return url ? <Link url={url}>Источник</Link> : null;
+  const [author, label, terms] = credit;
+  return (
+    <>
+      {author} · {terms ? <Link url={terms}>{licenseName(label)}</Link> : licenseName(label)}
+      {url && terms !== url && (
+        <>
+          {' '}
+          · <Link url={url}>Источник</Link>
+        </>
+      )}
+    </>
+  );
+}
 export function Credit({ f }) {
-  const [a, l] = credits[f[0]] || ['Автор неизвестен'];
   return (
     <span className="src">
       {f[3]} · {f[2]}
       <br />
-      {a} · <Link url={photos[f[0]].source}>Wikimedia Commons</Link> ·{' '}
-      {l === 'pd' ? (
-        'Общественное достояние'
-      ) : l ? (
-        <Link
-          url={
-            'https://creativecommons.org/' +
-            (l.startsWith('zero') ? 'publicdomain/' : 'licenses/') +
-            l +
-            '/'
-          }
-        >
-          {l.startsWith('zero') ? 'CC0' : 'CC ' + l.replace('/', ' ').toUpperCase()}
-        </Link>
-      ) : (
-        'Условия уточняются'
-      )}
+      <PhotoCredit credit={archiveCredit(f, credits)} url={photos[f[0]].source} />
     </span>
   );
 }

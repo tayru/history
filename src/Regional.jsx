@@ -34,12 +34,21 @@ export function readArticle(payload, source) {
   return { pictures };
 }
 
-// Only approved articles receive a source object in the public build.
+// Check the exact file list even when the approved article later changes.
+export function approvedPhotos(payload, source) {
+  const credits = new Map(source.permissions.map((v) => [v.src, v.author]));
+  const pictures = readArticle(payload, source)
+    .pictures.filter((v) => credits.has(v.src))
+    .map((v) => ({ ...v, credit: [credits.get(v.src), 'С разрешения правообладателя', source.url] }));
+  if (!pictures.length) throw Error('empty');
+  return { pictures };
+}
+
 export function useArticle(source) {
   const [request, setRequest] = useState(null);
   const [result, setResult] = useState(null);
   useEffect(() => {
-    if (!source) return;
+    if (!source?.permissions?.length) return;
     const ctrl = new AbortController();
     let active = true;
     const timeout = setTimeout(() => ctrl.abort(), 12000);
@@ -55,7 +64,7 @@ export function useArticle(source) {
       })
       .then((payload) => {
         if (!active) return;
-        const next = readArticle(payload, source);
+        const next = approvedPhotos(payload, source);
         setResult({ source, request, ...next });
       })
       .catch(() => {
@@ -123,7 +132,9 @@ export function RegionalGallery({ article, source, retry, open }) {
                 />
               </button>
             )}
-            <figcaption>{v.title}</figcaption>
+            <figcaption>
+              {v.title} · {v.credit[0]}
+            </figcaption>
           </figure>
         ))}
       </div>

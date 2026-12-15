@@ -15,6 +15,7 @@ import {
   clarify,
   idMap,
   photos,
+  credits,
   places,
   descriptions,
   catalogueImages,
@@ -25,7 +26,20 @@ import {
   cat,
   lite,
 } from './data';
-import { useApp, Credit, Dialog, Button, Icon, Refs, Link, StoryLink, ObjectLink } from './ui';
+import {
+  useApp,
+  Credit,
+  Dialog,
+  Button,
+  Icon,
+  Refs,
+  Link,
+  StoryLink,
+  ObjectLink,
+  PhotoCredit,
+  MapCredit,
+} from './ui';
+import { archiveCredit } from './photoCredits.mjs';
 import { EraBadge } from './Era';
 import { arms, eagle, mark, featured } from './eras';
 import { paintTiles, covered, watchTiles } from './geometry';
@@ -268,7 +282,7 @@ function MiniMap({ o }) {
     <>
       <canvas id="histMap" width="1200" height="460" ref={ref} aria-label="Расположение объекта" />
       <small>
-        © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> · OpenFreeMap
+        <MapCredit />
       </small>
     </>
   );
@@ -435,14 +449,10 @@ function PhotoViewer({ items, index, select, close }) {
           ) : (
             <>
               <b>{photo.date}</b> {photo.title}
-              {' · '} <Link url={photo.url}>Источник</Link>
+              <small>
+                <PhotoCredit credit={photo.credit} url={photo.url} />
+              </small>
             </>
-          )}
-          {photo.credit && (
-            <small>
-              {photo.credit[0]} ·{' '}
-              {photo.credit[2] ? <Link url={photo.credit[2]}>{photo.credit[1]}</Link> : photo.credit[1]}
-            </small>
           )}
         </div>
         {items.length > 1 && (
@@ -474,7 +484,7 @@ function Collection({ items, open, initialLimit }) {
             </Link>
             {!v.regional && (
               <figcaption>
-                {v.author} · {v.terms ? <Link url={v.terms}>{v.license}</Link> : v.license}
+                <PhotoCredit credit={[v.author, v.license, v.terms]} />
               </figcaption>
             )}
           </figure>
@@ -508,8 +518,7 @@ function Comparison({ items, open }) {
               <span>{v.title}</span>
               {v.credit && (
                 <small>
-                  {v.credit[0]} ·{' '}
-                  {v.credit[2] ? <Link url={v.credit[2]}>{v.credit[1]}</Link> : v.credit[1]}
+                  <PhotoCredit credit={v.credit} />
                 </small>
               )}
             </figcaption>
@@ -537,7 +546,6 @@ const contextNotes = {
   3600037000:
     'На снимке Викисклада показан вход на завод. Исторические мастерские находятся на его территории.',
   3600106000: 'Купеческий дом утрачен. На снимках 2014 года видно современное здание по тому же адресу.',
-  3600000248: 'Музейная иллюстрация к истории стоянок Костёнок.',
   3610083001: 'Музейная иллюстрация к истории стоянок Костёнок.',
 };
 
@@ -567,7 +575,13 @@ export function Record({ id, snapshot }) {
   const frameBySrc = new Map(frames.map((f) => [photos[f[0]].url, f]));
   const pictures = [
     ...(o.comparison || []).map((v) => ({ ...v, frame: frameBySrc.get(v.src) })),
-    ...storyFrames.map((frame) => ({ frame, src: photos[frame[0]].url, title: frame[3] })),
+    ...storyFrames.map((frame) => ({
+      frame,
+      src: photos[frame[0]].url,
+      title: frame[3],
+      credit: archiveCredit(frame, credits),
+      url: photos[frame[0]].source,
+    })),
     ...otherPast
       .filter((cid) => personal[cid])
       .map((cid) => {
@@ -591,7 +605,7 @@ export function Record({ id, snapshot }) {
             title: extra[3],
             date: extra[2],
             url: photos[extra[0]].source,
-            credit: [extra[6], extra[7] || 'Условия уточняются', extra[8]],
+            credit: archiveCredit(extra, credits),
           },
         ]
       : []),
@@ -627,6 +641,8 @@ export function Record({ id, snapshot }) {
     otherPast.length ||
     o.photo != null ||
     extra ||
+    o.story?.photoLink ||
+    o.externalPhotos?.length ||
     o.regionUrl ||
     o.gallery
   );
@@ -670,22 +686,27 @@ export function Record({ id, snapshot }) {
       <div className="recordScroll" ref={scroll} data-section={section}>
         <div className="recordGrid" data-media={!!preview && section === 'intro'}>
           {section === 'intro' && preview && (
-            <button
-              className="recordCover"
-              onClick={() => open(cover.src)}
-              aria-label="Увеличить фотографию"
-            >
-              <img
-                src={cover.src}
-                alt={cover.title || o.title}
-                referrerPolicy="no-referrer"
-                onError={() => failCover(cover.src)}
-              />
-              <span>
-                <Icon name="images" />
-                Увеличить
-              </span>
-            </button>
+            <figure className="coverFigure">
+              <button
+                className="recordCover"
+                onClick={() => open(cover.src)}
+                aria-label="Увеличить фотографию"
+              >
+                <img
+                  src={cover.src}
+                  alt={cover.title || o.title}
+                  referrerPolicy="no-referrer"
+                  onError={() => failCover(cover.src)}
+                />
+                <span>
+                  <Icon name="images" />
+                  Увеличить
+                </span>
+              </button>
+              <figcaption className="hsource">
+                <PhotoCredit credit={cover.credit} url={cover.url} />
+              </figcaption>
+            </figure>
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
             {o.era === 'Имперский' && (
@@ -748,10 +769,15 @@ export function Record({ id, snapshot }) {
               {storyFrames.length > 0 && (
                 <div className="timeViews">
                   {storyFrames.map((f, i) => (
-                    <button key={i} onClick={() => open(photos[f[0]].url)}>
-                      <PictureInline f={f} />
-                      <strong>{f[2]}</strong> {f[3]}
-                    </button>
+                    <figure key={i}>
+                      <button onClick={() => open(photos[f[0]].url)}>
+                        <PictureInline f={f} />
+                        <strong>{f[2]}</strong> {f[3]}
+                      </button>
+                      <figcaption>
+                        <PhotoCredit credit={archiveCredit(f, credits)} url={photos[f[0]].source} />
+                      </figcaption>
+                    </figure>
                   ))}
                 </div>
               )}
@@ -792,6 +818,11 @@ export function Record({ id, snapshot }) {
                   <Link url={o.story.photoLink}>Открыть фотографию на Викискладе</Link>
                 </p>
               )}
+              {o.externalPhotos?.map(([title, url]) => (
+                <p className="regionalLink" key={url}>
+                  <Link url={url}>Открыть на Викискладе · {title}</Link>
+                </p>
+              ))}
               {o.gallery && (
                 <p className="regionalLink">
                   <Link url={'https://sobory.ru/article/?object=' + o.gallery}>
@@ -807,18 +838,29 @@ export function Record({ id, snapshot }) {
                   <Link url={o.regionUrl}>Открыть фотографии в областном каталоге</Link>
                 </p>
               )}
-              {!o.hasPicture && !o.pastId && !o.regionUrl && !o.gallery && !o.contextPhotos.length && (
-                <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
-              )}
+              {!o.hasPicture &&
+                !o.pastId &&
+                !o.regionUrl &&
+                !o.gallery &&
+                !o.story?.photoLink &&
+                !o.externalPhotos?.length &&
+                !o.contextPhotos.length && (
+                  <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
+                )}
               {extra && !inPair(photos[extra[0]].url) && (
-                <button
-                  className="extraPhoto"
-                  data-extra={extra[0]}
-                  onClick={() => open(photos[extra[0]].url)}
-                >
-                  <PictureInline f={extra} />
-                  {extra[3]} · {extra[2]}
-                </button>
+                <>
+                  <button
+                    className="extraPhoto"
+                    data-extra={extra[0]}
+                    onClick={() => open(photos[extra[0]].url)}
+                  >
+                    <PictureInline f={extra} />
+                    {extra[3]} · {extra[2]}
+                  </button>
+                  <p className="hsource">
+                    <PhotoCredit credit={archiveCredit(extra, credits)} url={photos[extra[0]].source} />
+                  </p>
+                </>
               )}
               {img && !inPair(img) && (
                 <>
@@ -828,12 +870,7 @@ export function Record({ id, snapshot }) {
                   </button>
                   {m?.[3] && <p>{m[3]}</p>}
                   <p className="hsource">
-                    {m && (
-                      <>
-                        {m[0]} · <Link url={m[2]}>{m[1]}</Link> ·{' '}
-                      </>
-                    )}
-                    <Link url={catalogueSource(o)}>Открыть фото</Link>
+                    <PhotoCredit credit={m} url={catalogueSource(o)} />
                   </p>
                 </>
               )}

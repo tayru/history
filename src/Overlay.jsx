@@ -492,9 +492,20 @@ function About() {
           сведения.
         </p>
         <p>
-          Условия использования приведены у отдельных снимков. Для показа на карте изображения уменьшены,
-          в миниатюрах возможна обрезка. Ссылки на статьи областного каталога открываются в новой
-          вкладке.
+          Автор, источник и условия использования указаны под снимком или в его увеличенном виде.
+          Фотографии уменьшены, миниатюры могут быть обрезаны. Для обработанных версий снимков CC BY-SA
+          сохраняется та же лицензия и её версия.{' '}
+          <Link url="https://github.com/tayru/history/blob/main/data/CREDITS.csv">
+            Авторы и лицензии всех снимков и планов
+          </Link>
+        </p>
+        <p>
+          Лицензия на фотографию относится к самому снимку. У скульптуры в кадре могут быть свои
+          правообладатели. В атласе уличные памятники показаны как достопримечательности в справочном
+          материале.{' '}
+          <Link url="https://www.consultant.ru/document/cons_doc_LAW_479435/">
+            Постановление КС РФ от 25 июня 2024 года № 33-П
+          </Link>
         </p>
       </details>
       <h3>Как читать карту</h3>
@@ -539,7 +550,12 @@ function About() {
         </p>
         <p>
           Панорама города в шапке — фрагмент гравюры Корнелиуса де Бруина.{' '}
-          <Link url="https://commons.wikimedia.org/wiki/File:К_de_Bruin.JPG">Оригинал</Link>
+          <Link url="https://commons.wikimedia.org/wiki/File:К_de_Bruin.JPG">Гравюра на Викискладе</Link>
+          . Для имперской эпохи использован{' '}
+          <Link url="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg">
+            малый герб Российской империи
+          </Link>
+          . Оба изображения отмечены на Викискладе как общественное достояние.
         </p>
         <p>
           Дополнительные фотографии и сведения о зданиях —{' '}
@@ -553,7 +569,7 @@ function About() {
           действующим реестром.
         </p>
         <p>
-          {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+          {archiveData.license} {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
         </p>
         <p>
           Границы современные. В списке поселений есть упразднённые и одноимённые места.{' '}
@@ -561,8 +577,10 @@ function About() {
         </p>
         <p>
           © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> ·{' '}
-          <Link url="https://openfreemap.org/">OpenFreeMap</Link> ·{' '}
-          <Link url="https://openmaptiles.org/">OpenMapTiles</Link>
+          <Link url="https://openfreemap.org/">OpenFreeMap</Link> · ©{' '}
+          <Link url="https://openmaptiles.org/">OpenMapTiles</Link>. Геоданные отобраны и упрощены для
+          атласа. Выгрузка доступна по лицензии{' '}
+          <Link url="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</Link>.
         </p>
         <button data-action="data" disabled={downloadState === 'loading'} onClick={download}>
           {downloadState === 'loading'
@@ -580,7 +598,7 @@ function About() {
         />
       </details>
       <details>
-        <summary>Шрифты и значки</summary>
+        <summary>Лицензии, шрифты и значки</summary>
         <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
       </details>
       <SupportFooter />

@@ -333,6 +333,11 @@ header button:focus-visible {
 .timeViews figure {
   min-width: 0;
 }
+.timeViews figure figcaption, .thenNow figcaption small {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .atlasBar button[aria-pressed='true'] {
   background: var(--charcoal);
 }
@@ -1558,9 +1563,20 @@ span.viewerMessage {
 .recordGrid[data-media='true'] {
   grid-template-rows: auto auto 1fr;
 }
-.recordCover {
+.coverFigure {
   grid-row: 1/4;
   grid-column: 1;
+  min-width: 0;
+  margin: 0;
+}
+.coverFigure .hsource {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.recordCover {
+  display: block;
   position: relative;
   width: 100%;
   padding: 0;
@@ -1628,7 +1644,7 @@ span.viewerMessage {
   object-fit: contain;
 }
 @media (max-width: 800px) {
-  .recordCover {
+  .coverFigure {
     margin-bottom: 16px;
   }
   .recordCover img {

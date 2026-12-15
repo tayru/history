@@ -1,6 +1,7 @@
 import dates from './dates.json';
 import additions from './additions.json';
 import { period } from './period.mjs';
+import { archiveCredit } from './photoCredits.mjs';
 
 function frameYear({ date }) {
   if (date === 'Конец XIX — начало XX века') return 1900;
@@ -14,7 +15,7 @@ export function indexEvidence(
   places,
   supplement,
   other = [],
-  { catalogueImages, catalogueSource, personal, past, photos }
+  { catalogueImages, catalogueSource, personal, past, photos, credits }
 ) {
   o.era = period(o.year);
   o.shot = dates[o.image];
@@ -56,7 +57,7 @@ export function indexEvidence(
     const { url, source } = photos[f[0]];
     // Period 2 includes undated early 20th-century views.
     const year = Number(f[2].match(/\d{4}/)?.[0]) || (f[1] === 2 ? 1900 : NaN);
-    add(year, url, f[2], source, f[3]);
+    add(year, url, f[2], source, f[3], archiveCredit(f, credits));
   }
   dated.sort((a, b) => a.year - b.year);
   const oldest = dated[0],

@@ -1,3 +1,5 @@
+import { ccTerms, checkCredit } from './public-rights.mjs';
+
 export function inspectPhoto(o, candidate, page) {
   const info = page?.imageinfo?.[0];
   if (!info) return { skip: 'Нет метаданных' };
@@ -6,14 +8,14 @@ export function inspectPhoto(o, candidate, page) {
   const terms = field('LicenseUrl')
     .replace(/^http:/, 'https:')
     .replace(/\/$/, '');
-  const match = /^CC (BY(?:-SA)?) ([34]\.0)$/.exec(license);
-  const expected =
-    license === 'CC0'
-      ? 'https://creativecommons.org/publicdomain/zero/1.0'
-      : match
-        ? 'https://creativecommons.org/licenses/' + match[1].toLowerCase() + '/' + match[2]
-        : null;
-  if (!expected || expected !== terms || field('Restrictions') || field('Permission'))
+  const expected = ccTerms(license);
+  if (
+    !expected ||
+    / 2\.0$/.test(license) ||
+    expected !== terms ||
+    field('Restrictions') ||
+    field('Permission')
+  )
     return { skip: 'Ограничения или неподтверждённая лицензия' };
   const author = field('Artist')
     .replace(/<[^>]*>/g, '')
@@ -21,6 +23,8 @@ export function inspectPhoto(o, candidate, page) {
     .trim();
   if (!author || author.length > 100 || /unknown|неизвест|&[#\w]+;|[<>]/i.test(author))
     return { skip: 'Неясное авторство' };
+  if (field('Attribution') && field('Attribution') !== author)
+    return { skip: 'Индивидуальные условия подписи' };
   if (!candidate.sources.some((s) => ['P18', 'Commons ID', 'geo'].includes(s)))
     return { skip: 'Нет привязки' };
   if (
@@ -32,10 +36,30 @@ export function inspectPhoto(o, candidate, page) {
   )
     return { skip: 'Вне автоподбора' };
   const desc = field('ImageDescription').replace(/<[^>]*>/g, ' ');
-  const text = page.revisions?.[0]?.slots?.main?.['*'] ?? '';
+  const text = page.revisions?.[0]?.slots?.main?.['*'];
+  if (
+    typeof text !== 'string' ||
+    /\{\{\s*(?:no[ _-]?(?:fop|permission|licen[cs]e|source)|non[ _-]?free|fair[ _-]?use|deletion|delete|copyvio|disputed|personality[ _-]?rights|watermark|speedy)/i.test(
+      text
+    )
+  )
+    return { skip: 'Проверить предупреждения на странице файла' };
   const ids = new Set(desc.match(/(?<!\d)36(?:\d{13}|\d{8})(?!\d)/g) || []);
   // Only parse heritage templates, never arbitrary numbers in upload history.
   const markup = text.replace(/<!--[\s\S]*?-->|<nowiki>[\s\S]*?<\/nowiki>/gi, '');
+  const sources = [...markup.matchAll(/\|\s*source\s*=\s*([^\n\r]+)/gi)];
+  if (sources.length !== 1 || !/^\{\{\s*own\s*\}\}\s*$/i.test(sources[0][1]))
+    return { skip: 'Нужно подтверждение прав на исходник' };
+  const code = license === 'CC0' ? 'cc-zero' : license.toLowerCase().replaceAll(' ', '-');
+  if (
+    ![...markup.matchAll(/\{\{\s*self\s*\|([^{}]+)\}\}/gi)].some((m) =>
+      m[1]
+        .toLowerCase()
+        .split('|')
+        .some((v) => v.trim() === code)
+    )
+  )
+    return { skip: 'В описании нет заявления автора об этой лицензии' };
   for (const match of markup.matchAll(
     /\{\{\s*(?:Cultural[ _]+heritage[ _]+Russia|WLM-RU|ОКН)\s*\|\s*(?:1\s*=\s*)?(36(?:\d{13}|\d{8}))\s*(?=[|}])/gi
   ))
@@ -70,6 +94,17 @@ export function inspectPhoto(o, candidate, page) {
     !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(info.descriptionurl)
   )
     return { skip: 'Неподходящий файл' };
+  try {
+    checkCredit({
+      file: 'collection/' + page.pageid + '.jpg',
+      author,
+      license,
+      terms,
+      url: info.descriptionurl,
+    });
+  } catch {
+    return { skip: 'Проверить условия публикации' };
+  }
   return {
     item: {
       file: String(page.pageid),

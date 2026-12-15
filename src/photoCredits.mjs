@@ -1,0 +1,18 @@
+export function archiveCredit(frame, credits) {
+  if (frame[6]) return frame.slice(6, 9);
+  const [author, code] = credits[frame[0]] || [];
+  if (!code) return [];
+  if (code === 'pd') return [author, 'Public domain', ''];
+  const zero = code === 'zero/1.0';
+  return [
+    author,
+    zero ? 'CC0' : 'CC ' + code.replace('/', ' ').toUpperCase(),
+    'https://creativecommons.org/' + (zero ? 'publicdomain/' : 'licenses/') + code + '/',
+  ];
+}
+
+export function licenseName(label) {
+  if (label === 'Attribution') return 'С указанием авторства';
+  if (label === 'Public domain') return 'Общественное достояние';
+  return label;
+}

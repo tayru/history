@@ -1,4 +1,6 @@
-import { canEmbedArticle } from './regional-access.mjs';
+import { permissionsFor } from './regional-access.mjs';
+import { inventory, publicCredits, digest } from './media-inventory.mjs';
+import { checkWebTree, useExternalLinks } from './public-rights.mjs';
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
@@ -38,6 +40,11 @@ if (new Set(catalog.map((o) => o.id)).size !== catalog.length) throw Error('Dupl
 for (const o of catalog)
   if (!data.descriptions[o.id] || (o.image && !index[o.image])) throw Error('Missing data for ' + o.id);
 const web = process.argv.includes('--web');
+const local = process.argv.includes('--personal');
+if (local && (web || process.argv.includes('--dev'))) throw Error('Personal copies must remain offline');
+const { photos: reviewed, linked } = inventory((k) => JSON.parse(read(k + '.json', 'utf8')));
+if (!local) useExternalLinks(data, catalog, index);
+const expected = new Set(['index.html']);
 if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir, { recursive: true });
 // Only the web version fetches outlying neighbourhoods on demand.
 if (web) {
@@ -60,12 +67,11 @@ if (web) {
   for (const group of groups.values()) {
     const content = 'document.currentScript.tiles=' + JSON.stringify(group) + ';';
     const path = 'tiles/' + createHash('sha256').update(content).digest('hex').slice(0, 20) + '.js';
+    expected.add(path);
     write('dist/web/' + path, content);
     for (const key in group) data.geo.blocks[key] = path;
   }
 }
-const local = process.argv.includes('--personal');
-if (local && (web || process.argv.includes('--dev'))) throw Error('Personal copies must remain offline');
 if (local)
   for (const dir of ['images', 'collection', 'PastVu', 'VrnHeritage'])
     mkdirSync('dist/atlas-files/' + dir, { recursive: true });
@@ -88,10 +94,13 @@ for (const [id, items] of Object.entries(data.collection)) {
 for (const [id, entry] of Object.entries(data.heritage)) {
   if (!validIds.has(id) || !Number.isInteger(entry.id) || !entry.images.length)
     throw Error('Invalid regional source ' + id);
+  delete entry.copies;
+  delete entry.liveCount;
+  delete entry.permissions;
   if (local)
     entry.copies = entry.images.map(([name, year]) => [copyPersonal('VrnHeritage', name), year]);
-  delete entry.liveCount;
-  if (web && canEmbedArticle(entry.id)) entry.liveCount = entry.images.length;
+  const permissions = web ? permissionsFor(entry.id) : [];
+  if (permissions.length) entry.permissions = permissions;
   delete entry.images;
 }
 data.personal = {};
@@ -104,7 +113,12 @@ if (local)
 const output = web ? 'dist/web/index.html' : local ? 'dist/Personal.html' : 'dist/Voronezh.html';
 function image(path) {
   const png = existsSync('data/' + path + '.png');
-  const file = read('data/' + path + (png ? '.png' : '.jpg'));
+  const filename = path + (png ? '.png' : '.jpg');
+  if (!reviewed.has(filename) || (!local && linked[filename]))
+    throw Error('Нет публичной записи о правах на ' + filename);
+  expected.add(filename);
+  const file = read((linked[filename] ? '../../outputs/limited/' : 'data/') + filename);
+  reviewed.get(filename).hash = digest(file);
   if (web || local) {
     const url = (local ? 'atlas-files/' : '') + path + (png ? '.png' : '.jpg');
     write((local ? 'dist/' : 'dist/web/') + url, file);
@@ -145,6 +159,16 @@ data.pictures = Object.fromEntries(
   ])
 );
 const dev = process.argv.includes('--dev');
+for (const [file, record] of reviewed)
+  if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
+    throw Error('Файл из реестра не вошёл в сборку · ' + file);
+if (web) {
+  checkWebTree('dist/web', expected);
+  if (publicCredits(reviewed) !== read('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n'))
+    throw Error(
+      'Изменились файлы или подписи. Сверьте права и обновите таблицу командой npm run credits.'
+    );
+}
 const opts = {
   absWorkingDir: process.cwd(),
   entryPoints: ['src/main.jsx'],

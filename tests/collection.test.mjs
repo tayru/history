@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const data = (k) => JSON.parse(readFileSync(new URL('../data/' + k + '.json', import.meta.url)));
 test('Дополнительные фотографии и архивные ссылки', () => {
   const keys = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));
   const files = new Set();
+  const linked = data('links-only');
   for (const [key, items] of Object.entries(data('collection'))) {
     assert.ok(keys.has(key));
     for (const item of items) {
@@ -12,7 +13,14 @@ test('Дополнительные фотографии и архивные сс
       assert.ok(item.author && item.license);
       assert.ok(!files.has(item.file));
       files.add(item.file);
-      const photo = readFileSync(new URL('../data/collection/' + item.file + '.jpg', import.meta.url));
+      const path = 'collection/' + item.file + '.jpg';
+      const file = new URL('../data/' + path, import.meta.url);
+      if (linked[path]) {
+        assert.equal(linked[path].url, item.url);
+        assert.equal(existsSync(file), false);
+        continue;
+      }
+      const photo = readFileSync(file);
       assert.equal(photo.readUInt16BE(), 0xffd8);
       assert.equal(photo.readUInt16BE(photo.length - 2), 0xffd9);
     }

@@ -183,7 +183,11 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-action=endwalk]');
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
-  assert.equal(await page.locator('.tile').count(), 69);
+  assert.equal(await page.locator('.tile').count(), 63);
+  assert.equal(await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count(), 6);
+  await click('#rail [data-period="6"]');
+  assert.ok((await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count()) > 0);
+  await click('#all');
   await click('[data-extra="0"]');
   await click('dialog [data-openobj]');
   await close();
@@ -191,7 +195,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /17 из 890/);
+  assert.match(await page.innerText('#matchCount'), /17 из 886/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
@@ -295,7 +299,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   for (const [label, total] of [
     ['Ссылка на областной каталог', 908],
-    ['Без изображений', 3327],
+    ['Без изображений', 3331],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 838],
     ['До 1990 и после 1999', 17],
@@ -339,7 +343,7 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'Фото в атласе');
-  assert.equal(await n(), 890);
+  assert.equal(await n(), 886);
   await click('#unmapped');
   assert.equal(await n(), 103);
   await click('.placeDetails');

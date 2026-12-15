@@ -144,8 +144,8 @@ for (const o of cat) {
   o.landmark = research.landmarks[o.id];
   if (source) {
     o.regionUrl = heritageLink(source.id);
-    if (source.liveCount)
-      o.article = { id: source.id, url: o.regionUrl, title: o.title, count: source.liveCount };
+    if (source.permissions?.length)
+      o.article = { id: source.id, url: o.regionUrl, title: o.title, permissions: source.permissions };
     o.inspection =
       source.copies?.map(([src, date]) => ({
         src,
@@ -191,6 +191,7 @@ for (const o of cat) {
     personal,
     past,
     photos,
+    credits,
   });
   if (Number.isFinite(o.lat) && Number.isFinite(o.lon)) o.pos = toPoint(o);
   dataIndex.set(

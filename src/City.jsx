@@ -12,7 +12,7 @@ import {
   material,
 } from './data';
 import { mountCity } from './cityMap';
-import { useApp, Icon, Picture, Button, Link } from './ui';
+import { useApp, Icon, Picture, Button, Link, MapCredit } from './ui';
 import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
@@ -120,7 +120,7 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking }) {
   );
 }
 export function City() {
-  const { go, period, show, location, select, walk, stack } = useApp();
+  const { go, period, setPeriod, show, location, select, walk, stack } = useApp();
   const engine = useRef();
   const root = useRef(),
     view = useRef(),
@@ -132,9 +132,14 @@ export function City() {
     [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
   const walking = location.walking;
-  const list = walking
+  const filtered = walking
     ? routeStops
     : places.filter((p) => !period || p.frames.some((f) => f[1] === period));
+  // Some periods in the gallery have links only and no map previews.
+  const list = filtered.length ? filtered : places;
+  useLayoutEffect(() => {
+    if (!filtered.length && period) setPeriod(0);
+  }, [filtered.length, period, setPeriod]);
   const first = (p) =>
     Math.max(
       0,
@@ -143,7 +148,9 @@ export function City() {
   const p = list.includes(location.p) ? location.p : list[0],
     pos = list.indexOf(p);
   const i =
-    location.p === p && (!period || p.frames[location.i]?.[1] === period) ? location.i : first(p);
+    location.p === p && p.frames[location.i] && (!period || p.frames[location.i][1] === period)
+      ? location.i
+      : first(p);
   const f = p.frames[i];
   function setPlan(year) {
     changePlan(year);
@@ -355,7 +362,7 @@ export function City() {
           <Icon name="book-open" />О месте
         </button>
         <small className="credit">
-          © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> · OpenFreeMap
+          <MapCredit />
         </small>
       </section>
       {hidden ? (

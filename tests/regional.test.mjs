@@ -12,7 +12,7 @@ test('Областной каталог извлекает фото и подп�
   const p = await b.newPage();
   const result = await build({
     stdin: {
-      contents: "export { readArticle } from './Regional.jsx'",
+      contents: "export { readArticle, approvedPhotos } from './Regional.jsx'",
       resolveDir: fileURLToPath(new URL('../src/', import.meta.url)),
     },
     plugins: [
@@ -44,10 +44,18 @@ test('Областной каталог извлекает фото и подп�
       { id: 42, content: { rendered } },
       { id: 42, title: 'Храм' }
     );
-    return { ...article, bad: !!window.bad };
+    const updated = rendered + '<img src="https://vrn-heritage.ru/wp-content/uploads/2022/09/new.jpg">';
+    const result = window.catalog.approvedPhotos(
+      { id: 42, content: { rendered: updated } },
+      { id: 42, title: 'Храм', permissions: [{ src, author: 'Автор' }] }
+    );
+    return { ...article, bad: !!window.bad, approved: result.pictures.map((p) => [p.src, p.credit[0]]) };
   });
   assert.equal(data.bad, false);
   assert.ok(!('paragraphs' in data));
   assert.equal(data.pictures.length, 1);
+  assert.deepEqual(data.approved, [
+    ['https://vrn-heritage.ru/wp-content/uploads/2022/09/test.jpg', 'Автор'],
+  ]);
   assert.equal(data.pictures[0].title, 'Фото 2020 года');
 });
