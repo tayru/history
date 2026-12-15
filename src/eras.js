@@ -1,3 +1,4 @@
+import { symbols, shield } from './eraSymbols';
 import arms from './imperial-1883.png';
 export { arms };
 // The symbol and its name are shared by the canvas and the catalogue.
@@ -7,30 +8,24 @@ export const eras = {
     range: 'Включая каменный и бронзовый века',
     color: '#815331',
     soft: '#f6e8d6',
-    shape:
-      'M-10 8V-1Q-9-10 0-8Q8-9 9-2L10 6Q10 10 5 8L6 5L7 6L6 0L3 1V8H-1V3H-5V8Z M3-5a1 1 0 1 0 .1 0Z',
   },
   Древность: {
     name: 'Древность',
     range: 'I–VIII века',
     color: '#ae521e',
     soft: '#ffecdd',
-    shape:
-      'M-5-10H5L3-6H8Q12-3 6 2L4 3L1 8L3 10H-3L-1 8L-4 3Q-13-3-8-6H-3Z M4-4L6 0Q10-5 4-4 M-4-4Q-10-5-6 0Z',
   },
   Средневековье: {
     name: 'Средневековье',
     range: 'IX век — 1546 год',
     color: '#53438a',
     soft: '#eee9fb',
-    shape: 'M-10 9V-7H-7V-4H-4V-10H4V-4H7V-7H10V9H3V4A3 3 0 0 0-3 4V9Z',
   },
   Царство: {
     name: 'Русское царство',
     range: '1547–1721',
     color: '#186351',
     soft: '#e0f2e7',
-    shape: 'M-10-6L-5-1L0-10L5-1L10-6L8 4H-8Z M-8 6H8V9H-8Z',
   },
   Имперский: {
     range: '1721–1917',
@@ -43,14 +38,12 @@ export const eras = {
     range: '1917–1922',
     color: '#89284e',
     soft: '#f8e3ee',
-    shape: 'M-8 10V-10H-5V-9H10L5-4L10 1H-5V10Z',
   },
   Советский: {
     range: '1923–1991',
     name: 'Советская эпоха',
     color: '#ac372b',
     soft: '#fae8df',
-    shape: 'M0 -11 L3 -3.4 11 -3 4.7 2.1 6.7 10 0 5.5 -6.7 10 -4.7 2.1 -11 -3 -3 -3.4Z',
   },
   Современный: {
     name: 'Российская Федерация',
@@ -60,6 +53,16 @@ export const eras = {
     stripes: ['#ffffff', '#0039a6', '#d52b1e'],
   },
 };
+const paths = new Map();
+const shieldPath = new Path2D(shield);
+function symbolPaths(era) {
+  if (!paths.has(era))
+    paths.set(
+      era,
+      symbols[era].map(([color, d]) => [color, new Path2D(d)])
+    );
+  return paths.get(era);
+}
 export const imperialPin = 'url("' + arms + '")';
 export const eagle = new Image();
 eagle.src = arms;
@@ -79,24 +82,43 @@ export function mark(ctx, era, x, y, radius) {
   ctx.translate(x, y);
   ctx.scale(radius / 10, radius / 10);
   if (item?.stripes) {
+    ctx.scale(0.68, 0.68);
+    ctx.translate(-16, -16);
     ctx.strokeStyle = '#fffcf2';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(-10.5, -7, 21, 14);
+    ctx.lineWidth = 6;
+    ctx.stroke(shieldPath);
+    ctx.save();
+    ctx.clip(shieldPath);
     // Paint over a solid base to avoid hairlines at fractional zoom.
     item.stripes.forEach((color, i) => {
       ctx.fillStyle = color;
-      const top = -7 + (i * 14) / 3;
-      ctx.fillRect(-10.5, top, 21, 7 - top);
+      ctx.fillRect(3, 3 + i * 8, 26, 27 - i * 8);
     });
-    ctx.strokeStyle = '#263d5a';
-    ctx.lineWidth = 0.9;
-    ctx.strokeRect(-10.5, -7, 21, 14);
+    ctx.restore();
+    ctx.strokeStyle = '#1b3961';
+    ctx.lineWidth = 2;
+    ctx.stroke(shieldPath);
     ctx.restore();
     return;
   }
-  const glyph = item?.shape ? new Path2D(item.shape) : new Path2D();
-  if (!item?.shape) glyph.arc(0, 0, 6.4, 0, Math.PI * 2);
+  if (symbols[era]) {
+    ctx.scale(0.68, 0.68);
+    ctx.translate(-16, -16);
+    ctx.strokeStyle = '#fffcf2';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    const layers = symbolPaths(era);
+    ctx.stroke(layers[0][1]);
+    for (const [color, path] of layers) {
+      ctx.fillStyle = color;
+      ctx.fill(path, 'evenodd');
+    }
+    ctx.restore();
+    return;
+  }
+  const glyph = new Path2D();
+  glyph.arc(0, 0, 6.4, 0, Math.PI * 2);
   ctx.fillStyle = item?.color || neutral;
   ctx.lineWidth = 3.5;
   ctx.lineJoin = 'round';

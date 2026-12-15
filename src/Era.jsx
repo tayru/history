@@ -1,4 +1,6 @@
 import { eras, arms } from './eras';
+import { shield, symbols } from './eraSymbols';
+import { useId } from 'react';
 function ImperialFlag() {
   return (
     <svg viewBox="0 0 120 60" aria-hidden="true" className="imperialFlag">
@@ -18,26 +20,39 @@ export function EraSymbol({ value }) {
       </svg>
     );
   const item = eras[value];
-  if (item?.stripes)
-    return (
-      <svg className="eraSymbol rfFlag" viewBox="0 0 27 18" aria-hidden="true">
-        {item.stripes.map((fill, i) => (
-          <rect key={fill} y={i * 6} width="27" height={18 - i * 6} fill={fill} />
-        ))}
-      </svg>
-    );
+  if (item?.stripes) return <Tricolor stripes={item.stripes} />;
   return item ? (
     <svg
       width="16"
       height="16"
-      viewBox="-12 -12 24 24"
-      fill={item.color}
+      viewBox="0 0 32 32"
+      fillRule="evenodd"
       className="eraSymbol"
       aria-hidden="true"
     >
-      <path d={item.shape} />
+      {symbols[value].map(([fill, d], i) => (
+        <path key={i} d={d} fill={fill} />
+      ))}
     </svg>
   ) : null;
+}
+function Tricolor({ stripes }) {
+  const clip = useId();
+  return (
+    <svg className="eraSymbol rfFlag" viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <clipPath id={clip}>
+          <path d={shield} />
+        </clipPath>
+      </defs>
+      <g clipPath={'url(#' + clip + ')'}>
+        {stripes.map((fill, i) => (
+          <rect key={fill} x="3" y={3 + i * 8} width="26" height={27 - i * 8} fill={fill} />
+        ))}
+      </g>
+      <path d={shield} fill="none" stroke="#1b3961" strokeWidth="2" />
+    </svg>
+  );
 }
 export function EraBadge({ value, large = false }) {
   const item = eras[value];

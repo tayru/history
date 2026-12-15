@@ -1,5 +1,6 @@
 import { satellite1964 } from './satellite';
 import { imperialPin, eras } from './eras';
+import { EraSymbol } from './Era';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   places,
@@ -285,6 +286,9 @@ export function City() {
               onClick={() => choose(x)}
             >
               <Picture f={x === p ? f : x.frames[first(x)]} />
+              {photoObjects.get(x.id)?.era !== 'Имперский' && (
+                <EraSymbol value={photoObjects.get(x.id)?.era} />
+              )}
               <span>
                 {x.title}
                 {photoObjects.get(x.id)?.era && ' · ' + eras[photoObjects.get(x.id).era].name}

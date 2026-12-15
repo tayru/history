@@ -333,7 +333,8 @@ header button:focus-visible {
 .timeViews figure {
   min-width: 0;
 }
-.timeViews figure figcaption, .thenNow figcaption small {
+.timeViews figure figcaption,
+.thenNow figcaption small {
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -396,55 +397,31 @@ header button:focus-visible {
 .pin.dot[data-era='Имперский']:after {
   bottom: -1px;
 }
-.eraSymbol.rfFlag,
-.pin[data-era='Современный']:after {
-  width: 18px;
-  height: 12px;
-  border-radius: 1px;
-  box-shadow: 0 0 0 1px #263d5a70;
-}
-.recordEra .rfFlag {
-  width: 27px;
-  height: 18px;
-}
-.pin[data-era='Современный']:after {
-  background: linear-gradient(to bottom, #fff 33.333%, #0039a6 33.333% 66.667%, #d52b1e 66.667%);
-  bottom: -17px;
-  border: 0;
-}
-.pin.dot[data-era='Современный']:after {
-  bottom: 3px;
-}
-.pin:not([data-era='Советский']):not([data-era='Имперский']):not([data-era='Современный']):after {
+.pin:not([data-era='Имперский']):after {
   background: #756d5c;
+}
+.pin:has(> .eraSymbol):after,
+.pin.dot:has(em) > .eraSymbol {
+  display: none;
+}
+.pin > .eraSymbol {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  translate: -50% 0;
+  height: 22px;
+  width: 22px;
+  filter: drop-shadow(0 1px 1px #fffcf2);
+  pointer-events: auto;
+}
+.pin.dot > .eraSymbol {
+  bottom: 0;
 }
 .pin[aria-pressed='true'][data-era='Имперский'] img {
   border-color: var(--imperial);
 }
 .pin[aria-pressed='true'][data-era='Имперский']:after {
   filter: drop-shadow(0 1px 2px #4b2d16a6);
-}
-.pin.dot[data-era='Советский']:after {
-  bottom: 1px;
-}
-.pin[data-era='Советский']:after {
-  background: #ac372b;
-  clip-path: polygon(
-    50% 0,
-    63% 34%,
-    100% 36%,
-    71% 60%,
-    81% 100%,
-    50% 77%,
-    18% 100%,
-    29% 60%,
-    0 36%,
-    37% 34%
-  );
-  border: 0;
-  width: 20px;
-  height: 20px;
-  bottom: -21px;
 }
 @media (min-width: 851px) and (max-width: 1220px) {
   .atlasBar button {
@@ -1144,11 +1121,27 @@ span.viewerMessage {
 .viewerStage:has([aria-pressed='false']) {
   touch-action: pan-y pinch-zoom;
 }
-.eraBadge[data-era='Имперский'] {
+.eraBadge {
   padding: 0 7px 0 0;
   gap: 6px;
   overflow: hidden;
   border-radius: 3px;
+}
+.eraBadge .eraSymbol {
+  width: 27px;
+  height: 28px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--period) 10%, var(--tint));
+}
+.eraBadge:not([data-era='Имперский']) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--period) 18%, transparent);
+}
+.keyLine .eraBadge {
+  font-size: 12px;
+}
+.epochPicker .eraSymbol {
+  width: 20px;
+  height: 20px;
 }
 .eraBadge[data-era='Имперский'] .eraSymbol {
   width: 27px;
@@ -1405,7 +1398,8 @@ span.viewerMessage {
   width: max-content;
   max-width: 76%;
 }
-.tileStatus span, #cityRetry,
+.tileStatus span,
+#cityRetry,
 #tileRetry {
   background: #fffdf6;
   color: #492e24;
@@ -1854,8 +1848,13 @@ span.viewerMessage {
   min-height: 36px;
   cursor: pointer;
 }
-.cityStatus { bottom: 116px; }
-#cityRetry { pointer-events:auto; cursor:pointer; }
+.cityStatus {
+  bottom: 116px;
+}
+#cityRetry {
+  pointer-events: auto;
+  cursor: pointer;
+}
 .curtain {
   z-index: 1;
   position: absolute;
@@ -1863,17 +1862,19 @@ span.viewerMessage {
   width: 3px;
   background: #fffaf0;
   box-shadow: 0 0 5px #31241a88;
-  pointer-events:none;
+  pointer-events: none;
 }
 .curtain span {
   position: absolute;
   top: 46%;
-  transform: translate(-50%,-50%);
-  touch-action:none;
-  pointer-events:auto;
-  cursor:ew-resize;
-  font: 700 22px/38px Manrope,sans-serif;
-  text-align:center;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  pointer-events: auto;
+  cursor: ew-resize;
+  font:
+    700 22px/38px Manrope,
+    sans-serif;
+  text-align: center;
   width: 44px;
   border: 2px solid #fffaf0;
   border-radius: 22px;
