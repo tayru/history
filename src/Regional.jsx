@@ -34,16 +34,12 @@ export function readArticle(payload, source) {
   return { pictures };
 }
 
-// Each card starts with a link only. Loading a previous card never opts in another one.
+// Only approved articles receive a source object in the public build.
 export function useArticle(source) {
   const [request, setRequest] = useState(null);
   const [result, setResult] = useState(null);
   useEffect(() => {
-    if (!request) return;
-    if (request.source !== source) {
-      setRequest(null);
-      return;
-    }
+    if (!source) return;
     const ctrl = new AbortController();
     let active = true;
     const timeout = setTimeout(() => ctrl.abort(), 12000);
@@ -60,10 +56,10 @@ export function useArticle(source) {
       .then((payload) => {
         if (!active) return;
         const next = readArticle(payload, source);
-        setResult({ request, ...next });
+        setResult({ source, request, ...next });
       })
       .catch(() => {
-        if (active) setResult({ request, failed: true });
+        if (active) setResult({ source, request, failed: true });
       })
       .finally(() => clearTimeout(timeout));
     return () => {
@@ -72,12 +68,11 @@ export function useArticle(source) {
       clearTimeout(timeout);
     };
   }, [source, request]);
-  const article =
-    request?.source !== source || !request
-      ? null
-      : result?.request === request
-        ? result
-        : { loading: true };
+  const article = !source
+    ? null
+    : result?.source === source && result.request === request
+      ? result
+      : { loading: true };
   return [article, () => setRequest({ source })];
 }
 
@@ -87,11 +82,11 @@ export function RegionalGallery({ article, source, retry, open }) {
     return (
       <div className="regionalRequest">
         {article?.failed && <p role="status">Сайт источника не ответил или фото недоступны.</p>}
-        {article?.loading ? (
+        {!article || article.loading ? (
           <span role="status">Загружаем фото…</span>
         ) : (
           <button type="button" onClick={retry}>
-            {article?.failed ? 'Попробовать ещё раз' : 'Показать фото с сайта источника'}
+            Попробовать ещё раз
           </button>
         )}
         <Link url={source.url}>Статья в областном каталоге</Link>

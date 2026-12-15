@@ -1,3 +1,4 @@
+import { canEmbedArticle } from './regional-access.mjs';
 import { recordPhotos } from './src/sharedHouses.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -136,7 +137,7 @@ for (const [id, h] of Object.entries(regional))
       '',
       '',
       '',
-      'Фото по запросу и закрытая копия',
+      canEmbedArticle(h.id) ? 'Показ с сайта источника и закрытая копия' : 'Ссылка и закрытая копия',
       year
     );
 for (const [id, n] of Object.entries(data('past-matches')))

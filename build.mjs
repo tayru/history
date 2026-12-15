@@ -1,3 +1,4 @@
+import { canEmbedArticle } from './regional-access.mjs';
 import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
@@ -89,7 +90,8 @@ for (const [id, entry] of Object.entries(data.heritage)) {
     throw Error('Invalid regional source ' + id);
   if (local)
     entry.copies = entry.images.map(([name, year]) => [copyPersonal('VrnHeritage', name), year]);
-  if (web) entry.liveCount = entry.images.length;
+  delete entry.liveCount;
+  if (web && canEmbedArticle(entry.id)) entry.liveCount = entry.images.length;
   delete entry.images;
 }
 data.personal = {};

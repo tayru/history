@@ -804,7 +804,7 @@ export function Record({ id, snapshot }) {
               )}
               {o.regionUrl && !o.article && !o.inspection.length && (
                 <p className="regionalLink">
-                  <Link url={o.regionUrl}>Смотреть снимки в областном каталоге</Link>
+                  <Link url={o.regionUrl}>Открыть фотографии в областном каталоге</Link>
                 </p>
               )}
               {!o.hasPicture && !o.pastId && !o.regionUrl && !o.gallery && !o.contextPhotos.length && (
