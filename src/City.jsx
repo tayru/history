@@ -24,10 +24,11 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
       </div>
       <strong className="planGroupLabel">Сравнить с современной картой</strong>
       <div className="planChoices">
-        {[1871, 1910, 0].map((y) => (
+        {[1871, 1910, 1989, 0].map((y) => (
           <button
             key={y}
             data-plan={y}
+            title={y === 1989 ? 'Электротранспорт 1989 года' : undefined}
             aria-pressed={plan === y}
             onClick={() => {
               setPlan(y);
@@ -38,6 +39,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
           </button>
         ))}
       </div>
+      <small className="transportHint">1989 · Трамваи и троллейбусы</small>
       <label id="pinSwitch">
         <input
           type="checkbox"
@@ -81,7 +83,7 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe,
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
       <div className="planChoices">
-        {[1871, 1910, 0].map((y) => (
+        {[1871, 1910, 1989, 0].map((y) => (
           <button key={y} aria-pressed={plan === y} onClick={() => setPlan(y)}>
             {y || 'Сегодня'}
           </button>
@@ -129,11 +131,11 @@ export function City() {
   const { go, period, setPeriod, show, location, select, walk, stack } = useApp();
   const engine = useRef();
   const root = useRef(),
-    view = useRef(),
+    view = useRef(location.transport ? { X: 1000, Y: 500, S: 0.039 } : undefined),
     prev = useRef(period);
   const startPlans = location.action === 'plans';
-  const [panel, setPanel] = useState(startPlans),
-    [plan, changePlan] = useState(startPlans ? 1871 : 0),
+  const [panel, setPanel] = useState(startPlans && !location.transport),
+    [plan, changePlan] = useState(location.transport ? 1989 : startPlans ? 1871 : 0),
     [alpha, setAlpha] = useState(72),
     [wipe, setWipe] = useState(false),
     [edge, setEdge] = useState(50),
@@ -405,6 +407,26 @@ export function City() {
         <button id="reopen" hidden={hidden || !folded} onClick={() => setFolded(false)}>
           <Icon name="book-open" />О месте
         </button>
+        {plan === 1989 && (
+          <span className="transportBy">
+            Маршруты 1989 ·{' '}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Voronezh-old.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              А. Буслов
+            </a>{' '}
+            · адаптация ·{' '}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/3.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY-SA 3.0
+            </a>
+          </span>
+        )}
         <small className="credit">
           <MapCredit />
         </small>

@@ -38,9 +38,10 @@ function linkedOverlay() {
   return result;
 }
 function App() {
-  const [startPlans] = useState(
-    () => !window.location.hash && new URLSearchParams(window.location.search).get('plans') === 'all'
+  const [requestedPlan] = useState(
+    () => !window.location.hash && new URLSearchParams(window.location.search).get('plans')
   );
+  const startPlans = ['all', '1989'].includes(requestedPlan);
   const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
@@ -77,12 +78,17 @@ function App() {
   }, []);
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
-  const [location, setLocation] = useState({ p: places[0], i: 0, action: startPlans ? 'plans' : '' });
+  const [location, setLocation] = useState({
+    p: places[0],
+    i: 0,
+    action: startPlans ? 'plans' : '',
+    transport: requestedPlan === '1989',
+  });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   function go(mode, params) {
     if (startPlans) {
       const url = new URL(window.location.href);
-      if (url.searchParams.get('plans') === 'all') {
+      if (url.searchParams.get('plans') === requestedPlan) {
         url.searchParams.delete('plans');
         history.replaceState(history.state, '', url);
       }

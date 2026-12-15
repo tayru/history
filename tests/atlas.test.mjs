@@ -176,6 +176,16 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#scheme');
   await click('#schemeZoom');
   await close();
+  await click('[data-plan="1989"]');
+  await page.waitForSelector('.transportBy');
+  await page.selectOption('.planCompare', 'split');
+  await page.fill('#opacity', '55');
+  assert.equal(await page.innerText('.fadePlan output'), '55%');
+  await click('.viewSheet');
+  await page.waitForSelector('#schemeZoom');
+  await close();
+  await page.selectOption('.planCompare', 'fade');
+  await click('#layers');
   await click('[data-plan="1910"]');
   for (let i = 0; i < 6; i++) await click('#minus');
   assert.ok(await page.isEnabled('#minus'));

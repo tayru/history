@@ -14,9 +14,8 @@ const online = [
 export const mapArchive = [
   ...Object.entries(planSheets).map(([year, plan]) => ({
     year: Number(year),
-    title: plan.m ? year + ' · План Воронежа' : plan.name,
+    title: plan.m && year !== '1989' ? year + ' · План Воронежа' : plan.name,
     overlay: !!plan.m,
   })),
   ...online.map(([code, title]) => ({ code, title, year: Number(title.slice(0, 4)) })),
-  { year: 1989, title: '1989 · Электротранспорт' },
 ].sort((a, b) => a.year - b.year);

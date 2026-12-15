@@ -1,3 +1,4 @@
+import { routeLayer } from './routeLayer';
 import { planSheets, photos } from './data';
 import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { paintTiles, watchTiles, retryTiles } from './geometry';
@@ -413,7 +414,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     ctx.scale(S / 0.12, S / 0.12);
     ctx.transform(a, b, c, d, e - 420, f - 420);
     ctx.globalAlpha = split == null ? alpha : 1;
-    ctx.drawImage(sheet.im, 0, 0, 1000, (1000 * sheet.im.height) / sheet.im.width);
+    if (plan === 1989) sheet.routes ??= routeLayer(sheet.im, sheet.m);
+    ctx.drawImage(sheet.routes || sheet.im, 0, 0, 1000, (1000 * sheet.im.height) / sheet.im.width);
     ctx.restore();
   }
   function paintWalk() {
