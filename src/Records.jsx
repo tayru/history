@@ -576,7 +576,7 @@ export function Record({ id, snapshot, sequence, activeEra }) {
   const next = position >= 0 ? order[position + 1] : null;
   const previous = position > 0 ? order[position - 1] : null;
   const step = (record) => replace('record', { id: record.id, sequence: order, activeEra });
-  const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
+  const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src] || [];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
   const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
@@ -1130,12 +1130,15 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                 <Link url={'https://www.wikidata.org/wiki/' + encodeURIComponent(o.wd)}>Викиданные</Link>
               )}
             </div>
-            <p className="hsource">
-              № {id} {!o.registry && o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
-              <br />
-              <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
-              <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
-            </p>
+            {o.sources?.length > 0 && <Refs items={o.sources} />}
+            {url && (
+              <p className="hsource">
+                № {id} {!o.registry && o.reg && ' · ЕГРОКН по Викигиду ' + o.reg}
+                <br />
+                <Link url={url + '#' + id}>Викигид · {name}</Link> ·{' '}
+                <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+              </p>
+            )}
           </details>
         </div>
       </div>

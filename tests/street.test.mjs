@@ -218,6 +218,12 @@ test('Подложка обновляется после задержки, пл�
   await page.click('dialog .close');
   await page.waitForSelector('#nearRadius');
   assert.equal(await page.inputValue('#nearRadius'), '300');
+  await page.goto('https://atlas.test/#place=vrn-shkolny');
+  await page.waitForSelector('#recordIntro .description');
+  assert.match(await page.innerText('#recordIntro .description'), /информационный стенд/);
+  assert.match(await page.innerText('#recordIntro .recordEra'), /2005/);
+  assert.equal(await page.locator('#recordRefs a[href*="wikivoyage"]').count(), 0);
+  assert.equal(await page.locator('#recordRefs a[href*="vestivrn.ru"]').count(), 1);
   await page.goto('https://atlas.test/#place=3600000390');
   await page.waitForSelector('#recordIntro .regionalLink');
   assert.equal(await page.locator('#recordMedia').count(), 0);
