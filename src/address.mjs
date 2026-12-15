@@ -23,16 +23,23 @@ function streetKey(s) {
   return type ? [type + ' ' + short, short] : [short];
 }
 
+export function streetKeyForMap(s) {
+  const text = clean(s)
+    .replace('улица севастьяновский съезд', 'севастьяновский съезд')
+    .replace('севостьяновский съезд', 'севастьяновский съезд')
+    .replace('улица iii интернационала', 'улица 3 интернационала')
+    .replace('улица 20 лет октября', 'улица 20 летия октября')
+    .replace('улица освобождения труда', 'улица освобождение труда')
+    .replace('улица бучкури', 'улица художника бучкури')
+    .replace('улица металлистов гора', 'улица гора металлистов')
+    .replace('20 летия влксм', '20 лет влксм');
+  return streetKey(text)[0];
+}
 export function oldNamesIndex(rows) {
   const index = new Map();
-  function key(s) {
-    const text = clean(s)
-      .replace('улица севастьяновский съезд', 'севастьяновский съезд')
-      .replace('севостьяновский съезд', 'севастьяновский съезд')
-      .replace('20 летия влксм', '20 лет влксм');
-    return streetKey(text)[0];
-  }
+  const key = streetKeyForMap;
   for (const row of rows) {
+    if (row.referenceOnly) continue;
     const k = key(row.after);
     if (!index.has(k)) index.set(k, []);
     index.get(k).push(row);
@@ -68,7 +75,8 @@ export function addressIndex(catalog, renames, city, older) {
         names = streetKey(text);
         if (o.area === city) {
           const verified = older?.(text, o.lat, o.lon);
-          const aliases = verified?.map((x) => x.before) ?? oldNames.get(names[0]);
+          const aliases =
+            verified?.flatMap((x) => [x.before, ...(x.aliases || [])]) ?? oldNames.get(names[0]);
           if (verified?.length) o.former = [...new Set([...(o.former || []), ...verified])];
           if (aliases?.length) {
             o.streetAliases = [o.streetAliases, ...aliases].filter(Boolean).join(' ');

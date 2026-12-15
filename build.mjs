@@ -1,5 +1,6 @@
 import { permissionsFor } from './regional-access.mjs';
 import { readingPages } from './pages.mjs';
+import { streetLines } from './src/streetLines.mjs';
 import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
 import { checkWebTree, useExternalLinks } from './public-rights.mjs';
@@ -28,6 +29,11 @@ const data = Object.fromEntries(
     'past-extra',
   ].map((k) => [k, json(k)])
 );
+data.geo.streetGeometry = json('street-geometry');
+data.geo.streetLines = streetLines(json('old-streets'), [
+  ...data.geo.labels,
+  ...data.geo.streetGeometry.features.map((f) => f.label),
+]);
 // Separate compressed blocks keep the atlas offline while decoding only the current viewport.
 data.geo.blocks = Object.fromEntries(
   Object.entries({ ...json('metro'), ...json('area') }).map(([key, tile]) => [

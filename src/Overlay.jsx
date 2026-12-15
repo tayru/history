@@ -46,12 +46,18 @@ function Finder() {
     list = useRef();
   const found = useMemo(() => search(q), [q]);
   const rows = found.filter((r) => !group || r.e.m === group);
-  const oldMatch =
-    !group &&
-    /^(?:старый воронеж|воронеж до 1917(?: года)?|дореволюционный воронеж|старые улицы|дореволюционные названия)$/.test(
-      lite(q)
-    );
   const avenueMatch = !group && streetQuery(lite(q));
+  const streetMatch =
+    !group &&
+    !avenueMatch &&
+    lite(q).length >= 4 &&
+    historicStreets.some((row) => row.lookup.includes(lite(q)));
+  const oldMatch =
+    streetMatch ||
+    (!group &&
+      /^(?:старый воронеж|воронеж до 1917(?: года)?|дореволюционный воронеж|старые улицы|дореволюционные названия)$/.test(
+        lite(q)
+      ));
   const total = rows.length + Number(oldMatch) + Number(avenueMatch);
   const groups = Object.keys(labels)
     .map((k) => [k, found.filter((r) => r.e.m === k).length])
@@ -135,8 +141,12 @@ function Finder() {
       <div id="fdBody" ref={body} onKeyDown={keys}>
         <div id="fdItems" ref={list}>
           {oldMatch && (
-            <button className="streetLink" onClick={() => show('oldCity')}>
-              Воронеж до 1917 года <Icon name="chevron-right" />
+            <button
+              className="streetLink"
+              onClick={() => show('oldCity', { query: streetMatch ? q : '' })}
+            >
+              {streetMatch ? 'Старые названия улиц' : 'Воронеж до 1917 года'}{' '}
+              <Icon name="chevron-right" />
             </button>
           )}
           {avenueMatch && <StreetLink />}
@@ -742,21 +752,34 @@ function PlaceList({ item }) {
     </section>
   );
 }
-function OldCity() {
+function OldCity({ query = '' }) {
   const { go, openMap, show } = useApp();
-  const mapped = [...oldVoronezh].filter((o) => o.pos);
-  const streets = historicStreets.map((r) => ({
-    ...r,
-    count: mapped.filter((o) => o.former?.some((v) => v.before === r.before)).length,
-    split: historicStreets.some((v) => v !== r && v.before === r.before),
-  }));
+  const [filter, setFilter] = useState(query);
+  const mapped = useMemo(() => [...oldVoronezh].filter((o) => o.pos), []);
+  const counts = useMemo(() => {
+    const result = new Map();
+    for (const o of mapped)
+      for (const row of o.former || []) result.set(row, (result.get(row) || 0) + 1);
+    return result;
+  }, [mapped]);
+  const words = lite(filter).split(' ');
+  const streets = historicStreets
+    .filter((row) => words.every((word) => row.lookup.includes(word)))
+    .sort((a, b) => a.before.localeCompare(b.before, 'ru', { numeric: true }));
   const frame = places[0].frames.find((f) => f[1] === 2);
-  const onMap = (q = '') => go('atlas', { section: 'catalog', oldCity: true, a: city, q });
+  const onMap = (street) =>
+    go('atlas', {
+      section: 'catalog',
+      oldCity: true,
+      a: city,
+      street,
+      q: counts.has(street) ? street.before : '',
+    });
   return (
     <section className="placeList historicDirectory">
-      <div className="etop">Исторический центр</div>
+      <div className="etop">Исторические названия</div>
       <h2>Воронеж до 1917 года</h2>
-      {frame && (
+      {frame && !query && !filter && (
         <figure className="historicView">
           <Picture f={frame} />
           <figcaption>
@@ -777,18 +800,38 @@ function OldCity() {
         <button onClick={() => openMap('plans')}>Старые планы</button>
       </div>
       <h3>Как назывались улицы</h3>
+      <div className="oldLookup">
+        <input
+          id="oldQuery"
+          aria-label="Старое или современное название"
+          type="search"
+          value={filter}
+          placeholder="Улица или переулок"
+          onFocus={(event) => event.currentTarget.parentElement.scrollIntoView({ block: 'start' })}
+          onChange={(e) => setFilter(e.target.value)}
+        />
+        <small role="status">
+          {streets.length} из {historicStreets.length}
+        </small>
+      </div>
+      {!streets.length && <p>Совпадений нет. Попробуйте часть названия.</p>}
       {streets.map((row) => (
         <article key={row.after + row.before}>
           <strong>{row.before}</strong>
           <span>{row.after}</span>
+          {!!row.aliases?.length && (
+            <small className="streetAliases">Другие названия · {row.aliases.join(', ')}</small>
+          )}
           <p>
             {row.note} <Link url={row.url}>Источник</Link>
           </p>
-          {row.count > 0 && (
-            <button className="historicFilter" onClick={() => onMap(row.before)}>
-              {row.split ? 'Оба участка на карте' : 'Места на карте'} · {row.count}
+          {row.paths.length > 0 ? (
+            <button className="historicFilter" onClick={() => onMap(row)}>
+              Показать на карте{counts.has(row) && ' · ' + counts.get(row)}
               <Icon name="chevron-right" />
             </button>
+          ) : (
+            <small className="streetAliases">Без привязки к карте</small>
           )}
           {row.after === streetName && (
             <button className="historicFilter" onClick={() => show('street')}>
@@ -829,7 +872,7 @@ export function Overlay({ item }) {
       css={css[type]}
       close={close}
     >
-      {type === 'oldCity' && <OldCity />}
+      {type === 'oldCity' && <OldCity query={item.query} />}
       {type === 'record' && (
         <Record
           key={id}

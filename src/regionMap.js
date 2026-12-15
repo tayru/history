@@ -16,6 +16,7 @@ export function mountRegion(
     openHeritage,
     activeEra,
     oldCity,
+    selectedStreet,
     streetNames,
     picking,
     onPoint,
@@ -224,7 +225,7 @@ export function mountRegion(
   }
   function labelStreets(d, used, names = new Set()) {
     if (!d) return;
-    if (oldCity) return paintOldLabels(ctx, d, used, W, H);
+    if (oldCity) return paintOldLabels(ctx, d, used, W, H, false, selectedStreet);
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -292,6 +293,20 @@ export function mountRegion(
     line(0, '#aa987b', 1.4);
     ctx.restore();
     const closeUp = cityDetail();
+    if (selectedStreet && S >= 1) {
+      ctx.save();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#922336aa';
+      ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (const line of selectedStreet.paths) {
+        ctx.moveTo(px(3584 + line[0] / 64), py(7936 + line[1] / 64));
+        for (let i = 2; i < line.length; i += 2)
+          ctx.lineTo(px(3584 + line[i] / 64), py(7936 + line[i + 1] / 64));
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
     const overview = section !== 'catalog',
       small = W < 500 || H < 370;
     const used = atlas

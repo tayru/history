@@ -312,6 +312,40 @@
   font: 700 24px/1.2 var(--serif);
   margin-bottom: 14px;
 }
+.oldLookup {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+}
+.oldLookup input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  font: inherit;
+}
+.oldLookup small,
+.streetAliases {
+  display: block;
+  color: #665c50;
+  font-size: 13px;
+}
+@media (max-width: 500px) {
+  .oldLookup {
+    display: block;
+  }
+  .oldLookup input {
+    width: 100%;
+    font-size: 16px;
+  }
+}
 .historicDirectory article {
   border-top: 1px solid var(--line);
   padding: 16px 0 9px;

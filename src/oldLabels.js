@@ -1,8 +1,10 @@
 import { geographicPoint } from './nearby.mjs';
 import { formerNames } from './data';
+import { streetKeyForMap } from './address.mjs';
+import { streetView } from './streetLines.mjs';
 
 // Keep names on the actual street, even if its midpoint is outside the viewport.
-export function paintOldLabels(ctx, layer, occupied, width, height, paired = false) {
+export function paintOldLabels(ctx, layer, occupied, width, height, paired = false, selected) {
   const { x, y, s, streets } = layer;
   if (s * 64 < 3) return;
   const small = width < 500;
@@ -23,108 +25,152 @@ export function paintOldLabels(ctx, layer, occupied, width, height, paired = fal
   ctx.lineWidth = 4;
   ctx.lineJoin = 'round';
   ctx.fillStyle = '#792234';
-  for (const r of streets) {
-    if (!r.line || r.len * s < 48) continue;
-    const pad = (r.len * s) / 2 + 25;
-    if (
-      x + r.x * s < -pad ||
-      x + r.x * s > width + pad ||
-      y + r.y * s < -pad ||
-      y + r.y * s > height + pad
-    )
-      continue;
-    if (formerNames(r.name) === null) continue;
-    const today = small ? r.name.replace(/^проспект /, 'пр-т ') : r.name;
-    let modernWidth = 0;
-    if (paired) {
-      ctx.save();
-      ctx.font = modernFont;
-      modernWidth = ctx.measureText(today).width;
-      ctx.restore();
-    }
-    const pts = r.line;
-    const segments = [];
-    let length = 0;
-    for (let i = 2; i < pts.length; i += 2) {
-      const dx = (pts[i] - pts[i - 2]) * s,
-        dy = (pts[i + 1] - pts[i - 1]) * s;
-      const len = Math.hypot(dx, dy);
-      if (!len) continue;
-      length += len;
-      segments.push({
-        end: length,
-        x: x + pts[i] * s,
-        y: y + pts[i + 1] * s,
-        dx: dx / len,
-        dy: dy / len,
-      });
-    }
-    const at = (d) => {
-      const p = segments.find((v) => v.end >= d) || segments.at(-1);
-      return [p.x + (d - p.end) * p.dx, p.y + (d - p.end) * p.dy];
-    };
-    for (let k = 0; k * 8 < length - 32; k++) {
-      const t = length / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 16;
-      const [cx, cy] = at(t);
-      if (cx < 0 || cx > width || cy < 0 || cy > height) continue;
-      const { lat, lon } = geographicPoint(3584 + (cx - x) / s / 64, 7936 + (cy - y) / s / 64);
-      if (lat < 51.626 || lat > 51.71 || lon < 39.14 || lon > 39.24) continue;
-      const candidates = formerNames(r.name, lat, lon);
-      if (candidates?.length !== 1) continue;
-      const label = candidates[0].before;
-      if (names.has(label)) continue;
-      const half = Math.max(modernWidth, ctx.measureText(label).width) / 2 + 3;
-      if (t < half || length - t < half) continue;
-      const [ax, ay] = at(t - half),
-        [bx, by] = at(t + half);
-      if (Math.hypot(bx - ax, by - ay) < half * 1.93) continue;
-      const angle = Math.atan((by - ay) / (bx - ax)),
-        cos = Math.cos(angle),
-        sin = Math.sin(angle);
-      // Check the thin strip occupied by the rotated text, not its bounding square.
-      for (const offset of [0, 14, -14, 23, -23]) {
-        const tx = cx - sin * offset,
-          ty = cy + cos * offset;
-        const cells = [];
-        for (let v = -half; v <= half; v += 7) {
-          const a = tx + v * cos,
-            b = ty + v * sin;
-          if (
-            a < padding + 2 ||
-            a > width - padding - 2 ||
-            b < padding + 2 ||
-            b > height - padding - 2 ||
-            occupied.some(
-              (box) =>
-                a + padding > box[0] &&
-                a - padding < box[2] &&
-                b + padding > box[1] &&
-                b - padding < box[3]
-            )
-          )
-            break;
-          cells.push([a - padding, b - padding, a + padding, b + padding]);
-        }
-        if (cells.length < Math.floor((half * 2) / 7) + 1) continue;
-        occupied.push(...cells);
-        names.add(label);
+  if (selected) {
+    const priority = streetKeyForMap(selected.after);
+    const first = [],
+      rest = [];
+    for (const r of streets) (streetKeyForMap(r.name) === priority ? first : rest).push(r);
+    draw(first);
+    if (!names.has(selected.before)) drawShortName();
+    draw(rest);
+  } else draw(streets);
+  ctx.restore();
+  return modern;
+
+  function draw(ordered) {
+    for (const r of ordered) {
+      if (!r.line || r.len * s < 48) continue;
+      const pad = (r.len * s) / 2 + 25;
+      if (
+        x + r.x * s < -pad ||
+        x + r.x * s > width + pad ||
+        y + r.y * s < -pad ||
+        y + r.y * s > height + pad
+      )
+        continue;
+      if (formerNames(r.name) === null) continue;
+      const today = small ? r.name.replace(/^проспект /, 'пр-т ') : r.name;
+      let modernWidth = 0;
+      if (paired) {
         ctx.save();
-        ctx.translate(tx, ty);
-        ctx.rotate(angle);
-        ctx.strokeText(label, 0, paired ? -7 : 0);
-        ctx.fillText(label, 0, paired ? -7 : 0);
-        if (paired) {
-          modern.add(r.name);
-          ctx.font = modernFont;
-          ctx.fillStyle = '#655e51';
-          ctx.strokeText(today, 0, 7);
-          ctx.fillText(today, 0, 7);
-        }
+        ctx.font = modernFont;
+        modernWidth = ctx.measureText(today).width;
         ctx.restore();
+      }
+      const pts = r.line;
+      const segments = [];
+      let length = 0;
+      for (let i = 2; i < pts.length; i += 2) {
+        const dx = (pts[i] - pts[i - 2]) * s,
+          dy = (pts[i + 1] - pts[i - 1]) * s;
+        const len = Math.hypot(dx, dy);
+        if (!len) continue;
+        length += len;
+        segments.push({
+          end: length,
+          x: x + pts[i] * s,
+          y: y + pts[i + 1] * s,
+          dx: dx / len,
+          dy: dy / len,
+        });
+      }
+      const at = (d) => {
+        const p = segments.find((v) => v.end >= d) || segments.at(-1);
+        return [p.x + (d - p.end) * p.dx, p.y + (d - p.end) * p.dy];
+      };
+      for (let k = 0; k * 8 < length - 32; k++) {
+        const t = length / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 16;
+        const [cx, cy] = at(t);
+        if (cx < 0 || cx > width || cy < 0 || cy > height) continue;
+        const { lat, lon } = geographicPoint(3584 + (cx - x) / s / 64, 7936 + (cy - y) / s / 64);
+        if (lat < 51.626 || lat > 51.714 || lon < 39.14 || lon > 39.25) continue;
+        const candidates = formerNames(r.name, lat, lon);
+        if (candidates?.length !== 1) continue;
+        const label = candidates[0].before;
+        if (names.has(label)) continue;
+        const half = Math.max(modernWidth, ctx.measureText(label).width) / 2 + 3;
+        if (t < half || length - t < half) continue;
+        const [ax, ay] = at(t - half),
+          [bx, by] = at(t + half);
+        if (Math.hypot(bx - ax, by - ay) < half * 1.93) continue;
+        const angle = Math.atan((by - ay) / (bx - ax)),
+          cos = Math.cos(angle),
+          sin = Math.sin(angle);
+        // Check the thin strip occupied by the rotated text, not its bounding square.
+        for (const offset of [0, 14, -14, 23, -23]) {
+          const tx = cx - sin * offset,
+            ty = cy + cos * offset;
+          const cells = [];
+          for (let v = -half; v <= half; v += 7) {
+            const a = tx + v * cos,
+              b = ty + v * sin;
+            if (
+              a < padding + 2 ||
+              a > width - padding - 2 ||
+              b < padding + 2 ||
+              b > height - padding - 2 ||
+              occupied.some(
+                (box) =>
+                  a + padding > box[0] &&
+                  a - padding < box[2] &&
+                  b + padding > box[1] &&
+                  b - padding < box[3]
+              )
+            )
+              break;
+            cells.push([a - padding, b - padding, a + padding, b + padding]);
+          }
+          if (cells.length < Math.floor((half * 2) / 7) + 1) continue;
+          occupied.push(...cells);
+          names.add(label);
+          ctx.save();
+          ctx.translate(tx, ty);
+          ctx.rotate(angle);
+          ctx.strokeText(label, 0, paired ? -7 : 0);
+          ctx.fillText(label, 0, paired ? -7 : 0);
+          if (paired) {
+            modern.add(r.name);
+            ctx.font = modernFont;
+            ctx.fillStyle = '#655e51';
+            ctx.strokeText(today, 0, 7);
+            ctx.fillText(today, 0, 7);
+          }
+          ctx.restore();
+          break;
+        }
+      }
+    }
+  }
+  // Give short lanes room for a callout before placing neighbouring labels.
+  function drawShortName() {
+    const point = streetView(selected.paths);
+    const ax = x + (point.X - 3584) * 64 * s;
+    const ay = y + (point.Y - 7936) * 64 * s;
+    const half = ctx.measureText(selected.before).width / 2 + 5;
+    if (ax >= 0 && ax <= width && ay >= 0 && ay <= height) {
+      const tx = Math.min(width - half - 6, Math.max(half + 6, ax));
+      for (const delta of [-22, 22, -42, 42, -64, 64, -86, 86]) {
+        const ty = ay + delta;
+        if (
+          ty < 14 ||
+          ty > height - 14 ||
+          occupied.some(([l, t, r, b]) => tx + half > l && tx - half < r && ty + 11 > t && ty - 11 < b)
+        )
+          continue;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = '#792234';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+        ctx.strokeText(selected.before, tx, ty);
+        ctx.fillText(selected.before, tx, ty);
+        occupied.push([tx - half, ty - 11, tx + half, ty + 11]);
+        names.add(selected.before);
         break;
       }
     }
   }
-  ctx.restore();
-  return modern;
 }

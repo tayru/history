@@ -33,7 +33,7 @@ function compile(geo) {
 // Local z14 coordinates relative to tile 9976,5436. The original 5 × 6
 // centre is one continuous layer, with additional blocks on every side.
 const unit = 4096;
-let core;
+let core, extraStreets;
 const cache = new Map();
 const central = (x, y) => x >= -2 && x < 3 && y >= -3 && y < 3;
 export function covered(x, y) {
@@ -201,5 +201,12 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = fa
       }
   }
   for (const args of detail) block(...args);
+  if (extended && detail.length) {
+    extraStreets ??= compile({
+      data: [],
+      labels: geo.streetGeometry.features.map((f) => f.label),
+    }).streets;
+    streets.push(...extraStreets);
+  }
   return painted ? streets.sort((a, b) => b.big - a.big || b.len - a.len) : null;
 }

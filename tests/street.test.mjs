@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { addressIndex, oldNamesIndex } from '../src/address.mjs';
 import { recordDates } from '../src/period.mjs';
+import { streetLines, streetView } from '../src/streetLines.mjs';
 import { streetRecords } from '../src/street.mjs';
 import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
@@ -40,6 +41,29 @@ test('Номер дома учитывает литеры и старые наз
   }
 });
 const dataSources = data('history').sources;
+test('Улицы с привязкой открываются в пределах своего участка, спорные остаются в справочнике', () => {
+  const rows = data('old-streets');
+  const lines = streetLines(rows, [
+    ...data('geo').labels,
+    ...data('street-geometry').features.map((f) => f.label),
+  ]);
+  const former = oldNamesIndex(rows);
+  assert.ok(rows.length >= 142);
+  assert.equal(new Set(rows.map((r) => r.after + '|' + r.before)).size, rows.length);
+  for (const [i, row] of rows.entries()) {
+    assert.ok(row.note && new URL(row.url).protocol === 'https:');
+    const view = streetView(lines[i]);
+    if (row.referenceOnly) {
+      assert.equal(view, null);
+      continue;
+    }
+    assert.ok(view, row.after);
+    const { lat, lon } = geographicPoint(view.X, view.Y);
+    assert.deepEqual(former(row.after, lat, lon), [row], row.after);
+  }
+  assert.equal(former('ул. Декабристов', 51.66, 39.21)[0].before, 'Крутая');
+  assert.equal(former('ул. Декабристов', 51.658, 39.211)[0].before, 'Успенский съезд');
+});
 test('Прежние названия улицы Карла Маркса зависят от участка, границу без координат не угадываем', () => {
   const former = oldNamesIndex(data('old-streets'));
   const street = (lat) => former('ул. Карла Маркса', lat, 39.2).map((v) => v.before);
@@ -183,7 +207,14 @@ test('Подложка обновляется после задержки, пл�
   await page.waitForSelector('.templeLinks a[href$="/1291614655/gallery/"]');
   await page.goto('https://atlas.test/#old-voronezh');
   await page.waitForSelector('#showOldCity');
-  assert.equal(await page.locator('.historicDirectory article').count(), 20);
+  assert.equal(await page.locator('.historicDirectory article').count(), data('old-streets').length);
+  await page.fill('#oldQuery', 'Декабристов');
+  assert.equal(await page.locator('.historicDirectory article').count(), 2);
+  await page.fill('#oldQuery', 'Соборная гора');
+  await page.click('.historicDirectory article .historicFilter');
+  assert.equal(await page.innerText('.oldListButton'), 'Соборная гора');
+  await page.click('.oldListButton');
+  await page.waitForSelector('#showOldCity');
   await page.evaluate(() => {
     const fillText = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {

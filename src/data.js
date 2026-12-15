@@ -241,6 +241,10 @@ for (const o of cat) {
 export const formerNames = oldNamesIndex(oldStreets);
 export const addressMatches = addressIndex(cat, renames, city, formerNames);
 export const historicStreets = oldStreets;
+for (const [i, row] of historicStreets.entries()) {
+  row.paths = geo.streetLines[i];
+  row.lookup = lite([row.before, row.after, ...(row.aliases || [])].join(' '));
+}
 export const oldVoronezh = new Set(
   archiveData.catalog.filter((o) =>
     o.epochs.some((e) => ['Средневековье', 'Царство', 'Имперский'].includes(e))

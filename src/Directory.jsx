@@ -22,6 +22,7 @@ import {
 } from './data';
 import { epochKeys } from './period.mjs';
 import { streetQuery } from './street.mjs';
+import { streetView } from './streetLines.mjs';
 import { StreetLink } from './StreetLink';
 import { EraSwitch } from './Era';
 
@@ -316,7 +317,7 @@ export function Directory({ mode, request }) {
   }
   const change = (patch) => {
     trail.current = [];
-    update({ subset: null, ...patch });
+    update({ subset: null, street: null, ...patch });
   };
   function select(section, a = '', params = {}) {
     if (atlas) {
@@ -396,10 +397,13 @@ export function Directory({ mode, request }) {
         });
       else setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
       root.current.scrollTop = 0;
-    } else if (section) select(section, a, params);
+    } else if (section) {
+      if (params.street) restore.current = { view: streetView(params.street.paths) };
+      select(section, a, params);
+    }
   }, [request, mode]);
   const source = history ? (m === 'catalog' ? archiveData.catalog : archiveData.events) : all[m];
-  const oldStreet = s.oldCity && historicStreets.find((r) => lite(r.before) === lite(s.q));
+  const oldStreet = s.oldCity && s.q && historicStreets.find((r) => lite(r.before) === lite(s.q));
   const matches = useMemo(() => {
     const words = lite(s.q).split(' ');
     const exact =
@@ -409,7 +413,8 @@ export function Directory({ mode, request }) {
       (x) =>
         (!s.oldCity ||
           (oldVoronezh.has(x) &&
-            (!oldStreet || x.former?.some((v) => v.before === oldStreet.before)))) &&
+            (!oldStreet ||
+              x.former?.some((v) => (s.street ? v === s.street : v.before === oldStreet.before))))) &&
         fits(x, s, m, history, atlas) &&
         (exact
           ? exact.has(x)
@@ -428,7 +433,22 @@ export function Directory({ mode, request }) {
           Number(b.hasPicture) - Number(a.hasPicture)
       );
     return filtered;
-  }, [source, m, atlas, history, s.a, s.q, s.k, s.t, s.town, s.subset, s.related, s.oldCity, oldStreet]);
+  }, [
+    source,
+    m,
+    atlas,
+    history,
+    s.a,
+    s.q,
+    s.k,
+    s.t,
+    s.town,
+    s.subset,
+    s.related,
+    s.oldCity,
+    oldStreet,
+    s.street,
+  ]);
   const epochCounts = useMemo(() => {
     const counts = { '': 0 };
     if (atlas)
@@ -495,6 +515,7 @@ export function Directory({ mode, request }) {
       open: select,
       activeEra: s.epoch,
       oldCity: s.oldCity,
+      selectedStreet: s.oldCity && s.street,
       streetNames: atlas && streetNames,
       openHeritage: (x) => show('record', { id: x.id, activeEra: s.epoch }),
       picking,
@@ -517,7 +538,7 @@ export function Directory({ mode, request }) {
       instance.destroy();
       engine.current = null;
     };
-  }, [filtered, key, s.overview, s.focus, s.epoch, s.oldCity]);
+  }, [filtered, key, s.overview, s.focus, s.epoch, s.oldCity, s.street]);
   useLayoutEffect(() => {
     if (!atlas || (!choosing && !wide && !s.focus && !s.subset)) return;
     const escape = (e) => {
@@ -1112,8 +1133,11 @@ export function Directory({ mode, request }) {
           {atlas && (clear || s.focus) && (
             <div className="mapReturn">
               {s.oldCity && !s.focus && !s.subset && (
-                <button className="oldListButton" onClick={() => show('oldCity')}>
-                  {oldStreet ? oldStreet.before : 'Старые улицы'}
+                <button
+                  className="oldListButton"
+                  onClick={() => show('oldCity', { query: s.street?.before })}
+                >
+                  {s.street?.before || oldStreet?.before || 'Старые улицы'}
                 </button>
               )}
               <button id="atlasBack" className="atlasOnly" hidden={!s.subset && !s.focus} onClick={back}>
