@@ -2,7 +2,10 @@ import { routeLayer } from './routeLayer';
 import { planSheets, photos } from './data';
 import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { paintTiles, watchTiles, retryTiles } from './geometry';
-export function mountCity(root, { current, list, walking, hidden, plan, alpha, split, view, fitAll }) {
+export function mountCity(
+  root,
+  { current, list, walking, hidden, plan, alpha, split, ink, view, fitAll }
+) {
   const $ = (id) => root.ownerDocument.getElementById(id);
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
@@ -25,8 +28,10 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     originX,
     originY,
     frame = 0,
-    checkBounds = !!(hidden && plan && view),
+    previousSheet = view?.previousSheet,
+    checkBounds = !!(hidden && plan && view && previousSheet !== plan),
     fitOnLoad = !!(hidden && plan && !view),
+    fitted = false,
     minS,
     normal,
     objects = [];
@@ -45,6 +50,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     minS = Math.max(W / 192000, H / 192000, 0.003);
     normal = Math.max(minS, Math.min((b - 42) / 5350, (mobile ? W : W - 410) / 5400, 0.19));
     if (reset || !S) home();
+    else if (fitted) fitSheet();
     else draw();
   }
   function home(fit = false) {
@@ -99,8 +105,13 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
         det = a * d - b * c;
       const u = (x * d - y * c) / det,
         v = (y * a - x * b) / det;
+      // A city-wide view can shrink an earlier plan to a thumbnail.
       fitOnLoad =
-        u < 0 || u > 1000 || v < 0 || v > (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
+        S < fitScale() * 0.45 ||
+        u < 0 ||
+        u > 1000 ||
+        v < 0 ||
+        v > (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
     }
     if (fitOnLoad && planSheets[plan].im?.naturalWidth) {
       fitOnLoad = false;
@@ -297,13 +308,21 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     }
   }
   function zoom(f, x = originX, y = originY) {
-    checkBounds = false;
-    fitOnLoad = false;
+    previousSheet = undefined;
+    fitted = checkBounds = fitOnLoad = false;
     const s = clamp(S * f, minS, 0.66);
     X += (x - originX) * (1 / S - 1 / s);
     Y += (y - originY) * (1 / S - 1 / s);
     S = s;
     draw();
+  }
+  function fitScale() {
+    const [a, b, c, d] = sheet.m;
+    const h = (1000 * sheet.im.naturalHeight) / sheet.im.naturalWidth;
+    return Math.min(
+      ((W - 48) * 0.12) / (1000 * Math.abs(a) + h * Math.abs(c)),
+      ((2 * originY - 184) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
+    );
   }
   function fitSheet() {
     const sheet = planSheets[plan];
@@ -314,10 +333,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     // Use the rotated sheet bounds in the same coordinates as paintSheet.
     X = (500 * a + (h * c) / 2 + e - 420) / 0.12;
     Y = (500 * b + (h * d) / 2 + f - 420) / 0.12;
-    S = Math.min(
-      ((W - 48) * 0.12) / (1000 * Math.abs(a) + h * Math.abs(c)),
-      ((2 * originY - 184) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
-    );
+    fitted = true;
+    S = fitScale();
     draw();
   }
   $('home').onclick = hidden && plan ? fitSheet : () => home(true);
@@ -338,7 +355,6 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
   cv.ondblclick = (e) => zoom(1.5, e.offsetX, e.offsetY);
   function down(e) {
     if (e.button !== 0 || points.size >= 2) return;
-    fitOnLoad = false;
     const target = e.target.closest('.pin') || cv;
     target.setPointerCapture(e.pointerId);
     const rect = cv.getBoundingClientRect();
@@ -354,6 +370,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
       a = e.clientX - rect.left,
       b = e.clientY - rect.top;
     if (!suppressed.has(e.pointerId) && Math.hypot(a - x, b - y) < 5) return;
+    previousSheet = undefined;
+    fitted = checkBounds = fitOnLoad = false;
     suppressed.add(e.pointerId);
     points.set(e.pointerId, [a, b]);
     if (points.size === 1) {
@@ -389,6 +407,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     let d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (d) {
       e.preventDefault();
+      previousSheet = undefined;
+      fitted = checkBounds = fitOnLoad = false;
       X += (d[0] * 80) / S;
       Y += (d[1] * 80) / S;
       draw();
@@ -427,6 +447,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     ctx.translate(sx(0), sy(0));
     ctx.scale(S / 0.12, S / 0.12);
     ctx.transform(a, b, c, d, e - 420, f - 420);
+    if (ink) ctx.globalCompositeOperation = 'multiply';
     ctx.globalAlpha = split == null ? alpha : 1;
     if (plan === 1989) sheet.routes ??= routeLayer(sheet.im, sheet.m);
     ctx.drawImage(sheet.routes || sheet.im, 0, 0, 1000, (1000 * sheet.im.height) / sheet.im.width);
@@ -509,7 +530,7 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     }
     $('cityRetry').onclick = null;
     cv.onkeydown = cv.ondblclick = null;
-    return { X, Y, S };
+    return { X, Y, S, previousSheet: hidden ? plan || previousSheet : undefined };
   }
   // Pixel coordinates relative to the z14 tile origin, in 4096 units per tile.
   dispose.center = () => {
@@ -517,7 +538,8 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, s
     const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (5436 + Y / 4096)) / 16384))) * 180) / Math.PI;
     return { lat, lon };
   };
-  dispose.setAlpha = (value, position) => {
+  dispose.setAlpha = (value, position, multiply) => {
+    ink = multiply;
     alpha = value;
     split = position;
     draw();

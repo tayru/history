@@ -2195,3 +2195,33 @@ dialog.sheetDialog .sheetFull img {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.planBar .todaySwitch {
+  color: var(--claret);
+  background: #f4e9e1;
+  padding: 0 8px;
+  min-height: 38px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.planBar .restorePlan {
+  width: 100%;
+}
+.planBar .viewSheet[hidden] {
+  display: none;
+}
+@media (max-width: 860px) {
+  .planBar .fadePlan {
+    gap: 4px;
+  }
+  .planBar .todaySwitch {
+    padding: 0 5px;
+  }
+  .planBar .planCompare {
+    max-width: 105px;
+  }
+}
+@media (max-width: 780px) {
+  .planBar .leavePlan {
+    grid-column: 3;
+  }
+}

@@ -41,7 +41,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
       </div>
       <small className="transportHint">
         1760-е и 1774 — проекты улиц. 1989 — электротранспорт. Для сравнения выберите внизу «Видимость»
-        или «Шторка».
+        или «Шторка». В режиме «Контуры» светлая бумага пропускает цвет современной карты.
       </small>
       <label id="pinSwitch">
         <input
@@ -104,12 +104,14 @@ function PlanBar({
   setAlpha,
   exit,
   walking,
-  wipe,
-  setWipe,
+  comparison,
+  setComparison,
+  lastPlan,
   edge,
   setEdge,
 }) {
   const { show } = useApp();
+  const wipe = comparison === 'split';
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
       <div className="planChoices">
@@ -140,38 +142,48 @@ function PlanBar({
         </button>
       </div>
       <div className="fadePlan">
-        <select
-          className="planCompare"
-          aria-label="Способ сравнения"
-          disabled={!plan}
-          value={wipe ? 'split' : 'fade'}
-          onChange={(e) => setWipe(e.target.value === 'split')}
-        >
-          <option value="fade">Видимость</option>
-          <option value="split">Шторка</option>
-        </select>
-        <input
-          id="opacity"
-          aria-label={wipe ? 'Граница сравнения' : 'Видимость старого плана'}
-          type="range"
-          min="0"
-          max="100"
-          disabled={!plan}
-          value={plan ? (wipe ? edge : alpha) : 0}
-          onChange={(e) => (wipe ? setEdge : setAlpha)(+e.target.value)}
-        />
-        <output htmlFor="opacity">{plan ? (wipe ? edge : alpha) : 0}%</output>
+        {plan ? (
+          <>
+            <button className="todaySwitch" onClick={() => setPlan(0)}>
+              Сегодня
+            </button>
+            <select
+              className="planCompare"
+              aria-label="Способ сравнения"
+              value={comparison}
+              onChange={(e) => setComparison(e.target.value)}
+            >
+              <option value="fade">Видимость</option>
+              <option value="ink">Контуры</option>
+              <option value="split">Шторка</option>
+            </select>
+            <input
+              id="opacity"
+              aria-label={wipe ? 'Граница сравнения' : 'Видимость старого плана'}
+              type="range"
+              min="0"
+              max="100"
+              value={wipe ? edge : alpha}
+              onChange={(e) => (wipe ? setEdge : setAlpha)(+e.target.value)}
+            />
+            <output htmlFor="opacity">{wipe ? edge : alpha}%</output>
+          </>
+        ) : (
+          <button className="todaySwitch restorePlan" onClick={() => setPlan(lastPlan)}>
+            Вернуть {yearLabel(lastPlan)} {lastPlan === 1989 ? '· Электротранспорт' : ''}
+          </button>
+        )}
       </div>
       <button
         className="viewSheet"
-        disabled={!plan}
+        hidden={!plan}
         onClick={() =>
           show('sheet', { year: plan, center: engine.current?.center(), onCompare: setPlan })
         }
         aria-label="Открыть весь план"
       >
         <Icon name="maximize-2" />
-        <span>Весь план</span>
+        <span>Оригинал</span>
       </button>
       <button className="leavePlan" onClick={exit}>
         {walking ? 'К прогулке' : 'К фото'}
@@ -182,6 +194,7 @@ function PlanBar({
 export function City() {
   const { go, period, setPeriod, show, location, select, walk, stack } = useApp();
   const engine = useRef();
+  const photoView = useRef(null);
   const root = useRef(),
     view = useRef(location.initialYear === 1989 ? { X: 1000, Y: 500, S: 0.039 } : undefined),
     prev = useRef(period);
@@ -189,12 +202,14 @@ export function City() {
   const [panel, setPanel] = useState(startPlans && !location.initialYear),
     [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
     [alpha, setAlpha] = useState(72),
-    [wipe, setWipe] = useState(false),
+    [comparison, setComparison] = useState('fade'),
+    [lastPlan, setLastPlan] = useState(location.initialYear || 1871),
     [edge, setEdge] = useState(50),
     [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
   const walking = location.walking;
-  const split = hidden && plan && wipe ? edge / 100 : null;
+  const ink = comparison === 'ink';
+  const split = hidden && plan && comparison === 'split' ? edge / 100 : null;
   const filtered = walking
     ? routeStops
     : places.filter((p) => !period || p.frames.some((f) => f[1] === period));
@@ -219,6 +234,7 @@ export function City() {
     setPanel(false);
     if (year && !alpha) setAlpha(72);
     if (year && (edge === 0 || edge === 100)) setEdge(50);
+    if (year) setLastPlan(year);
     changePlan(year);
     setHidden(true);
   }
@@ -241,6 +257,10 @@ export function City() {
   useLayoutEffect(() => {
     const changed = prev.current !== period;
     prev.current = period;
+    if (hidden && photoView.current === null) photoView.current = view.current || false;
+    const returning = !hidden && !plan && photoView.current !== null;
+    const camera = returning ? photoView.current : view.current;
+    if (returning) photoView.current = null;
     const dispose = mountCity(root.current, {
       current: p,
       list,
@@ -249,7 +269,8 @@ export function City() {
       plan,
       alpha: alpha / 100,
       split,
-      view: changed ? null : view.current,
+      ink,
+      view: changed ? null : camera,
       fitAll: changed && !!period,
     });
     engine.current = dispose;
@@ -259,8 +280,8 @@ export function City() {
     };
   }, [p, i, period, walking, plan, folded, hidden]);
   useLayoutEffect(() => {
-    engine.current?.setAlpha(alpha / 100, split);
-  }, [alpha, split]);
+    engine.current?.setAlpha(alpha / 100, split, ink);
+  }, [alpha, split, ink]);
   useEffect(() => {
     if (location.action !== 'plans') exitPlan();
     setFolded(false);
@@ -487,7 +508,19 @@ export function City() {
       </section>
       {hidden ? (
         <PlanBar
-          {...{ engine, plan, setPlan, alpha, setAlpha, walking, wipe, setWipe, edge, setEdge }}
+          {...{
+            engine,
+            plan,
+            setPlan,
+            alpha,
+            setAlpha,
+            walking,
+            comparison,
+            setComparison,
+            lastPlan,
+            edge,
+            setEdge,
+          }}
           exit={exitPlan}
         />
       ) : (

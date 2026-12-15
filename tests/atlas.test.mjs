@@ -183,6 +183,13 @@ test('Автономный атлас в браузере', async (t) => {
   await page.selectOption('.planCompare', 'split');
   await page.fill('#opacity', '55');
   assert.equal(await page.innerText('.fadePlan output'), '55%');
+  await click('.todaySwitch');
+  assert.equal(await page.isVisible('.curtain'), false);
+  await click('.restorePlan');
+  assert.equal(await page.inputValue('.planCompare'), 'split');
+  assert.equal(await page.inputValue('#opacity'), '55');
+  assert.equal(await page.inputValue('.planChoices select'), '1989');
+  await page.selectOption('.planCompare', 'ink');
   await click('.viewSheet');
   await page.waitForSelector('#schemeZoom');
   await close();
