@@ -117,7 +117,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#hMore');
   await click('nav [data-nav=atlas]');
   await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#atlasPlans');
   assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 5);
   assert.equal(
@@ -233,10 +233,10 @@ test('Автономный атлас в браузере', async (t) => {
     ['Древность', 2],
     ['Средневековье', 16],
     ['Царство', 14],
-    ['Имперский', 1425],
-    ['Революция', 107],
-    ['Советский', 359],
-    ['Современный', 10],
+    ['Имперский', 1426],
+    ['Революция', 113],
+    ['Советский', 380],
+    ['Современный', 12],
     ['', 4217],
   ]) {
     await page.selectOption('.epochPicker select', value);
@@ -266,7 +266,7 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   for (const [value, total] of [
-    ['uncertain', 766],
+    ['uncertain', 765],
     ['undated', 623],
   ]) {
     await page.selectOption('.epochPicker select', value);
@@ -275,7 +275,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.epochPicker button');
   assert.equal(await n(), 4217);
   await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#mapKey');
   assert.equal(await page.innerText('dialog .about h2'), 'О проекте');
   assert.ok(await page.isVisible('dialog .about h2 + .byline'));
@@ -301,7 +301,7 @@ test('Автономный атлас в браузере', async (t) => {
     ['Ссылка на областной каталог', 908],
     ['Без изображений', 3331],
     ['Архивные фото на PastVu', 226],
-    ['Снимки в радиусе 100 м', 838],
+    ['Снимки в радиусе 100 м', 803],
     ['До 1990 и после 1999', 17],
   ]) {
     await page.selectOption('#rgState', label);
@@ -345,12 +345,12 @@ test('Автономный атлас в браузере', async (t) => {
   await page.selectOption('#rgState', 'Фото в атласе');
   assert.equal(await n(), 886);
   await click('#unmapped');
-  assert.equal(await n(), 103);
+  assert.equal(await n(), 87);
   await click('.placeDetails');
   await close();
   await click('#rgClear');
   await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 5);
+  assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#storyMap');
   await click('[data-period="5"]');
   await click('#all');

@@ -1,4 +1,6 @@
 import { permissionsFor } from './regional-access.mjs';
+import { readingPages } from './pages.mjs';
+import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
 import { checkWebTree, useExternalLinks } from './public-rights.mjs';
 import { createHash } from 'node:crypto';
@@ -49,6 +51,13 @@ if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir
 // Only the web version fetches outlying neighbourhoods on demand.
 if (web) {
   const groups = new Map();
+  // Keep the 5 × 6 centre together so labels crossing a tile boundary remain intact.
+  const { data: paths, labels } = data.geo;
+  groups.set('centre', {
+    core: deflateRawSync(JSON.stringify({ data: paths, labels })).toString('base64'),
+  });
+  delete data.geo.data;
+  delete data.geo.labels;
   for (const [key, packed] of Object.entries(data.geo.blocks)) {
     const [i, j] = key.split(',').map(Number);
     const size = Math.abs(i) < 12 && Math.abs(j) < 16 ? 4 : 8;
@@ -163,6 +172,11 @@ for (const [file, record] of reviewed)
   if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
     throw Error('Файл из реестра не вошёл в сборку · ' + file);
 if (web) {
+  for (const [file, contents] of readingPages(data)) {
+    expected.add(file);
+    mkdirSync(dirname('dist/web/' + file), { recursive: true });
+    write('dist/web/' + file, contents);
+  }
   checkWebTree('dist/web', expected);
   if (publicCredits(reviewed) !== read('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n'))
     throw Error(
@@ -183,7 +197,11 @@ mkdirSync('dist', { recursive: true });
 const head =
   '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#792234"><title>Воронеж и область · Исторический атлас</title>';
 const payload =
-  '</head><body><div id="root"></div><script type="application/json" id="data">' +
+  '</head><body><div id="root"></div>' +
+  (web
+    ? '<noscript><a href="streets/bolshaya-dvoryanskaya/">Большая Дворянская и проспект Революции</a></noscript>'
+    : '') +
+  '<script type="application/json" id="data">' +
   JSON.stringify(data).replaceAll('<', '\\u003c') +
   '</script>';
 if (dev) {

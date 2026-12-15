@@ -1,10 +1,13 @@
 import { isOverview } from './sharedHouses.mjs';
+import { StreetLink } from './StreetLink';
+import { streetNumber } from './street.mjs';
 import { satellite1964 } from './satellite';
 import { useArticle, RegionalGallery } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useLayoutEffect, useRef } from 'react';
 import {
   archiveData,
+  avenue,
   personal,
   past,
   regionData,
@@ -40,7 +43,7 @@ import {
   MapCredit,
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
-import { EraBadge } from './Era';
+import { RecordDates } from './Era';
 import { arms, eagle, mark, featured } from './eras';
 import { paintTiles, covered, watchTiles } from './geometry';
 export function Event({ x }) {
@@ -53,7 +56,7 @@ export function Event({ x }) {
         <p>{x.text}</p>
         {x.flag && <div className="hFlag">{x.flag}</div>}
         <div className="hphotos">
-          {x.objectId && <ObjectLink id={x.objectId}>Здание в каталоге</ObjectLink>}
+          {x.objectId && <ObjectLink id={x.objectId}>Место в каталоге</ObjectLink>}
           {x.places?.map((id) => (
             <StoryLink key={id} id={id} />
           ))}
@@ -64,7 +67,16 @@ export function Event({ x }) {
     </article>
   );
 }
-export function Row({ x, section, atlas = false, history = false, selected = false }) {
+export function Row({
+  x,
+  section,
+  sequence,
+  activeEra,
+  oldCity,
+  atlas = false,
+  history = false,
+  selected = false,
+}) {
   const { go, show, locate } = useApp();
   if (section === 'events') return <Event x={x} />;
   if (section === 'catalog') {
@@ -72,30 +84,33 @@ export function Row({ x, section, atlas = false, history = false, selected = fal
       x.area === city
         ? 'Воронеж · ' + x.district + ' район'
         : [areaLabel(x.area), x.town !== x.area && x.town].filter(Boolean).join(' · ');
-    const detail = () => show('record', { id: x.id });
+    const detail = () => show('record', { id: x.id, sequence, activeEra });
     const lead = featured.get(x.id);
     const img =
       lead?.photo != null
         ? photos[lead.photo].url
         : catalogueImages[x.image] || x.personal || x.views[0]?.src;
-    const year = x.year?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки';
     const date = (
       <>
-        <EraBadge value={x.era} />
-        <span>
-          {year}
-          {x.lost && ' · Утрачен'}
-        </span>
+        <RecordDates o={x} />
+        {x.lost && <span>Утрачен</span>}
       </>
     );
     if (atlas)
       return (
-        <div className="placeRow" data-selected={selected} data-era={x.era}>
+        <div
+          className="placeRow"
+          data-selected={selected}
+          data-era={x.epochs.includes(activeEra) ? activeEra : x.era}
+        >
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
             {img && <img loading="lazy" src={img} alt="" />}
             <span>
               <strong>{lead?.title || x.title}</strong>
 
+              {oldCity && x.former?.length > 0 && (
+                <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
+              )}
               <span className="rowAddress">
                 {isOverview(x.id) && 'Общая карточка · '}
                 {x.showCatalogId && '№ ' + x.id + ' · '}
@@ -237,7 +252,7 @@ export function Row({ x, section, atlas = false, history = false, selected = fal
     </article>
   );
 }
-function MiniMap({ o }) {
+function MiniMap({ o, era }) {
   const ref = useRef();
   useLayoutEffect(() => {
     if (!ref.current) return;
@@ -266,7 +281,7 @@ function MiniMap({ o }) {
           }
         }
       );
-      mark(g, o.era, 600, 230, 25);
+      mark(g, era, 600, 230, 25);
     }
     draw();
     const unwatch = watchTiles(draw);
@@ -275,7 +290,7 @@ function MiniMap({ o }) {
       unwatch();
       eagle.removeEventListener('load', draw);
     };
-  }, [o]);
+  }, [o, era]);
   const [x, y] = o.pos;
   if (!covered(x, y)) return null;
   return (
@@ -462,12 +477,14 @@ function PhotoViewer({ items, index, select, close }) {
     </Dialog>
   );
 }
-function Collection({ items, open, initialLimit }) {
+function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
   const [limit, setLimit] = useState(initialLimit || 6);
 
   return (
     <section className="morePictures">
-      <strong>Снимки · {items.length}</strong>
+      <strong>
+        {heading} · {items.length}
+      </strong>
       <div className="timeViews">
         {items.slice(0, limit).map((v) => (
           <figure key={v.regional ? v.src : v.url}>
@@ -549,14 +566,22 @@ const contextNotes = {
   3610083001: 'Музейная иллюстрация к истории стоянок Костёнок.',
 };
 
-export function Record({ id, snapshot }) {
-  const { locate } = useApp(),
+export function Record({ id, snapshot, sequence, activeEra }) {
+  const { locate, replace } = useApp(),
     o = idMap.get(id);
+  const streetIndex = avenue.indexOf(o);
+  const badge = o.epochs.includes(activeEra) ? activeEra : o.era;
+  const order = sequence || avenue;
+  const position = order.indexOf(o);
+  const next = position >= 0 ? order[position + 1] : null;
+  const previous = position > 0 ? order[position - 1] : null;
+  const step = (record) => replace('record', { id: record.id, sequence: order, activeEra });
   const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
   const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
-  const remaining = [...o.views.filter((v) => !inPair(v.src)), ...o.contextPhotos];
+  const own = o.views.filter((v) => !inPair(v.src));
+  const remaining = [...own, ...o.contextPhotos];
   const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
   const m = supplement.meta[o.image],
     img = catalogueImages[o.image],
@@ -636,16 +661,78 @@ export function Record({ id, snapshot }) {
       true
     );
   }
-  const hasMedia = !!(
-    pictures.length ||
+  const hasMedia = pictures.length > 0 || !!o.article;
+  const galleryUrl = o.gallery && 'https://sobory.ru/article/?object=' + o.gallery;
+  const storyGallery = galleryUrl && o.story?.url === galleryUrl;
+  const hasReferences = !!(
     otherPast.length ||
-    o.photo != null ||
-    extra ||
     o.story?.photoLink ||
     o.externalPhotos?.length ||
+    o.templeLinks?.length ||
     o.regionUrl ||
     o.gallery
   );
+  const references = (
+    <>
+      {otherPast.length > 0 && (
+        <section>
+          <strong>PastVu · по названию и месту</strong>
+          {otherPast.map((cid) => (
+            <div key={cid}>
+              {personal[cid] && (
+                <button className="openSingle" onClick={() => open(personal[cid])}>
+                  <img
+                    className="catalogPhoto"
+                    loading="lazy"
+                    src={personal[cid]}
+                    alt={past.frames[cid][0]}
+                  />
+                </button>
+              )}
+              <PastLink cid={cid} />
+            </div>
+          ))}
+        </section>
+      )}
+      {o.story?.photoLink && (
+        <p className="regionalLink">
+          <Link url={o.story.photoLink}>Открыть фотографию на Викискладе</Link>
+        </p>
+      )}
+      {o.externalPhotos?.map(([title, url]) => (
+        <p className="regionalLink" key={url}>
+          <Link url={url}>Открыть на Викискладе · {title}</Link>
+        </p>
+      ))}
+      {galleryUrl && !storyGallery && (
+        <p className="regionalLink">
+          <Link url={galleryUrl}>Смотреть фотографии на Соборы.ру</Link>
+        </p>
+      )}
+      {o.regionUrl &&
+        !o.article &&
+        !o.inspection.length &&
+        !(o.regionUrl === o.story?.url && !hasMedia) && (
+          <p className="regionalLink">
+            <Link url={o.regionUrl}>Открыть фотографии в областном каталоге</Link>
+          </p>
+        )}
+    </>
+  );
+  const initialDate = o.catalogYear || o.year;
+  const catalogDate =
+    initialDate && 'Датировка по каталогу — ' + initialDate + (initialDate.endsWith('.') ? '' : '.');
+  const description = descriptions[id]
+    .slice(o.title.length + 3)
+    .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
+      o.former || o.address?.includes('Карла Маркса') ? '' : m
+    );
+  const summary = (catalogDate ? description.replace(catalogDate, '') : description)
+    .replace(
+      'Стиль — конструктивизм. Построено в стиле конструктивизма',
+      'Построено в стиле конструктивизма'
+    )
+    .trim();
   const timeline = events.filter((x) => x.objectId === id);
   const hasHistory = !!(timeline.length || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || 'intro');
@@ -675,11 +762,12 @@ export function Record({ id, snapshot }) {
     ...(hasHistory ? [['history', 'История']] : []),
   ];
   return (
-    <section className="hdetail recordSheet" data-period={o.era}>
+    <section className="hdetail recordSheet" data-period={badge}>
       <nav className="recordNav" aria-label="Разделы карточки">
         {tabs.map(([key, label]) => (
           <button key={key} data-section={key} aria-pressed={section === key} onClick={() => jump(key)}>
             {label}
+            {key === 'photos' && pictures.length > 0 ? ' · ' + pictures.length : ''}
           </button>
         ))}
       </nav>
@@ -709,7 +797,7 @@ export function Record({ id, snapshot }) {
             </figure>
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
-            {o.era === 'Имперский' && (
+            {badge === 'Имперский' && (
               <a
                 className="recordArms"
                 href="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg"
@@ -725,31 +813,61 @@ export function Record({ id, snapshot }) {
             <h2>{o.title}</h2>
             {o.year && (
               <div className="recordEra">
-                <EraBadge value={o.era} large />
-                <span>{o.year.replace(/(\d)-(\d)/g, '$1–$2')}</span>
-                {o.yearUrl ? (
+                <RecordDates o={o} large activeEra={badge} />
+                {o.dating ? (
+                  <small>
+                    {o.dating.note}{' '}
+                    {o.dating.url !== o.story?.url && <Link url={o.dating.url}>Источник датировки</Link>}
+                  </small>
+                ) : o.yearUrl ? (
                   <Link url={o.yearUrl}>{o.yearNote}</Link>
                 ) : (
                   o.era &&
                   o.kind !== 'Архитектура' && (
-                    <small>
-                      Период по первой дате в каталоге. У памятников это может быть дата события.
-                    </small>
+                    <small>У памятников дата может относиться к событию.</small>
                   )
                 )}
               </div>
             )}
-            <p className="description">{descriptions[id].slice(o.title.length + 3)}</p>
-
+            <p className="description">{summary}</p>
+            {o.address && !summary.includes(o.address) && <p className="recordAddress">{o.address}</p>}
+            {o.former?.length > 0 && (
+              <details className="formerNames">
+                <summary>{o.former.map((v) => v.before).join(' · ')} · до 1917 года</summary>
+                {o.former.map((row) => (
+                  <p key={row.before + row.after}>
+                    {row.note} <Link url={row.url}>Источник</Link>
+                  </p>
+                ))}
+                <p>Нумерация домов в атласе современная. До революции она могла отличаться.</p>
+              </details>
+            )}
             {o.story && (
               <div className="recordStory">
                 <p>{o.story.text}</p>
                 <p className="hsource">
-                  <Link url={o.story.url}>{o.story.source}</Link>
+                  <Link url={o.story.url}>
+                    {storyGallery
+                      ? 'Источник и фотографии на Соборы.ру'
+                      : o.story.url === o.regionUrl && !hasMedia
+                        ? 'Источник и фотографии в областном каталоге'
+                        : o.story.source}
+                  </Link>
                 </p>
               </div>
             )}
-            {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН · {o.address}</p>}
+            {!hasMedia && references}
+            {o.templeLinks?.length > 0 && (
+              <div className="templeLinks">
+                {o.templeLinks.map(({ title, url }) => (
+                  <Link key={url} url={url}>
+                    {title}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
             <div className="hphotos">
               {o.pos && (
                 <button data-showpoint={id} onClick={() => locate(o)}>
@@ -759,6 +877,34 @@ export function Record({ id, snapshot }) {
               )}
               {o.photo != null && <StoryLink id={o.photo} label="Фотоистория" />}
             </div>
+            {streetIndex >= 0 && <StreetLink compact />}
+            {(next || previous) && (
+              <div className="streetSteps">
+                <button
+                  className="previousHouse nextHouse"
+                  disabled={!previous}
+                  title={previous?.title}
+                  onClick={() => step(previous)}
+                >
+                  <Icon name="chevron-left" />
+                  Назад
+                </button>
+                <small>
+                  {position + 1} из {order.length}
+                </small>
+                <button
+                  className="nextHouse"
+                  disabled={!next}
+                  title={next?.title}
+                  onClick={() => step(next)}
+                >
+                  {next && streetIndex >= 0 && avenue.includes(next)
+                    ? 'Дальше · № ' + streetNumber(next)
+                    : 'Дальше'}
+                  <Icon name="chevron-right" />
+                </button>
+              </div>
+            )}
             <ProjectAuthor />
             <SupportFooter />
           </div>
@@ -781,29 +927,6 @@ export function Record({ id, snapshot }) {
                   ))}
                 </div>
               )}
-              {otherPast.length > 0 && (
-                <section>
-                  <strong>PastVu · по названию и месту</strong>
-                  {otherPast.map((cid) => (
-                    <div key={cid}>
-                      {personal[cid] && (
-                        <button className="openSingle" onClick={() => open(personal[cid])}>
-                          <img
-                            className="catalogPhoto"
-                            loading="lazy"
-                            src={personal[cid]}
-                            alt={past.frames[cid][0]}
-                          />
-                        </button>
-                      )}
-                      <PastLink cid={cid} />
-                    </div>
-                  ))}
-                </section>
-              )}
-              {o.contextPhotos.length > 0 && (
-                <p className="hFlag">{contextNotes[o.id] || 'Иллюстрация к истории места.'}</p>
-              )}
               {o.article && (
                 <RegionalGallery
                   key={id}
@@ -813,40 +936,9 @@ export function Record({ id, snapshot }) {
                   open={open}
                 />
               )}
-              {o.story?.photoLink && (
-                <p className="regionalLink">
-                  <Link url={o.story.photoLink}>Открыть фотографию на Викискладе</Link>
-                </p>
+              {own.length > 0 && (
+                <Collection initialLimit={snapshot?.limit} open={open} key={id} items={own} />
               )}
-              {o.externalPhotos?.map(([title, url]) => (
-                <p className="regionalLink" key={url}>
-                  <Link url={url}>Открыть на Викискладе · {title}</Link>
-                </p>
-              ))}
-              {o.gallery && (
-                <p className="regionalLink">
-                  <Link url={'https://sobory.ru/article/?object=' + o.gallery}>
-                    Карточка храма на Sobory.ru
-                  </Link>
-                </p>
-              )}
-              {remaining.length > 0 && (
-                <Collection initialLimit={snapshot?.limit} open={open} key={id} items={remaining} />
-              )}
-              {o.regionUrl && !o.article && !o.inspection.length && (
-                <p className="regionalLink">
-                  <Link url={o.regionUrl}>Открыть фотографии в областном каталоге</Link>
-                </p>
-              )}
-              {!o.hasPicture &&
-                !o.pastId &&
-                !o.regionUrl &&
-                !o.gallery &&
-                !o.story?.photoLink &&
-                !o.externalPhotos?.length &&
-                !o.contextPhotos.length && (
-                  <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
-                )}
               {extra && !inPair(photos[extra[0]].url) && (
                 <>
                   <button
@@ -874,6 +966,16 @@ export function Record({ id, snapshot }) {
                   </p>
                 </>
               )}
+              {o.contextPhotos.length > 0 && (
+                <section className="contextImages">
+                  <p className="hFlag">
+                    {contextNotes[o.id] ||
+                      'Иллюстрация к истории места. Сам объект может отсутствовать в кадре.'}
+                  </p>
+                  <Collection open={open} items={o.contextPhotos} heading="Окрестности и иллюстрации" />
+                </section>
+              )}
+              {references}
             </div>
           )}
           {hasHistory && (
@@ -893,11 +995,19 @@ export function Record({ id, snapshot }) {
                   <StoryLink id={o.photo} label="Фотоистория" />
                 </div>
               )}
+              {id === '3630023000' && (
+                <p className="hFlag">
+                  В каталоге указан период 1930–1950 гг. В хронике отдельно приведены даты строительства
+                  и послевоенного восстановления.{' '}
+                  <Link url="https://visit-voronezh.ru/guide/chto-posetit/monuments/upravlenie-yuvzhd.html">
+                    Сведения городского туристского центра
+                  </Link>
+                </p>
+              )}
               {timeline.map((x, i) => (
-                <div key={i}>
-                  <p>
-                    {x.date} · {x.title}
-                  </p>
+                <div key={i} className="recordEvent">
+                  <strong>{x.date}</strong>
+                  <h3>{x.title}</h3>
                   <p>{x.text}</p>
                   <Refs items={x.sources} />
                 </div>
@@ -905,7 +1015,9 @@ export function Record({ id, snapshot }) {
             </div>
           )}
           <div className="recordMore" hidden={section !== 'intro'}>
-            {!hasMedia && <p className="hFlag">В атласе пока нет изображений этого объекта.</p>}
+            {!hasMedia && !hasReferences && (
+              <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
+            )}
             {o.neighbours.length > 0 && (
               <details className="linked">
                 <summary>PastVu · снимки поблизости ({o.neighbours.length})</summary>
@@ -931,7 +1043,7 @@ export function Record({ id, snapshot }) {
             )}
             {o.pos ? (
               <>
-                <MiniMap o={o} />
+                <MiniMap o={o} era={badge} />
                 {satellite && (
                   <p>
                     <Link url={satellite}>Это место на снимке 27 сентября 1964 года</Link>

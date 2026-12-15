@@ -17,7 +17,7 @@ export function indexEvidence(
   other = [],
   { catalogueImages, catalogueSource, personal, past, photos, credits }
 ) {
-  o.era = period(o.year);
+  o.era = o.epochs?.[0] || period(o.year);
   o.shot = dates[o.image];
   o.views = [...(additions[o.id] || []), ...other, ...(o.inspection || [])].sort(
     (a, b) => frameYear(a) - frameYear(b)

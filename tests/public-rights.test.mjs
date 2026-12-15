@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkCredit, checkWebTree } from '../public-rights.mjs';
+import { readingPages } from '../pages.mjs';
 import { archiveCredit } from '../src/photoCredits.mjs';
 import { permissionsFor } from '../regional-access.mjs';
 import { inventory } from '../media-inventory.mjs';
@@ -42,6 +43,14 @@ test('Публичная папка содержит только материа
   const html = readFileSync(new URL('../dist/web/index.html', import.meta.url), 'utf8');
   const built = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
   const expected = new Set(['index.html', ...Object.values(built.geo.blocks)]);
+  const pages = readingPages(built);
+  assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
+  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 45);
+  for (const [path, content] of pages) {
+    assert.doesNotMatch(content, /<(img|script|iframe)\b/i);
+    assert.equal(readFileSync('dist/web/' + path, 'utf8'), content);
+    expected.add(path);
+  }
   const links = new Set([
     ...built.photos.outside.map((row) => row[3]),
     ...[...built.history.catalog, ...built.region.catalog].flatMap(

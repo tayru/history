@@ -1,0 +1,387 @@
+.streetLink,
+.streetSteps,
+.streetTools,
+.choosePoint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.streetLink,
+.nextHouse,
+.streetTools button,
+.streetHistory button {
+  font:
+    750 14px/1.45 Manrope,
+    sans-serif;
+  color: var(--claret);
+  min-height: 42px;
+}
+.streetLink {
+  background: #f5ecdb;
+  padding: 11px 14px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.streetLink small {
+  display: block;
+  color: #584e42;
+  font-size: 13px;
+  font-weight: 500;
+}
+.streetLink svg {
+  width: 18px;
+  flex: none;
+}
+.streetLink:hover {
+  background: #efe0c8;
+}
+.streetSteps {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.streetSteps .streetLink {
+  padding-block: 6px;
+}
+.streetSteps .nextHouse {
+  padding: 0 6px;
+}
+.recordEvent {
+  border-left: 2px solid #d6bd91;
+  padding: 0 0 24px 18px;
+  margin-left: 4px;
+  position: relative;
+}
+.recordEvent:first-of-type {
+  margin-top: 20px;
+}
+.recordEvent strong {
+  color: var(--claret);
+}
+.recordEvent strong::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  background: var(--claret);
+  left: -6px;
+}
+.recordEvent h3 {
+  font: bold 21px/1.25 var(--serif);
+  margin: 4px 0;
+}
+.recordEvent p {
+  margin: 6px 0;
+}
+.streetHistory summary {
+  padding-block: 13px;
+  color: var(--claret);
+  font-weight: 700;
+  cursor: pointer;
+}
+.placeList {
+  padding: 28px clamp(16px, 4vw, 36px);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.placeList h2 {
+  font: bold clamp(26px, 5vw, 36px)/1.13 var(--serif);
+  margin: 8px 36px 0 0;
+  color: var(--claret);
+}
+.placeList .etop {
+  padding-right: 45px;
+}
+.placeList p {
+  margin-bottom: 4px;
+}
+.streetTools {
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding-block: 5px;
+}
+.streetTools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+  min-height: 42px;
+}
+.streetTools input {
+  accent-color: var(--claret);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.streetTools button {
+  gap: 6px;
+}
+.streetTools svg {
+  width: 17px;
+}
+.streetTools select {
+  height: 42px;
+  min-width: 106px;
+  padding: 0 10px;
+}
+.resultsCount,
+.streetRow > small {
+  display: block;
+  padding-top: 14px;
+  font-size: 13px;
+  color: #695f50;
+}
+.streetRow > small {
+  color: var(--claret);
+  font-weight: 700;
+}
+.contextImages {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+#rgCanvas[data-choosing='true'] {
+  cursor: crosshair !important;
+}
+#rgScene:has(#rgCanvas[data-choosing='true'])::after {
+  content: '+';
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--claret);
+  text-shadow:
+    0 0 3px #fff,
+    0 0 4px #fff;
+  font: bold 24px/1 sans-serif;
+}
+.choosePoint {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 2px 12px #24190c33;
+  padding: 0 4px 0 13px;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  font-size: 13px;
+  font-weight: 650;
+}
+.choosePoint button {
+  min-width: 40px;
+  min-height: 44px;
+  flex: none;
+  color: var(--claret);
+}
+.choosePoint svg {
+  width: 17px;
+}
+@media (max-width: 600px) {
+  dialog.placeListDialog {
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .streetTools {
+    gap: 4px;
+  }
+  .streetTools label,
+  .streetTools button {
+    font-size: 13px;
+  }
+  .recordNav button {
+    font-size: 13px;
+  }
+  .recordNav {
+    gap: 10px;
+    padding-left: 13px;
+  }
+  .streetSteps {
+    gap: 4px;
+  }
+  .streetSteps .streetLink,
+  .streetSteps .nextHouse {
+    font-size: 13px;
+  }
+  .streetSteps .streetLink {
+    padding-inline: 7px;
+    gap: 3px;
+  }
+}
+@media (max-width: 365px) {
+  .recordNav button {
+    font-size: 12px;
+  }
+  .recordNav {
+    gap: 8px;
+    padding-left: 10px;
+  }
+}
+.datedEra {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.recordEra .datedEra + .datedEra,
+.placeDate .datedEra + .datedEra {
+  flex-basis: 100%;
+}
+.templeLinks {
+  display: grid;
+  font-size: 14px;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+.templeLinks a {
+  padding-block: 5px;
+}
+.oldAddress,
+.formerNames summary {
+  color: var(--claret);
+  font-weight: 700;
+}
+.formerNames {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.formerNames summary {
+  cursor: pointer;
+  padding: 7px 0;
+}
+.historicalNote {
+  font-size: 13px;
+  color: #625341;
+  margin: 10px 0;
+}
+.historicView {
+  margin: 16px 0 20px;
+}
+.historicView img {
+  width: 100%;
+  max-height: 310px;
+  display: block;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.historicView figcaption {
+  line-height: 1.4;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.historicView .src {
+  color: #625341;
+}
+.historicActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 16px 22px;
+}
+.historicActions button,
+.historicFilter {
+  min-height: 42px;
+  padding: 8px 11px;
+  font-size: 14px;
+  gap: 6px;
+  color: var(--claret);
+  font-weight: 700;
+}
+.historicFilter {
+  padding-left: 0;
+}
+.historicActions svg,
+.historicFilter svg,
+.streetSteps svg {
+  width: 16px;
+}
+.historicActions #showOldCity {
+  background: var(--claret);
+  color: #fff;
+  border-radius: 4px;
+}
+.historicDirectory h3 {
+  font: 700 24px/1.2 var(--serif);
+  margin-bottom: 14px;
+}
+.historicDirectory article {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 9px;
+}
+.historicDirectory article strong {
+  font: 700 21px/1.2 var(--serif);
+  display: block;
+  color: var(--claret);
+}
+.historicDirectory article span {
+  font-weight: 700;
+  font-size: 14px;
+}
+.historicDirectory article p {
+  margin-top: 5px;
+}
+@media (min-height: 501px) {
+  .atlas .layerOptions {
+    width: min(224px, calc(100vw - 24px));
+    max-height: min(310px, calc(100dvh - 182px));
+  }
+}
+@media (max-width: 850px) and (min-height: 501px) {
+  .atlas:not(.mapWide) .layerOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(360px, calc(100vw - 20px));
+    max-height: min(232px, calc(100dvh - 200px));
+  }
+  .atlas:not(.mapWide) .layerOptions button {
+    gap: 6px;
+    min-height: 44px;
+    height: auto;
+    padding: 6px;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+  }
+  .atlas .layerOptions svg {
+    flex: none;
+  }
+  .atlas:not(.mapWide) .layerOptions small {
+    grid-column: 1/-1;
+  }
+}
+.atlas .mapReturn .oldListButton {
+  max-width: min(45vw, 240px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-height: 36px;
+  font-weight: 700;
+  background: var(--paper);
+  color: var(--claret);
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px #2919121a;
+}
+.streetSteps .nextHouse:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.streetSteps .nextHouse {
+  gap: 3px;
+}
+.streetSteps small {
+  color: #695f50;
+}
+#recordIntro > .streetLink {
+  margin-bottom: 10px;
+}

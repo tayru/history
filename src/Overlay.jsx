@@ -2,10 +2,19 @@ import { completeGeometry } from './geometry';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
 import { eras } from './eras';
-import { EraBadge } from './Era';
+import { EraBadge, RecordDates } from './Era';
 import { search, labels } from './search';
+import { StreetLink } from './StreetLink';
+import { streetQuery, streetName } from './street.mjs';
+import { placesNear } from './nearby.mjs';
 import {
   idMap,
+  avenue,
+  historicStreets,
+  oldVoronezh,
+  avenueRename,
+  cat,
+  city,
   photoObjects,
   places,
   photos,
@@ -37,6 +46,13 @@ function Finder() {
     list = useRef();
   const found = useMemo(() => search(q), [q]);
   const rows = found.filter((r) => !group || r.e.m === group);
+  const oldMatch =
+    !group &&
+    /^(?:старый воронеж|воронеж до 1917(?: года)?|дореволюционный воронеж|старые улицы|дореволюционные названия)$/.test(
+      lite(q)
+    );
+  const avenueMatch = !group && streetQuery(lite(q));
+  const total = rows.length + Number(oldMatch) + Number(avenueMatch);
   const groups = Object.keys(labels)
     .map((k) => [k, found.filter((r) => r.e.m === k).length])
     .filter((a) => a[1]);
@@ -45,7 +61,11 @@ function Finder() {
     body.current.scrollTop = 0;
   };
   function pick({ m, x, title }) {
-    if (m === 'catalog') return show('record', { id: x.id });
+    if (m === 'catalog')
+      return show('record', {
+        id: x.id,
+        sequence: rows.filter((r) => r.e.m === 'catalog').map((r) => r.e.x),
+      });
     if (m === 'photos') {
       if (Array.isArray(x)) return show('extra', { f: x });
       const terms = lite(q).split(' ');
@@ -96,7 +116,7 @@ function Finder() {
         </label>
         <div className="fdMeta">
           <div id="fdCount" role="status">
-            {lite(q) ? (rows.length ? 'Найдено ' + fmt(rows.length) : 'Совпадений нет') : ''}
+            {lite(q) ? (total ? 'Найдено ' + fmt(total) : 'Совпадений нет') : ''}
           </div>
           <Select
             id="fdFilters"
@@ -114,6 +134,12 @@ function Finder() {
       </div>
       <div id="fdBody" ref={body} onKeyDown={keys}>
         <div id="fdItems" ref={list}>
+          {oldMatch && (
+            <button className="streetLink" onClick={() => show('oldCity')}>
+              Воронеж до 1917 года <Icon name="chevron-right" />
+            </button>
+          )}
+          {avenueMatch && <StreetLink />}
           {!lite(q)
             ? [
                 ['Старый адрес', 'Большая Дворянская'],
@@ -142,7 +168,16 @@ function Finder() {
                   <span className="fdCopy">
                     <strong>{e.title}</strong>
                     <small>
-                      {e.m === 'catalog' && <EraBadge value={e.x.era} />} {e.sub}
+                      {e.m === 'catalog' && e.x.epochs.length > 1 ? (
+                        <>
+                          {[e.x.town || city, e.x.address].filter(Boolean).join(' · ')}{' '}
+                          <RecordDates o={e.x} />
+                        </>
+                      ) : (
+                        <>
+                          {e.m === 'catalog' && <EraBadge value={e.x.era} />} {e.sub}
+                        </>
+                      )}
                     </small>
                     {indirect && (
                       <small className="fdOld">Старое название улицы. Номер дома мог измениться.</small>
@@ -479,6 +514,7 @@ function About() {
     <div className="article about">
       <h2>О проекте</h2>
       <ProjectAuthor />
+      <StreetLink />
       <p>
         Исторический атлас Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
         {idMap.size.toLocaleString('ru-RU')} объектах.
@@ -522,9 +558,11 @@ function About() {
         относится к нескольким эпохам.
       </p>
       <p>
-        Для метки берём первую датировку объекта в каталоге. У памятников это может быть год события.
-        Границы условны. Записи за 1547, 1721 и 1991 годы и интервалы на стыке эпох остаются без метки.
-        Для 1917–1922 годов выделен переходный период. Даты под фотографиями относятся к съёмке.
+        Для нескольких самостоятельных дат учитываем каждую эпоху. Место может попасть в несколько
+        фильтров, в общем списке оно учитывается один раз. Значок соответствует выбранной эпохе или
+        первой дате. У памятников год может относиться к событию. Границы условны. Записи за 1547, 1721 и
+        1991 годы и интервалы на стыке эпох остаются без метки. Для 1917–1922 годов выделен переходный
+        период. Даты под фотографиями относятся к съёмке.
       </p>
       <p>
         Цифра на метке показывает, сколько записей рядом. Нажмите на группу, чтобы увидеть их в списке.
@@ -605,11 +643,172 @@ function About() {
     </div>
   );
 }
+function PlaceList({ item }) {
+  const { go, show } = useApp();
+  const street = item.type === 'street';
+  const [radius, setRadius] = useState(Number(item.radius) || 200);
+  const [pairsOnly, setPairsOnly] = useState(!!item.comparisons);
+  const pairs = avenue.filter((o) => o.comparison);
+  const nearby = useMemo(() => (street ? [] : placesNear(cat, item.point)), [street, item.point]);
+  const results = street
+    ? pairsOnly
+      ? pairs
+      : avenue
+    : nearby.filter((x) => x.distance <= radius).map((x) => x.o);
+  const history = street && events.filter((x) => avenue.includes(idMap.get(x.objectId)));
+  const ref = useRef();
+  useLayoutEffect(() => {
+    const root = ref.current;
+    const el = root.closest('dialog');
+    const details = root.querySelector('.streetHistory');
+    if (details) details.open = !!item.timeline;
+    const f = requestAnimationFrame(() => {
+      el.scrollTop = item.scroll || 0;
+      if (item.focusId)
+        root.querySelector('[data-rid="' + item.focusId + '"]')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(f);
+  }, [item]);
+  return (
+    <section className="placeList" ref={ref}>
+      {street ? (
+        <>
+          <div className="etop">Воронеж · Улица сквозь время</div>
+          <h2>Проспект Революции</h2>
+          <p>
+            В {avenueRename.date} году Большую Дворянскую переименовали в проспект Революции. Дома
+            расположены по современным номерам.
+          </p>
+          <details className="streetHistory">
+            <summary>Хроника проспекта · {history.length} событий</summary>
+            <Refs items={avenueRename.sources} />
+            {history.map((x) => (
+              <div key={x.title} className="recordEvent">
+                <strong>{x.date}</strong>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+                <button onClick={() => show('record', { id: x.objectId })}>
+                  {idMap.get(x.objectId).address}
+                </button>
+                <Refs items={x.sources} />
+              </div>
+            ))}
+          </details>
+          <div className="streetTools">
+            <label>
+              <input
+                id="onlyPairs"
+                type="checkbox"
+                checked={pairsOnly}
+                onChange={(e) => setPairsOnly(e.target.checked)}
+              />
+              В разные годы · {pairs.length}
+            </label>
+            <button onClick={() => go('atlas', { section: 'catalog', a: city, q: streetName })}>
+              <Icon name="map-pin" />
+              На карте
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="etop">Выбранная точка на карте</div>
+          <h2>Что здесь было?</h2>
+          <div className="streetTools">
+            <label htmlFor="nearRadius">Радиус поиска</label>
+            <select id="nearRadius" value={radius} onChange={(e) => setRadius(+e.target.value)}>
+              {[100, 200, 300].map((r) => (
+                <option key={r} value={r}>
+                  {r} м
+                </option>
+              ))}
+            </select>
+          </div>
+          <p>
+            Расстояния до меток приблизительные. Учитываются все места с координатами, включая
+            утраченные.
+          </p>
+        </>
+      )}
+      <strong className="resultsCount" role="status">
+        {results.length ? 'Мест · ' + results.length : 'Мест с координатами в этом радиусе нет'}
+      </strong>
+      {results.map((o, i) => (
+        <div className="streetRow" key={o.id}>
+          {!street && <small>≈ {Math.round(nearby[i].distance)} м</small>}
+          <Row x={o} section="catalog" atlas sequence={results} />
+        </div>
+      ))}
+    </section>
+  );
+}
+function OldCity() {
+  const { go, openMap, show } = useApp();
+  const mapped = [...oldVoronezh].filter((o) => o.pos);
+  const streets = historicStreets.map((r) => ({
+    ...r,
+    count: mapped.filter((o) => o.former?.some((v) => v.before === r.before)).length,
+    split: historicStreets.some((v) => v !== r && v.before === r.before),
+  }));
+  const frame = places[0].frames.find((f) => f[1] === 2);
+  const onMap = (q = '') => go('atlas', { section: 'catalog', oldCity: true, a: city, q });
+  return (
+    <section className="placeList historicDirectory">
+      <div className="etop">Исторический центр</div>
+      <h2>Воронеж до 1917 года</h2>
+      {frame && (
+        <figure className="historicView">
+          <Picture f={frame} />
+          <figcaption>
+            <Credit f={frame} />
+          </figcaption>
+        </figure>
+      )}
+      <p>
+        На современной карте отмечено {mapped.length} из {oldVoronezh.size} мест с дореволюционной
+        датировкой. Старые названия относятся к разным годам. Границы участков приблизительны, нумерация
+        домов современная.
+      </p>
+      <div className="historicActions">
+        <button onClick={() => onMap()} id="showOldCity">
+          <Icon name="map-pin" />
+          На карту
+        </button>
+        <button onClick={() => openMap('plans')}>Старые планы</button>
+      </div>
+      <h3>Как назывались улицы</h3>
+      {streets.map((row) => (
+        <article key={row.after + row.before}>
+          <strong>{row.before}</strong>
+          <span>{row.after}</span>
+          <p>
+            {row.note} <Link url={row.url}>Источник</Link>
+          </p>
+          {row.count > 0 && (
+            <button className="historicFilter" onClick={() => onMap(row.before)}>
+              {row.split ? 'Оба участка на карте' : 'Места на карте'} · {row.count}
+              <Icon name="chevron-right" />
+            </button>
+          )}
+          {row.after === streetName && (
+            <button className="historicFilter" onClick={() => show('street')}>
+              Улица сквозь время
+              <Icon name="chevron-right" />
+            </button>
+          )}
+        </article>
+      ))}
+    </section>
+  );
+}
 export function Overlay({ item }) {
   const { close } = useApp();
   const { type, f, p, id } = item;
   if (type === 'search') return <Finder />;
   const css = {
+    oldCity: 'placeListDialog',
+    street: 'placeListDialog',
+    nearby: 'placeListDialog',
     record: 'recordDialog',
     story: 'storyDialog',
     compare: 'comparison',
@@ -618,11 +817,29 @@ export function Overlay({ item }) {
   };
   return (
     <Dialog
-      label={p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'}
+      label={
+        type === 'oldCity'
+          ? 'Воронеж до 1917 года'
+          : type === 'street'
+            ? 'Проспект Революции'
+            : type === 'nearby'
+              ? 'Что здесь было?'
+              : p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'
+      }
       css={css[type]}
       close={close}
     >
-      {type === 'record' && <Record key={id} id={id} snapshot={item.snapshot} />}
+      {type === 'oldCity' && <OldCity />}
+      {type === 'record' && (
+        <Record
+          key={id}
+          id={id}
+          snapshot={item.snapshot}
+          sequence={item.sequence}
+          activeEra={item.activeEra}
+        />
+      )}
+      {['street', 'nearby'].includes(type) && <PlaceList key={type} item={item} />}
       {type === 'found' && (
         <section className="hdetail lookup">
           <small>{labels[item.m]}</small>

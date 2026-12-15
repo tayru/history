@@ -54,6 +54,15 @@ export function EraBadge({ value, large = false }) {
     </span>
   );
 }
+export function RecordDates({ o, large = false, activeEra }) {
+  const items = new Set(o.dates.map((x) => x.era)).size > 1 ? o.dates : [{ date: o.year, era: o.era }];
+  return items.map(({ date, era }, i) => (
+    <span className="datedEra" key={i}>
+      <EraBadge value={era} large={large && activeEra === era} />
+      <span>{date?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки'}</span>
+    </span>
+  ));
+}
 export function EraSwitch({ value, change, counts }) {
   const choices = {
     '': 'Все эпохи',

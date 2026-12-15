@@ -1405,7 +1405,7 @@ span.viewerMessage {
   width: max-content;
   max-width: 76%;
 }
-.tileStatus span,
+.tileStatus span, #cityRetry,
 #tileRetry {
   background: #fffdf6;
   color: #492e24;
@@ -1820,6 +1820,46 @@ span.viewerMessage {
   gap: 9px;
   min-width: 0;
   flex: 1;
+}
+.planBar .planCompare {
+  font: inherit;
+  font-weight: 700;
+  color: var(--claret);
+  border: 0;
+  background-color: transparent;
+  max-width: 120px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.cityStatus { bottom: 116px; }
+#cityRetry { pointer-events:auto; cursor:pointer; }
+.curtain {
+  z-index: 1;
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  background: #fffaf0;
+  box-shadow: 0 0 5px #31241a88;
+  pointer-events:none;
+}
+.curtain span {
+  position: absolute;
+  top: 46%;
+  transform: translate(-50%,-50%);
+  touch-action:none;
+  pointer-events:auto;
+  cursor:ew-resize;
+  font: 700 22px/38px Manrope,sans-serif;
+  text-align:center;
+  width: 44px;
+  border: 2px solid #fffaf0;
+  border-radius: 22px;
+  color: white;
+  background: var(--claret);
+  box-shadow: 0 2px 9px #24190c33;
+}
+#timebar.planBar {
+  z-index: 3;
 }
 .planBar output {
   font-variant-numeric: tabular-nums;

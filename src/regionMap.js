@@ -1,4 +1,6 @@
 import { individualPlaces } from './sharedHouses.mjs';
+import { geographicPoint } from './nearby.mjs';
+import { paintOldLabels } from './oldLabels';
 import { eagle, mark, eras, neutral, featured } from './eras';
 import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
@@ -12,12 +14,17 @@ export function mountRegion(
     subset,
     open,
     openHeritage,
+    activeEra,
+    oldCity,
+    picking,
+    onPoint,
     drillInto,
     onStack,
     view,
     centre: initialCentre,
   }
 ) {
+  const markerEra = (o) => (activeEra && o.epochs?.includes(activeEra) ? activeEra : o.era);
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
     cv = $('rgCanvas'),
@@ -61,6 +68,10 @@ export function mountRegion(
     X = 3616;
     Y = W < 500 ? 7964 : 7957;
     S = Math.min(13, Math.max(4.9, Math.min(W / 99, H / 79)));
+    if (oldCity) {
+      [X, Y] = toPoint({ lat: 51.6672, lon: 39.2072 });
+      S = W < 500 ? 12 : 15;
+    }
     redraw();
   }
   function fit(force = false, previous = null) {
@@ -204,13 +215,15 @@ export function mountRegion(
         for (let i = 6; i < 9; i++) stroke(i, '#d4c9b0', [4, 6, 8][i - 6] * k + 1.6);
         for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
       },
-      status
+      status,
+      oldCity
     );
     showStatus(status);
     return streets ? { x, y, s, streets } : null;
   }
   function labelStreets(d, used) {
     if (!d) return;
+    if (oldCity) return paintOldLabels(ctx, d, used, W, H);
     const names = new Set();
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
@@ -219,8 +232,10 @@ export function mountRegion(
       if (r.place ? S > 8 : S < 4) continue;
       const x = d.x + r.x * d.s,
         y = d.y + r.y * d.s;
-      if (x < 0 || x > W || y < 0 || y > H || names.has(r.name)) continue;
-      const w = ctx.measureText(r.name).width / 2 + 6;
+      if (x < 0 || x > W || y < 0 || y > H) continue;
+      const label = r.name;
+      if (names.has(label)) continue;
+      const w = ctx.measureText(label).width / 2 + 6;
       if (w * 1.6 > r.len * d.s) continue;
       const dx = w * Math.abs(Math.cos(r.angle)) + 9,
         dy = w * Math.abs(Math.sin(r.angle)) + 9;
@@ -234,15 +249,15 @@ export function mountRegion(
       )
         continue;
       used.push(b);
-      names.add(r.name);
+      names.add(label);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(r.angle);
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#fffcf4';
       ctx.fillStyle = '#655e51';
-      ctx.strokeText(r.name, 0, 0);
-      ctx.fillText(r.name, 0, 0);
+      ctx.strokeText(label, 0, 0);
+      ctx.fillText(label, 0, 0);
       ctx.restore();
     }
   }
@@ -304,17 +319,20 @@ export function mountRegion(
     }
     const bubbles = [];
     if (!overview) {
-      const gap = atlas
-        ? small
-          ? S >= 4 && S < 10
-            ? 77
-            : 40
-          : S >= 4 && S < 14
-            ? 75
-            : 45
-        : small
-          ? 29
-          : 36;
+      const gap =
+        oldCity && S < 20
+          ? 76
+          : atlas
+            ? small
+              ? S >= 4 && S < 10
+                ? 77
+                : 40
+              : S >= 4 && S < 14
+                ? 75
+                : 45
+            : small
+              ? 29
+              : 36;
       for (const o of nodes) {
         if (o === focus) continue;
         const x = px(o.pos[0]),
@@ -381,7 +399,7 @@ export function mountRegion(
           if (xx > 0 && xx + ww < W && yy + 28 < H - 23) {
             ctx.fillStyle = '#fffcf4';
             ctx.fillRect(xx, yy, ww, 27);
-            ctx.fillStyle = eras[items[0].era]?.color || '#38352b';
+            ctx.fillStyle = eras[markerEra(items[0])]?.color || '#38352b';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(line, x, yy + 13);
@@ -390,11 +408,12 @@ export function mountRegion(
             hits.push({ box, items, picked });
           }
         }
-        if (n === 1) mark(ctx, items[0].era, x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
+        if (n === 1)
+          mark(ctx, markerEra(items[0]), x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
           const counts = new Map();
           for (const item of visibleItems) {
-            const color = eras[item.era]?.color || neutral;
+            const color = eras[markerEra(item)]?.color || neutral;
             counts.set(color, (counts.get(color) || 0) + 1);
           }
           ctx.beginPath();
@@ -426,7 +445,8 @@ export function mountRegion(
         used.push([x - pad, y - pad, x + pad, y + pad]);
       }
     }
-    if (atlas && closeUp && S >= 2.1 && nodes.length > 1 && !focus) landmarkLabels(bubbles, used, small);
+    if (atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus)
+      landmarkLabels(bubbles, used, small);
     const marks = (atlas && closeUp && S >= 2.1 ? [] : centers)
       .map((c) => [c, px(c.pos[0]), py(c.pos[1])])
       .filter(([, x, y]) => x > 0 && y > 0 && x < W && y < H);
@@ -618,7 +638,13 @@ export function mountRegion(
             );
             photographs++;
           }
-          mark(ctx, o.era, box[0] + (small ? 10 : 12) + (size ? size + 3 : 0), cy, small ? 6.5 : 8);
+          mark(
+            ctx,
+            markerEra(o),
+            box[0] + (small ? 10 : 12) + (size ? size + 3 : 0),
+            cy,
+            small ? 6.5 : 8
+          );
           ctx.fillStyle = '#322a26';
           ctx.fillText(short, box[0] + (small ? 19 : 23) + (size ? size + 3 : 0), cy);
           hits.push({ box, items: [o] });
@@ -671,6 +697,11 @@ export function mountRegion(
   }
   let previousTap;
   function tap(x, y, touch, time) {
+    if (atlas && picking?.current && S) {
+      previousTap = null;
+      onPoint(geographicPoint(X + (x - W / 2) / S, Y + (y - H / 2) / S));
+      return;
+    }
     const h = locate(x, y, touch);
     const last = previousTap;
     previousTap = null;
@@ -718,12 +749,12 @@ export function mountRegion(
       const visible = h?.items && individualPlaces(h.items);
       cv.title = visible
         ? h.items.length === 1
-          ? [h.items[0].title, eras[h.items[0].era]?.name].filter(Boolean).join(' · ')
+          ? [h.items[0].title, ...(h.items[0].epochs || []).map((key) => eras[key].name)].join(' · ')
           : [
               'Всего ' + visible.length,
               ...Object.keys(eras)
-                .filter((v) => visible.some((o) => o.era === v))
-                .map((v) => eras[v].name + ' ' + visible.filter((o) => o.era === v).length),
+                .filter((v) => visible.some((o) => markerEra(o) === v))
+                .map((v) => eras[v].name + ' ' + visible.filter((o) => markerEra(o) === v).length),
             ].join(' · ')
         : h?.d?.center || '';
       return;
@@ -767,7 +798,8 @@ export function mountRegion(
   };
   cv.onkeydown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'Home') $('rgFit').click();
+    if (e.key === 'Enter' && atlas && picking?.current) onPoint(geographicPoint(X, Y));
+    else if (e.key === 'Home') $('rgFit').click();
     else if (e.key === '+' || e.key === '=') zoom(1.7);
     else if (e.key === '-') zoom(1 / 1.7);
     else if (e.key.startsWith('Arrow'))
@@ -856,6 +888,9 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    pickCentre() {
+      if (atlas && picking?.current && S) onPoint(geographicPoint(X, Y));
+    },
     locateUser({ latitude, longitude }) {
       const [x, y] = toPoint({ lat: latitude, lon: longitude });
       if (!(x >= 450 && x <= 14550 && y >= 5800 && y <= 17700)) return false;

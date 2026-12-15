@@ -54,3 +54,14 @@ export function period(value = '') {
 export function epochKey(o) {
   return o.era || (o.year ? 'uncertain' : 'undated');
 }
+
+// A range crossing a boundary stays ambiguous. Split independently listed catalogue years only.
+export function recordDates(year, verified) {
+  const parts = (year || '').split(/[,;]/).map((part) => part.trim());
+  const simple = parts.length > 1 && parts.every((part) => /^\d{4}\s*гг?\.?$/.test(part));
+  const dates = verified?.dates || (simple ? parts : [year]);
+  return dates.map((date) => ({ date, era: period(date) }));
+}
+export function epochKeys(o) {
+  return o.epochs?.length ? o.epochs : [epochKey(o)];
+}

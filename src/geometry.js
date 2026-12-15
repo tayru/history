@@ -1,4 +1,4 @@
-import { geo, regionBase, districts } from './data';
+import { geo, regionBase, districts, cat } from './data';
 import { inflateSync } from 'fflate';
 
 function compile(geo) {
@@ -18,6 +18,7 @@ function compile(geo) {
         dy = l.at(-1) - y;
       return {
         name,
+        line: l,
         x: x + dx / 2,
         y: y + dy / 2,
         len: Math.hypot(dx, dy),
@@ -32,7 +33,7 @@ function compile(geo) {
 // Local z14 coordinates relative to tile 9976,5436. The original 5 × 6
 // centre is one continuous layer, with additional blocks on every side.
 const unit = 4096;
-const core = compile(geo);
+let core;
 const cache = new Map();
 const central = (x, y) => x >= -2 && x < 3 && y >= -3 && y < 3;
 export function covered(x, y) {
@@ -87,25 +88,36 @@ export async function completeGeometry() {
   }
   await Promise.all(Array.from({ length: Math.min(groups.size, 8) }, worker));
   if (Object.values(geo.blocks).some(external)) throw Error('Неполная выгрузка карты');
+  const { core: packed, ...blocks } = geo.blocks;
   return {
     ...geo,
+    ...(packed ? unpack(packed) : {}),
+    blocks,
     regionBase,
     centers: districts.map(({ center, pos }) => ({ center, pos })),
+    addressPoints: cat
+      .filter((o) => o.locationSource?.url.startsWith('https://www.openstreetmap.org/way/'))
+      .map(({ id, lat, lon, locationSource }) => ({ id, lat, lon, source: locationSource.url })),
     attribution: '© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles',
     license: 'ODbL 1.0',
     terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
     sources: [
       'https://www.openstreetmap.org/copyright',
+      'https://download.openstreetmap.fr/extracts/russia/central_federal_district/',
       'https://openfreemap.org/',
       'https://openmaptiles.org/',
     ],
     format:
-      'Геометрия отобрана и упрощена для атласа. Блоки карты в blocks содержат JSON в кодировке UTF-8, сжатый DEFLATE (raw) и закодированный Base64. Координаты regionBase и centers заданы в сетке Web Mercator для масштаба 8 с началом в тайле (155, 83), 4096 единиц на тайл.',
+      'Геометрия отобрана и упрощена для атласа. В addressPoints приведены приблизительные точки по адресам OpenStreetMap в градусах WGS 84. Блоки карты в blocks содержат JSON в кодировке UTF-8, сжатый DEFLATE (raw) и закодированный Base64. Координаты regionBase и centers заданы в сетке Web Mercator для масштаба 8 с началом в тайле (155, 83), 4096 единиц на тайл.',
   };
 }
 export function retryTiles() {
   retryAfter.clear();
   for (const listener of listeners) listener();
+}
+function unpack(source) {
+  const packed = Uint8Array.from(atob(source), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(inflateSync(packed)));
 }
 function decode(key, status) {
   let b = cache.get(key);
@@ -131,14 +143,13 @@ function decode(key, status) {
       }
       return null;
     }
-    const packed = Uint8Array.from(atob(source), (c) => c.charCodeAt(0));
-    b = compile(JSON.parse(new TextDecoder().decode(inflateSync(packed))));
+    b = compile(unpack(source));
     if (cache.size >= 128) cache.delete(cache.keys().next().value);
   }
   cache.set(key, b);
   return b;
 }
-export function paintTiles(ctx, x, y, s, w, h, paint, status = {}) {
+export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = false) {
   const left = -x / s,
     top = -y / s,
     right = (w - x) / s,
@@ -161,7 +172,7 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}) {
     ctx.restore();
     painted = true;
     for (const r of tile.streets)
-      if (r.x >= left && r.x <= right && r.y >= top && r.y <= bottom) streets.push(r);
+      if (extended || (r.x >= left && r.x <= right && r.y >= top && r.y <= bottom)) streets.push(r);
   }
   // z11 and z14 share the same world coordinates. Fill gaps while detail loads.
   const detail = [];
@@ -175,8 +186,11 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}) {
         if (tile) detail.push([i * unit, j * unit, unit, unit, tile]);
         else needsBase = true;
       }
-    if (left < 3 * unit && right > -2 * unit && top < 3 * unit && bottom > -3 * unit)
-      detail.push([-2 * unit, -3 * unit, 5 * unit, 6 * unit, core]);
+    if (left < 3 * unit && right > -2 * unit && top < 3 * unit && bottom > -3 * unit) {
+      core ??= geo.data ? compile(geo) : decode('core', status);
+      if (core) detail.push([-2 * unit, -3 * unit, 5 * unit, 6 * unit, core]);
+      else needsBase = true;
+    }
   }
   if (needsBase) {
     for (let i = Math.floor((left / unit + 9976) / 8); i < Math.ceil((right / unit + 9976) / 8); i++)

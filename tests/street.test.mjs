@@ -1,0 +1,198 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+import { addressIndex, oldNamesIndex } from '../src/address.mjs';
+import { recordDates } from '../src/period.mjs';
+import { streetRecords } from '../src/street.mjs';
+import { placesNear, geographicPoint } from '../src/nearby.mjs';
+
+const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
+test('Номер дома учитывает литеры и старые названия, поиск по году остаётся текстовым', () => {
+  const city = 'Воронеж';
+  const { catalog, events } = data('history');
+  const region = data('region');
+  for (const o of catalog) o.area = city;
+  const search = addressIndex([...catalog, ...region.catalog], region.renames, city);
+  const ids = (q) => [...search(q)].map((o) => o.id);
+  for (const q of [
+    'проспект Революции 18',
+    'пр-т Революции, д. 18',
+    'Воронеж, Революции 18',
+    'Большая Дворянская, 18',
+  ]) {
+    assert.deepEqual(ids(q), ['3630023000'], q);
+  }
+  assert.deepEqual(ids('Революции проспект 18E'), ['3610022000']);
+  assert.deepEqual(ids('просп. Революции, 18 е'), ['3610022000']);
+  assert.deepEqual(ids('проспект Революции 99'), []);
+  assert.deepEqual(ids('проспект Революции 42/44'), ['3600075000']);
+  assert.deepEqual(ids('проспект Революции 12').sort(), ['3600022000', '3600022002']);
+  for (const q of ['1918', 'проспект Революции 1918', '3630023000', 'Каменный мост'])
+    assert.equal(search(q), null);
+  assert.equal(streetRecords(catalog).length, 45);
+  for (const e of events.filter((e) => e.objectId)) {
+    assert.ok(
+      catalog.some((o) => o.id === e.objectId),
+      e.title
+    );
+    assert.ok(e.sources.length && e.sources.every((k) => dataSources[k]?.[1]), e.title);
+  }
+});
+const dataSources = data('history').sources;
+test('Прежние названия улицы Карла Маркса зависят от участка, границу без координат не угадываем', () => {
+  const former = oldNamesIndex(data('old-streets'));
+  const street = (lat) => former('ул. Карла Маркса', lat, 39.2).map((v) => v.before);
+  assert.deepEqual(street(51.66), ['Старомосковская']);
+  assert.deepEqual(street(51.67), ['Большая Садовая']);
+  assert.deepEqual(street(undefined), []);
+  const search = addressIndex(
+    [51.66, 51.67].map((lat) => ({ area: 'Воронеж', address: 'улица Карла Маркса, 10', lat })),
+    data('region').renames,
+    'Воронеж',
+    former
+  );
+  assert.deepEqual(
+    [...search('Старомосковская 10')].map((o) => o.lat),
+    [51.66]
+  );
+  assert.deepEqual(
+    [...search('Большая Садовая 10')].map((o) => o.lat),
+    [51.67]
+  );
+});
+
+test('Самостоятельные даты и интервалы различаются, ссылки храмов ведут на страницы источников', () => {
+  const years = data('multi-dates');
+  const list = recordDates('1919 г.', years['3630171000']);
+  assert.deepEqual(list, [
+    { date: '1919 г.', era: 'Революция' },
+    { date: '1943 г.', era: 'Советский' },
+  ]);
+  assert.deepEqual(recordDates('1919 г., 1943 г.'), list);
+  assert.deepEqual(recordDates('1919–1943 гг.'), [{ date: '1919–1943 гг.', era: '' }]);
+  const ids = new Set([...data('history').catalog, ...data('region').catalog].map((o) => o.id));
+  for (const [id, info] of Object.entries(years)) {
+    assert.ok(ids.has(id) && info.note && info.dates.length >= 2, id);
+    assert.equal(new URL(info.url).protocol, 'https:');
+  }
+  for (const [id, links] of Object.entries(data('temple-links'))) {
+    assert.ok(ids.has(id), id);
+    assert.equal(new Set(links.map((l) => l.url)).size, links.length);
+    for (const { title, url } of links) {
+      assert.ok(title);
+      assert.match(
+        url,
+        /^https:\/\/(?:sobory\.ru\/(?:article\/\?object=|photo\/)\d+|yandex\.ru\/maps\/org\/[\w-]+\/\d+\/gallery\/)$/
+      );
+    }
+  }
+});
+test('Радиус поиска ограничен, точки без координат исключены', () => {
+  const point = geographicPoint(4096, 4096);
+  assert.equal(point.lon, 39.375);
+  const shifted = (metres) => ({ ...point, lat: point.lat + metres / 111195 });
+  const nearby = placesNear([shifted(310), shifted(250), {}, point, shifted(30)], point);
+  assert.deepEqual(
+    nearby.map((x) => Math.round(x.distance)),
+    [0, 30, 250]
+  );
+});
+
+test('Подложка обновляется после задержки, план можно повторно загрузить и сравнить шторкой', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 760 }, hasTouch: true });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.setDefaultTimeout(12000);
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  let fail = true;
+  await page.route('**/*', async (r) => {
+    const url = new URL(r.request().url());
+    if (url.origin !== 'https://atlas.test') return r.abort();
+    const path = url.pathname.slice(1) || 'index.html';
+    if (path.startsWith('tiles/')) await gate;
+    if (path === '1871.jpg' && fail) return r.abort();
+    return r.fulfill({ path: 'dist/web/' + path });
+  });
+  await page.goto('https://atlas.test/?plans=all', { waitUntil: 'domcontentloaded' });
+  await page.click('#planClose');
+  await page.waitForSelector('#cityRetry');
+  fail = false;
+  await page.click('#cityRetry');
+  await page.waitForSelector('#cityRetry', { state: 'hidden' });
+  await page.waitForSelector('#cityBusy');
+  const bitmap = () => page.locator('#canvas').evaluate((canvas) => canvas.toDataURL());
+  const before = await bitmap();
+  release();
+  await page.waitForSelector('#cityBusy', { state: 'hidden' });
+  assert.ok(before !== (await bitmap()));
+  assert.equal(await page.inputValue('#opacity'), '72');
+  await page.selectOption('.planCompare', 'split');
+  await page.fill('#opacity', '0');
+  await page.waitForFunction(() => document.querySelector('.curtain')?.style.left === '0%');
+  const modern = await bitmap();
+  await page.fill('#opacity', '100');
+  await page.waitForFunction(() => document.querySelector('.curtain')?.style.left === '100%');
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  assert.ok(modern !== (await bitmap()));
+  await page.selectOption('.planCompare', 'fade');
+  assert.equal(await page.inputValue('#opacity'), '72');
+  await page.click('.backAtlas');
+  await page.click('#findAll');
+  await page.fill('#fdQuery', 'проспект Революции 18');
+  assert.equal(await page.locator('#fdItems [data-result]').count(), 1);
+  await page.fill('#fdQuery', 'Большая Дворянская');
+  await page.click('#fdItems .streetLink');
+  assert.equal(await page.locator('.streetRow').count(), 45);
+  await page.check('#onlyPairs');
+  assert.equal(await page.locator('.streetRow').count(), 7);
+  await page.click('.streetRow [data-rid="3630023000"]');
+  assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
+  await page.click('[data-section="history"]');
+  assert.equal(await page.locator('.recordEvent').count(), 2);
+  await page.click('dialog .close');
+  await page.waitForSelector('#onlyPairs');
+  assert.equal(await page.isChecked('#onlyPairs'), true);
+  await page.click('.streetTools button');
+  await page.click('.layerMenu summary');
+  await page.click('#whatHere');
+  await page.click('#rgCanvas');
+  await page.selectOption('#nearRadius', '300');
+  await page.locator('.streetRow .placeDetails').first().click();
+  await page.click('dialog .close');
+  await page.waitForSelector('#nearRadius');
+  assert.equal(await page.inputValue('#nearRadius'), '300');
+  await page.goto('https://atlas.test/#place=3600000390');
+  await page.waitForSelector('#recordIntro .regionalLink');
+  assert.equal(await page.locator('#recordMedia').count(), 0);
+  await page.goto('https://atlas.test/#place=3630171000');
+  await page.waitForSelector('#recordIntro .recordEra .datedEra:nth-child(2)');
+  const dates = await page.locator('#recordIntro .recordEra .datedEra').allTextContents();
+  assert.equal(dates.length, 2);
+  assert.match(dates[0], /1919/);
+  assert.match(dates[1], /1943/);
+  await page.goto('https://atlas.test/#place=3631103000');
+  await page.waitForSelector('.templeLinks a[href="https://sobory.ru/photo/152856"]');
+  await page.waitForSelector('.templeLinks a[href$="/1291614655/gallery/"]');
+  await page.goto('https://atlas.test/#old-voronezh');
+  await page.waitForSelector('#showOldCity');
+  assert.equal(await page.locator('.historicDirectory article').count(), 20);
+  await page.evaluate(() => {
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {
+      if (this.canvas.id === 'rgCanvas' && text === 'Большая Дворянская') window.oldLabel = true;
+      return fillText.call(this, text, ...params);
+    };
+  });
+  await page.click('#showOldCity');
+  await page.waitForSelector('.oldListButton');
+  await page.waitForFunction(() => window.oldLabel);
+  assert.deepEqual(errors, []);
+});

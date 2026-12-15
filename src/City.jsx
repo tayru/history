@@ -79,7 +79,7 @@ function Plans({ open, close, plan, setPlan, hidden, setHidden, walking }) {
     </div>
   );
 }
-function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking }) {
+function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking, wipe, setWipe, edge, setEdge }) {
   const { show } = useApp();
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
@@ -91,18 +91,27 @@ function PlanBar({ plan, setPlan, alpha, setAlpha, exit, walking }) {
         ))}
       </div>
       <div className="fadePlan">
-        <label htmlFor="opacity">Видимость</label>
+        <select
+          className="planCompare"
+          aria-label="Способ сравнения"
+          disabled={!plan}
+          value={wipe ? 'split' : 'fade'}
+          onChange={(e) => setWipe(e.target.value === 'split')}
+        >
+          <option value="fade">Видимость</option>
+          <option value="split">Шторка</option>
+        </select>
         <input
           id="opacity"
-          aria-label="Видимость старого плана"
+          aria-label={wipe ? 'Граница сравнения' : 'Видимость старого плана'}
           type="range"
           min="0"
           max="100"
           disabled={!plan}
-          value={plan ? alpha : 0}
-          onChange={(e) => setAlpha(+e.target.value)}
+          value={plan ? (wipe ? edge : alpha) : 0}
+          onChange={(e) => (wipe ? setEdge : setAlpha)(+e.target.value)}
         />
-        <output htmlFor="opacity">{plan ? alpha : 0}%</output>
+        <output htmlFor="opacity">{plan ? (wipe ? edge : alpha) : 0}%</output>
       </div>
       <button
         className="viewSheet"
@@ -129,9 +138,12 @@ export function City() {
   const [panel, setPanel] = useState(startPlans),
     [plan, changePlan] = useState(startPlans ? 1871 : 0),
     [alpha, setAlpha] = useState(72),
+    [wipe, setWipe] = useState(false),
+    [edge, setEdge] = useState(50),
     [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
   const walking = location.walking;
+  const split = hidden && plan && wipe ? edge / 100 : null;
   const filtered = walking
     ? routeStops
     : places.filter((p) => !period || p.frames.some((f) => f[1] === period));
@@ -182,6 +194,7 @@ export function City() {
       hidden,
       plan,
       alpha: alpha / 100,
+      split,
       view: changed ? null : view.current,
       fitAll: changed && !!period,
     });
@@ -192,8 +205,8 @@ export function City() {
     };
   }, [p, i, period, walking, plan, folded, hidden]);
   useLayoutEffect(() => {
-    engine.current?.setAlpha(alpha / 100);
-  }, [alpha]);
+    engine.current?.setAlpha(alpha / 100, split);
+  }, [alpha, split]);
   useEffect(() => {
     if (location.action !== 'plans') exitPlan();
     setFolded(false);
@@ -223,11 +236,42 @@ export function City() {
           if (!e.target.closest('#mapActions')) setPanel(false);
         }}
       >
+        <div className="tileStatus cityStatus" role="status">
+          <span id="cityBusy" hidden>
+            Загружаем карту…
+          </span>
+          <button type="button" id="cityRetry" hidden>
+            Повторить
+          </button>
+        </div>
         <canvas
           id="canvas"
           tabIndex={0}
           aria-label="Карта Воронежа. Стрелки перемещают карту, плюс и минус меняют масштаб."
         />
+        {split != null && (
+          <div className="curtain" aria-hidden="true" style={{ left: edge + '%' }}>
+            <span
+              style={{
+                left: 'clamp(calc(24px - ' + edge + 'vw), 0px, calc(' + (100 - edge) + 'vw - 24px))',
+              }}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  const rect = root.current.getBoundingClientRect();
+                  setEdge(
+                    Math.round(Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * 100)
+                  );
+                }
+              }}
+            >
+              ‹ ›
+            </span>
+          </div>
+        )}
         <div id="pins" style={{ '--imperialPin': imperialPin }} hidden={hidden}>
           {list.map((x, j) => (
             <button
@@ -366,7 +410,10 @@ export function City() {
         </small>
       </section>
       {hidden ? (
-        <PlanBar {...{ plan, setPlan, alpha, setAlpha, walking }} exit={exitPlan} />
+        <PlanBar
+          {...{ plan, setPlan, alpha, setAlpha, walking, wipe, setWipe, edge, setEdge }}
+          exit={exitPlan}
+        />
       ) : (
         <Timeline>
           {walking && (

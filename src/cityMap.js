@@ -1,6 +1,6 @@
 import { planSheets, photos } from './data';
-import { paintTiles } from './geometry';
-export function mountCity(root, { current, list, walking, hidden, plan, alpha, view, fitAll }) {
+import { paintTiles, watchTiles, retryTiles } from './geometry';
+export function mountCity(root, { current, list, walking, hidden, plan, alpha, split, view, fitAll }) {
   const $ = (id) => root.ownerDocument.getElementById(id);
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
@@ -60,7 +60,6 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
       X = (Math.min(...xs) + Math.max(...xs)) / 2;
       Y = (Math.min(...ys) + Math.max(...ys)) / 2;
       S = Math.max(
-        (fitOnLoad = !!(hidden && plan && !view)),
         minS,
         Math.min(
           0.22,
@@ -103,32 +102,50 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     Y = clamp(Y, -40940 - extraY + (originY - 58) / S, 40940 + extraY - (safeBottom - originY) / S);
     ctx.fillStyle = '#eee8d8';
     ctx.fillRect(0, 0, W, H);
+    const status = {};
     const streets =
-      paintTiles(ctx, sx(0), sy(0), S, W, H, (paths) => {
-        const fill = (i, c) => {
-          ctx.fillStyle = c;
-          ctx.fill(paths[i]);
-        };
-        const stroke = (i, c, w) => {
-          ctx.lineWidth = w / S;
-          ctx.strokeStyle = c;
-          ctx.stroke(paths[i]);
-        };
-        ctx.lineCap = ctx.lineJoin = 'round';
-        fill(1, '#c7ceaa');
-        fill(2, '#adc9cc');
-        fill(3, '#dbd3bf');
-        stroke(3, '#d0c6b0', 0.48);
-        const k = clamp(S / 0.108, 0.75, 2.1);
-        stroke(4, '#aaa28f', 2.4 * k);
-        ctx.setLineDash([5 / S, 5 / S]);
-        stroke(4, '#f8f2e5', 1.45 * k);
-        ctx.setLineDash([]);
-        stroke(5, '#fbf8ef', 2 * k);
-        for (let i = 6; i < 9; i++) stroke(i, '#cfc4aa', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k + 1.6);
-        for (let i = 6; i < 9; i++)
-          stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
-      }) || [];
+      paintTiles(
+        ctx,
+        sx(0),
+        sy(0),
+        S,
+        W,
+        H,
+        (paths) => {
+          const fill = (i, c) => {
+            ctx.fillStyle = c;
+            ctx.fill(paths[i]);
+          };
+          const stroke = (i, c, w) => {
+            ctx.lineWidth = w / S;
+            ctx.strokeStyle = c;
+            ctx.stroke(paths[i]);
+          };
+          ctx.lineCap = ctx.lineJoin = 'round';
+          fill(1, '#c7ceaa');
+          fill(2, '#adc9cc');
+          fill(3, '#dbd3bf');
+          stroke(3, '#d0c6b0', 0.48);
+          const k = clamp(S / 0.108, 0.75, 2.1);
+          stroke(4, '#aaa28f', 2.4 * k);
+          ctx.setLineDash([5 / S, 5 / S]);
+          stroke(4, '#f8f2e5', 1.45 * k);
+          ctx.setLineDash([]);
+          stroke(5, '#fbf8ef', 2 * k);
+          for (let i = 6; i < 9; i++) stroke(i, '#cfc4aa', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k + 1.6);
+          for (let i = 6; i < 9; i++)
+            stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
+        },
+        status
+      ) || [];
+    const failed = plan && planSheets[plan].failed;
+    $('cityBusy').hidden =
+      !!failed || status.failed || !(status.loading || (plan && !planSheets[plan].im?.naturalWidth));
+    $('cityRetry').hidden = !(failed || status.failed);
+    if (!$('cityRetry').hidden)
+      $('cityRetry').textContent = failed
+        ? 'План не загрузился · Повторить'
+        : 'Карта загружена частично · Повторить';
     ctx.fillStyle = grain;
     ctx.fillRect(0, 0, W, H);
     const rectangles = [],
@@ -315,24 +332,38 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
     if (['+', '='].includes(e.key)) zoom(1.38);
     if (e.key === '-') zoom(1 / 1.38);
   };
+  const unsubscribe = watchTiles(draw);
+  const sheet = planSheets[plan];
+  function loadSheet() {
+    if (!sheet || sheet.im?.naturalWidth) return;
+    const im = sheet.failed || !sheet.im ? new Image() : sheet.im;
+    sheet.failed = false;
+    sheet.im = im;
+    im.onload = draw;
+    im.onerror = () => {
+      sheet.failed = true;
+      draw();
+    };
+    if (!im.src) im.src = photos[plan].url;
+  }
+  loadSheet();
+  $('cityRetry').onclick = () => {
+    if (sheet?.failed) loadSheet();
+    retryTiles();
+  };
   function paintSheet() {
-    if (!plan) return;
-    const sheet = planSheets[plan];
-    if (!sheet.im) {
-      sheet.im = new Image();
-      sheet.im.onload = draw;
-      sheet.im.src = photos[plan].url;
-    }
-    if (!sheet.im.naturalWidth) {
-      sheet.im.onload = draw;
-      return;
-    }
+    if (!sheet?.im?.naturalWidth) return;
     const [a, b, c, d, e, f] = sheet.m;
     ctx.save();
+    if (split != null) {
+      ctx.beginPath();
+      ctx.rect(0, 0, W * split, H);
+      ctx.clip();
+    }
     ctx.translate(sx(0), sy(0));
     ctx.scale(S / 0.12, S / 0.12);
     ctx.transform(a, b, c, d, e - 420, f - 420);
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = split == null ? alpha : 1;
     ctx.drawImage(sheet.im, 0, 0, 1000, (1000 * sheet.im.height) / sheet.im.width);
     ctx.restore();
   }
@@ -391,10 +422,15 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
   });
   observer.observe(root);
   function dispose() {
+    unsubscribe();
     observer.disconnect();
     for (const layer of [cv, pins]) layer.removeEventListener('wheel', wheel);
     cancelAnimationFrame(frame);
-    if (plan && planSheets[plan].im) planSheets[plan].im.onload = null;
+    if (sheet?.im) {
+      sheet.im.onload = sheet.im.onerror = null;
+      if (!sheet.im.naturalWidth) sheet.im = null;
+    }
+    $('cityRetry').onclick = null;
     cv.onpointerdown =
       cv.onpointermove =
       cv.onpointerup =
@@ -405,8 +441,9 @@ export function mountCity(root, { current, list, walking, hidden, plan, alpha, v
         null;
     return { X, Y, S };
   }
-  dispose.setAlpha = (value) => {
+  dispose.setAlpha = (value, position) => {
     alpha = value;
+    split = position;
     draw();
   };
   return dispose;

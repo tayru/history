@@ -12,18 +12,24 @@ import {
   lite,
   fmt,
   dataIndex,
+  addressMatches,
+  avenue,
+  oldVoronezh,
+  historicStreets,
   uniq,
   archiveData,
   supplement,
 } from './data';
-import { epochKey } from './period.mjs';
+import { epochKeys } from './period.mjs';
+import { streetQuery } from './street.mjs';
+import { StreetLink } from './StreetLink';
 import { EraSwitch } from './Era';
 
 import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
-function LayerMenu({ openMap, show, engine }) {
+function LayerMenu({ openMap, show, engine, choosePoint }) {
   const menu = useRef(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -96,6 +102,10 @@ function LayerMenu({ openMap, show, engine }) {
           <Icon name="layers" />
           Старые планы
         </button>
+        <button id="oldVoronezh" onClick={() => show('oldCity')}>
+          <Icon name="map" />
+          Воронеж до 1917 года
+        </button>
         <button id="storyMap" data-nav="map" onClick={() => openMap()}>
           <Icon name="images" />
           Фотоистории
@@ -103,6 +113,10 @@ function LayerMenu({ openMap, show, engine }) {
         <button id="atlasWalk" onClick={() => openMap('walk')}>
           <Icon name="footprints" />
           Прогулка
+        </button>
+        <button id="whatHere" onClick={choosePoint}>
+          <Icon name="search" />
+          Что здесь было?
         </button>
         <button id="locateUser" disabled={busy} onClick={locate}>
           <Icon name="map-pin" />
@@ -127,13 +141,14 @@ const labels = {
 };
 const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
 const filters = {
-  'Имперские объекты': (x) => x.era === 'Имперский',
-  'Советские объекты': (x) => x.era === 'Советский',
+  'Имперские объекты': (x) => epochKeys(x).includes('Имперский'),
+  'Советские объекты': (x) => epochKeys(x).includes('Советский'),
   'До 1990 и после 1999': (x) => x.pair,
   'Архив до 1990 года': (x) => x.archive,
   'Снимки с 2020 года': (x) => x.recent,
   'Без изображений': (x) => !x.hasPicture && !x.article,
   'Ссылка на областной каталог': (x) => x.regionUrl,
+  'Галереи храмов': (x) => x.gallery || x.templeLinks?.length,
   'Архивные фото на PastVu': (x) => x.pastId,
   'Снимки в радиусе 100 м': (x) => x.hasNearby,
   'Несколько изображений': (x) => x.pictureCount + (x.article?.count || 0) > 1,
@@ -161,6 +176,7 @@ const CatalogueRow = memo(Row);
 const initial = {
   epoch: '',
   overview: false,
+  oldCity: false,
   a: '',
   k: '',
   t: '',
@@ -240,6 +256,19 @@ export function Directory({ mode, request }) {
   const parked = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
+  const [choosing, setChoosing] = useState(false);
+  const picking = useRef(false);
+  function choosePoint(active) {
+    picking.current = active;
+    setChoosing(active);
+    if (active) {
+      setStack(null);
+      root.current.querySelector('#rgCanvas').focus({ preventScroll: true });
+    }
+  }
+  useLayoutEffect(() => {
+    choosePoint(false);
+  }, [mode, request]);
   const [stack, setStack] = useState(null);
   const panelScroll = useRef(0);
   function toggleMap() {
@@ -274,7 +303,7 @@ export function Directory({ mode, request }) {
   };
   function select(section, a = '', params = {}) {
     if (atlas) {
-      setWide(false);
+      setWide(!!params.oldCity && window.matchMedia('(max-width: 850px)').matches);
       panelScroll.current = 0;
     }
     trail.current = [];
@@ -286,7 +315,12 @@ export function Directory({ mode, request }) {
   function explore(selection) {
     // The trail owns the previous query, page and viewport until Back is pressed.
     setPaged(false);
-    update({ ...initial, ...selection, fromFilter: hasFilters });
+    update({
+      ...initial,
+      ...(s.oldCity ? { oldCity: true, a: city } : {}),
+      ...selection,
+      fromFilter: hasFilters,
+    });
   }
   function drill(items) {
     setWide(false);
@@ -338,20 +372,35 @@ export function Directory({ mode, request }) {
           scroll: parked.current?.scroll ?? (panelScroll.current || rows.current.scrollTop),
           outer: parked.current?.outer ?? root.current.scrollTop,
         });
-      if (atlas && hasFilters) explore({ focus: point });
+      if (atlas && hasFilters)
+        explore({
+          focus: point,
+          ...(s.oldCity && !oldVoronezh.has(point) ? { oldCity: false, a: '' } : {}),
+        });
       else setStates((prev) => ({ ...prev, [key]: { ...s, focus: point } }));
       root.current.scrollTop = 0;
     } else if (section) select(section, a, params);
   }, [request, mode]);
   const source = history ? (m === 'catalog' ? archiveData.catalog : archiveData.events) : all[m];
+  const oldStreet = s.oldCity && historicStreets.find((r) => lite(r.before) === lite(s.q));
   const matches = useMemo(() => {
     const words = lite(s.q).split(' ');
+    const exact =
+      m === 'catalog' &&
+      (s.a === city && streetQuery(lite(s.q)) ? new Set(avenue) : addressMatches(s.q));
     const filtered = source.filter(
       (x) =>
+        (!s.oldCity ||
+          (oldVoronezh.has(x) &&
+            (!oldStreet || x.former?.some((v) => v.before === oldStreet.before)))) &&
         fits(x, s, m, history, atlas) &&
-        words.every((w) =>
-          (dataIndex.get(x) || lite([x.title, x.date, x.text, x.topic].join(' '))).includes(w)
-        )
+        (exact
+          ? exact.has(x)
+          : words.every(
+              (w) =>
+                (dataIndex.get(x) || lite([x.title, x.date, x.text, x.topic].join(' '))).includes(w) ||
+                (x.streetAliases && lite(x.streetAliases).includes(w))
+            ))
     );
     if (s.t === 'Сначала новые') filtered.reverse();
     if (atlas)
@@ -362,20 +411,19 @@ export function Directory({ mode, request }) {
           Number(b.hasPicture) - Number(a.hasPicture)
       );
     return filtered;
-  }, [source, m, atlas, history, s.a, s.q, s.k, s.t, s.town, s.subset, s.related]);
+  }, [source, m, atlas, history, s.a, s.q, s.k, s.t, s.town, s.subset, s.related, s.oldCity, oldStreet]);
   const epochCounts = useMemo(() => {
     const counts = { '': 0 };
     if (atlas)
       for (const o of matches) {
         if (s.coverage && !!o.pos !== (s.coverage === 'mapped')) continue;
-        const k = epochKey(o);
-        counts[k] = (counts[k] || 0) + 1;
+        for (const k of epochKeys(o)) counts[k] = (counts[k] || 0) + 1;
         counts['']++;
       }
     return counts;
   }, [matches, s.coverage, atlas]);
   const result = useMemo(
-    () => (s.epoch ? matches.filter((o) => epochKey(o) === s.epoch) : matches),
+    () => (s.epoch ? matches.filter((o) => epochKeys(o).includes(s.epoch)) : matches),
     [matches, s.epoch]
   );
   const filtered = useMemo(
@@ -428,7 +476,14 @@ export function Directory({ mode, request }) {
         !s.town,
       subset: s.subset,
       open: select,
-      openHeritage: (x) => show('record', { id: x.id }),
+      activeEra: s.epoch,
+      oldCity: s.oldCity,
+      openHeritage: (x) => show('record', { id: x.id, activeEra: s.epoch }),
+      picking,
+      onPoint: (point) => {
+        choosePoint(false);
+        show('nearby', { point });
+      },
       drillInto: drill,
       onStack: setStack,
       view:
@@ -444,9 +499,9 @@ export function Directory({ mode, request }) {
       instance.destroy();
       engine.current = null;
     };
-  }, [filtered, key, s.overview, s.focus]);
+  }, [filtered, key, s.overview, s.focus, s.epoch, s.oldCity]);
   useLayoutEffect(() => {
-    if (!atlas || (!wide && !s.focus && !s.subset)) return;
+    if (!atlas || (!choosing && !wide && !s.focus && !s.subset)) return;
     const escape = (e) => {
       if (
         e.key === 'Escape' &&
@@ -455,13 +510,14 @@ export function Directory({ mode, request }) {
         !e.target.closest('input,select') &&
         root.current?.getClientRects().length
       ) {
-        if (wide) setWide(false);
+        if (choosing) choosePoint(false);
+        else if (wide) setWide(false);
         else back();
       }
     };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
-  }, [atlas, wide, s.focus, s.subset]);
+  }, [atlas, wide, s.focus, s.subset, choosing]);
   const shown = atlas ? Math.max(40, s.limit) : s.limit;
   function more() {
     setStates((prev) => {
@@ -571,7 +627,9 @@ export function Directory({ mode, request }) {
         placeholder={history ? (m === 'events' ? 'Все эпохи' : 'Все районы') : 'Вся область'}
         value={s.a}
         options={options}
-        change={(a) => change({ a, town: '' })}
+        change={(a) =>
+          change({ a, town: '', oldCity: !!s.oldCity && (a === city || cityDistricts.includes(a)) })
+        }
       />
       <Select
         id={history ? 'hSecond' : 'rgKind'}
@@ -639,6 +697,9 @@ export function Directory({ mode, request }) {
                   : x
               }
               section={m}
+              sequence={m === 'catalog' ? listItems : undefined}
+              oldCity={s.oldCity}
+              activeEra={s.epoch}
               atlas={atlas}
               selected={s.focus === x}
               history={history}
@@ -686,7 +747,11 @@ export function Directory({ mode, request }) {
           </button>
         ))}
         {groupItems.map((o) => (
-          <button key={o.id} data-stack-id={o.id} onClick={() => show('record', { id: o.id })}>
+          <button
+            key={o.id}
+            data-stack-id={o.id}
+            onClick={() => show('record', { id: o.id, sequence: groupItems })}
+          >
             <span>
               <strong>{o.title}</strong>
               <small>
@@ -828,7 +893,7 @@ export function Directory({ mode, request }) {
                 <div className="activeFilters">
                   <span>
                     {[
-                      s.a,
+                      s.oldCity ? 'До 1917 года' : s.a,
                       s.k,
                       s.t,
                       s.town,
@@ -886,6 +951,12 @@ export function Directory({ mode, request }) {
               {m === 'local' && 'В списке есть упразднённые и одноимённые поселения.'}
               {m === 'renames' && 'Прежняя нумерация домов может отличаться от современной.'}
             </div>
+            {m === 'catalog' && streetQuery(lite(s.q)) && (!s.a || s.a === city) && <StreetLink />}
+            {s.oldCity && (
+              <p className="historicalNote">
+                Границы улиц и номера домов на карте современные. Бордовым выделены старые названия.
+              </p>
+            )}
             {contents}
             {atlas && n > 0 && (paged || shown >= n) && <SupportFooter />}
           </div>
@@ -946,9 +1017,19 @@ export function Directory({ mode, request }) {
           </div>
           <canvas
             id="rgCanvas"
+            data-choosing={choosing}
             tabIndex={0}
             aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
+          {atlas && choosing && (
+            <div className="choosePoint" role="status">
+              <span>Укажите точку на карте</span>
+              <button onClick={() => engine.current?.pickCentre()}>В центре</button>
+              <button aria-label="Отменить выбор точки" onClick={() => choosePoint(false)}>
+                <Icon name="x" />
+              </button>
+            </div>
+          )}
           {wide && groupList}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
@@ -961,21 +1042,28 @@ export function Directory({ mode, request }) {
                   engine.current?.centre();
                 }}
               >
-                Воронеж
+                {s.oldCity ? 'До 1917 г.' : 'Воронеж'}
               </button>
               <button
                 id="whole"
                 title="Показать весь регион, включая Воронеж"
                 aria-pressed={!s.a}
                 onClick={() => {
-                  change({ a: '', town: '', overview: true });
+                  change({ a: '', town: '', overview: true, oldCity: false });
                   engine.current?.fit(true);
                 }}
               >
                 Область
               </button>
             </div>
-            {atlas && <LayerMenu openMap={openMap} show={show} engine={engine} />}
+            {atlas && (
+              <LayerMenu
+                openMap={openMap}
+                show={show}
+                engine={engine}
+                choosePoint={() => choosePoint(true)}
+              />
+            )}
           </div>
           <div className="rgBtns">
             <Button
@@ -1004,6 +1092,11 @@ export function Directory({ mode, request }) {
           )}
           {atlas && (clear || s.focus) && (
             <div className="mapReturn">
+              {s.oldCity && !s.focus && !s.subset && (
+                <button className="oldListButton" onClick={() => show('oldCity')}>
+                  {oldStreet ? oldStreet.before : 'Старые улицы'}
+                </button>
+              )}
               <button id="atlasBack" className="atlasOnly" hidden={!s.subset && !s.focus} onClick={back}>
                 <Icon name="chevron-left" />
                 {s.fromFilter ? 'К результатам' : s.focus ? 'К списку' : 'Назад'}

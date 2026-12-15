@@ -7,6 +7,7 @@ import { Directory } from './Directory';
 import { Gallery } from './Gallery';
 import { City } from './City';
 import { Overlay } from './Overlay';
+import { streetHash } from './street.mjs';
 import './fonts.css';
 import './style.css';
 import './chronicle.css';
@@ -16,6 +17,7 @@ import './atlas.css';
 import './gallery-links.css';
 import './heritage.css';
 import './adaptive.css';
+import './street.css';
 
 const tabs = {
   atlas: 'Карта',
@@ -24,6 +26,8 @@ const tabs = {
   photos: 'Фотоархив',
 };
 function linkedOverlay() {
+  if (window.location.hash === '#old-voronezh') return [{ type: 'oldCity' }];
+  if (window.location.hash === streetHash) return [{ type: 'street' }];
   if (window.location.hash === '#about') return [{ type: 'info' }];
   const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
   if (!idMap.has(id)) return [];
@@ -49,7 +53,10 @@ function App() {
     renderStack(value);
   }
   function clearOverlays() {
-    if (window.location.hash === '#about' || overlays.current.some((x) => x.type === 'record'))
+    if (
+      window.location.hash === '#about' ||
+      overlays.current.some((x) => ['record', 'street', 'oldCity'].includes(x.type))
+    )
       history.replaceState(null, '', locationWithoutHash());
     setStack([]);
   }
@@ -60,10 +67,10 @@ function App() {
     function navigate() {
       const linked = linkedOverlay();
       const current = overlays.current;
-      const index = current.findLastIndex((x) => x.type === 'record' && x.id === linked[0]?.id);
+      const index = current.findLastIndex((x) => x.type === linked[0]?.type && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
       else if (linked.length) setStack(linked);
-      else setStack(current.filter((x) => x.type === 'search'));
+      else setStack(current.filter((x) => x.type === 'search' || x.type === 'nearby'));
     }
     window.addEventListener('popstate', navigate);
     return () => window.removeEventListener('popstate', navigate);
@@ -90,8 +97,20 @@ function App() {
   function show(type, options = {}) {
     const s = overlays.current;
     const parent = s.at(-1);
-    const keep = type === 'full' || parent?.type === 'search' || parent?.type === 'record';
+    const keep = type === 'full' || ['search', 'record', 'street', 'nearby'].includes(parent?.type);
     const base = keep ? [...s] : s.filter((x) => x.type === 'search');
+    if (['street', 'nearby'].includes(parent?.type)) {
+      const el = document.getElementById('dialog');
+      if (el)
+        base[base.length - 1] = {
+          ...parent,
+          scroll: el.scrollTop,
+          focusId: options.id,
+          comparisons: el.querySelector('#onlyPairs')?.checked,
+          timeline: el.querySelector('.streetHistory')?.open,
+          radius: el.querySelector('#nearRadius')?.value,
+        };
+    }
     if (parent?.type === 'record') {
       const el = document.querySelector('.recordScroll');
       if (el)
@@ -110,6 +129,10 @@ function App() {
       history.pushState({ atlasStory: parent.id }, '', window.location.href);
     if (type === 'info' && !parent && window.location.hash !== '#about')
       history.pushState({ atlasAbout: true }, '', '#about');
+    if (type === 'oldCity' && window.location.hash !== '#old-voronezh')
+      history.pushState({ atlasOld: true }, '', '#old-voronezh');
+    if (type === 'street' && window.location.hash !== streetHash)
+      history.pushState({ atlasStreet: true }, '', streetHash);
     if (type === 'record') {
       const hash = '#place=' + encodeURIComponent(options.id);
       if (window.location.hash !== hash) history.pushState({ atlasRecord: true }, '', hash);
@@ -117,6 +140,14 @@ function App() {
     setStack([...base, { type, ...options }]);
   }
   function close() {
+    if (overlays.current.at(-1)?.type === 'oldCity') {
+      if (history.state?.atlasOld) return history.back();
+      history.replaceState(null, '', locationWithoutHash());
+    }
+    if (overlays.current.at(-1)?.type === 'street') {
+      if (history.state?.atlasStreet) return history.back();
+      history.replaceState(null, '', locationWithoutHash());
+    }
     if (overlays.current.at(-1)?.type === 'info' && window.location.hash === '#about') {
       if (history.state?.atlasAbout) return history.back();
       history.replaceState(null, '', locationWithoutHash());
@@ -135,6 +166,12 @@ function App() {
     setStack((s) => s.slice(0, -1));
   }
   function replace(type, options = {}) {
+    if (type === 'record' && idMap.has(options.id))
+      history.replaceState(
+        history.state?.atlasRecord ? { atlasRecord: true } : null,
+        '',
+        '#place=' + options.id
+      );
     setStack((s) => [...s.slice(0, -1), { type, ...options }]);
   }
   function locate(point, togglePin = false) {
@@ -181,6 +218,7 @@ function App() {
         show,
         close,
         replace,
+        parentType: stack.at(-2)?.type,
         locate,
         select,
         openMap,

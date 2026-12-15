@@ -1,3 +1,6 @@
+import { recordDates } from './period.mjs';
+import multiDates from '../data/multi-dates.json';
+import templeLinks from '../data/temple-links.json';
 import { recordPhotos } from './sharedHouses.mjs';
 import stories from '../data/stories.json';
 import registry from '../data/registry.json';
@@ -5,6 +8,9 @@ import galleries from '../data/galleries.json';
 import research from '../data/research.json';
 import dates from './dates.json';
 import { indexEvidence } from './evidence';
+import { addressIndex, oldNamesIndex } from './address.mjs';
+import oldStreets from '../data/old-streets.json';
+import { streetRecords, streetName } from './street.mjs';
 const source = document.getElementById('data');
 export const {
   history: archiveData,
@@ -49,10 +55,13 @@ const extraFrames = supplement.extra.map((f) => ({
 }));
 function photoText(o) {
   return [
-    descriptions[o.id],
+    // Historical street segments are indexed separately by address and coordinates.
+    descriptions[o.id]?.replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, ''),
     supplement.notes[o.id],
     ...(supplement.meta[o.image] || []),
-    ...supplement.extra.filter((f) => f[5] === o.id).map((f) => f[4]),
+    ...supplement.extra.filter((f) => f[5] === o.id).flatMap((f) => [f[3], f[4], f[6]]),
+    ...(places[o.photo]?.frames || []).flatMap((f) => [f[3], credits[f[0]]?.[0]]),
+    ...[...o.views, ...o.contextPhotos].flatMap((v) => [v.title, v.author]),
   ].join(' ');
 }
 
@@ -129,6 +138,8 @@ for (const o of cat) {
     o.registryHistory = research.historyNotes[o.reg];
   }
   o.gallery = galleries[o.id];
+  o.templeLinks = templeLinks[o.id];
+  o.catalogYear = o.year;
   const images = recordPhotos(collection, o.id);
   o.contextPhotos = images.filter((v) => v.context);
   const source = heritage[o.id];
@@ -166,10 +177,14 @@ for (const o of cat) {
     o.yearUrl = 'https://vrn-heritage.ru/wp-content/themes/heritage/virtual_exc/karl/';
     o.note = 'В Викигиде приведена другая датировка — первая четверть XIX века.';
   }
+  o.dating = multiDates[o.id];
+  o.dates = recordDates(o.year, o.dating);
+  if (o.dating) o.year = o.dating.dates.join(', ');
+  o.epochs = [...new Set(o.dates.map((item) => item.era).filter(Boolean))];
   o.pastId = matched[o.id];
   o.pastIds = o.pastId ? [o.pastId, ...(extraPast[o.id] || [])] : [];
   o.neighbours = (past.nearby[o.id] || []).filter(([cid]) => !o.pastIds.includes(cid));
-  o.hasNearby = Boolean(past.nearby[o.id]?.length);
+  o.hasNearby = o.neighbours.length > 0;
   o.personal = personal[o.pastId];
   const parts = (research.ensembles[o.id] || []).map(({ id, title }) => {
     const child = idMap.get(id);
@@ -208,6 +223,12 @@ for (const o of cat) {
         o.era,
         o.style,
         o.author,
+        o.story?.text,
+        o.story?.source,
+        o.registryHistory,
+        o.dating?.note,
+        ...(o.templeLinks || []).map((link) => link.title),
+        o.note,
         o.reg,
         o.id,
         photoText(o),
@@ -217,6 +238,16 @@ for (const o of cat) {
   const key = locKey(a, o.town ?? city);
   settle.set(key, (settle.get(key) || 0) + 1);
 }
+export const formerNames = oldNamesIndex(oldStreets);
+export const addressMatches = addressIndex(cat, renames, city, formerNames);
+export const historicStreets = oldStreets;
+export const oldVoronezh = new Set(
+  archiveData.catalog.filter((o) =>
+    o.epochs.some((e) => ['Средневековье', 'Царство', 'Имперский'].includes(e))
+  )
+);
+export const avenue = streetRecords(archiveData.catalog);
+export const avenueRename = renames.find((r) => r.place === city && r.after === streetName);
 const clarify = (slug) => {
   const s = slug.match(/\(([^()]*)\)$/)?.[1]?.replaceAll('_', ' ') || '';
   return /поселение|сельсовет|округ/.test(s) ? s : '';

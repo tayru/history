@@ -16,6 +16,8 @@ import {
   library,
   supplement,
   dataIndex,
+  addressMatches,
+  photoObjects,
 } from './data';
 const labels = {
   photos: 'Фотоархив',
@@ -31,12 +33,6 @@ function add(m, x, title, sub, extra = '', alias = '') {
   const index = lite([title, sub, dataIndex.get(x) || '', extra].join(' '));
   entries.push({ m, x, title, sub, index, head: lite(title), alias: lite(alias), id: entries.length });
 }
-const oldStreets = renames.filter((x) => x.place === city && x.date === '1918');
-const aliases = (a) =>
-  oldStreets
-    .filter((x) => lite(a || '').includes(lite(x.after)))
-    .map((x) => x.before)
-    .join(' ');
 for (const p of places)
   add(
     'photos',
@@ -49,7 +45,7 @@ for (const p of places)
       p.p2,
       ...p.frames.flatMap((f) => [f[2], f[3], material(f), credits[f[0]]?.[0], periods[f[1]]]),
     ].join(' '),
-    aliases(p.address)
+    photoObjects.get(p.id)?.streetAliases || ''
   );
 for (const f of supplement.extra) add('photos', f, f[3], f[2], [f[4], f[6], material(f)].join(' '));
 for (const x of renames)
@@ -90,7 +86,7 @@ for (const x of cat)
     x.title,
     [x.town || city, x.address, x.year].filter(Boolean).join(' · '),
     x.note || '',
-    x.area === city ? aliases(x.address) : ''
+    x.streetAliases || ''
   );
 for (const x of library)
   add('library', x, x.title, [x.period, x.org].filter(Boolean).join(' · '), x.access);
@@ -100,6 +96,11 @@ export function search(query) {
   const key = lite(query),
     words = key.split(' ');
   if (!key) return [];
+  const exact = addressMatches(query);
+  if (exact)
+    return entries
+      .filter((e) => e.m === 'catalog' && exact.has(e.x))
+      .map((e) => ({ e, rank: 0, indirect: false }));
   const found = [];
   const match = (s) => words.every((w) => s.includes(w));
   for (const e of entries) {

@@ -115,7 +115,7 @@ export function useExternalLinks(data, catalog, index) {
 export function checkWebTree(root, expected, prefix = '') {
   for (const entry of readdirSync(join(root, prefix), { withFileTypes: true })) {
     const path = prefix + entry.name;
-    if (entry.isDirectory() && ['tiles', 'images', 'collection'].includes(path))
+    if (entry.isDirectory() && [...expected].some((file) => file.startsWith(path + '/')))
       checkWebTree(root, expected, path + '/');
     else if (!entry.isFile() || !expected.has(path))
       throw Error('Посторонний файл в публичной сборке · ' + path);
