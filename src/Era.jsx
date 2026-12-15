@@ -13,15 +13,35 @@ export function EraSymbol({ value }) {
       height="24"
       strokeLinejoin="round"
     >
-      <path d={shield} fill={item.fill} stroke={ink} strokeWidth="1.3" />
-      <path d={shield} transform="translate(4 4) scale(.875)" fill="none" stroke={gold} />
-      <g transform="translate(32 29) scale(1.13) translate(-16 -16)">
-        {item.d ? (
-          <path fill={paper} fillRule="evenodd" d={item.d} />
-        ) : (
-          <image href={arms} x="-1" y="-1" width="34" height="34" />
-        )}
-      </g>
+      {item.stripes ? (
+        <g>
+          {item.stripes.map((fill, i) => (
+            <rect key={fill} x="2" y={12 + 13.333333 * i} width="60" height="13.34" fill={fill} />
+          ))}
+          <rect
+            x="2"
+            y="12"
+            width="60"
+            height="40"
+            fill="none"
+            stroke="#48382f"
+            strokeOpacity=".48"
+            strokeWidth="1.5"
+          />
+        </g>
+      ) : (
+        <>
+          <path d={shield} fill={item.fill} stroke={ink} strokeWidth="1.3" />
+          <path d={shield} transform="translate(4 4) scale(.875)" fill="none" stroke={gold} />
+          <g transform="translate(32 29) scale(1.13) translate(-16 -16)">
+            {item.d ? (
+              <path fill={paper} fillRule="evenodd" d={item.d} />
+            ) : (
+              <image href={arms} x="-1" y="-1" width="34" height="34" />
+            )}
+          </g>
+        </>
+      )}
     </svg>
   );
 }

@@ -10,11 +10,13 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const data = (k) => JSON.parse(read('data/' + k + '.json', 'utf8'));
-const out = 'dist/photo-search/';
+const out = process.argv.includes('--replace') ? 'dist/replacements/' : 'dist/photo-search/';
 mkdirSync(out, { recursive: true });
 const objects = ['history', 'region'].flatMap((k) => data(k).catalog);
 const covered = new Set(JSON.parse(read('dist/rights/covered.json', 'utf8')));
-const targets = objects.filter((o) => !covered.has(o.id));
+const replacements = process.argv.includes('--replace');
+const regional = data('heritage');
+const targets = objects.filter((o) => !covered.has(o.id) && (!replacements || regional[o.id]));
 const candidates = new Map(),
   errors = [];
 function add(o, title, source) {
@@ -101,7 +103,7 @@ const geo = targets.filter(
 );
 const start = existsSync(cursor) ? Number(read(cursor, 'utf8')) % geo.length : 0;
 let checked = 0;
-for (const o of geo.slice(start, start + 15)) {
+for (const o of replacements ? geo : geo.slice(start, start + 15)) {
   const res = await commons({
     list: 'geosearch',
     gscoord: o.lat + '|' + o.lon,
@@ -171,7 +173,7 @@ write(
 );
 console.log('approved', approved.length, 'skipped', report.length, 'errors', errors.length);
 if (errors.length) process.exitCode = 1;
-else if (approved.length) {
+else if (approved.length && !replacements) {
   const collection = data('collection');
   for (const { item, id, src } of approved) {
     const path = 'data/collection/' + item.file + '.jpg';

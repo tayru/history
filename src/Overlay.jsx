@@ -38,7 +38,19 @@ import {
   credits,
   material,
 } from './data';
-import { useApp, Icon, Button, Picture, Credit, Dialog, Link, ObjectLink, Refs, Select } from './ui';
+import {
+  useApp,
+  Icon,
+  Button,
+  Picture,
+  Credit,
+  PhotoCredit,
+  Dialog,
+  Link,
+  ObjectLink,
+  Refs,
+  Select,
+} from './ui';
 import { Row, Record } from './Records';
 import { Reading } from './Gallery';
 
@@ -649,11 +661,20 @@ function Sheet({ year }) {
           </button>
         </div>
         <span>
-          <Link url={photos[year].source}>{scheme ? 'Антон Буслов' : planSheets[year].name}</Link> ·{' '}
           {scheme ? (
-            <Link url="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</Link>
+            <PhotoCredit
+              url={photos[year].source}
+              date="2006"
+              credit={[
+                'Антон Буслов',
+                'CC BY-SA 3.0',
+                'https://creativecommons.org/licenses/by-sa/3.0/',
+              ]}
+            />
           ) : (
-            'Общественное достояние'
+            <>
+              <Link url={photos[year].source}>{planSheets[year].name}</Link> · Общественное достояние
+            </>
           )}
         </span>
       </div>
@@ -684,6 +705,11 @@ function About() {
       <p>
         Исторический атлас Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
         {idMap.size.toLocaleString('ru-RU')} объектах.
+      </p>
+      <p>
+        <a href="#rights" target="_blank" rel="noopener noreferrer">
+          Источники и права ↗
+        </a>
       </p>
       <details className="rightsNotice">
         <summary>Правообладателям</summary>
@@ -740,8 +766,8 @@ function About() {
         <p>
           Шкала отбирает снимки по датировке. Ракурсы парных видов могут отличаться. Планы XVIII и XIX
           веков и план 1910 года совмещены приблизительно по улицам центра. Схему электротранспорта на
-          1989 год составил в 2006 году Антон Буслов. Линии трамвая и троллейбуса перерисованы вручную по схеме и
-          современным улицам. Кружками отмечены конечные, при приближении видны номера маршрутов.
+          1989 год составил в 2006 году Антон Буслов. Линии трамвая и троллейбуса перерисованы вручную по
+          схеме и современным улицам. Кружками отмечены конечные, при приближении видны номера маршрутов.
           Пунктиром показано примерное продолжение линии № 20 по врезке. Служебные пути не показаны. Для
           проверки откройте оригинал. Положение путей и конечных приблизительное.
         </p>
@@ -1125,14 +1151,7 @@ export function Overlay({ item }) {
               {f[2]} · {f[4]}
             </p>
             <p className="hsource">
-              {f[6]} · <Link url={photos[f[0]].source}>Викисклад</Link> ·{' '}
-              {f[8] ? (
-                <Link url={f[8]}>{f[7]}</Link>
-              ) : f[7] === 'Public domain' ? (
-                'Общественное достояние'
-              ) : (
-                'Условия уточняются'
-              )}
+              <PhotoCredit credit={f.slice(6, 9)} url={photos[f[0]].source} />
             </p>
             {f[5] && (
               <div className="hphotos">
@@ -1152,7 +1171,78 @@ export function Overlay({ item }) {
         />
       )}
 
+      {type === 'rights' && <Rights />}
       {type === 'info' && <About />}
     </Dialog>
+  );
+}
+
+function Rights() {
+  return (
+    <div className="article about">
+      <h2>Источники и права</h2>
+      <p>
+        Откройте подпись под фотографией, чтобы увидеть автора, источник и условия использования. Для
+        публикации возьмите оригинал со страницы источника и сохраните сведения об авторстве.
+      </p>
+      <p>
+        <Link url="https://github.com/tayru/history/blob/main/data/CREDITS.csv">
+          Реестр фотографий и планов
+        </Link>
+        {' · '}
+        <Link url="https://github.com/tayru/history/blob/main/data/source-audit.json">
+          Сверка с редакциями источников
+        </Link>
+      </p>
+      <h3>Фотографии и тексты</h3>
+      <p>
+        Миниатюры могут быть обрезаны, фотографии уменьшены. Для переработок CC BY-SA сохраняется
+        лицензия исходника. Права на изображённые произведения и логотипы проверяются отдельно.
+      </p>
+      <p>
+        {archiveData.license} {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>.
+        Сведения отобраны и отредактированы. Материалы областного каталога и PastVu доступны по ссылкам
+        на источники.
+      </p>
+      <h3>Электротранспорт 1989 года</h3>
+      <p>
+        Антон Буслов · 2006 ·{' '}
+        <Link url={photos[1989].source}>
+          Схема движения трамваев и троллейбусов в городе Воронеже в 1989 году
+        </Link>
+        . В атласе удалён фон скана, скорректирована привязка. Линии и конечные перерисованы, продолжение
+        к ВПИ показано приблизительно.
+      </p>
+      <p>
+        Схема и её векторная адаптация распространяются по{' '}
+        <Link url="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</Link>.{' '}
+        <Link url="https://github.com/tayru/history/blob/main/transport-1989.geojson">
+          Геометрия и конечные в GeoJSON
+        </Link>
+      </p>
+      <h3>Картография и оформление</h3>
+      <p>
+        © <Link url="https://www.openstreetmap.org/copyright">Участники OpenStreetMap</Link> ·
+        OpenFreeMap · OpenMapTiles · ODbL 1.0. Геоданные отобраны и упрощены. Внешние карты открываются в
+        просмотрщике <Link url="https://retromap.ru/forum/viewtopic.php?t=359">RetroMap</Link>.
+      </p>
+      <p>
+        Manrope и PT Serif · SIL OFL 1.1. Значки Lucide · ISC и MIT.{' '}
+        <Link url="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg">
+          Малый герб Российской империи
+        </Link>
+        . Партнёрский логотип не входит в лицензию фотографий.
+      </p>
+      <details>
+        <summary>Тексты лицензий</summary>
+        <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{licenses}</pre>
+      </details>
+      <h3>Правообладателям</h3>
+      <p>
+        Для исправления подписи или удаления материала{' '}
+        <Link url="https://denisbrudanin.ru/#contact">свяжитесь с Денисом Бруданиным</Link>. Укажите
+        ссылку на карточку, материал и источник сведений.
+      </p>
+    </div>
   );
 }

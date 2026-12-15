@@ -29,6 +29,7 @@ const tabs = {
 function linkedOverlay() {
   if (window.location.hash === '#old-voronezh') return [{ type: 'oldCity' }];
   if (window.location.hash === streetHash) return [{ type: 'street' }];
+  if (window.location.hash === '#rights') return [{ type: 'rights', title: 'Источники и права' }];
   if (window.location.hash === '#about') return [{ type: 'info' }];
   const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
   if (!idMap.has(id)) return [];
@@ -57,7 +58,7 @@ function App() {
   }
   function clearOverlays() {
     if (
-      window.location.hash === '#about' ||
+      ['#about', '#rights'].includes(window.location.hash) ||
       overlays.current.some((x) => ['record', 'street', 'oldCity'].includes(x.type))
     )
       history.replaceState(null, '', locationWithoutHash());
@@ -155,6 +156,8 @@ function App() {
     setStack([...base, { type, ...options }]);
   }
   function close() {
+    if (overlays.current.at(-1)?.type === 'rights' && window.location.hash === '#rights')
+      history.replaceState(null, '', locationWithoutHash());
     if (overlays.current.at(-1)?.type === 'oldCity') {
       if (history.state?.atlasOld) return history.back();
       history.replaceState(null, '', locationWithoutHash());

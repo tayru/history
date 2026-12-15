@@ -296,6 +296,16 @@ test('Автономный атлас в браузере', async (t) => {
       for (const target of ['.epochPicker', `.recordDialog .recordEra [data-era="${value}"]`]) {
         const badge = page.locator(target + ' .eraSymbol').first();
         assert.equal(await badge.getAttribute('viewBox'), '0 0 64 64');
+        if (value === 'Современный') {
+          assert.deepEqual(
+            await badge
+              .locator('rect[fill]:not([fill="none"])')
+              .evaluateAll((rows) => rows.map((r) => r.getAttribute('fill'))),
+            ['#fff', '#0039a6', '#d52b1e']
+          );
+          assert.equal(await badge.locator('path').count(), 0);
+          continue;
+        }
         assert.equal(await badge.locator(':scope > path').count(), 2);
         assert.equal(
           await badge.locator(value === 'Имперский' ? 'image' : 'g path').count(),
@@ -496,4 +506,25 @@ test('Карты RetroMap загружаются по одной только п
   await click('.sheetDialog .close');
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
   assert.equal(await maps.count(), 8);
+});
+
+test('Подпись фото и публичный раздел прав на телефоне', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 760 } });
+  page.setDefaultTimeout(9000);
+  await page.goto(new URL('../dist/Voronezh.html#place=3630190000', import.meta.url).href);
+  const btn = page.locator('dialog .photoTerms button:visible').first();
+  await btn.click();
+  const details = page.locator('.photoDisclosure:visible').first();
+  assert.ok(await details.locator('a[href*="commons.wikimedia.org"]').count());
+  assert.ok(await details.locator('a[href*="creativecommons.org"]').count());
+  await btn.click();
+  assert.equal(await details.count(), 0);
+  await page.goto(new URL('../dist/Voronezh.html#rights', import.meta.url).href);
+  await page.reload();
+  assert.equal(await page.locator('dialog h2').first().innerText(), 'Источники и права');
+  assert.equal(await page.locator('dialog a[href$="transport-1989.geojson"]').count(), 1);
 });

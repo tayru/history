@@ -1,3 +1,4 @@
+import { transportJSON } from './transport.mjs';
 import { permissionsFor } from './regional-access.mjs';
 import { readingPages } from './pages.mjs';
 import { streetLines } from './src/streetLines.mjs';
@@ -180,6 +181,16 @@ for (const [file, record] of reviewed)
   if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
     throw Error('Файл из реестра не вошёл в сборку · ' + file);
 if (web) {
+  const audit = json('source-audit');
+  const csv = read('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n');
+  if (
+    audit.creditsSha256 !== digest(csv) ||
+    audit.evidence.length !== csv.trim().split('\n').length - 1 ||
+    audit.evidence.some((v) => !v.revision || !v.checked || !v.license || !v.originalSha1)
+  )
+    throw Error('Реестр изменён или неполон. Выполните npm run audit:sources и проверьте расхождения.');
+  if (read('transport-1989.geojson', 'utf8').replaceAll('\r\n', '\n') !== transportJSON)
+    throw Error('Обновите геометрию командой npm run transport');
   for (const [file, contents] of readingPages(data)) {
     expected.add(file);
     mkdirSync(dirname('dist/web/' + file), { recursive: true });

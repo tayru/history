@@ -1,0 +1,1746 @@
+{
+  "type": "FeatureCollection",
+  "name": "Воронеж. Трамвай и троллейбус, 1989",
+  "source": "https://commons.wikimedia.org/wiki/File:Voronezh-old.jpg",
+  "attribution": "Антон Буслов, 2006. Исторический атлас Воронежа и области — ручная векторизация, приблизительная привязка. Фрагменты сети, без служебных путей.",
+  "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.180635,
+            51.735482
+          ],
+          [
+            39.174121,
+            51.735601
+          ],
+          [
+            39.171247,
+            51.735008
+          ],
+          [
+            39.169906,
+            51.733465
+          ],
+          [
+            39.16799,
+            51.728838
+          ],
+          [
+            39.166074,
+            51.727176
+          ],
+          [
+            39.160327,
+            51.725396
+          ],
+          [
+            39.162051,
+            51.712103
+          ],
+          [
+            39.163392,
+            51.701893
+          ],
+          [
+            39.163967,
+            51.69738
+          ],
+          [
+            39.182359,
+            51.698212
+          ],
+          [
+            39.182742,
+            51.695362
+          ],
+          [
+            39.184275,
+            51.681703
+          ],
+          [
+            39.185425,
+            51.673624
+          ],
+          [
+            39.19213,
+            51.668278
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.182742,
+            51.695362
+          ],
+          [
+            39.19692,
+            51.695955
+          ],
+          [
+            39.199985,
+            51.694649
+          ],
+          [
+            39.208415,
+            51.692036
+          ],
+          [
+            39.210522,
+            51.692155
+          ],
+          [
+            39.211097,
+            51.689661
+          ],
+          [
+            39.217803,
+            51.686335
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.163967,
+            51.69738
+          ],
+          [
+            39.156687,
+            51.697024
+          ],
+          [
+            39.14864,
+            51.696549
+          ],
+          [
+            39.145191,
+            51.697143
+          ],
+          [
+            39.139635,
+            51.697262
+          ],
+          [
+            39.136953,
+            51.696787
+          ],
+          [
+            39.130248,
+            51.693936
+          ],
+          [
+            39.131014,
+            51.690017
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.156687,
+            51.697024
+          ],
+          [
+            39.157645,
+            51.68978
+          ],
+          [
+            39.164542,
+            51.690017
+          ],
+          [
+            39.166074,
+            51.68099
+          ],
+          [
+            39.169331,
+            51.676001
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.184275,
+            51.681703
+          ],
+          [
+            39.17642,
+            51.680159
+          ],
+          [
+            39.169331,
+            51.676001
+          ],
+          [
+            39.161285,
+            51.670535
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.139635,
+            51.676951
+          ],
+          [
+            39.154579,
+            51.672436
+          ],
+          [
+            39.161285,
+            51.670535
+          ],
+          [
+            39.171247,
+            51.668396
+          ],
+          [
+            39.174121,
+            51.667446
+          ],
+          [
+            39.181401,
+            51.665069
+          ],
+          [
+            39.188107,
+            51.662811
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.185041,
+            51.658533
+          ],
+          [
+            39.188107,
+            51.662811
+          ],
+          [
+            39.19213,
+            51.668278
+          ],
+          [
+            39.199602,
+            51.672318
+          ],
+          [
+            39.204008,
+            51.678139
+          ],
+          [
+            39.207074,
+            51.678971
+          ],
+          [
+            39.212821,
+            51.677426
+          ],
+          [
+            39.215695,
+            51.682297
+          ],
+          [
+            39.215312,
+            51.684079
+          ],
+          [
+            39.217803,
+            51.686335
+          ],
+          [
+            39.221826,
+            51.689542
+          ],
+          [
+            39.2247,
+            51.690611
+          ],
+          [
+            39.227574,
+            51.695124
+          ],
+          [
+            39.231788,
+            51.698212
+          ],
+          [
+            39.232555,
+            51.700349
+          ],
+          [
+            39.228531,
+            51.704386
+          ],
+          [
+            39.224125,
+            51.709847
+          ],
+          [
+            39.217803,
+            51.716139
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.207074,
+            51.678971
+          ],
+          [
+            39.206691,
+            51.679921
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.227574,
+            51.695124
+          ],
+          [
+            39.249414,
+            51.689305
+          ],
+          [
+            39.264358,
+            51.685623
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.259568,
+            51.72599
+          ],
+          [
+            39.264358,
+            51.722904
+          ],
+          [
+            39.266657,
+            51.721717
+          ],
+          [
+            39.27547,
+            51.712934
+          ],
+          [
+            39.27662,
+            51.708185
+          ],
+          [
+            39.275087,
+            51.702842
+          ],
+          [
+            39.271638,
+            51.697499
+          ],
+          [
+            39.264358,
+            51.685623
+          ],
+          [
+            39.259185,
+            51.677783
+          ],
+          [
+            39.252671,
+            51.672674
+          ],
+          [
+            39.248648,
+            51.66495
+          ],
+          [
+            39.236003,
+            51.640226
+          ],
+          [
+            39.232363,
+            51.633211
+          ],
+          [
+            39.231214,
+            51.631189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.252671,
+            51.672674
+          ],
+          [
+            39.267232,
+            51.665901
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.185041,
+            51.658533
+          ],
+          [
+            39.185616,
+            51.657226
+          ],
+          [
+            39.177761,
+            51.654967
+          ],
+          [
+            39.164542,
+            51.65045
+          ],
+          [
+            39.155729,
+            51.647479
+          ],
+          [
+            39.151514,
+            51.646052
+          ],
+          [
+            39.148448,
+            51.642842
+          ],
+          [
+            39.155154,
+            51.639989
+          ],
+          [
+            39.162051,
+            51.639275
+          ],
+          [
+            39.171822,
+            51.635589
+          ],
+          [
+            39.174696,
+            51.631189
+          ],
+          [
+            39.176037,
+            51.622626
+          ],
+          [
+            39.174504,
+            51.622507
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.148448,
+            51.642842
+          ],
+          [
+            39.144233,
+            51.643674
+          ],
+          [
+            39.139444,
+            51.644269
+          ],
+          [
+            39.136762,
+            51.64522
+          ],
+          [
+            39.13542,
+            51.646646
+          ],
+          [
+            39.134654,
+            51.654849
+          ],
+          [
+            39.127949,
+            51.653898
+          ],
+          [
+            39.117795,
+            51.654016
+          ],
+          [
+            39.111089,
+            51.654492
+          ],
+          [
+            39.102659,
+            51.655086
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.171822,
+            51.635589
+          ],
+          [
+            39.178144,
+            51.64201
+          ],
+          [
+            39.183892,
+            51.646409
+          ],
+          [
+            39.187532,
+            51.654849
+          ],
+          [
+            39.186382,
+            51.655918
+          ],
+          [
+            39.187724,
+            51.656275
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.185616,
+            51.657226
+          ],
+          [
+            39.187724,
+            51.656275
+          ],
+          [
+            39.198261,
+            51.647122
+          ],
+          [
+            39.208415,
+            51.637135
+          ],
+          [
+            39.228723,
+            51.632497
+          ],
+          [
+            39.231214,
+            51.631189
+          ],
+          [
+            39.230256,
+            51.628573
+          ],
+          [
+            39.233321,
+            51.624172
+          ],
+          [
+            39.236961,
+            51.622983
+          ],
+          [
+            39.250372,
+            51.619177
+          ],
+          [
+            39.243667,
+            51.603948
+          ],
+          [
+            39.243475,
+            51.600497
+          ],
+          [
+            39.24769,
+            51.599545
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.232363,
+            51.633211
+          ],
+          [
+            39.248265,
+            51.636778
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "inset": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.180635,
+            51.735482
+          ],
+          [
+            39.184083,
+            51.745092
+          ],
+          [
+            39.188107,
+            51.756834
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Вокзал",
+        "routes": "2, 4, 9, 10, 12, 20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.206691,
+          51.679921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "60-й Армии",
+        "routes": "21"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.160327,
+          51.725396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "СХИ",
+        "routes": "3, 6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.217803,
+          51.716139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Отрожка",
+        "routes": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.259568,
+          51.72599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "ВРТТЗ",
+        "routes": "6, 12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.131014,
+          51.690017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Газовая",
+        "routes": "3, 14, 18"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.139635,
+          51.676951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Перхоровича",
+        "routes": "2, 8, 18, 19"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.102659,
+          51.655086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Острогожская",
+        "routes": "1, 14, 21"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.174504,
+          51.622507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Машмет",
+        "routes": "10, 11, 13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.24769,
+          51.599545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Циолковского",
+        "routes": "7, 9, 11, 15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.248265,
+          51.636778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "пер. Усманский",
+        "routes": "5, 7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.267232,
+          51.665901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "ВПИ",
+        "routes": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.188107,
+          51.756834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Новгородская",
+        "routes": "4, 5, 8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.14864,
+          51.696549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Северо-Восточный район",
+        "routes": "13, 16"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.271638,
+          51.697499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "45-й Стрелковой Дивизии",
+        "routes": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.182742,
+          51.695362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "9 Января",
+        "routes": "16"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.161285,
+          51.670535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "tram",
+        "name": "Цирк",
+        "routes": "19"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.187724,
+          51.656275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.148065,
+            51.705454
+          ],
+          [
+            39.147874,
+            51.707829
+          ],
+          [
+            39.150556,
+            51.709847
+          ],
+          [
+            39.152089,
+            51.711628
+          ],
+          [
+            39.162051,
+            51.712103
+          ],
+          [
+            39.173355,
+            51.712696
+          ],
+          [
+            39.174696,
+            51.702367
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.148065,
+            51.705454
+          ],
+          [
+            39.14864,
+            51.70118
+          ],
+          [
+            39.163392,
+            51.701893
+          ],
+          [
+            39.174696,
+            51.702367
+          ],
+          [
+            39.181784,
+            51.702724
+          ],
+          [
+            39.195962,
+            51.703317
+          ],
+          [
+            39.196537,
+            51.698805
+          ],
+          [
+            39.182359,
+            51.698212
+          ],
+          [
+            39.181784,
+            51.702724
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.182359,
+            51.698212
+          ],
+          [
+            39.182742,
+            51.695362
+          ],
+          [
+            39.184275,
+            51.681703
+          ],
+          [
+            39.185425,
+            51.673624
+          ],
+          [
+            39.19213,
+            51.668278
+          ],
+          [
+            39.199985,
+            51.661742
+          ],
+          [
+            39.204775,
+            51.657226
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.185425,
+            51.673624
+          ],
+          [
+            39.181593,
+            51.672912
+          ],
+          [
+            39.171822,
+            51.667921
+          ],
+          [
+            39.156303,
+            51.662098
+          ],
+          [
+            39.134654,
+            51.654849
+          ],
+          [
+            39.127949,
+            51.653898
+          ],
+          [
+            39.117795,
+            51.654016
+          ],
+          [
+            39.111089,
+            51.654492
+          ],
+          [
+            39.102659,
+            51.655086
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.114921,
+            51.651164
+          ],
+          [
+            39.134846,
+            51.651758
+          ],
+          [
+            39.148832,
+            51.653898
+          ],
+          [
+            39.156878,
+            51.657226
+          ],
+          [
+            39.164542,
+            51.65045
+          ],
+          [
+            39.177761,
+            51.654967
+          ],
+          [
+            39.185616,
+            51.657226
+          ],
+          [
+            39.187724,
+            51.656275
+          ],
+          [
+            39.198261,
+            51.647122
+          ],
+          [
+            39.208415,
+            51.637135
+          ],
+          [
+            39.228723,
+            51.632497
+          ],
+          [
+            39.231214,
+            51.631189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.156303,
+            51.662098
+          ],
+          [
+            39.156878,
+            51.657226
+          ],
+          [
+            39.164542,
+            51.65045
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.185425,
+            51.673624
+          ],
+          [
+            39.189065,
+            51.674337
+          ],
+          [
+            39.198261,
+            51.667446
+          ],
+          [
+            39.200943,
+            51.663881
+          ],
+          [
+            39.204775,
+            51.657226
+          ],
+          [
+            39.191938,
+            51.660672
+          ],
+          [
+            39.187724,
+            51.656275
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.191938,
+            51.660672
+          ],
+          [
+            39.197878,
+            51.663287
+          ],
+          [
+            39.200943,
+            51.663881
+          ],
+          [
+            39.20305,
+            51.66293
+          ],
+          [
+            39.205541,
+            51.664475
+          ],
+          [
+            39.202667,
+            51.665307
+          ],
+          [
+            39.200943,
+            51.663881
+          ],
+          [
+            39.197878,
+            51.663287
+          ],
+          [
+            39.19213,
+            51.668278
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.200943,
+            51.663881
+          ],
+          [
+            39.206307,
+            51.669822
+          ],
+          [
+            39.210522,
+            51.67303
+          ],
+          [
+            39.212821,
+            51.677426
+          ],
+          [
+            39.207074,
+            51.678971
+          ],
+          [
+            39.204583,
+            51.678258
+          ],
+          [
+            39.205924,
+            51.676832
+          ],
+          [
+            39.208415,
+            51.677426
+          ],
+          [
+            39.207074,
+            51.678971
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.205924,
+            51.676832
+          ],
+          [
+            39.210522,
+            51.67303
+          ],
+          [
+            39.214929,
+            51.672318
+          ],
+          [
+            39.221443,
+            51.66804
+          ],
+          [
+            39.248648,
+            51.66495
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.296545,
+            51.726583
+          ],
+          [
+            39.293096,
+            51.712934
+          ],
+          [
+            39.286965,
+            51.702249
+          ],
+          [
+            39.275087,
+            51.702842
+          ],
+          [
+            39.271638,
+            51.697499
+          ],
+          [
+            39.264358,
+            51.685623
+          ],
+          [
+            39.259185,
+            51.677783
+          ],
+          [
+            39.252671,
+            51.672674
+          ],
+          [
+            39.248648,
+            51.66495
+          ],
+          [
+            39.236003,
+            51.640226
+          ],
+          [
+            39.232363,
+            51.633211
+          ],
+          [
+            39.231214,
+            51.631189
+          ],
+          [
+            39.230256,
+            51.628573
+          ],
+          [
+            39.233321,
+            51.624172
+          ],
+          [
+            39.236961,
+            51.618463
+          ],
+          [
+            39.236961,
+            51.603948
+          ],
+          [
+            39.237153,
+            51.602282
+          ],
+          [
+            39.24769,
+            51.599545
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "inset": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.236003,
+            51.640226
+          ],
+          [
+            39.247307,
+            51.637967
+          ],
+          [
+            39.248265,
+            51.636778
+          ],
+          [
+            39.232363,
+            51.633211
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Северный район",
+        "routes": "2, 5, 6, 12, 16"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.148065,
+          51.705454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Бульвар Победы",
+        "routes": "17"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.173355,
+          51.712696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Северо-Восточный район",
+        "routes": "8, 9, 10, 11"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.271638,
+          51.697499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "ВЗСАК",
+        "routes": "10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.296545,
+          51.726583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Вокзал",
+        "routes": "1, 2, 3, 9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.204583,
+          51.678258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Пушкинская",
+        "routes": "6, 13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.200943,
+          51.663881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Кольцовский сквер",
+        "routes": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.20305,
+          51.66293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "ВГУ",
+        "routes": "4, 7, 8, 12, 14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.204775,
+          51.657226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Перхоровича",
+        "routes": "3, 17"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.102659,
+          51.655086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Комарова",
+        "routes": "1, 13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.114921,
+          51.651164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Южноморавская",
+        "routes": "5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.134654,
+          51.654849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Застава",
+        "routes": "16"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.185425,
+          51.673624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Циолковского",
+        "routes": "4, 15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.248265,
+          51.636778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "network": "trolleybus",
+        "name": "Машмет",
+        "routes": "11"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.24769,
+          51.599545
+        ]
+      }
+    }
+  ]
+}

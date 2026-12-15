@@ -2265,3 +2265,40 @@ dialog.sheetDialog .sheetFull img {
   background: #f3ece1;
   color: #514941;
 }
+.photoTerms {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.photoTerms > button {
+  display: inline;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.55;
+  padding: 4px 0;
+  border: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.photoDisclosure {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  white-space: normal;
+  background: var(--paper);
+  color: #40322a;
+  font:
+    13px/1.5 Manrope,
+    sans-serif;
+  padding: 10px 12px;
+  border-left: 2px solid #ad873f;
+  max-height: 30vh;
+  overflow: auto;
+}
+.photoDisclosure a {
+  color: var(--claret);
+  text-decoration: underline;
+  margin-right: 5px;
+}

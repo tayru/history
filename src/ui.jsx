@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useRef } from 'react';
+import { useState, createContext, useContext, useLayoutEffect, useRef } from 'react';
 import { icons, places, photos, credits } from './data';
 import { archiveCredit, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
@@ -80,19 +80,49 @@ export function MapCredit() {
     </>
   );
 }
-export function PhotoCredit({ credit, url }) {
+export function PhotoCredit({ credit, url, date }) {
+  const [opened, setOpened] = useState(null);
+  const expanded = opened === (url || credit);
   if (!credit?.[0]) return url ? <Link url={url}>Источник</Link> : null;
   const [author, label, terms] = credit;
+  const reuse =
+    label === 'Public domain'
+      ? 'Источник обозначил материал как общественное достояние. Проверьте статус для своей страны.'
+      : label === 'CC0'
+        ? 'Условия CC0 допускают повторное использование без обязательного указания автора.'
+        : label === 'Attribution'
+          ? 'При использовании укажите правообладателя.'
+          : label?.startsWith('CC BY')
+            ? 'Укажите автора, источник, лицензию и изменения.' +
+              (label.includes('-SA')
+                ? ' При публикации переработки сохраните лицензию или выберите совместимую по её условиям.'
+                : '')
+            : 'Для повторной публикации уточните условия у правообладателя.';
   return (
-    <>
-      {author} · {terms ? <Link url={terms}>{licenseName(label)}</Link> : licenseName(label)}
-      {url && terms !== url && (
-        <>
-          {' '}
-          · <Link url={url}>Источник</Link>
-        </>
+    <span className="photoTerms">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setOpened(expanded ? null : url || credit)}
+      >
+        {author}
+        {date ? ' · ' + date : ''} · {licenseName(label)} {expanded ? '▴' : '▾'}
+      </button>
+      {expanded && (
+        <span className="photoDisclosure">
+          <span>Автор · {author}</span>
+          <span>
+            {url && <Link url={url}>Первоисточник</Link>}{' '}
+            {terms && terms !== url ? <Link url={terms}>{licenseName(label)}</Link> : licenseName(label)}
+          </span>
+          <span>Копия для атласа. Размер может быть уменьшен, миниатюра кадрирована.</span>
+          <span>{reuse}</span>
+          <a href="#rights" target="_blank" rel="noopener noreferrer">
+            Источники и права ↗
+          </a>
+        </span>
       )}
-    </>
+    </span>
   );
 }
 export function Credit({ f }) {

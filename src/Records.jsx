@@ -501,7 +501,7 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
             </Link>
             {!v.regional && (
               <figcaption>
-                <PhotoCredit credit={[v.author, v.license, v.terms]} />
+                <PhotoCredit credit={[v.author, v.license, v.terms]} url={v.url} />
               </figcaption>
             )}
           </figure>
@@ -535,7 +535,7 @@ function Comparison({ items, open }) {
               <span>{v.title}</span>
               {v.credit && (
                 <small>
-                  <PhotoCredit credit={v.credit} />
+                  <PhotoCredit credit={v.credit} url={v.url} />
                 </small>
               )}
             </figcaption>
@@ -793,7 +793,11 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                 </span>
               </button>
               <figcaption className="hsource">
-                <PhotoCredit credit={cover.credit} url={cover.url} />
+                <PhotoCredit
+                  credit={cover.credit}
+                  date={cover.date || cover.frame?.[2]}
+                  url={cover.url}
+                />
               </figcaption>
             </figure>
           )}

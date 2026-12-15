@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "test": "node --test",
+    "audit:sources": "node audit-sources.mjs --refresh && node source-report.mjs",
+    "transport": "node transport.mjs --export-transport",
+    "photos:replace": "npm run rights && node photo-search.mjs --replace",
     "rights": "node rights.mjs",
     "credits": "node rights.mjs --credits",
     "photos:find": "npm run rights && node photo-search.mjs && npm run credits",

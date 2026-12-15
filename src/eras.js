@@ -66,6 +66,20 @@ export function mark(ctx, era, x, y, radius) {
   ctx.save();
   ctx.translate(x, y);
   const symbol = symbols[era];
+  if (symbol?.stripes) {
+    ctx.scale(radius / 12, radius / 12);
+    ctx.fillStyle = '#fffcf2';
+    ctx.fillRect(-13.5, -9.5, 27, 19);
+    symbol.stripes.forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(-12, -8 + (i * 16) / 3, 24, 16 / 3 + 0.01);
+    });
+    ctx.strokeStyle = '#49382e99';
+    ctx.lineWidth = 0.85;
+    ctx.strokeRect(-12, -8, 24, 16);
+    ctx.restore();
+    return;
+  }
   if (symbol) {
     ctx.scale(radius / 25, radius / 25);
     ctx.translate(-32, -32);
