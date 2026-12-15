@@ -29,7 +29,7 @@ import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
-function LayerMenu({ openMap, show, engine, choosePoint }) {
+function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
   const menu = useRef(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -98,6 +98,22 @@ function LayerMenu({ openMap, show, engine, choosePoint }) {
           if (button && button.id !== 'locateUser') menu.current.open = false;
         }}
       >
+        {streetNames && (
+          <label className="streetNames">
+            <input
+              id="streetNames"
+              type="checkbox"
+              defaultChecked={streetNames.current}
+              onChange={(e) => {
+                streetNames.current = e.target.checked;
+                engine.current?.redraw();
+              }}
+            />
+            <span>
+              Названия улиц<small>до 1917 года</small>
+            </span>
+          </label>
+        )}
         <button id="atlasPlans" onClick={() => openMap('plans')}>
           <Icon name="layers" />
           Старые планы
@@ -257,6 +273,7 @@ export function Directory({ mode, request }) {
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  const streetNames = useRef(true);
   const picking = useRef(false);
   function choosePoint(active) {
     picking.current = active;
@@ -478,6 +495,7 @@ export function Directory({ mode, request }) {
       open: select,
       activeEra: s.epoch,
       oldCity: s.oldCity,
+      streetNames: atlas && streetNames,
       openHeritage: (x) => show('record', { id: x.id, activeEra: s.epoch }),
       picking,
       onPoint: (point) => {
@@ -1058,6 +1076,7 @@ export function Directory({ mode, request }) {
             </div>
             {atlas && (
               <LayerMenu
+                streetNames={!s.oldCity && streetNames}
                 openMap={openMap}
                 show={show}
                 engine={engine}

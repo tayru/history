@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { readFileSync } from 'node:fs';
 
 test('Возврат из областного каталога сохраняет вид карты без записи геолокации', async (t) => {
   const browser = await chromium.launch(
@@ -25,6 +26,33 @@ test('Возврат из областного каталога сохраняе
   const before = await persist();
   const scroll = await offset();
   assert.ok(before?.S > 0 && scroll > 0);
+  const count = await page.innerText('#rgTotal');
+  const names = JSON.parse(readFileSync('data/old-streets.json', 'utf8')).map((row) => row.before);
+  await page.click('.layerMenu summary');
+  assert.equal(await page.isChecked('#streetNames'), true);
+  await page.evaluate(() => {
+    window.drawn = [];
+    const fill = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {
+      if (this.canvas.id === 'rgCanvas') window.drawn.push(text);
+      return fill.call(this, text, ...params);
+    };
+  });
+  await page.uncheck('#streetNames');
+  await page.waitForFunction(() => window.drawn.length > 0);
+  assert.equal(
+    await page.evaluate((names) => names.some((n) => window.drawn.includes(n)), names),
+    false
+  );
+  await page.evaluate(() => {
+    window.drawn = [];
+  });
+  await page.check('#streetNames');
+  await page.waitForFunction((names) => names.some((n) => window.drawn.includes(n)), names);
+  await page.click('.layerMenu summary');
+  assert.deepEqual(await persist(), before);
+  assert.equal(await offset(), scroll);
+  assert.equal(await page.innerText('#rgTotal'), count);
   await page.click('nav [data-nav=region]');
   await page.click('[data-rg=catalog]');
   await page.fill('#rgQuery', '3610013002');

@@ -16,6 +16,7 @@ export function mountRegion(
     openHeritage,
     activeEra,
     oldCity,
+    streetNames,
     picking,
     onPoint,
     drillInto,
@@ -216,15 +217,14 @@ export function mountRegion(
         for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
       },
       status,
-      oldCity
+      oldCity || streetNames?.current
     );
     showStatus(status);
     return streets ? { x, y, s, streets } : null;
   }
-  function labelStreets(d, used) {
+  function labelStreets(d, used, names = new Set()) {
     if (!d) return;
     if (oldCity) return paintOldLabels(ctx, d, used, W, H);
-    const names = new Set();
     ctx.font = '600 11px Manrope,Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -306,7 +306,9 @@ export function mountRegion(
           [W - 63, 0, W, 145],
           [W - 270, H - 26, W, H],
         ];
-    if (atlas) used.push([0, H - 65, Math.min(348, W), H], [W - 80, H - 131, W, H]);
+    if (atlas && !$('rgLegend').classList.contains('quietLegend'))
+      used.push([0, H - 65, Math.min(348, W), H]);
+    if (atlas && !small) used.push([W - 80, H - 131, W, H]);
     if (atlas && $('atlasAll')) used.push([0, 60, 238, 117]);
     function dot(x, y, r, active) {
       ctx.beginPath();
@@ -445,6 +447,10 @@ export function mountRegion(
         used.push([x - pad, y - pad, x + pad, y + pad]);
       }
     }
+    const paired =
+      !oldCity && streetNames?.current && closeUp
+        ? paintOldLabels(ctx, closeUp, used, W, H, true)
+        : undefined;
     if (atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus)
       landmarkLabels(bubbles, used, small);
     const marks = (atlas && closeUp && S >= 2.1 ? [] : centers)
@@ -537,7 +543,7 @@ export function mountRegion(
         break;
       }
     }
-    labelStreets(closeUp, used);
+    labelStreets(closeUp, used, paired);
     if (atlas && !focus) atlasLabels(bubbles, used);
     if (userPoint) {
       ctx.save();
@@ -902,6 +908,7 @@ export function mountRegion(
       redraw();
       return true;
     },
+    redraw,
     centre,
     fit,
     position,

@@ -2,13 +2,21 @@ import { geographicPoint } from './nearby.mjs';
 import { formerNames } from './data';
 
 // Keep names on the actual street, even if its midpoint is outside the viewport.
-export function paintOldLabels(ctx, layer, occupied, width, height) {
+export function paintOldLabels(ctx, layer, occupied, width, height, paired = false) {
   const { x, y, s, streets } = layer;
   if (s * 64 < 3) return;
   const small = width < 500;
   const names = new Set();
+  const modern = new Set();
+  const padding = paired ? 14 : 8;
+  const modernFont = '600 11px Manrope,Arial';
   ctx.save();
-  ctx.font = small ? 'bold 13px Georgia, serif' : 'bold 15px Georgia, serif';
+  ctx.font =
+    small && paired
+      ? 'bold 12px Georgia, serif'
+      : small || paired
+        ? 'bold 13px Georgia, serif'
+        : 'bold 15px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.strokeStyle = '#fffcf4';
@@ -26,6 +34,14 @@ export function paintOldLabels(ctx, layer, occupied, width, height) {
     )
       continue;
     if (formerNames(r.name) === null) continue;
+    const today = small ? r.name.replace(/^проспект /, 'пр-т ') : r.name;
+    let modernWidth = 0;
+    if (paired) {
+      ctx.save();
+      ctx.font = modernFont;
+      modernWidth = ctx.measureText(today).width;
+      ctx.restore();
+    }
     const pts = r.line;
     const segments = [];
     let length = 0;
@@ -57,7 +73,7 @@ export function paintOldLabels(ctx, layer, occupied, width, height) {
       if (candidates?.length !== 1) continue;
       const label = candidates[0].before;
       if (names.has(label)) continue;
-      const half = ctx.measureText(label).width / 2 + 3;
+      const half = Math.max(modernWidth, ctx.measureText(label).width) / 2 + 3;
       if (t < half || length - t < half) continue;
       const [ax, ay] = at(t - half),
         [bx, by] = at(t + half);
@@ -74,14 +90,20 @@ export function paintOldLabels(ctx, layer, occupied, width, height) {
           const a = tx + v * cos,
             b = ty + v * sin;
           if (
-            a < 10 ||
-            a > width - 10 ||
-            b < 10 ||
-            b > height - 10 ||
-            occupied.some((box) => a + 8 > box[0] && a - 8 < box[2] && b + 8 > box[1] && b - 8 < box[3])
+            a < padding + 2 ||
+            a > width - padding - 2 ||
+            b < padding + 2 ||
+            b > height - padding - 2 ||
+            occupied.some(
+              (box) =>
+                a + padding > box[0] &&
+                a - padding < box[2] &&
+                b + padding > box[1] &&
+                b - padding < box[3]
+            )
           )
             break;
-          cells.push([a - 8, b - 8, a + 8, b + 8]);
+          cells.push([a - padding, b - padding, a + padding, b + padding]);
         }
         if (cells.length < Math.floor((half * 2) / 7) + 1) continue;
         occupied.push(...cells);
@@ -89,12 +111,20 @@ export function paintOldLabels(ctx, layer, occupied, width, height) {
         ctx.save();
         ctx.translate(tx, ty);
         ctx.rotate(angle);
-        ctx.strokeText(label, 0, 0);
-        ctx.fillText(label, 0, 0);
+        ctx.strokeText(label, 0, paired ? -7 : 0);
+        ctx.fillText(label, 0, paired ? -7 : 0);
+        if (paired) {
+          modern.add(r.name);
+          ctx.font = modernFont;
+          ctx.fillStyle = '#655e51';
+          ctx.strokeText(today, 0, 7);
+          ctx.fillText(today, 0, 7);
+        }
         ctx.restore();
         break;
       }
     }
   }
   ctx.restore();
+  return modern;
 }
