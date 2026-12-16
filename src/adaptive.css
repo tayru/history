@@ -111,8 +111,7 @@
 
 /* Keep tab targets and the close button in place while changing sections. */
 @media (max-width: 800px) {
-  dialog.recordDialog,
-  dialog.recordDialog:not(:has(#recordMedia)) {
+  dialog.recordDialog {
     max-width: 100vw;
     height: 100dvh;
   }

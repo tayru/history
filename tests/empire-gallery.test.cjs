@@ -136,6 +136,7 @@ for (const withMedia of [false, true])
     assert.equal(html.includes('class="recordCover"'), withMedia);
     assert.equal(html.includes('data-section="photos"'), withMedia);
     assert(!html.includes('id="recordMedia"'));
+    assert(html.includes('data-has-media="' + withMedia + '"'));
     const photoTab = render(
       el(mod.exports.Record, {
         id: o.id,
@@ -144,6 +145,7 @@ for (const withMedia of [false, true])
       })
     );
     assert.equal(photoTab.includes('id="recordMedia"'), withMedia);
+    assert(photoTab.includes('data-has-media="' + withMedia + '"'));
     if (withMedia) {
       const p = picturesFor(reg)[0];
       assert(html.includes(p.license) && html.includes(p.url.replaceAll('&', '&amp;')));

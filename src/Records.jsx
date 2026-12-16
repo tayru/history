@@ -112,7 +112,7 @@ export function Row({
             <span>
               <strong>{lead?.title || x.title}</strong>
 
-              {oldCity && x.former?.length > 0 && (
+              {(oldCity || x.facts) && x.former?.length > 0 && (
                 <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
               )}
               {x.historicalCity && (
@@ -831,7 +831,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
     scroll.current.scrollTop = 0;
   }
   return (
-    <section className="hdetail recordSheet" data-period={badge}>
+    <section className="hdetail recordSheet" data-period={badge} data-has-media={hasMedia}>
       <RecordNav {...{ hasMedia, hasHistory, section, jump }} count={pictures.length} />
       <div className="recordScroll" ref={scroll} data-section={section}>
         <div className="recordGrid" data-media={!!preview && section === 'intro'}>
@@ -901,7 +901,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
                 <br />
                 <small>
-                  Название города · {o.historicalCity.period} ·{' '}
+                  Историческое название · {o.historicalCity.period} ·{' '}
                   <Link url={o.historicalCity.url}>Источник</Link>
                 </small>
               </div>

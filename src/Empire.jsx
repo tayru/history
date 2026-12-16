@@ -1,10 +1,11 @@
+import { streetNamesFor } from './imperialStreets.mjs';
 import { cityName } from './cityNames.mjs';
 import { describe, coordinateSource } from './empireDetails.mjs';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gunzipSync, strFromU8 } from 'fflate';
 import regions from '../data/empire/index.json';
 import { registerPictures, picturesFor, Preview, recordPhotos, riskLabel } from './EmpireGallery';
-import { toPoint, lite, empireData, fmt, fullCatalog } from './data';
+import { toPoint, lite, empireData, fmt, formerNames, fullCatalog } from './data';
 import { useApp, Link, Button } from './ui';
 import { mountRegion } from './regionMap';
 import { Row, Record } from './Records';
@@ -59,8 +60,10 @@ async function load(id, signal) {
       .map((raw) => {
         const [reg, title, year, address, pt, kind, category, key = id, , facts] = raw;
         const historicalCity = cityName(key, address);
+        const former = streetNamesFor(key, address, pt, formerNames);
         return {
           historicalCity,
+          former,
           facts,
           raw,
           reg,
@@ -84,6 +87,7 @@ async function load(id, signal) {
               address,
               year,
               regionNames.get(key),
+              ...former.map((row) => row.before),
               historicalCity?.former,
               historicalCity?.former.replaceAll('-', ''),
               historicalCity?.city,

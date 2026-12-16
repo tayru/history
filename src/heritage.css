@@ -815,8 +815,20 @@ dialog.recordDialog {
   max-height: 92dvh;
   overflow: hidden;
 }
-dialog.recordDialog:not(:has(#recordMedia)) {
-  max-width: min(690px, 95vw);
+@media (min-width: 801px) {
+  dialog.recordDialog:has(.recordSheet[data-has-media='false']) {
+    max-width: min(690px, 95vw);
+  }
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  .recordSheet .recordGrid[data-media='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    padding: 18px;
+  }
+  #recordIntro h2 {
+    font-size: 30px;
+  }
 }
 .recordSheet.hdetail {
   padding: 0;

@@ -914,7 +914,8 @@ export function mountRegion(
   zoomIn.onclick = () => zoom(1.85);
   zoomOut.onclick = () => zoom(1 / 1.85);
   function atlasLabels(bubbles, used) {
-    if (S < base * 1.35 || nodes.length < 2 || (S >= 4 && nodes.length > 30 && S < 12)) return;
+    if (S < base * 1.35 || nodes.length < 2 || (!national && S >= 4 && nodes.length > 30 && S < 12))
+      return;
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -925,27 +926,35 @@ export function mountRegion(
     for (const b of bubbles) {
       const o = b.items[0];
       if (b.featured) continue;
-      const cityPair =
+      const streetPair =
         national &&
+        S >= 1.3 &&
+        o.former?.length === 1 &&
+        b.items.every((item) => item.former?.length === 1 && item.former[0] === o.former[0])
+          ? { former: o.former[0].before, city: o.former[0].after }
+          : null;
+      const pair =
+        streetPair ||
+        (national &&
         S >= 0.012 &&
         S < 1.3 &&
         o.historicalCity &&
         b.items.every((item) => item.historicalCity === o.historicalCity)
           ? o.historicalCity
-          : null;
+          : null);
+      if (national && !streetPair && S >= 4 && nodes.length > 30 && S < 12) continue;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label =
-        cityPair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
-      if (!label || named.has(label)) continue;
+        pair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
+      const dedup = streetPair ? o.former[0] : pair || label;
+      if (!label || named.has(dedup)) continue;
       let t = label;
-      if (!cityPair) while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
+      if (!pair) while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
       if (t !== label) t = t.trim() + '…';
-      const w =
-          Math.max(ctx.measureText(t).width, cityPair ? ctx.measureText(cityPair.city).width : 0) / 2 +
-          5,
+      const w = Math.max(ctx.measureText(t).width, pair ? ctx.measureText(pair.city).width : 0) / 2 + 5,
         x = b.x,
-        half = cityPair ? 18 : 10,
-        distance = cityPair ? 39 : 25;
+        half = pair ? 18 : 10,
+        distance = pair ? 39 : 25;
       const offset = objectOffsets.get(o);
       const offsets =
         offset && Math.abs(offset) === distance ? [offset, -offset] : [distance, -distance];
@@ -960,20 +969,20 @@ export function mountRegion(
         )
           continue;
         ctx.strokeStyle = '#fffcf4';
-        ctx.fillStyle = cityPair ? '#812438' : '#534839';
-        const top = cityPair ? y - 7 : y;
+        ctx.fillStyle = pair ? '#812438' : '#534839';
+        const top = pair ? y - 7 : y;
         ctx.strokeText(t, x, top);
         ctx.fillText(t, x, top);
-        if (cityPair) {
+        if (pair) {
           ctx.fillStyle = '#534839';
-          ctx.strokeText(cityPair.city, x, y + 7);
-          ctx.fillText(cityPair.city, x, y + 7);
+          ctx.strokeText(pair.city, x, y + 7);
+          ctx.fillText(pair.city, x, y + 7);
         }
         objectOffsets.set(o, y - b.y);
         const box = [x - w, y - half, x + w, y + half];
         used.push(box);
         hits.push({ box, items: b.items });
-        named.add(label);
+        named.add(dedup);
         break;
       }
     }
