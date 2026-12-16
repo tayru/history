@@ -3,7 +3,7 @@ import { SupportFooter } from './SupportFooter';
 import { memo, useMemo, useLayoutEffect, useRef, useState } from 'react';
 import {
   all,
-  cat,
+  hasObjectPhoto,
   events,
   districts,
   city,
@@ -158,6 +158,7 @@ const labels = {
 };
 const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
 const filters = {
+  'С фото': hasObjectPhoto,
   'Имперские объекты': (x) => epochKeys(x).includes('Имперский'),
   'Советские объекты': (x) => epochKeys(x).includes('Советский'),
   'До 1990 и после 1999': (x) => x.pair,

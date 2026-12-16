@@ -1,3 +1,4 @@
+import { cityName } from './cityNames.mjs';
 import { describe, coordinateSource } from './empireDetails.mjs';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gunzipSync, strFromU8 } from 'fflate';
@@ -57,7 +58,9 @@ async function load(id, signal) {
       .filter(([reg]) => picturesFor(reg)?.length)
       .map((raw) => {
         const [reg, title, year, address, pt, kind, category, key = id, , facts] = raw;
+        const historicalCity = cityName(key, address);
         return {
+          historicalCity,
           facts,
           raw,
           reg,
@@ -81,6 +84,9 @@ async function load(id, signal) {
               address,
               year,
               regionNames.get(key),
+              historicalCity?.former,
+              historicalCity?.former.replaceAll('-', ''),
+              historicalCity?.city,
               facts.alternate,
               facts.author,
               facts.style,
@@ -261,7 +267,7 @@ function Region({ id, select, back }) {
               type="search"
               value={q}
               aria-label="Поиск по региону"
-              placeholder="Название, адрес, год или № ЕГРКН"
+              placeholder="Название, город, старое имя или адрес"
               onChange={(e) => {
                 search(e.target.value);
                 clear();

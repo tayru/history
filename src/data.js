@@ -17,12 +17,12 @@ const source = document.getElementById('data');
 export const {
   empireMedia,
   empire: empireData,
-  history: fullHistory,
-  region: fullRegion,
+  history: archiveData,
+  region: regionData,
   geo,
   reg_base: regionBase,
   icons,
-  relations: fullRelations,
+  relations: related,
   descriptions,
   supplement,
   collection,
@@ -37,9 +37,8 @@ export const {
   photos: album,
 } = JSON.parse(source.textContent);
 source.remove();
-export const archiveData = { ...fullHistory, catalog: [] },
-  regionData = { ...fullRegion, catalog: [] };
-export const fullCatalog = fullHistory.catalog.concat(fullRegion.catalog);
+export const fullCatalog = archiveData.catalog.concat(regionData.catalog);
+export const hasObjectPhoto = (o) => !!(o.hasPicture || o.article?.permissions?.length);
 const normalize = (s) => modernSpelling(s).trim();
 const city = 'Воронеж';
 const fmt = (n) => n.toLocaleString('ru');
@@ -90,7 +89,7 @@ const events = regionData.events
     }))
   )
   .sort((a, b) => a.year - b.year);
-const cat = [],
+const cat = fullCatalog,
   all = { districts, local, catalog: cat, events, library, renames };
 const areaOf = (o) => (o.town === undefined ? city : o.district);
 const areaLabel = (n) => (['Воронеж', 'Борисоглебск', 'Нововоронеж'].includes(n) ? n : n + ' район');
@@ -100,7 +99,7 @@ export const toPoint = (o) => [
 ];
 const dataIndex = new Map(),
   settle = new Map(),
-  fullIndex = new Map(fullCatalog.map((o) => [o.id, o]));
+  idMap = new Map(fullCatalog.map((o) => [o.id, o]));
 const lite = (s) =>
   normalize(s)
     .replace(/[«»,.()№"–—-]+/g, ' ')
@@ -199,7 +198,7 @@ for (const o of fullCatalog) {
   o.hasNearby = o.neighbours.length > 0;
   o.personal = personal[o.pastId];
   const parts = (research.ensembles[o.id] || []).map(({ id, title }) => {
-    const child = fullIndex.get(id);
+    const child = idMap.get(id);
     const [author, license, terms] = supplement.meta[child.image];
     return {
       title,
@@ -220,9 +219,6 @@ for (const o of fullCatalog) {
     photos,
     credits,
   });
-  // Keep the source records for enrichment, but only index photos of the object itself.
-  if (!o.hasPicture && !o.article?.permissions?.length) continue;
-  cat.push(o);
   if (Number.isFinite(o.lat) && Number.isFinite(o.lon)) o.pos = toPoint(o);
   dataIndex.set(
     o,
@@ -255,12 +251,6 @@ for (const o of fullCatalog) {
   const key = locKey(a, o.town ?? city);
   settle.set(key, (settle.get(key) || 0) + 1);
 }
-const idMap = new Map(cat.map((o) => [o.id, o]));
-archiveData.catalog = fullHistory.catalog.filter((o) => idMap.has(o.id));
-regionData.catalog = fullRegion.catalog.filter((o) => idMap.has(o.id));
-export const related = Object.fromEntries(
-  Object.entries(fullRelations).map(([id, ids]) => [id, ids.filter((key) => idMap.has(key))])
-);
 export const formerNames = oldNamesIndex(oldStreets);
 export const addressMatches = addressIndex(cat, renames, city, formerNames);
 export const historicStreets = oldStreets;

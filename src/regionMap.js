@@ -925,30 +925,52 @@ export function mountRegion(
     for (const b of bubbles) {
       const o = b.items[0];
       if (b.featured) continue;
+      const cityPair =
+        national &&
+        S >= 0.012 &&
+        S < 1.3 &&
+        o.historicalCity &&
+        b.items.every((item) => item.historicalCity === o.historicalCity)
+          ? o.historicalCity
+          : null;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
-      const label = b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town;
+      const label =
+        cityPair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
       if (!label || named.has(label)) continue;
       let t = label;
-      while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
+      if (!cityPair) while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
       if (t !== label) t = t.trim() + '…';
-      const w = ctx.measureText(t).width / 2 + 5,
-        x = b.x;
+      const w =
+          Math.max(ctx.measureText(t).width, cityPair ? ctx.measureText(cityPair.city).width : 0) / 2 +
+          5,
+        x = b.x,
+        half = cityPair ? 18 : 10,
+        distance = cityPair ? 39 : 25;
       const offset = objectOffsets.get(o);
-      for (const y of offset ? [b.y + offset] : [b.y + 25, b.y - 25]) {
+      const offsets =
+        offset && Math.abs(offset) === distance ? [offset, -offset] : [distance, -distance];
+      for (const dy of offsets) {
+        const y = b.y + dy;
         if (
-          y < 10 ||
-          y > H - 10 ||
+          y < half ||
+          y > H - half ||
           x - w < 4 ||
           x + w > W - 4 ||
-          used.some(([l, u, r, d]) => x + w > l && x - w < r && y + 10 > u && y - 10 < d)
+          used.some(([l, u, r, d]) => x + w > l && x - w < r && y + half > u && y - half < d)
         )
           continue;
         ctx.strokeStyle = '#fffcf4';
-        ctx.fillStyle = '#534839';
-        ctx.strokeText(t, x, y);
-        ctx.fillText(t, x, y);
+        ctx.fillStyle = cityPair ? '#812438' : '#534839';
+        const top = cityPair ? y - 7 : y;
+        ctx.strokeText(t, x, top);
+        ctx.fillText(t, x, top);
+        if (cityPair) {
+          ctx.fillStyle = '#534839';
+          ctx.strokeText(cityPair.city, x, y + 7);
+          ctx.fillText(cityPair.city, x, y + 7);
+        }
         objectOffsets.set(o, y - b.y);
-        const box = [x - w, y - 10, x + w, y + 10];
+        const box = [x - w, y - half, x + w, y + half];
         used.push(box);
         hits.push({ box, items: b.items });
         named.add(label);

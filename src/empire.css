@@ -113,3 +113,11 @@
   font: 600 12px/1.45 system-ui;
   margin: 6px 0;
 }
+.cityHistory {
+  border-inline-start: 2px solid #bf985c;
+  padding-inline-start: 12px;
+  margin-block: 12px;
+}
+.cityHistory strong {
+  color: var(--claret);
+}

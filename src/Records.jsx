@@ -115,6 +115,11 @@ export function Row({
               {oldCity && x.former?.length > 0 && (
                 <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
               )}
+              {x.historicalCity && (
+                <span className="oldAddress">
+                  {x.historicalCity.former} · {x.historicalCity.city}
+                </span>
+              )}
               <span className="rowAddress">
                 {isOverview(x.id) && 'Общая карточка · '}
                 {x.showCatalogId && '№ ' + x.id + ' · '}
@@ -891,6 +896,16 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             )}
             <p className="description">{summary}</p>
             {o.address && !summary.includes(o.address) && <p className="recordAddress">{o.address}</p>}
+            {o.historicalCity && (
+              <div className="cityHistory">
+                <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
+                <br />
+                <small>
+                  Название города · {o.historicalCity.period} ·{' '}
+                  <Link url={o.historicalCity.url}>Источник</Link>
+                </small>
+              </div>
+            )}
             {o.former?.length > 0 && (
               <details className="formerNames">
                 <summary>{o.former.map((v) => v.before).join(' · ')} · до 1917 года</summary>

@@ -1,7 +1,7 @@
 const fs = require('node:fs'),
   assert = require('node:assert/strict'),
   test = require('node:test');
-test('Скрытые карточки остаются в базе, но отсутствуют в каталоге и связях', () => {
+test('Воронеж и область открываются целиком, фильтр с фото сохраняет исходный каталог', () => {
   const code = require('esbuild').buildSync({
     entryPoints: ['src/data.js'],
     bundle: true,
@@ -28,8 +28,13 @@ test('Скрытые карточки остаются в базе, но отс�
   assert.equal(all.catalog, cat);
   assert.equal(cat.length, archiveData.catalog.length + regionData.catalog.length);
   assert.equal(cat.length, idMap.size);
-  for (const o of fullCatalog)
-    assert.equal(idMap.has(o.id), !!(o.hasPicture || o.article?.permissions?.length));
+  for (const o of fullCatalog) assert.equal(idMap.get(o.id), o);
+  const illustrated = cat.filter(m.exports.hasObjectPhoto);
+  assert(illustrated.length > 0 && illustrated.length < cat.length);
+  assert(illustrated.every((o) => o.hasPicture || o.article?.permissions?.length));
+  assert.equal(cat.length, fullCatalog.length);
+  assert(cat.some((o) => o.area === 'Воронеж' && o.epochs.includes('Археология')));
+  console.log({ illustrated: illustrated.length, city: cat.filter((o) => o.area === 'Воронеж').length });
   for (const row of cat) for (const key of related[row.id] || []) assert(idMap.has(key));
   console.log({
     visible: cat.length,
