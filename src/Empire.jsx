@@ -348,7 +348,6 @@ function Region({ id, select, back }) {
           <canvas id="rgCanvas" tabIndex={0} aria-label="Карта региона" />
           <div className="atlasBar">
             <div className="atlasScope">
-              <button onClick={back}>← Воронеж и область</button>
               <button
                 aria-pressed={id === 'all'}
                 onClick={() => {
@@ -361,6 +360,7 @@ function Region({ id, select, back }) {
               >
                 Россия
               </button>
+              <button id="openVoronezh" onClick={back}>Воронеж и область</button>
             </div>
           </div>
           <div className="rgBtns">

@@ -1,6 +1,6 @@
 import additions from './additions.json';
 
-export function Brand() {
+export function Brand({ national }) {
   const etching = additions['3631313000'][0];
   return (
     <>
@@ -38,7 +38,7 @@ export function Brand() {
           />
         </svg>
         <h1>
-          Воронеж и область<span>Исторический атлас</span>
+          {national ? 'Россия' : 'Воронеж и область'}<span>Исторический атлас</span>
         </h1>
       </div>
       <div className="engraving" aria-hidden="true">

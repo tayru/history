@@ -11,6 +11,7 @@ test('Возврат с карты сохраняет позицию списк�
   page.setDefaultTimeout(6000);
   page.setDefaultNavigationTimeout(30000);
   await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+  await page.click('#openVoronezh');
   const position = () =>
     page.evaluate(() => ['rgRows', 'region'].map((id) => document.getElementById(id).scrollTop));
   const count = async () => Number((await page.innerText('#placeCount')).replace(/\s/g, ''));
@@ -83,6 +84,7 @@ test('Переходы между разделами, карточками и и
   page.setDefaultNavigationTimeout(30000);
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   await page.goto(url);
+  await page.click('#openVoronezh');
   await page.fill('#rgQuery', '3610013002');
   await page.click('.placePin');
   await page.click('nav [data-nav=region]');
@@ -149,6 +151,7 @@ test('Два места в группе и доступ к общей запис
         [lon, lat]
       );
       await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+      await page.click('#openVoronezh');
       const canvas = page.locator('#rgCanvas');
       await canvas.hover();
       await page.waitForFunction(() => document.querySelector('#rgCanvas').width > 300);

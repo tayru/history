@@ -95,9 +95,16 @@ function App() {
     initialYear,
   });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
-  const [empire, setEmpire] = useState(false);
+  const [empire, setEmpire] = useState(() => !startPlans && stack.length === 0);
+  const preferredMap = useRef(empire);
+  function chooseMap(national) {
+    preferredMap.current = national;
+    setEmpire(national);
+    send(null);
+  }
   function go(mode, params) {
-    setEmpire(false);
+    if (mode === 'atlas' && params) preferredMap.current = false;
+    setEmpire(mode === 'atlas' && preferredMap.current);
     if (startPlans) {
       const url = new URL(window.location.href);
       if (url.searchParams.get('plans') === requestedPlan) {
@@ -266,7 +273,7 @@ function App() {
         Перейти к содержанию
       </a>
       <header>
-        <Brand />
+        <Brand national={empire} />
         <nav aria-label="Разделы атласа">
           {Object.entries(tabs).map(([m, title]) => (
             <button
@@ -296,9 +303,9 @@ function App() {
       <main id="content" tabIndex={-1}>
         <div hidden={mode !== directory}>
           {empire ? (
-            <Empire back={() => setEmpire(false)} />
+            <Empire back={() => chooseMap(false)} />
           ) : (
-            <Directory mode={directory} request={request} onEmpire={() => setEmpire(true)} />
+            <Directory mode={directory} request={request} onEmpire={() => chooseMap(true)} />
           )}
         </div>
         {mode === 'map' && <City />}

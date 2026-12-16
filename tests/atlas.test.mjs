@@ -44,7 +44,11 @@ test('Автономный атлас в браузере', async (t) => {
   };
   const n = async () => Number((await page.innerText('#placeCount')).replace(/\s/g, ''));
   const close = () => click('dialog .close');
-  const start = () => page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+  const start = async () => {
+    await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+    assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), ['Россия', 'Воронеж и область']);
+    await page.click('#openVoronezh');
+  };
   await start();
   assert.equal(await n(), 4218);
   await click('#info');
@@ -354,7 +358,9 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   for (const [label, total] of [
     ['Ссылка на областной каталог', 908],
-    ['Без изображений', 3332],
+    ['Галереи храмов', 52],
+    ['С описанием Викигида', 351],
+    ['С фото на Викискладе', 857],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 803],
     ['Архивные фото по ссылке', 7],
@@ -365,8 +371,7 @@ test('Автономный атлас в браузере', async (t) => {
   }
   await click('[data-rid="3630346000"]');
   assert.equal(await page.locator('dialog a[href*="map-voronezh_sputnik-1964"]').count(), 0);
-  assert.equal(await page.locator('dialog .thenNow img').count(), 2);
-  assert.equal(await page.locator('dialog .timeViews img').count(), 1);
+  assert.equal(await page.locator('#recordMedia').count(), 0);
   assert.equal(await page.isVisible('#recordMedia'), false);
   assert.equal(
     await page.locator('.recordDialog .byline a[href="https://denisbrudanin.ru/"]').count(),
@@ -377,6 +382,8 @@ test('Автономный атлас в браузере', async (t) => {
   await page.keyboard.press('Escape');
   await page.waitForSelector('#photoViewer', { state: 'detached' });
   await click('.recordNav [data-section=photos]');
+  assert.equal(await page.locator('dialog .thenNow img').count(), 2);
+  assert.equal(await page.locator('dialog .timeViews img').count(), 1);
   await click('dialog .thenNow button');
   await page.waitForSelector('#photoViewer[open]');
   await page.keyboard.press('ArrowRight');
@@ -398,7 +405,7 @@ test('Автономный атлас в браузере', async (t) => {
     .locator('dialog .thenNow img,dialog .timeViews img')
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
-  await page.selectOption('#rgState', 'Фото в атласе');
+  await page.selectOption('#rgState', 'С фото');
   assert.equal(await n(), 886);
   await click('#unmapped');
   assert.equal(await n(), 87);

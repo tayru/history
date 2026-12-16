@@ -223,7 +223,10 @@ function fits(x, s, m, history, atlas) {
   }
   if (s.k && x[kinds[m]] !== s.k) return false;
   if (!s.t) return true;
-  if (m === 'catalog') return filters[s.t]?.(x) ?? true;
+  if (m === 'catalog') {
+    const matches = filters[s.t];
+    return matches ? Boolean(matches(x)) : true;
+  }
   if (m === 'library') return x.accessGroup === s.t;
   if (s.t === 'С фотографиями') return x.places?.length;
   if (s.t === 'С пометками') return x.flag;
@@ -1078,6 +1081,11 @@ export function Directory({ mode, request, onEmpire }) {
           {wide && groupList}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
+              {atlas && (
+                <button onClick={onEmpire} title="Российская империя по регионам">
+                  Россия
+                </button>
+              )}
               <button
                 id="cityOnly"
                 title="Показать места Воронежа"
@@ -1100,11 +1108,6 @@ export function Directory({ mode, request, onEmpire }) {
               >
                 Область
               </button>
-              {atlas && (
-                <button onClick={onEmpire} title="Российская империя по регионам">
-                  Россия
-                </button>
-              )}
             </div>
             {atlas && (
               <LayerMenu

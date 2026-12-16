@@ -35,6 +35,7 @@ test('Приближение к 2-й Девицкой сохраняет обе 
       };
     });
     await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+    await page.click('#openVoronezh');
     await page.waitForFunction(() => Object.keys(window.pair).length === 2);
     await page.evaluate(async () => {
       const c = document.querySelector('#rgCanvas'),
@@ -124,6 +125,7 @@ test('Возврат из областного каталога сохраняе
   page.setDefaultTimeout(7500);
   page.setDefaultNavigationTimeout(30000);
   await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+  await page.click('#openVoronezh');
   const persist = () =>
     page.evaluate(() => {
       window.dispatchEvent(new Event('pagehide'));
