@@ -56,7 +56,7 @@ export function Event({ x }) {
         <p>{x.text}</p>
         {x.flag && <div className="hFlag">{x.flag}</div>}
         <div className="hphotos">
-          {x.objectId && <ObjectLink id={x.objectId}>Место в каталоге</ObjectLink>}
+          {idMap.has(x.objectId) && <ObjectLink id={x.objectId}>Место в каталоге</ObjectLink>}
           {x.places?.map((id) => (
             <StoryLink key={id} id={id} />
           ))}
@@ -75,6 +75,10 @@ export function Row({
   oldCity,
   atlas = false,
   history = false,
+  onDetail,
+  onPin,
+  preview,
+  rightsFlag,
   selected = false,
 }) {
   const { go, show, locate } = useApp();
@@ -84,7 +88,7 @@ export function Row({
       x.area === city
         ? 'Воронеж · ' + x.district + ' район'
         : [areaLabel(x.area), x.town !== x.area && x.town].filter(Boolean).join(' · ');
-    const detail = () => show('record', { id: x.id, sequence, activeEra });
+    const detail = onDetail || (() => show('record', { id: x.id, sequence, activeEra }));
     const lead = featured.get(x.id);
     const img =
       lead?.photo != null
@@ -104,7 +108,7 @@ export function Row({
           data-era={x.epochs.includes(activeEra) ? activeEra : x.era}
         >
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
-            {img && <img loading="lazy" src={img} alt="" />}
+            {preview || (img && <img loading="lazy" decoding="async" src={img} alt="" />)}
             <span>
               <strong>{lead?.title || x.title}</strong>
 
@@ -114,11 +118,15 @@ export function Row({
               <span className="rowAddress">
                 {isOverview(x.id) && 'Общая карточка · '}
                 {x.showCatalogId && '№ ' + x.id + ' · '}
-                {x.area === city
-                  ? x.address || place
-                  : [x.town || x.area, x.address || x.kind].join(' · ')}
+                {x.reg && onDetail
+                  ? x.address || x.area
+                  : x.area === city
+                    ? x.address || place
+                    : [x.town || x.area, x.address || x.kind].join(' · ')}
               </span>
               <small className="placeDate">{date}</small>
+              {x.facts?.approx && <small className="noPin">Примерное положение</small>}
+              {rightsFlag}
             </span>
           </button>
           {x.pos ? (
@@ -127,7 +135,7 @@ export function Row({
               data-showpoint={x.id}
               aria-pressed={selected}
               aria-label={(selected ? 'Снять выделение — ' : 'На карте — ') + x.title}
-              onClick={() => locate(x, true)}
+              onClick={onPin || (() => locate(x, true))}
             >
               <Icon name="map-pin" />
             </button>
@@ -303,6 +311,19 @@ function MiniMap({ o, era }) {
   );
 }
 
+function PhotoNote({ item }) {
+  return (
+    <>
+      {item.warning && <span className="rightsFlag">⚠ {item.warning}</span>}
+      {item.provenance}
+    </>
+  );
+}
+function fallbackPreview(event, item, fail) {
+  const img = event.currentTarget;
+  if (item.thumb && img.getAttribute('src') !== item.thumb) img.src = item.thumb;
+  else fail?.();
+}
 function PhotoViewer({ items, index, select, close }) {
   const [zoom, setZoom] = useState(false);
   const [attempt, retry] = useState(0);
@@ -448,7 +469,7 @@ function PhotoViewer({ items, index, select, close }) {
                 src={photo.src}
                 alt={photo.title}
                 onLoad={() => setStatus('ready')}
-                onError={() => setStatus('failed')}
+                onError={(e) => fallbackPreview(e, photo, () => setStatus('failed'))}
               />
             </button>
           </>
@@ -466,6 +487,7 @@ function PhotoViewer({ items, index, select, close }) {
               <b>{photo.date}</b> {photo.title}
               <small>
                 <PhotoCredit credit={photo.credit} url={photo.url} />
+                <PhotoNote item={photo} />
               </small>
             </>
           )}
@@ -494,7 +516,17 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
               aria-label={'Увеличить ' + v.title}
               onClick={() => open(v.src)}
             >
-              <img loading="lazy" decoding="async" src={v.src} alt={v.title} />
+              <img
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                src={v.thumb || v.src}
+                alt={v.title}
+                onError={(e) => {
+                  if (v.thumb && e.currentTarget.getAttribute('src') === v.thumb)
+                    e.currentTarget.src = v.src;
+                }}
+              />
             </button>
             <Link url={v.url}>
               {v.date || 'Дата неизвестна'} · {v.regional ? 'Областной каталог' : v.title}
@@ -502,6 +534,7 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
             {!v.regional && (
               <figcaption>
                 <PhotoCredit credit={[v.author, v.license, v.terms]} url={v.url} />
+                <PhotoNote item={v} />
               </figcaption>
             )}
           </figure>
@@ -566,9 +599,38 @@ const contextNotes = {
   3610083001: 'Музейная иллюстрация к истории стоянок Костёнок.',
 };
 
-export function Record({ id, snapshot, sequence, activeEra }) {
+export function RecordNav({ hasMedia, hasHistory, count, section, jump }) {
+  const tabs = [
+    ['intro', 'Об объекте'],
+    ...(hasMedia ? [['photos', 'Фото']] : []),
+    ...(hasHistory ? [['history', 'История']] : []),
+  ];
+  return (
+    <nav className="recordNav" aria-label="Разделы карточки">
+      {tabs.map(([key, label]) => (
+        <button key={key} data-section={key} aria-pressed={section === key} onClick={() => jump(key)}>
+          {label}
+          {key === 'photos' && count > 0 ? ' · ' + count : ''}
+        </button>
+      ))}
+    </nav>
+  );
+}
+export function RecordArms() {
+  return (
+    <a
+      className="recordArms"
+      href="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src={arms} alt="Малый герб Российской империи 1883 года на Викискладе" />
+    </a>
+  );
+}
+export function Record({ id, snapshot, sequence, activeEra, national, onLocate }) {
   const { locate, replace } = useApp(),
-    o = idMap.get(id);
+    o = national || idMap.get(id);
   const streetIndex = avenue.indexOf(o);
   const badge = o.epochs.includes(activeEra) ? activeEra : o.era;
   const order = sequence || avenue;
@@ -651,6 +713,8 @@ export function Record({ id, snapshot, sequence, activeEra }) {
     if (!item) return;
     const next = item.remote ? { id, remote: item.src } : { id, local: localPhotos.indexOf(item) };
     const state = { ...history.state, atlasPhoto: next };
+    if (opening && national)
+      history.replaceState({ ...history.state, empireReturn: id }, '', window.location.href);
     if (opening) history.pushState(state, '', window.location.href);
     else history.replaceState(state, '', window.location.href);
     setView(next);
@@ -723,11 +787,13 @@ export function Record({ id, snapshot, sequence, activeEra }) {
   const initialDate = o.catalogYear || o.year;
   const catalogDate =
     initialDate && 'Датировка по каталогу — ' + initialDate + (initialDate.endsWith('.') ? '' : '.');
-  const description = descriptions[id]
-    .slice(o.title.length + 3)
-    .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
-      o.former || o.address?.includes('Карла Маркса') ? '' : m
-    );
+  const description = national
+    ? national.summary
+    : descriptions[id]
+        .slice(o.title.length + 3)
+        .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
+          o.former || o.address?.includes('Карла Маркса') ? '' : m
+        );
   const summary = (catalogDate ? description.replace(catalogDate, '') : description)
     .replace(
       'Стиль — конструктивизм. Построено в стиле конструктивизма',
@@ -753,25 +819,15 @@ export function Record({ id, snapshot, sequence, activeEra }) {
     });
     return () => cancelAnimationFrame(frame);
   }, [snapshot]);
+  const [mediaOpened, setMediaOpened] = useState(section === 'photos' || !!snapshot?.limit);
   function jump(next) {
+    if (next === 'photos') setMediaOpened(true);
     setSection(next);
     scroll.current.scrollTop = 0;
   }
-  const tabs = [
-    ['intro', 'Об объекте'],
-    ...(hasMedia ? [['photos', 'Фото']] : []),
-    ...(hasHistory ? [['history', 'История']] : []),
-  ];
   return (
     <section className="hdetail recordSheet" data-period={badge}>
-      <nav className="recordNav" aria-label="Разделы карточки">
-        {tabs.map(([key, label]) => (
-          <button key={key} data-section={key} aria-pressed={section === key} onClick={() => jump(key)}>
-            {label}
-            {key === 'photos' && pictures.length > 0 ? ' · ' + pictures.length : ''}
-          </button>
-        ))}
-      </nav>
+      <RecordNav {...{ hasMedia, hasHistory, section, jump }} count={pictures.length} />
       <div className="recordScroll" ref={scroll} data-section={section}>
         <div className="recordGrid" data-media={!!preview && section === 'intro'}>
           {section === 'intro' && preview && (
@@ -782,10 +838,15 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                 aria-label="Увеличить фотографию"
               >
                 <img
+                  key={cover.src}
                   src={cover.src}
+                  fetchPriority="high"
+                  decoding="async"
+                  data-loading="true"
+                  onLoad={(e) => e.currentTarget.removeAttribute('data-loading')}
                   alt={cover.title || o.title}
                   referrerPolicy="no-referrer"
-                  onError={() => failCover(cover.src)}
+                  onError={(e) => fallbackPreview(e, cover, () => failCover(cover.src))}
                 />
                 <span>
                   <Icon name="images" />
@@ -798,28 +859,22 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                   date={cover.date || cover.frame?.[2]}
                   url={cover.url}
                 />
+                <PhotoNote item={cover} />
               </figcaption>
             </figure>
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
-            {badge === 'Имперский' && (
-              <a
-                className="recordArms"
-                href="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={arms} alt="Малый герб Российской империи 1883 года на Викискладе" />
-              </a>
-            )}
+            {badge === 'Имперский' && <RecordArms />}
             <div className="etop">
-              {o.kind} · {areaLabel(o.district)}
+              {o.kind} · {national ? o.area : areaLabel(o.district)}
             </div>
             <h2>{o.title}</h2>
-            {o.year && (
+            {(o.year || national) && (
               <div className="recordEra">
                 <RecordDates o={o} large activeEra={badge} />
-                {o.dating ? (
+                {national ? (
+                  <small>Датировка по ЕГРКН может относиться к событию или перестройке.</small>
+                ) : o.dating ? (
                   <small>
                     {o.dating.note}{' '}
                     {o.dating.url !== o.story?.url && <Link url={o.dating.url}>Источник датировки</Link>}
@@ -885,7 +940,7 @@ export function Record({ id, snapshot, sequence, activeEra }) {
             {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
             <div className="hphotos">
               {o.pos && (
-                <button data-showpoint={id} onClick={() => locate(o)}>
+                <button data-showpoint={id} onClick={onLocate || (() => locate(o))}>
                   <Icon name="map-pin" />
                   На карте
                 </button>
@@ -923,7 +978,7 @@ export function Record({ id, snapshot, sequence, activeEra }) {
             <ProjectAuthor />
             <SupportFooter />
           </div>
-          {hasMedia && (
+          {hasMedia && mediaOpened && (
             <div id="recordMedia" tabIndex={-1} hidden={section !== 'photos'}>
               <h2>{o.title}</h2>
               {o.comparison && <Comparison open={open} items={o.comparison} />}
@@ -1080,13 +1135,14 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                     Карта OSM · {o.lat}, {o.lon}
                   </Link>{' '}
                   ·{' '}
-                  {o.precise === 'no'
-                    ? 'Приблизительно'
-                    : o.locationSource
-                      ? 'По данным источника'
-                      : o.precise === 'yes'
-                        ? 'По данным каталога'
-                        : 'Точность не указана'}
+                  {o.coordinateNote ||
+                    (o.precise === 'no'
+                      ? 'Приблизительно'
+                      : o.locationSource
+                        ? 'По данным источника'
+                        : o.precise === 'yes'
+                          ? 'По данным каталога'
+                          : 'Точность не указана')}
                 </p>
                 {o.locationSource && (
                   <p className="hsource">
@@ -1107,11 +1163,24 @@ export function Record({ id, snapshot, sequence, activeEra }) {
                 · <Link url={o.landmark.url}>Источник</Link>
               </p>
             ) : (
-              <p>Координаты неизвестны или требуют проверки.</p>
+              <p>
+                Координаты неизвестны или требуют проверки.{' '}
+                {national && o.address && !o.facts.locality && (
+                  <Link
+                    url={
+                      'https://www.openstreetmap.org/search?query=' +
+                      encodeURIComponent(national.raw[3] + ', ' + o.area)
+                    }
+                  >
+                    Поиск по адресу
+                  </Link>
+                )}
+              </p>
             )}
           </div>
           <details id="recordRefs">
             <summary>Источники</summary>
+            {o.references}
             {o.registry && (
               <p>
                 {o.registry.join(' ')} ·{' '}

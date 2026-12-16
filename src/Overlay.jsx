@@ -1089,6 +1089,7 @@ export function Overlay({ item }) {
     oldCity: 'placeListDialog',
     street: 'placeListDialog',
     nearby: 'placeListDialog',
+    empire: 'recordDialog',
     record: 'recordDialog',
     story: 'storyDialog',
     compare: 'comparison',
@@ -1112,6 +1113,7 @@ export function Overlay({ item }) {
       css={css[type]}
       close={close}
     >
+      {type === 'empire' && item.content}
       {type === 'oldCity' && <OldCity {...item} />}
       {type === 'record' && (
         <Record
@@ -1153,7 +1155,7 @@ export function Overlay({ item }) {
             <p className="hsource">
               <PhotoCredit credit={f.slice(6, 9)} url={photos[f[0]].source} />
             </p>
-            {f[5] && (
+            {idMap.has(f[5]) && (
               <div className="hphotos">
                 <ObjectLink id={f[5]}>Место в каталоге</ObjectLink>
               </div>

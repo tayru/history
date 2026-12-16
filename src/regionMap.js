@@ -1,3 +1,6 @@
+import { clusterCache } from './clusters.mjs';
+import { nationalLayer } from './nationalLayer.mjs';
+import { overview as drawOverview } from './overview';
 import { individualPlaces } from './sharedHouses.mjs';
 import { geographicPoint } from './nearby.mjs';
 import { paintOldLabels } from './oldLabels';
@@ -8,6 +11,8 @@ import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
 export function mountRegion(
   region,
   {
+    national = false,
+    waiting = false,
     atlas,
     section,
     filtered,
@@ -46,12 +51,13 @@ export function mountRegion(
   const landmarkOffsets = new Map();
   const ctx = cv.getContext('2d'),
     layers = Array.from({ length: 5 }, () => new Path2D());
-  for (const [id, x, y, ...p] of regionBase) {
-    const path = layers[id];
-    path.moveTo(x, y);
-    for (let i = 0; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
-    if (id <= 2) path.closePath();
-  }
+  if (!national)
+    for (const [id, x, y, ...p] of regionBase) {
+      const path = layers[id];
+      path.moveTo(x, y);
+      for (let i = 0; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
+      if (id <= 2) path.closePath();
+    }
   let W = 0,
     H = 0,
     X = 7500,
@@ -85,15 +91,17 @@ export function mountRegion(
     const a = area.value,
       catMode = section === 'catalog';
     nodes = catMode ? filtered.filter((o) => o.pos) : [];
-    centers = atlas
-      ? districts
-      : area.value
-        ? [byName.get(a)]
-        : section === 'districts'
-          ? filtered
-          : section === 'local'
-            ? districts.filter((d) => filtered.some((x) => x[0] === d.name))
-            : districts;
+    centers = national
+      ? []
+      : atlas
+        ? districts
+        : area.value
+          ? [byName.get(a)]
+          : section === 'districts'
+            ? filtered
+            : section === 'local'
+              ? districts.filter((d) => filtered.some((x) => x[0] === d.name))
+              : districts;
     $('rgLegend').hidden = atlas && nodes.length === 1;
     $('rgLegend').textContent = atlas
       ? !filtered.length
@@ -112,7 +120,7 @@ export function mountRegion(
     base = atlas
       ? Math.min((W - (W < 500 ? 56 : 90)) / 14500, (H - 116) / 12000)
       : Math.min((W - 42) / 14500, (H - 55) / 12000);
-    base = Math.max(0.001, base);
+    base = national ? Math.max(W, H) / 1048576 : Math.max(0.001, base);
     if (previous?.S > 0 && !previous.overview) {
       // Preserve the geographic centre and scale, even across a mobile breakpoint.
       X = previous.X;
@@ -131,7 +139,8 @@ export function mountRegion(
     if (
       catMode &&
       nodes.length &&
-      (a ||
+      (national ||
+        a ||
         (subset && !force) ||
         nodes.length < 30 ||
         (atlas && nodes.length < cat.length && (q.value || kind.value || state.value)))
@@ -152,6 +161,10 @@ export function mountRegion(
       );
       if (atlas) Y -= 18 / S;
     }
+    if (national && !nodes.length) {
+      [X, Y] = toPoint({ lon: 75, lat: 59 });
+      S = 0.005;
+    }
     if (focus && !force) {
       [X, Y] = focus.pos;
       S = covered(X, Y) ? 18 : 3;
@@ -163,7 +176,13 @@ export function mountRegion(
   const busy = $('tileBusy'),
     retry = $('tileRetry');
   let timer;
-  retry.onclick = retryTiles;
+  const backdrop = national
+    ? nationalLayer(redraw, showStatus, (...args) => {
+        drawOverview(...args);
+        if (S >= 0.7 && covered(X, Y)) cityDetail();
+      })
+    : null;
+  retry.onclick = national ? backdrop.retry : retryTiles;
   function showStatus({ loading, failed }) {
     retry.hidden = !failed;
     if (!loading || failed) {
@@ -179,7 +198,7 @@ export function mountRegion(
   function cityDetail() {
     const status = {};
     if (S < 0.7) {
-      showStatus(status);
+      if (!national) showStatus(status);
       return;
     }
     const x = px(3584),
@@ -219,7 +238,7 @@ export function mountRegion(
       status,
       oldCity || streetNames?.current
     );
-    showStatus(status);
+    if (!national) showStatus(status);
     const pins = anchors(x, y, s, W, H, !!streetNames?.current);
     if (!streets) return null;
     const ordered = oldCity ? streets : anchoredStreets(streets, pins.modern);
@@ -269,6 +288,7 @@ export function mountRegion(
   const centreOffsets = new Map(),
     objectOffsets = new Map();
   let labelLayout;
+  const groupNodes = clusterCache();
   function paint() {
     frame = 0;
     if (!W || !H || scene.hidden || region.hidden) return;
@@ -284,32 +304,37 @@ export function mountRegion(
       labelLayout = layout;
     }
     hits = [];
-    ctx.fillStyle = '#efe9dc';
-    ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.translate(px(0), py(0));
-    ctx.scale(S, S);
-    ctx.lineJoin = 'round';
-    const fill = (i, c) => {
-      ctx.fillStyle = c;
-      ctx.fill(layers[i]);
-    };
-    const line = (i, c, w) => {
-      ctx.strokeStyle = c;
-      ctx.lineWidth = w / S;
-      ctx.stroke(layers[i]);
-    };
-    fill(0, '#fbf8eb');
-    ctx.save();
-    ctx.clip(layers[0]);
-    fill(1, '#d7dfc4');
-    fill(2, '#95bdc6');
-    line(3, '#8fbac6', 1.45);
-    line(4, '#e1c8a4', 1.3);
-    ctx.restore();
-    line(0, '#aa987b', 1.4);
-    ctx.restore();
-    const closeUp = cityDetail();
+    if (national && waiting)
+      drawOverview(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2);
+    else if (national) backdrop.paint(ctx, W, H, X, Y, S);
+    else {
+      ctx.fillStyle = '#efe9dc';
+      ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(px(0), py(0));
+      ctx.scale(S, S);
+      ctx.lineJoin = 'round';
+      const fill = (i, c) => {
+        ctx.fillStyle = c;
+        ctx.fill(layers[i]);
+      };
+      const line = (i, c, w) => {
+        ctx.strokeStyle = c;
+        ctx.lineWidth = w / S;
+        ctx.stroke(layers[i]);
+      };
+      fill(0, '#fbf8eb');
+      ctx.save();
+      ctx.clip(layers[0]);
+      fill(1, '#d7dfc4');
+      fill(2, '#95bdc6');
+      line(3, '#8fbac6', 1.45);
+      line(4, '#e1c8a4', 1.3);
+      ctx.restore();
+      line(0, '#aa987b', 1.4);
+      ctx.restore();
+    }
+    const closeUp = !national && cityDetail();
     if (selectedStreet && S >= 1) {
       ctx.save();
       ctx.lineWidth = 6;
@@ -351,7 +376,7 @@ export function mountRegion(
       ctx.lineWidth = 1.6;
       ctx.stroke();
     }
-    const bubbles = [];
+    let bubbles = [];
     if (!overview) {
       const gap =
         oldCity && S < 20
@@ -367,34 +392,7 @@ export function mountRegion(
             : small
               ? 29
               : 36;
-      for (const o of nodes) {
-        if (o === focus) continue;
-        const x = px(o.pos[0]),
-          y = py(o.pos[1]);
-        // Include neighbours beyond the edge so groups do not split on every pan.
-        const margin = gap * 2;
-        if (x < -margin || x > W + margin || y < -margin || y > H + margin) continue;
-        let b = bubbles.find((v) => Math.hypot(v.x - x, v.y - y) < gap);
-        if (!b) {
-          b = { x, y, items: [] };
-          bubbles.push(b);
-        }
-        b.items.push(o);
-        b.x += (x - b.x) / b.items.length;
-        b.y += (y - b.y) / b.items.length;
-      }
-      for (let i = 0; i < bubbles.length; i++) {
-        const a = bubbles[i];
-        for (let j = bubbles.length - 1; j > i; j--) {
-          const b = bubbles[j];
-          if (Math.hypot(a.x - b.x, a.y - b.y) > gap * 0.91) continue;
-          const w = b.items.length / (a.items.length + b.items.length);
-          a.x += (b.x - a.x) * w;
-          a.y += (b.y - a.y) * w;
-          a.items.push(...b.items);
-          bubbles.splice(j, 1);
-        }
-      }
+      bubbles = groupNodes(nodes, focus, W, H, X, Y, S, gap);
       // Fitting the selection cannot separate coincident or very close coordinates.
       if (stackPending) {
         stackPending = false;
@@ -407,7 +405,12 @@ export function mountRegion(
       }
       // Keep the selected object independent of clusters. Neighbours remain clickable.
       if (focus)
-        bubbles.push({ x: px(focus.pos[0]), y: py(focus.pos[1]), items: [focus], featured: true });
+        bubbles = bubbles.concat({
+          x: px(focus.pos[0]),
+          y: py(focus.pos[1]),
+          items: [focus],
+          featured: true,
+        });
       for (const { x, y, items } of bubbles) {
         if (x < -24 || x > W + 24 || y < -24 || y > H + 24) continue;
         const picked = items[0] === focus;
@@ -420,9 +423,20 @@ export function mountRegion(
           ctx.lineWidth = 2.5;
           ctx.stroke();
         }
-        const visibleItems = individualPlaces(items),
+        const visibleItems = national ? items : individualPlaces(items),
           n = visibleItems.length,
-          r = n === 1 ? (nodes.length === 1 ? 8 : 5) : n < 10 ? 12 : n < 100 ? 14 : 17;
+          r =
+            national && n >= 1000
+              ? 21
+              : n === 1
+                ? nodes.length === 1
+                  ? 8
+                  : 5
+                : n < 10
+                  ? 12
+                  : n < 100
+                    ? 14
+                    : 17;
         if (picked || (!focus && nodes.length === 1)) {
           const t = items[0].title;
           ctx.font = '700 13px Manrope, Arial';
@@ -481,6 +495,12 @@ export function mountRegion(
         const pad = picked ? 24 : n === 1 ? 13 : r + 5;
         used.push([x - pad, y - pad, x + pad, y + pad]);
       }
+    }
+    if (national && nodes.length) {
+      const inFrame = hits.some((hit) => hit.x >= 0 && hit.x <= W && hit.y >= 0 && hit.y <= H);
+      const legend = $('rgLegend');
+      legend.hidden = inFrame && nodes.length === 1;
+      legend.textContent = inFrame ? 'На карте · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
     }
     const paired =
       !oldCity && streetNames?.current && closeUp
@@ -712,8 +732,8 @@ export function mountRegion(
     X += (x - W / 2) * (1 / S - 1 / n);
     Y += (y - H / 2) * (1 / S - 1 / n);
     S = n;
-    if (S > base) pan(0, 0);
-    if (S === base) {
+    if (national || S > base) pan(0, 0);
+    if (!national && S === base) {
       X = 7490;
       Y = 11780 - (atlas ? 13 / base : 0);
     }
@@ -775,6 +795,12 @@ export function mountRegion(
   const pointers = new Map();
   function pan(dx, dy) {
     dismissStack();
+    if (national) {
+      X -= dx / S;
+      Y = Math.min(1048576 - 83 * 4096 - H / (2 * S), Math.max(-83 * 4096 + H / (2 * S), Y - dy / S));
+      redraw();
+      return;
+    }
     X = Math.min(14550, Math.max(450, X - dx / S));
     Y = Math.min(17700, Math.max(5800, Y - dy / S));
     redraw();
@@ -788,13 +814,20 @@ export function mountRegion(
       for (const p of pointers.values()) p.drag = true;
     }
   };
+  let hovered;
   cv.onpointermove = (e) => {
     const p = pointers.get(e.pointerId),
       x = e.offsetX,
       y = e.offsetY;
     if (!p) {
       const h = locate(x, y);
+      if (h && hovered === h) return;
+      hovered = h;
       cv.style.cursor = h ? 'pointer' : 'grab';
+      if (national && h?.items?.length > 1) {
+        cv.title = 'Всего ' + h.items.length + ' · ' + eras[h.items[0].era].name + ' ' + h.items.length;
+        return;
+      }
       const visible = h?.items && individualPlaces(h.items);
       cv.title = visible
         ? h.items.length === 1
@@ -812,6 +845,7 @@ export function mountRegion(
       dy = y - p.y;
     if (!p.drag && Math.hypot(dx, dy) <= 6) return;
     p.drag = true;
+    hovered = null;
     previousTap = null;
     cv.style.cursor = 'grabbing';
     const other = [...pointers.values()].find((v) => v !== p);
@@ -941,6 +975,19 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    updateNational(next) {
+      if (!national || (filtered === next.filtered && focus === next.focus && subset === next.subset))
+        return;
+      waiting = false;
+      filtered = next.filtered;
+      focus = next.focus;
+      subset = next.subset;
+      stackPending = !!subset && !focus;
+      previousTap = null;
+      hits = [];
+      objectOffsets.clear();
+      fit();
+    },
     pickCentre() {
       if (atlas && picking?.current && S) onPoint(geographicPoint(X, Y));
     },
@@ -962,6 +1009,7 @@ export function mountRegion(
     destroy() {
       eagle.removeEventListener('load', redraw);
       unwatch();
+      backdrop?.destroy();
       clearTimeout(timer);
       busy.hidden = retry.hidden = true;
       retry.onclick = null;

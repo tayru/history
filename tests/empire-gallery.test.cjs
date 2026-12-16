@@ -1,0 +1,155 @@
+const fs = require('fs'),
+  z = require('zlib'),
+  assert = require('node:assert');
+const data = JSON.parse(
+  fs.readFileSync('dist/web/index.html', 'utf8').split('id="data">')[1].split('</script>')[0]
+);
+const rows = JSON.parse(z.gunzipSync(fs.readFileSync('dist/web/empire/all.gz')));
+const input = fs
+  .readFileSync('src/EmpireGallery.jsx', 'utf8')
+  .replace("import { Link } from './ui';", 'const Link=({url,children})=><a href={url}>{children}</a>;')
+  .replace(
+    "import { empireMedia, catalogueImages, collection, fullCatalog } from './data';",
+    'const {empireMedia,images:catalogueImages,collection}=data,fullCatalog=[...data.history.catalog,...data.region.catalog];'
+  )
+  .replace(
+    "import links from '../data/empire/links.json';",
+    "const links=require('../data/empire/links.json');"
+  );
+const api = {};
+const js = require('esbuild').transformSync(input, {
+  jsx: 'automatic',
+  loader: 'jsx',
+  format: 'cjs',
+}).code;
+new Function('data', 'module', 'require', js)(data, api, require);
+const { recordPhotos, picturesFor, riskLabel, registerPictures } = api.exports;
+registerPictures(rows);
+registerPictures(rows);
+
+const render = require('react-dom/server').renderToStaticMarkup,
+  el = require('react').createElement;
+let cards = 0,
+  total = 0,
+  risk = 0,
+  local = 0;
+const unique = new Set();
+for (const [reg, title] of rows) {
+  const pictures = picturesFor(reg);
+  if (!pictures) continue;
+  cards++;
+  const o = { reg, title };
+  if (riskLabel(o)) risk++;
+  for (const p of recordPhotos(o)) {
+    total++;
+    unique.add(p.url);
+    if (p.remote) {
+      const file = decodeURIComponent(p.url.split('/wiki/File:')[1]);
+      const hash = require('node:crypto').createHash('md5').update(file).digest('hex');
+      assert(p.src.includes('/thumb/' + hash[0] + '/' + hash.slice(0, 2) + '/'));
+      if (Buffer.byteLength(file) > 160) assert.match(p.src, /960px-thumbnail\.(jpg|png)$/);
+      if (p.verified) assert(p.source && p.verified);
+    }
+    if (!p.remote) {
+      assert(fs.existsSync('dist/web/' + p.src));
+      local++;
+    }
+    assert(p.src && p.url && p.author && p.license && p.terms);
+    if (p.remote) assert(p.warning);
+    if (p.verified) assert(render(p.provenance).includes('Викисклада'));
+  }
+}
+console.log({ cards, total, unique: unique.size, risk, local });
+assert(cards >= 620 && total >= cards && unique.size > 620 && risk > 0 && local > 0);
+
+// Render the production record and national adapter together with isolated map and archive services.
+const readSource = (file) => fs.readFileSync('src/' + file + '.jsx', 'utf8');
+const sheet = readSource('Empire').split('function Sheet(')[1].split('export function Empire(')[0];
+const source = readSource('Records') + '\nexport function Sheet(' + sheet;
+const code = require('esbuild').transformSync(source, {
+  jsx: 'automatic',
+  loader: 'jsx',
+  format: 'cjs',
+}).code;
+const empty = () => null;
+const services = {
+  useApp: () => ({}),
+  useArticle: () => [],
+  satellite1964: empty,
+  covered: () => false,
+  archiveData: { editions: {} },
+  regionData: { editions: {} },
+  avenue: [],
+  places: {},
+  supplement: { meta: {}, extra: [] },
+  catalogueImages: {},
+  related: {},
+  events: [],
+  Icon: empty,
+  RecordDates: empty,
+  ProjectAuthor: empty,
+  SupportFooter: empty,
+  PhotoCredit: ({ credit, url }) => el('a', { href: url }, credit.join(' ')),
+  Link: ({ url, children }) => el('a', { href: url }, children),
+  arms: 'eagle.svg',
+  Dialog: ({ children }) => children,
+  Button: empty,
+};
+const mod = {};
+const history = { state: {} };
+new Function(
+  'module',
+  'require',
+  'history',
+  'recordPhotos',
+  'stories',
+  'describe',
+  'coordinateSource',
+  code
+)(
+  mod,
+  (k) => (k.startsWith('.') ? services : require(k)),
+  history,
+  recordPhotos,
+  new Map(),
+  () => 'Справка',
+  () => 'Каталог'
+);
+for (const withMedia of [false, true])
+  for (const located of [false, true]) {
+    const [reg, title] = rows.find(([key]) => Boolean(picturesFor(key)) === withMedia);
+    const o = {
+      id: 'ru-' + reg,
+      reg,
+      title,
+      area: 'Регион',
+      era: 'Имперский',
+      epochs: ['Имперский'],
+      facts: {},
+      pt: located ? [39, 51] : [],
+      pos: located ? [1, 2] : null,
+    };
+    const card = () => render(el(mod.exports.Sheet, { o }));
+    const html = card();
+    assert(html.includes('recordArms') && html.includes('recordRefs') && html.includes('Справка'));
+    assert.equal(html.includes('data-showpoint'), located);
+    assert.equal(html.includes('class="recordCover"'), withMedia);
+    assert.equal(html.includes('data-section="photos"'), withMedia);
+    assert(!html.includes('id="recordMedia"'));
+    const photoTab = render(
+      el(mod.exports.Record, {
+        id: o.id,
+        national: mod.exports.Sheet({ o }).props.national,
+        snapshot: { section: 'photos' },
+      })
+    );
+    assert.equal(photoTab.includes('id="recordMedia"'), withMedia);
+    if (withMedia) {
+      const p = picturesFor(reg)[0];
+      assert(html.includes(p.license) && html.includes(p.url.replaceAll('&', '&amp;')));
+      history.state = { atlasPhoto: { id: o.id, ...(p.remote ? { remote: p.src } : { local: 0 }) } };
+      assert(card().includes('viewerStage'));
+      history.state = {};
+      assert(!card().includes('viewerStage'));
+    }
+  }

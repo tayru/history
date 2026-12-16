@@ -1,3 +1,6 @@
+import { attachDetails } from './src/empireDetails.mjs';
+import { additionalMedia } from './empire-import.mjs';
+import { empireMedia } from './empire-media.mjs';
 import { transportJSON } from './transport.mjs';
 import { permissionsFor } from './regional-access.mjs';
 import { readingPages } from './pages.mjs';
@@ -6,7 +9,7 @@ import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
 import { checkWebTree, useExternalLinks } from './public-rights.mjs';
 import { createHash } from 'node:crypto';
-import { deflateRawSync } from 'node:zlib';
+import { gunzipSync, gzipSync, deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
 import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -150,6 +153,7 @@ data.licenses =
   ['react', 'react-dom', 'scheduler', 'fflate']
     .map((name) => name + '\n' + read('node_modules/' + name + '/LICENSE', 'utf8'))
     .join('\n\n');
+data.empireMedia = empireMedia(json('empire/links'), index, linked);
 data.images = Object.fromEntries(
   Object.entries(index).map(([name, id]) => [name, image('images/' + id)])
 );
@@ -177,6 +181,35 @@ data.pictures = Object.fromEntries(
   ])
 );
 const dev = process.argv.includes('--dev');
+const nationwide = [];
+const details = JSON.parse(gunzipSync(read('data/empire/details.json.gz')));
+const moreMedia = additionalMedia(
+  JSON.parse(gunzipSync(read('data/empire/commons.json.gz'))),
+  linked,
+  json('empire/links')
+);
+for (const [id] of json('empire/index')) {
+  const file = 'empire/' + id + '.gz',
+    rows = JSON.parse(gunzipSync(read('data/' + file))).map((row) => {
+      const meta = moreMedia.get(row[0]);
+      if (meta) moreMedia.delete(row[0]);
+      return attachDetails(row, id, meta, details[row[0]]);
+    }),
+    bytes = gzipSync(JSON.stringify(rows));
+  if (web || dev) {
+    const dir = web ? 'dist/web/' : 'dist/';
+    mkdirSync(dir + 'empire', { recursive: true });
+    write(dir + file, bytes);
+    nationwide.push(...rows);
+    if (web) expected.add(file);
+  } else (data.empire ??= {})[id] = bytes.toString('base64');
+}
+if (web || dev) {
+  if (moreMedia.size) throw Error('Фото без объекта');
+  const path = 'empire/all.gz';
+  write((web ? 'dist/web/' : 'dist/') + path, gzipSync(JSON.stringify(nationwide)));
+  if (web) expected.add(path);
+}
 for (const [file, record] of reviewed)
   if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
     throw Error('Файл из реестра не вошёл в сборку · ' + file);

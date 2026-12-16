@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -43,6 +44,29 @@ test('Публичная папка содержит только материа
   const html = readFileSync(new URL('../dist/web/index.html', import.meta.url), 'utf8');
   const built = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
   const expected = new Set(['index.html', ...Object.values(built.geo.blocks)]);
+  assert.equal(built.empire, undefined);
+  const all = [];
+  const details = JSON.parse(gunzipSync(readFileSync('data/empire/details.json.gz')));
+  for (const [id] of load('data/empire/index')) {
+    assert.match(id, /^\d{2}$/);
+    const file = 'empire/' + id + '.gz';
+    const rows = JSON.parse(gunzipSync(readFileSync('dist/web/' + file)));
+    assert.deepEqual(
+      rows.map((row) => row.slice(0, 7)),
+      JSON.parse(gunzipSync(readFileSync('data/' + file))).map((row) => {
+        const d = details[row[0]];
+        row[3] ||= d.address || d.locality || '';
+        if (!row[4].length && d.pt) row[4] = d.pt;
+        return row;
+      })
+    );
+    assert.ok(rows.every((row) => row[7] === id && row.length === 10 && row[9].ref));
+    all.push(...rows);
+    expected.add(file);
+  }
+  assert.deepEqual(JSON.parse(gunzipSync(readFileSync('dist/web/empire/all.gz'))), all);
+  assert.equal(all.filter((row) => row[4].length).length, 34432);
+  expected.add('empire/all.gz');
   const pages = readingPages(built);
   assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
   assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 45);

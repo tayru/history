@@ -1,0 +1,115 @@
+.nationalTools {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  align-items: center;
+}
+.nationalTools select,
+.nationalTools input[type='search'] {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  background: #fffdf8;
+  border: 1px solid #cec6b8;
+  border-radius: 5px;
+  padding: 9px;
+  color: inherit;
+  font: inherit;
+}
+.nationalCredit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 11px;
+  background: #fffcf3ed;
+  padding: 2px 6px;
+}
+.empireAction {
+  padding: 9px 14px;
+  background: #792234;
+  color: white;
+  border-radius: 5px;
+}
+.national .atlasTitle h2 {
+  font-size: clamp(20px, 1.65vw, 27px);
+}
+.national .nationalTools button {
+  color: #792234;
+}
+.national #rgRows {
+  min-height: 90px;
+}
+@media (max-width: 700px) {
+  .nationalTools {
+    padding: 4px 12px;
+    gap: 4px;
+  }
+  .nationalTools input[type='search'],
+  .nationalTools select {
+    padding: 6px;
+  }
+  .national #rgLegend {
+    bottom: 20px;
+  }
+}
+#region.national .nationalTools {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#region.national .nationalTools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#region.national .nationalTools input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 0;
+  accent-color: #792234;
+}
+#region.national .nationalTools select,
+#region.national .nationalTools input[type='search'] {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.national .recordNav span {
+  color: white;
+}
+.nationalFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.national .emptyMarkers {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffcf4;
+  padding: 10px 14px;
+  border-radius: 6px;
+  max-width: 70%;
+  z-index: 2;
+  pointer-events: none;
+}
+#region.national #rgLegend {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#region.national .placeDetails .rightsFlag,
+.recordSheet .rightsFlag,
+.photoViewer .rightsFlag {
+  display: inline-block;
+  color: #783c00;
+  background: #fff0ce;
+  border-left: 3px solid #b46500;
+  padding: 3px 7px;
+  font: 600 12px/1.45 system-ui;
+  margin: 6px 0;
+}

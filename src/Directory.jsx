@@ -163,14 +163,12 @@ const filters = {
   'До 1990 и после 1999': (x) => x.pair,
   'Архив до 1990 года': (x) => x.archive,
   'Снимки с 2020 года': (x) => x.recent,
-  'Без изображений': (x) => !x.hasPicture && !x.article,
   'Ссылка на областной каталог': (x) => x.regionUrl,
   'Галереи храмов': (x) => x.gallery || x.templeLinks?.length,
   'Архивные фото по ссылке': (x) => x.imperialPhotos?.length,
   'Архивные фото на PastVu': (x) => x.pastId,
   'Снимки в радиусе 100 м': (x) => x.hasNearby,
   'Несколько изображений': (x) => x.pictureCount + (x.article?.count || 0) > 1,
-  'Фото в атласе': (x) => x.hasPicture || !!x.article,
   'С описанием Викигида': (x) => supplement.notes[x.id],
   'С фото на Викискладе': (x) => x.image,
   'С фотоисториями': (x) => x.photo != null,
@@ -224,7 +222,7 @@ function fits(x, s, m, history, atlas) {
   }
   if (s.k && x[kinds[m]] !== s.k) return false;
   if (!s.t) return true;
-  if (m === 'catalog') return filters[s.t](x);
+  if (m === 'catalog') return filters[s.t]?.(x) ?? true;
   if (m === 'library') return x.accessGroup === s.t;
   if (s.t === 'С фотографиями') return x.places?.length;
   if (s.t === 'С пометками') return x.flag;
@@ -249,7 +247,7 @@ function savedMapView() {
   } catch {}
   return null;
 }
-export function Directory({ mode, request }) {
+export function Directory({ mode, request, onEmpire }) {
   const { show, go, openMap } = useApp();
   const history = mode === 'history',
     atlas = mode === 'atlas';
@@ -1101,6 +1099,11 @@ export function Directory({ mode, request }) {
               >
                 Область
               </button>
+              {atlas && (
+                <button onClick={onEmpire} title="Российская империя по регионам">
+                  Россия
+                </button>
+              )}
             </div>
             {atlas && (
               <LayerMenu

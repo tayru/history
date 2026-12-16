@@ -2302,3 +2302,26 @@ dialog.sheetDialog .sheetFull img {
   text-decoration: underline;
   margin-right: 5px;
 }
+
+/* Keep room for remote images without obscuring the rest of the record. */
+.recordCover img[data-loading] {
+  aspect-ratio: 4 / 3;
+  color: transparent;
+}
+.placeDetails img, .recordCover img[data-loading] {background-color:#eee8dc}
+.loadingPlaces {padding:16px 20px;font-size:14px;color:#664f3f}
+.loadingPlaces div {
+  height:108px;
+  border-bottom:1px solid #e6decc;
+  background:linear-gradient(#e9e1d3 0 0) left center / 76px 76px,
+    linear-gradient(#e9e1d3 0 0) 92px 22px / 47% 16px,
+    linear-gradient(#eee8dc 0 0) 92px 50px / 55% 11px,
+    linear-gradient(#eee8dc 0 0) 92px 72px / 30% 11px;
+  background-repeat:no-repeat;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .loadingPlaces div, .recordCover img[data-loading], .placeDetails img[data-loading] {
+   animation: atlasLoading 1s ease-in-out alternate infinite;
+ }
+ @keyframes atlasLoading {from{opacity:.55}to{opacity:1}}
+}

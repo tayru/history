@@ -62,7 +62,13 @@ export function indexEvidence(
   dated.sort((a, b) => a.year - b.year);
   const oldest = dated[0],
     newest = dated.at(-1);
-  o.hasPicture = !!(o.personal || o.image || o.views.length || frames.length || extra.length);
+  o.hasPicture = Boolean(
+    catalogueImages[o.image] ||
+    o.views.some((v) => v.src) ||
+    o.pastIds.some((id) => personal[id]) ||
+    frames.some((f) => photos[f[0]]?.url) ||
+    extra.some((f) => photos[f[0]]?.url)
+  );
   o.archive = oldest?.year < 1990;
   o.recent = newest?.year >= 2020;
   o.pair = o.archive && newest.year >= 2000;

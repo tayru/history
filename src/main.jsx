@@ -6,6 +6,7 @@ import { AppContext, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
 import { Gallery } from './Gallery';
+import { Empire } from './Empire';
 import { City } from './City';
 import { Overlay } from './Overlay';
 import { streetHash } from './street.mjs';
@@ -71,6 +72,12 @@ function App() {
     function navigate() {
       const linked = linkedOverlay();
       const current = overlays.current;
+      if (
+        current.at(-1)?.type === 'empire' &&
+        (history.state?.empireReturn === current.at(-1).id ||
+          history.state?.atlasPhoto?.id === current.at(-1).id)
+      )
+        return;
       const index = current.findLastIndex((x) => x.type === linked[0]?.type && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
       else if (linked.length) setStack(linked);
@@ -88,7 +95,9 @@ function App() {
     initialYear,
   });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
+  const [empire, setEmpire] = useState(false);
   function go(mode, params) {
+    setEmpire(false);
     if (startPlans) {
       const url = new URL(window.location.href);
       if (url.searchParams.get('plans') === requestedPlan) {
@@ -286,7 +295,11 @@ function App() {
       </header>
       <main id="content" tabIndex={-1}>
         <div hidden={mode !== directory}>
-          <Directory mode={directory} request={request} />
+          {empire ? (
+            <Empire back={() => setEmpire(false)} />
+          ) : (
+            <Directory mode={directory} request={request} onEmpire={() => setEmpire(true)} />
+          )}
         </div>
         {mode === 'map' && <City />}
         {mode === 'photos' && <Gallery />}
