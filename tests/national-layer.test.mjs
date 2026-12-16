@@ -99,3 +99,48 @@ test('Overview contains land, water, rivers and localised city coordinates', () 
   const [x, y] = labels.find((c) => c[2] === 'Воронеж');
   assert.ok(Math.abs(x - 155 * 4096 - 3616) < 110 && Math.abs(y - 83 * 4096 - 7957) < 110);
 });
+test('Pan starts visible requests immediately and drains the queue between frames', (t) => {
+  const { paint, imgs } = setup(t);
+  paint();
+  imgs[0].succeed();
+  paint(8, 32000, 2048, 1200, 800);
+  assert.equal(imgs.length, 7);
+  imgs[1].succeed();
+  assert.equal(imgs.length, 8);
+});
+test('Zoom keeps a visible loading parent without blocking detail requests', (t) => {
+  const { paint, imgs, draws } = setup(t);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  paint();
+  paint(9);
+  assert.ok(!imgs[0].stopped);
+  t.mock.timers.tick(60);
+  paint(9);
+  assert.ok(imgs.length > 1);
+  imgs[0].succeed();
+  paint(9);
+  assert.equal(draws[1][0], imgs[0]);
+});
+test('Failed visible tile is retried on reconnect and listeners are removed on destroy', (t) => {
+  const events = new EventTarget();
+  const prior = [globalThis.addEventListener, globalThis.removeEventListener];
+  globalThis.addEventListener = events.addEventListener.bind(events);
+  globalThis.removeEventListener = events.removeEventListener.bind(events);
+  t.after(() => {
+    [globalThis.addEventListener, globalThis.removeEventListener] = prior;
+  });
+  const { paint, imgs, layer, statuses } = setup(t);
+  paint();
+  imgs[0].onerror();
+  paint();
+  assert.equal(statuses.at(-1).failed, true);
+  events.dispatchEvent(new Event('online'));
+  paint();
+  assert.equal(imgs.length, 2);
+  imgs[1].succeed();
+  paint();
+  assert.deepEqual(statuses.at(-1), { loading: false, failed: false });
+  layer.destroy();
+  events.dispatchEvent(new Event('online'));
+  assert.equal(imgs.length, 2);
+});

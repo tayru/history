@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.log
 /rights-local.json
+/.env.yandex.local

@@ -27,7 +27,7 @@ export function streetNamesFor(region, address, pt, voronezh) {
       )
     )
       return [];
-    const town = part.replace(/^(?:г\.\s*|город |г )/, '');
+    const town = part.replace(/^(?:г\.\s*|город |г )/, '').replace(/ г\.?$/, '');
     const id = region + '/' + town;
     if (cities.has(id) || id === '36/воронеж') {
       if (index) return [];

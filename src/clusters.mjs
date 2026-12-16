@@ -42,33 +42,37 @@ export function clusters(nodes, focus, W, H, X, Y, S, gap) {
   }
   return bubbles;
 }
-// One viewport only. Tile arrivals and icon loads don't move markers.
+// Keep a small overscan area for dragging dense maps. Translation never mutates
+// the anchor, so returning to it does not accumulate rounding errors.
 export function clusterCache() {
-  let last;
+  let anchor, last;
   return (nodes, focus, w, h, x, y, scale, gap) => {
+    const pad = nodes.length > 1000 ? 128 : 0;
     if (
-      !last ||
-      last.nodes !== nodes ||
-      last.focus !== focus ||
-      last.w !== w ||
-      last.h !== h ||
-      last.x !== x ||
-      last.y !== y ||
-      last.scale !== scale ||
-      last.gap !== gap
+      !anchor ||
+      anchor.nodes !== nodes ||
+      anchor.focus !== focus ||
+      anchor.w !== w ||
+      anchor.h !== h ||
+      anchor.scale !== scale ||
+      anchor.gap !== gap ||
+      Math.abs(anchor.x - x) * scale > pad ||
+      Math.abs(anchor.y - y) * scale > pad
     ) {
-      last = {
-        nodes,
-        focus,
-        w,
-        h,
-        x,
-        y,
-        scale,
-        gap,
-        result: clusters(nodes, focus, w, h, x, y, scale, gap),
-      };
+      const result = clusters(nodes, focus, w + 2 * pad, h + 2 * pad, x, y, scale, gap);
+      if (pad)
+        for (const b of result) {
+          b.x -= pad;
+          b.y -= pad;
+        }
+      anchor = { nodes, focus, w, h, x, y, scale, gap, result };
+      last = anchor;
     }
+    if (last.x === x && last.y === y) return last.result;
+    if (x === anchor.x && y === anchor.y) return (last = anchor).result;
+    const dx = (anchor.x - x) * scale,
+      dy = (anchor.y - y) * scale;
+    last = { x, y, result: anchor.result.map((b) => ({ x: b.x + dx, y: b.y + dy, items: b.items })) };
     return last.result;
   };
 }

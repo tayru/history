@@ -1,3 +1,4 @@
+import { dateMeaning } from './dateMeaning.mjs';
 export function describe(r) {
   const kind = r[5],
     category = r[6],
@@ -26,6 +27,11 @@ export function attachDetails(row, region, photo, detail) {
   if (!detail?.ref) throw Error('Нет справки ЕГРКН ' + row[0]);
   const { pt, address, ...d } = detail;
   const result = [...row, region, photo || null, d];
+  const info = dateMeaning(row[0], row[1], row[2]);
+  if (info) {
+    d.dateInfo = info;
+    if (info.year) result[2] = info.year;
+  }
   if (!row[4].length && pt) result[4] = pt;
   if (!row[3]) result[3] = address || d.locality || '';
   return result;

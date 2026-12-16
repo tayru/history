@@ -1,3 +1,4 @@
+import { mapFiles } from './mapFiles.mjs';
 import { attachDetails } from './src/empireDetails.mjs';
 import { additionalMedia } from './empire-import.mjs';
 import { empireMedia } from './empire-media.mjs';
@@ -229,6 +230,12 @@ if (web) {
     mkdirSync(dirname('dist/web/' + file), { recursive: true });
     write('dist/web/' + file, contents);
   }
+  if (existsSync('experiments/maplibre/dist/earth.pmtiles')) {
+    for (const [file, source] of Object.entries(mapFiles)) {
+      expected.add(file);
+      write('dist/web/' + file, read(source));
+    }
+  }
   checkWebTree('dist/web', expected);
   if (publicCredits(reviewed) !== read('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n'))
     throw Error(
@@ -243,7 +250,15 @@ const opts = {
   jsx: 'automatic',
   outfile: 'dist/app.js',
   minify: !dev,
-  define: { 'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production') },
+  define: {
+    __YA_KEY__: JSON.stringify(
+      web
+        ? process.env.YANDEX_MAPS_KEY ||
+            (existsSync('.env.yandex.local') ? read('.env.yandex.local', 'utf8').trim() : '')
+        : ''
+    ),
+    'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production'),
+  },
 };
 mkdirSync('dist', { recursive: true });
 const head =

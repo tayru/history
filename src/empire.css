@@ -121,3 +121,53 @@
 .cityHistory strong {
   color: var(--claret);
 }
+
+.national .nationalTools .localAtlas {
+  color: #fff;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#rgScene[data-transition] #rgLegend {
+  visibility: hidden;
+}
+.national .baseChoice {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  background: #fffcf5;
+  color: #413632;
+  border: 1px solid #e1d8c6;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #39251926;
+  padding: 0 8px;
+  height: 40px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.yaBase {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#rgScene[data-base='ya'] .nationalCredit {
+  display: none;
+}
+#rgScene[data-base='ya'] #rgCanvas {
+  clip-path: inset(0 0 46px 0);
+}
+#region.national #rgScene[data-base='ya'] #rgLegend {
+  bottom: 52px;
+}
+@media (max-width: 850px) {
+  .national .baseChoice {
+    top: 58px;
+    left: 10px;
+    right: auto;
+    height: 32px;
+    font-size: 12px;
+  }
+}

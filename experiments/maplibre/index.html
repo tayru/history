@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," /><title>Россия · Исторический атлас</title>
+  <link rel="stylesheet" href="maplibre-gl.css" />
+  <style>
+    body {
+      margin: 0;
+      color: #332823;
+      font: 15px system-ui;
+      background: #f3ecdb;
+    }
+    #map {
+      position: absolute;
+      inset: 0;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 12px;
+      background: #fffcf5;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px #38201833;
+      border-radius: 6px;
+    }
+    header {
+      top: 12px;
+      max-width: calc(100% - 104px);
+    }
+    strong {
+      display: block;
+      color: #782339;
+      font: bold 22px Georgia;
+      margin-bottom: 6px;
+    }
+    button {
+      color: white;
+      background: #782339;
+      border: none;
+      border-radius: 4px;
+      padding: 8px;
+      cursor: pointer;
+    }
+    footer {
+      bottom: 30px;
+      font-size: 12px;
+      max-width: 80%;
+    }
+
+    header {
+      width: 310px;
+      max-width: calc(100% - 104px);
+      max-height: 70vh;
+      overflow: auto;
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      font-size: 13px;
+      border-radius: 4px;
+      padding: 7px;
+      min-width: 0;
+    }
+    input,
+    select {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #d6c9b6;
+      background: white;
+    }
+    #list button {
+      display: block;
+      width: 100%;
+      background: none;
+      color: #562230;
+      text-align: left;
+      border-bottom: 1px solid #eee1cb;
+    }
+    #list button:hover {
+      background: #f4ead7;
+    }
+    .maplibregl-popup-content {
+      font: 14px/1.35 system-ui;
+      color: #382921;
+      padding: 16px;
+      max-height: 45vh;
+      overflow: auto;
+    }
+    .maplibregl-popup-content img {
+      width: 100%;
+      height: 145px;
+      object-fit: contain;
+      background: #f6f1e7;
+    }
+    .maplibregl-popup-content a {
+      color: #812039;
+    }
+    .maplibregl-popup-content button {
+      color: #762235;
+      background: #f6efdf;
+    }
+    footer {
+      pointer-events: none;
+    }
+  </style>
+  <div id="map"></div>
+  <header>
+    <strong>Исторический атлас</strong>
+    <nav>
+      <button id="ru">Россия</button><button id="reset">Воронеж</button
+      ><button id="mode">Современные</button>
+    </nav>
+    <input type="search" id="search" placeholder="Город, старая улица, объект" aria-label="Поиск" />
+    <div id="list"></div>
+    <select id="plan" aria-label="Карты Воронежа">
+      <option value="">Планы Воронежа</option>
+      <option value="transport">1989 · Электротранспорт</option>
+    </select>
+    <input
+      type="range"
+      id="opacity"
+      aria-label="Видимость слоя"
+      min="0"
+      max="1"
+      step=".05"
+      value=".75"
+      hidden
+    />
+  </header>
+  <footer id="info">Загрузка…</footer>
+  <script src="maplibre-gl.js"></script>
+  <script src="pmtiles.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</html>

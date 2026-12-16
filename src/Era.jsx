@@ -1,3 +1,4 @@
+import { dateLabel } from './dateMeaning.mjs';
 import { eras, arms } from './eras';
 import { symbols } from './eraSymbols';
 
@@ -58,10 +59,14 @@ export function EraBadge({ value }) {
 }
 export function RecordDates({ o }) {
   const items = new Set(o.dates.map((x) => x.era)).size > 1 ? o.dates : [{ date: o.year, era: o.era }];
+  const info = items.length === 1 && dateLabel(o);
   return items.map(({ date, era }, i) => (
     <span className="datedEra" key={i}>
       <EraBadge value={era} />
-      <span>{date?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки'}</span>
+      <span>
+        {info?.label && info.label + ' · '}
+        {date?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки'}
+      </span>
     </span>
   ));
 }

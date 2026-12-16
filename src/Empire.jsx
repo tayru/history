@@ -1,3 +1,4 @@
+import { period } from './period.mjs';
 import { streetNamesFor } from './imperialStreets.mjs';
 import { cityName } from './cityNames.mjs';
 import { describe, coordinateSource } from './empireDetails.mjs';
@@ -59,6 +60,7 @@ async function load(id, signal) {
       .filter(([reg]) => picturesFor(reg)?.length)
       .map((raw) => {
         const [reg, title, year, address, pt, kind, category, key = id, , facts] = raw;
+        const era = facts.dateInfo?.year ? period(year) : 'Имперский';
         const historicalCity = cityName(key, address);
         const former = streetNamesFor(key, address, pt, formerNames);
         return {
@@ -74,8 +76,8 @@ async function load(id, signal) {
           category,
           id: 'ru-' + reg,
           area: regionNames.get(key),
-          era: 'Имперский',
-          epochs: ['Имперский'],
+          era,
+          epochs: [era],
           dates: [],
           views: [],
           pt,
@@ -86,6 +88,7 @@ async function load(id, signal) {
               title,
               address,
               year,
+              facts.dateInfo?.original,
               regionNames.get(key),
               ...former.map((row) => row.before),
               historicalCity?.former,
@@ -169,6 +172,15 @@ export function Empire({ back }) {
 function Region({ id, select, back }) {
   const { show } = useApp();
   const map = useRef();
+  const [[base, message], setBase] = useState(['osm', '']);
+  useEffect(() => {
+    if (location.pathname.endsWith('/maplibre.html')) map.current?.selectBase('gl');
+  }, []);
+  useEffect(() => {
+    if (!message || base !== 'osm') return;
+    const timeout = setTimeout(() => setBase(['osm', '']), 5000);
+    return () => clearTimeout(timeout);
+  }, [message, base]);
   const root = useRef(),
     list = useRef();
   const [data, set] = useState(null),
@@ -216,6 +228,7 @@ function Region({ id, select, back }) {
   useLayoutEffect(() => {
     const engine = mountRegion(root.current, {
       national: true,
+      notifyBase: (name, text) => setBase([name, text]),
       atlas: true,
       section: 'catalog',
       waiting: true,
@@ -223,12 +236,18 @@ function Region({ id, select, back }) {
       focus: null,
       subset: null,
       openHeritage: detail,
+      onOverview: clear,
       drillInto: (items) => {
         groupBy(items);
         pin(null);
         expand(false);
       },
-      onStack: () => {},
+      onStack: (items) => {
+        if (!items) return;
+        expand(false);
+        list.current.scrollTop = 0;
+        list.current.querySelector('.placeDetails')?.focus({ preventScroll: true });
+      },
     });
     map.current = engine;
     return () => {
@@ -249,7 +268,8 @@ function Region({ id, select, back }) {
         <div id="rgPanel">
           <div className="atlasTitle">
             <h2>
-              Российская империя <span id="placeCount">{fmt(rows.length)}</span>
+              {group ? 'Места в группе' : 'Российская империя'}{' '}
+              <span id="placeCount">{fmt(rows.length)}</span>
             </h2>
           </div>
           <div className="nationalTools">
@@ -257,12 +277,12 @@ function Region({ id, select, back }) {
               id="rgArea"
               aria-label="Регион России"
               value={id}
-              onChange={(e) => select(e.target.value)}
+              onChange={(e) => (e.target.value === '36' ? back() : select(e.target.value))}
             >
               <option value="all">Вся Россия</option>
               {regions.map(([k, name]) => (
                 <option key={k} value={k}>
-                  {name}
+                  {k === '36' ? name + ' · все эпохи' : name}
                 </option>
               ))}
             </select>
@@ -277,6 +297,11 @@ function Region({ id, select, back }) {
                 clear();
               }}
             />
+            {/^воронеж(?:ская обл(?:асть)?\.?)?$/i.test(q.trim()) && (
+              <button className="empireAction localAtlas" onClick={back}>
+                Воронеж и область · все эпохи
+              </button>
+            )}
             <div className="nationalFilters">
               <label>
                 <input
@@ -332,6 +357,7 @@ function Region({ id, select, back }) {
         </div>
         <div id="rgScene">
           <div className="tileStatus" role="status">
+            {message && <span>{message}</span>}
             {data === null && <span>Загружаем метки…</span>}
             <span id="tileBusy" hidden>
               Уточняем карту…
@@ -345,7 +371,11 @@ function Region({ id, select, back }) {
               У этих объектов нет координат
             </div>
           )}
-          <canvas id="rgCanvas" tabIndex={0} aria-label="Карта региона" />
+          <canvas
+            id="rgCanvas"
+            tabIndex={0}
+            aria-label="Карта России. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает обзор, Esc снимает выделение."
+          />
           <div className="atlasBar">
             <div className="atlasScope">
               <button
@@ -360,9 +390,21 @@ function Region({ id, select, back }) {
               >
                 Россия
               </button>
-              <button id="openVoronezh" onClick={back}>Воронеж и область</button>
+              <button id="openVoronezh" title="Все эпохи, планы и прогулки" onClick={back}>
+                Воронеж и область
+              </button>
             </div>
           </div>
+          <select
+            className="baseChoice"
+            aria-label="Подложка карты"
+            value={base}
+            onChange={(e) => map.current?.selectBase(e.target.value)}
+          >
+            <option value="osm">Основная</option>
+            <option value="ya">Яндекс</option>
+            <option value="gl">MapLibre + PMTiles</option>
+          </select>
           <div className="rgBtns">
             <Button name="scan" label="Обзор" id="rgFit" />
             <Button name="plus" label="Приблизить" id="rgZoomIn" />
@@ -374,7 +416,14 @@ function Region({ id, select, back }) {
               onClick={() => expand(!wide)}
             />
           </div>
-          <button id="rgLegend" title="Показать метки" onClick={() => map.current?.fit(true)} />
+          <button
+            id="rgLegend"
+            title="Показать метки"
+            onClick={() => {
+              clear();
+              map.current?.fit(true);
+            }}
+          />
           <div className="nationalCredit">
             <Link url="https://www.naturalearthdata.com/">Natural Earth</Link> ·{' '}
             <Link url="https://www.openstreetmap.org/copyright">© OpenStreetMap</Link>

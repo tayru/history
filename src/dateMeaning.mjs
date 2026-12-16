@@ -1,0 +1,69 @@
+const smolensk = 'https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/';
+const kamchatka = 'https://www.piragis.ru/books/petropavlovsk-kamchatsky/-10.html';
+const verified = {
+  671510325750006: [
+    1912,
+    'Открытие',
+    '1812 год — Смоленское сражение.',
+    smolensk + 'pamyatnik-sofijskomu-polku/?svColor=2',
+  ],
+  671510325810006: [
+    1841,
+    'Открытие',
+    '1812 год — оборона Смоленска.',
+    smolensk +
+      'pamyatnik-geroicheskim-zaschitnikam-smolenska-ot-francuzskih-vojsk-4-5-avgusta-1812-goda/',
+  ],
+  671410064410006: [
+    1912,
+    'Первое открытие',
+    '1812 год — Вяземское сражение.',
+    'https://vyazma.admin-smolensk.ru/deyatelnost/inklyuzivnyj-turizm/',
+  ],
+  251410017620006: [1913, 'Установка обелиска', '1741–1779 — годы жизни Чарльза Клерка.', kamchatka],
+  251410017630006: [
+    1892,
+    'Установка каменного памятника',
+    '1741–1788 — годы жизни Лаперуза. На улицу Ленинскую памятник перенесли в 1935 году.',
+    kamchatka,
+  ],
+  251410017640006: [
+    1954,
+    'Установка памятника',
+    '1854 год — оборона Петропавловска. Макет батареи появился позднее.',
+    kamchatka,
+  ],
+};
+export function yearOverlap(title, year) {
+  const years = new Set(String(title).match(/(?<!\d)[12]\d{3}(?!\d)/g));
+  return (String(year).match(/(?<!\d)[12]\d{3}(?!\d)/g) || []).some((y) => years.has(y));
+}
+export function dateMeaning(id, title, year) {
+  const row = verified[id];
+  if (row) {
+    const [value, label, note, url] = row;
+    return { year: value + ' г.', label, note, url, original: year };
+  }
+  if (!year || !yearOverlap(title, year)) return;
+  if (
+    /^Памятное место/i.test(title) &&
+    /^\d{4}(?:\s*г(?:\.|ода)?)?$/.test(year) &&
+    /где|на котором/i.test(title)
+  )
+    return { label: 'Событие', note: 'Дата относится к истории места.' };
+  if (
+    /^(?:памятник|обелиск|монумент|мемориал|могил|захоронение|братская могила)/i.test(title) &&
+    !/^памятник архитектуры/i.test(title)
+  )
+    return {
+      label: 'По каталогу',
+      note: 'Датировка может относиться к событию или годам жизни человека. Год установки отдельно не подтверждён.',
+    };
+  return {
+    label: 'По каталогу',
+    note: 'Назначение даты не уточнено. По ней нельзя установить год строительства.',
+  };
+}
+export function dateLabel(o) {
+  return o.facts?.dateInfo || (!o.dating && dateMeaning(o.reg, o.title, o.year));
+}

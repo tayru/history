@@ -4,6 +4,13 @@ const dictionary =
   'https://vtoraya-literatura.com/pdf/kazak_entsiklopedichesky_slovar_russkoj_literatury_s_1917_goda_1988__ocr.pdf#page=18';
 // Names of settlements, never a claim about a building's address at construction.
 const rows = [
+  [
+    '63',
+    'Тольятти',
+    'Ставрополь',
+    'до 1964 года',
+    'https://tlt.ru/city/istoricheskaya-spravka-tolyatti-nikogda-ne-byl-stavropolem-na-volge/1958443/',
+  ],
   ['67', 'Гагарин', 'Гжатск', 'до 1968 года', 'https://ru.wikipedia.org/wiki/Гагарин_(город)'],
   ['37', 'Иваново', 'Иваново-Вознесенск', 'до 1932 года', 'https://ru.wikipedia.org/wiki/Иваново'],
   ['47', 'Кингисепп', 'Ямбург', 'до 1922 года', 'https://ru.wikipedia.org/wiki/Кингисепп'],
@@ -183,7 +190,7 @@ export function cityName(region, address) {
       )
     )
       return;
-    const city = part.replace(/^(?:г\.\s*|город |г )/, '');
+    const city = part.replace(/^(?:г\.\s*|город |г )/, '').replace(/ г\.?$/, '');
     const entry = index.get(region + '/' + city);
     if (entry) result = entry;
     else if (

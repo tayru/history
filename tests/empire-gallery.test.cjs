@@ -86,6 +86,7 @@ const services = {
   related: {},
   events: [],
   Icon: empty,
+  dateLabel: require('../src/dateMeaning.mjs').dateLabel,
   RecordDates: empty,
   ProjectAuthor: empty,
   SupportFooter: empty,

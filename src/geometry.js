@@ -49,8 +49,12 @@ const pending = new Map(),
   retryAfter = new Map(),
   listeners = new Set();
 export function watchTiles(callback) {
+  if (!listeners.size) window.addEventListener('online', retryTiles);
   listeners.add(callback);
-  return () => listeners.delete(callback);
+  return () => {
+    listeners.delete(callback);
+    if (!listeners.size) window.removeEventListener('online', retryTiles);
+  };
 }
 const external = (path) => /^tiles\/[a-f0-9]{20}\.js$/.test(path);
 const groupsByPath = new Map();

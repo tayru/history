@@ -1,3 +1,4 @@
+import { dateLabel } from './dateMeaning.mjs';
 import { isOverview } from './sharedHouses.mjs';
 import { StreetLink } from './StreetLink';
 import { streetNumber } from './street.mjs';
@@ -789,6 +790,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
         )}
     </>
   );
+  const dateInfo = dateLabel(o);
   const initialDate = o.catalogYear || o.year;
   const catalogDate =
     initialDate && 'Датировка по каталогу — ' + initialDate + (initialDate.endsWith('.') ? '' : '.');
@@ -877,7 +879,11 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             {(o.year || national) && (
               <div className="recordEra">
                 <RecordDates o={o} large activeEra={badge} />
-                {national ? (
+                {dateInfo && o.dates.length <= 1 ? (
+                  <small>
+                    {dateInfo.note} {dateInfo.url && <Link url={dateInfo.url}>Источник датировки</Link>}
+                  </small>
+                ) : national ? (
                   <small>Датировка по ЕГРКН может относиться к событию или перестройке.</small>
                 ) : o.dating ? (
                   <small>

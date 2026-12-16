@@ -1,5 +1,5 @@
 import { clusterCache } from './clusters.mjs';
-import { nationalLayer } from './nationalLayer.mjs';
+import { baseMaps } from './baseMaps';
 import { overview as drawOverview } from './overview';
 import { individualPlaces } from './sharedHouses.mjs';
 import { geographicPoint } from './nearby.mjs';
@@ -12,6 +12,7 @@ export function mountRegion(
   region,
   {
     national = false,
+    notifyBase,
     waiting = false,
     atlas,
     section,
@@ -28,6 +29,7 @@ export function mountRegion(
     onPoint,
     drillInto,
     onStack,
+    onOverview,
     view,
     centre: initialCentre,
   }
@@ -175,15 +177,69 @@ export function mountRegion(
   // The city tiles use z14 and the regional tiles z8, both with 4096 units per tile.
   const busy = $('tileBusy'),
     retry = $('tileRetry');
-  let timer;
+  let timer,
+    lastView,
+    snapshot,
+    snapshotTimer,
+    loadingMap = false;
+  function releaseSnapshot() {
+    if (!snapshot) return;
+    scene.removeAttribute('data-transition');
+    clearTimeout(snapshotTimer);
+    snapshot?.remove();
+    snapshot = null;
+  }
+  // Keep markers and geography together during a discrete camera jump.
+  function transition() {
+    const prev = lastView;
+    lastView = { x: X, y: Y, scale: S, w: W, h: H, waiting };
+    if (!prev || (prev.x === X && prev.y === Y && prev.scale === S && prev.w === W && prev.h === H))
+      return;
+    releaseSnapshot();
+    if (
+      backdrop.mode === 'ya' ||
+      loadingMap ||
+      prev.waiting ||
+      pointers.size ||
+      prev.w !== W ||
+      prev.h !== H
+    )
+      return;
+    if (
+      Math.max(S / prev.scale, prev.scale / S) < 2 &&
+      Math.abs(X - prev.x) * S < W &&
+      Math.abs(Y - prev.y) * S < H
+    )
+      return;
+    snapshot = document.createElement('canvas');
+    snapshot.width = cv.width;
+    snapshot.height = cv.height;
+    snapshot.setAttribute('aria-hidden', 'true');
+    snapshot.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+    const copy = snapshot.getContext('2d');
+    backdrop.copyBase?.(copy, cv.width, cv.height);
+    copy.drawImage(cv, 0, 0);
+    scene.setAttribute('data-transition', '');
+    cv.after(snapshot);
+    snapshotTimer = setTimeout(releaseSnapshot, 1800);
+  }
   const backdrop = national
-    ? nationalLayer(redraw, showStatus, (...args) => {
-        drawOverview(...args);
-        if (S >= 0.7 && covered(X, Y)) cityDetail();
-      })
+    ? baseMaps(
+        redraw,
+        showStatus,
+        (...args) => {
+          drawOverview(...args);
+          if (S >= 0.7 && covered(X, Y)) cityDetail();
+        },
+        scene,
+        notifyBase
+      )
     : null;
   retry.onclick = national ? backdrop.retry : retryTiles;
   function showStatus({ loading, failed }) {
+    loadingMap = loading && !failed;
+    if (!loadingMap) releaseSnapshot();
+    else if (snapshot) busy.hidden = false;
     retry.hidden = !failed;
     if (!loading || failed) {
       clearTimeout(timer);
@@ -289,9 +345,26 @@ export function mountRegion(
     objectOffsets = new Map();
   let labelLayout;
   const groupNodes = clusterCache();
+  const clusterColors = new WeakMap();
+  // One world centred on Russia. Longitudes east of 180° are stored unwrapped.
+  function constrainWorld() {
+    const world = 1048576;
+    const cx = (((100 + 180) / 360) * 256 - 155) * 4096;
+    const cy = (128 - 83) * 4096;
+    const dx = Math.max(0, (world - W / S) / 2),
+      dy = Math.max(0, (world - H / S) / 2);
+    X = Math.min(cx + dx, Math.max(cx - dx, X));
+    Y = Math.min(cy + dy, Math.max(cy - dy, Y));
+  }
   function paint() {
     frame = 0;
     if (!W || !H || scene.hidden || region.hidden) return;
+    if (national) {
+      constrainWorld();
+      transition();
+    }
+    zoomIn.disabled = S >= (atlas ? 36 : 12);
+    zoomOut.disabled = S <= base;
     const d = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
     if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
@@ -393,6 +466,7 @@ export function mountRegion(
               ? 29
               : 36;
       bubbles = groupNodes(nodes, focus, W, H, X, Y, S, gap);
+      if (backdrop?.mode === 'ya') bubbles = bubbles.map((b) => ({ ...b, y: b.y + backdrop.dy(b.y) }));
       // Fitting the selection cannot separate coincident or very close coordinates.
       if (stackPending) {
         stackPending = false;
@@ -407,7 +481,7 @@ export function mountRegion(
       if (focus)
         bubbles = bubbles.concat({
           x: px(focus.pos[0]),
-          y: py(focus.pos[1]),
+          y: py(focus.pos[1]) + (backdrop?.dy(py(focus.pos[1])) || 0),
           items: [focus],
           featured: true,
         });
@@ -462,10 +536,14 @@ export function mountRegion(
         if (n === 1)
           mark(ctx, markerEra(items[0]), x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
-          const counts = new Map();
-          for (const item of visibleItems) {
-            const color = eras[markerEra(item)]?.color || neutral;
-            counts.set(color, (counts.get(color) || 0) + 1);
+          let counts = clusterColors.get(visibleItems);
+          if (!counts) {
+            counts = new Map();
+            for (const item of visibleItems) {
+              const color = eras[markerEra(item)]?.color || neutral;
+              counts.set(color, (counts.get(color) || 0) + 1);
+            }
+            clusterColors.set(visibleItems, counts);
           }
           ctx.beginPath();
           ctx.arc(x, y, r + 3.1, 0, Math.PI * 2);
@@ -500,7 +578,8 @@ export function mountRegion(
       const inFrame = hits.some((hit) => hit.x >= 0 && hit.x <= W && hit.y >= 0 && hit.y <= H);
       const legend = $('rgLegend');
       legend.hidden = inFrame && nodes.length === 1;
-      legend.textContent = inFrame ? 'На карте · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
+      const caption = inFrame ? 'На карте · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
+      if (legend.textContent !== caption) legend.textContent = caption;
     }
     const paired =
       !oldCity && streetNames?.current && closeUp
@@ -727,8 +806,9 @@ export function mountRegion(
 
   function zoom(f, x = W / 2, y = H / 2) {
     if (!S || !Number.isFinite(f) || f <= 0) return;
-    dismissStack();
     const n = Math.max(base, Math.min(atlas ? 36 : 12, S * f));
+    if (n === S) return;
+    dismissStack();
     X += (x - W / 2) * (1 / S - 1 / n);
     Y += (y - H / 2) * (1 / S - 1 / n);
     S = n;
@@ -797,7 +877,8 @@ export function mountRegion(
     dismissStack();
     if (national) {
       X -= dx / S;
-      Y = Math.min(1048576 - 83 * 4096 - H / (2 * S), Math.max(-83 * 4096 + H / (2 * S), Y - dy / S));
+      Y -= dy / S;
+      constrainWorld();
       redraw();
       return;
     }
@@ -808,7 +889,9 @@ export function mountRegion(
   cv.onpointerdown = (e) => {
     if (e.button !== 0 || pointers.size >= 2) return;
     cv.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, drag: false });
+    const interrupted = !!snapshot;
+    releaseSnapshot();
+    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, drag: interrupted });
     if (pointers.size === 2) {
       previousTap = null;
       for (const p of pointers.values()) p.drag = true;
@@ -820,12 +903,20 @@ export function mountRegion(
       x = e.offsetX,
       y = e.offsetY;
     if (!p) {
+      if (snapshot || pointers.size || e.pointerType === 'touch') return;
       const h = locate(x, y);
       if (h && hovered === h) return;
       hovered = h;
       cv.style.cursor = h ? 'pointer' : 'grab';
       if (national && h?.items?.length > 1) {
-        cv.title = 'Всего ' + h.items.length + ' · ' + eras[h.items[0].era].name + ' ' + h.items.length;
+        const byEra = new Map();
+        for (const item of h.items) {
+          const name = eras[item.era]?.name || 'Эпоха не определена';
+          byEra.set(name, (byEra.get(name) || 0) + 1);
+        }
+        cv.title = ['Всего ' + h.items.length, ...Array.from(byEra, ([name, n]) => name + ' ' + n)].join(
+          ' · '
+        );
         return;
       }
       const visible = h?.items && individualPlaces(h.items);
@@ -847,13 +938,14 @@ export function mountRegion(
     p.drag = true;
     hovered = null;
     previousTap = null;
+    cv.title = '';
     cv.style.cursor = 'grabbing';
     const other = [...pointers.values()].find((v) => v !== p);
     if (other) {
       // Zoom around the previous midpoint, then translate by its movement.
       const distance = (a, b) => Math.max(12, Math.hypot(a - other.x, b - other.y));
       zoom(distance(x, y) / distance(p.x, p.y), (p.x + other.x) / 2, (p.y + other.y) / 2);
-      if (S > base) pan(dx / 2, dy / 2);
+      if (national || S > base) pan(dx / 2, dy / 2);
     } else pan(dx, dy);
     p.x = x;
     p.y = y;
@@ -872,6 +964,9 @@ export function mountRegion(
   };
   cv.onwheel = (e) => {
     if (!e.deltaY) return;
+    releaseSnapshot();
+    cv.title = '';
+    hovered = null;
     e.preventDefault();
     previousTap = null;
     // Trackpads send fractional pixels, mice can send lines or whole pages.
@@ -881,7 +976,8 @@ export function mountRegion(
   };
   cv.onkeydown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'Enter' && atlas && picking?.current) onPoint(geographicPoint(X, Y));
+    if (national && e.key === 'Escape') onOverview?.();
+    else if (e.key === 'Enter' && atlas && picking?.current) onPoint(geographicPoint(X, Y));
     else if (e.key === 'Home') $('rgFit').click();
     else if (e.key === '+' || e.key === '=') zoom(1.7);
     else if (e.key === '-') zoom(1 / 1.7);
@@ -898,6 +994,11 @@ export function mountRegion(
     zoomOut = $('rgZoomOut');
   fitButton.onclick = () => {
     dismissStack();
+    if (national) {
+      onOverview?.();
+      fit(true);
+      return;
+    }
     if (atlas) {
       if (focus) {
         fit();
@@ -942,7 +1043,8 @@ export function mountRegion(
         b.items.every((item) => item.historicalCity === o.historicalCity)
           ? o.historicalCity
           : null);
-      if (national && !streetPair && S >= 4 && nodes.length > 30 && S < 12) continue;
+      if (national && !streetPair && b.items.length > 1 && S >= 4 && nodes.length > 30 && S < 12)
+        continue;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label =
         pair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
@@ -1006,6 +1108,10 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    selectBase(next) {
+      releaseSnapshot();
+      backdrop.select(next);
+    },
     updateNational(next) {
       if (!national || (filtered === next.filtered && focus === next.focus && subset === next.subset))
         return;
@@ -1040,6 +1146,7 @@ export function mountRegion(
     destroy() {
       eagle.removeEventListener('load', redraw);
       unwatch();
+      releaseSnapshot();
       backdrop?.destroy();
       clearTimeout(timer);
       busy.hidden = retry.hidden = true;
@@ -1049,6 +1156,7 @@ export function mountRegion(
       cancelAnimationFrame(frame);
       cv.style.cursor = '';
       cv.title = '';
+      zoomIn.disabled = zoomOut.disabled = false;
       fitButton.onclick = zoomIn.onclick = zoomOut.onclick = null;
       cv.onpointerdown =
         cv.onpointermove =

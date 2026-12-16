@@ -353,6 +353,7 @@ export function mountCity(
   const pinOffsets = new Map();
   let pinLayout, busyTimer;
   function wheel(e) {
+    if (!e.deltaY) return;
     e.preventDefault();
     const rect = cv.getBoundingClientRect();
     const pixels = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1);
@@ -412,6 +413,7 @@ export function mountCity(
     layer.onlostpointercapture = layer.onpointerup = layer.onpointercancel = end;
   }
   cv.onkeydown = (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     let d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (d) {
       e.preventDefault();
@@ -421,6 +423,7 @@ export function mountCity(
       Y += (d[1] * 80) / S;
       draw();
     }
+    if (['+', '=', '-'].includes(e.key)) e.preventDefault();
     if (['+', '='].includes(e.key)) zoom(1.38);
     if (e.key === '-') zoom(1 / 1.38);
   };
