@@ -207,6 +207,16 @@ for (const [id] of json('empire/index')) {
 }
 if (web || dev) {
   if (moreMedia.size) throw Error('Фото без объекта');
+  // Fit the initial viewport before the browser finishes unpacking the catalogue.
+  const positions = nationwide.filter((r) => r[8] && r[4].length).map((r) => r[4]);
+  if (positions.length) {
+    const xs = positions.map(([x]) => (x < 0 ? x + 360 : x)),
+      ys = positions.map(([, y]) => y);
+    data.initialExtent = [
+      [Math.min(...xs), Math.min(...ys)],
+      [Math.max(...xs), Math.max(...ys)],
+    ];
+  }
   const path = 'empire/all.gz';
   write((web ? 'dist/web/' : 'dist/') + path, gzipSync(JSON.stringify(nationwide)));
   if (web) expected.add(path);
@@ -262,7 +272,10 @@ const opts = {
 };
 mkdirSync('dist', { recursive: true });
 const head =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#792234"><title>Воронеж и область · Исторический атлас</title>';
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#792234"><title>Воронеж и область · Исторический атлас</title>' +
+  (web
+    ? '<link rel="preload" href="empire/all.gz" as="fetch" crossorigin="anonymous"><link rel="preconnect" href="https://tile.openstreetmap.org">'
+    : '');
 const payload =
   '</head><body><div id="root"></div>' +
   (web

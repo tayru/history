@@ -28,6 +28,8 @@ try {
       await p.waitForTimeout(1000);
       assert.equal(await p.inputValue('.baseChoice'), mode);
     }
+    // During a jump the previous frame is deliberately not clickable.
+    await p.waitForSelector('#rgScene:not([data-transition]) #rgCanvas');
     const box = await cv.boundingBox();
     const pos = { x: box.width / 2, y: box.height / 2 + 18 };
     await cv.tap({ position: pos });

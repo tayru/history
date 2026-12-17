@@ -37,7 +37,7 @@ function setup(t) {
     layer.destroy();
     globalThis.Image = original;
   });
-  return { imgs, draws, statuses, layer, paint, cache };
+  return { imgs, draws, statuses, layer, paint, cache, ctx };
 }
 test('Cold start, zoom in/out and parent projection', async (t) => {
   const { paint, imgs, draws, statuses } = setup(t);
@@ -49,8 +49,9 @@ test('Cold start, zoom in/out and parent projection', async (t) => {
   assert.deepEqual(draws[0].slice(1), [-78, -78, 256.5, 256.5]);
   assert.equal(statuses.at(-1).loading, false);
   paint(9);
-  assert.equal(draws[1][0], imgs[0]);
-  assert.deepEqual(draws[1].slice(1), [-206, -206, 512.5, 512.5]);
+  assert.equal(draws.length, 1);
+  assert.equal(draws[0][0], imgs[0]);
+  assert.deepEqual(draws[0].slice(1), [-206, -206, 512.5, 512.5]);
   paint(8);
   paint(7);
   assert.ok(draws.some((d) => d[0] === imgs[0]));
@@ -119,7 +120,8 @@ test('Zoom keeps a visible loading parent without blocking detail requests', (t)
   assert.ok(imgs.length > 1);
   imgs[0].succeed();
   paint(9);
-  assert.equal(draws[1][0], imgs[0]);
+  assert.equal(draws.length, 1);
+  assert.equal(draws[0][0], imgs[0]);
 });
 test('Failed visible tile is retried on reconnect and listeners are removed on destroy', (t) => {
   const events = new EventTarget();
@@ -143,4 +145,13 @@ test('Failed visible tile is retried on reconnect and listeners are removed on d
   layer.destroy();
   events.dispatchEvent(new Event('online'));
   assert.equal(imgs.length, 2);
+});
+
+test('Direct jumps request detail immediately and retain centre priority', (t) => {
+  const { paint, imgs, layer, ctx } = setup(t);
+  paint();
+  imgs[0].succeed();
+  layer.paint(ctx, 800, 600, 2048, 2048, 4, true);
+  assert.equal(imgs.length, 7);
+  assert.ok(imgs.slice(1).every((img) => img.src.includes('/14/')));
 });

@@ -55,7 +55,7 @@ export function nationalLayer(redraw, status, overview, cache = ready) {
       if (!cache.has(key) && !pending.has(key) && !failed.has(key)) request(key);
     }
   }
-  function paint(ctx, w, h, x, y, scale) {
+  function paint(ctx, w, h, x, y, scale, jump = false) {
     const z = Math.max(2, Math.min(19, Math.round(Math.log2(scale * 4096))));
     const left = (x + 155 * 4096) * scale - w / 2,
       top = (y + 83 * 4096) * scale - h / 2;
@@ -84,7 +84,11 @@ export function nationalLayer(redraw, status, overview, cache = ready) {
     }
     for (const key of pending.keys()) if (!keys.has(key) && !parents.has(key)) stop(key);
     for (const key of failed) if (!keys.has(key)) failed.delete(key);
-    if (lastZoom !== undefined && lastZoom !== z) {
+    if (jump) {
+      // No intermediate zoom levels on a direct jump to a search result.
+      clearTimeout(wake);
+      settled = true;
+    } else if (lastZoom !== undefined && lastZoom !== z) {
       clearTimeout(wake);
       settled = false;
       wake = setTimeout(() => {
@@ -103,8 +107,20 @@ export function nationalLayer(redraw, status, overview, cache = ready) {
       }
     }
     if (missing.length) {
-      overview(ctx, w, h, scale, left, top);
-      for (let level = Math.max(2, z - 6); level < z; level++) draw(visible(level));
+      // A complete cached parent already covers every pixel. Avoid rasterising
+      // the world and coarser levels beneath it on every animation frame.
+      const parentsToDraw = [];
+      let covered = false;
+      for (let level = z - 1; level >= Math.max(2, z - 6); level--) {
+        const tiles = visible(level);
+        parentsToDraw.push(tiles);
+        if (top >= 0 && top + h <= world * scale && tiles.every((t) => cache.has(t.key))) {
+          covered = true;
+          break;
+        }
+      }
+      if (!covered) overview(ctx, w, h, scale, left, top);
+      for (let i = parentsToDraw.length - 1; i >= 0; i--) draw(parentsToDraw[i]);
       for (let level = Math.min(19, z + 2); level > z; level--) draw(visible(level));
     }
     draw(exact);

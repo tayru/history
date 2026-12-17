@@ -5,6 +5,182 @@ const dictionary =
 // Names of settlements, never a claim about a building's address at construction.
 const rows = [
   [
+    '66',
+    'Первоуральск',
+    'Васильево-Шайтанский',
+    'посёлок в начале XX века',
+    'https://prvduma.ru/history.html',
+  ],
+  [
+    '26',
+    'Невинномысск',
+    'Невинномысская',
+    'станица до 1939 года',
+    'https://www.nevchronograph.ru/history/brief_historical_sketch/4',
+  ],
+  [
+    '18',
+    'Воткинск',
+    'Воткинский завод',
+    'посёлок до 1926 года',
+    'https://unatlib.ru/images/izdania/nauchnye_trudy/NBUR-95_SM_2013.pdf#page=31',
+  ],
+  [
+    '03',
+    'Кяхта',
+    'Троицкосавск',
+    'исторический городской центр до 1934 года',
+    'https://docs.historyrussia.org/ru/nodes/353322',
+  ],
+  [
+    '61',
+    'Аксай',
+    'Аксайская',
+    'станица до 1957 года',
+    'https://gorod-aksay.ru/tinybrowser/2025/18/2025_04_13_ngp_aksayskogo_gorodskogo_poseleniya.pdf#page=63',
+  ],
+  ['66', 'Нижний Тагил', 'Нижнетагильский завод', 'начало XX века', 'https://ntgia.ru/post/587/'],
+  [
+    '33',
+    'Гусь-Хрустальный',
+    'Гусь',
+    'фабричный посёлок до 1900 года',
+    'https://gusadmin.ru/city/history.php?special_version=Y',
+  ],
+  [
+    '37',
+    'Фурманов',
+    'Середа',
+    'до 1941 года',
+    'https://www.furmanov.su/furmanovskiy-rayon/kratkiy-istoricheskiy-ocherk.php',
+  ],
+  [
+    '40',
+    'Киров',
+    'Песочня',
+    'начало XX века',
+    'https://eparhia-kaluga.ru/kaluzhskaja-eparhija/prihody/kirovskiy/1736-kaluzhskaja-eparhija-kirovskij-rajon-svedenija.html',
+  ],
+  [
+    '43',
+    'Советск',
+    'Кукарка',
+    'начало XX века',
+    'https://komanda-k.ru/россия/советский-район-кировской-области',
+  ],
+  [
+    '66',
+    'Краснотурьинск',
+    'Турьинские Рудники',
+    'начало XX века',
+    'https://xn--80aah0car.xn--p1ai/wp-content/uploads/2023/12/KZD2023_.pdf#page=135',
+  ],
+  [
+    '39',
+    'Багратионовск',
+    'Прёйсиш-Эйлау',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Балтийск',
+    'Пиллау',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Гвардейск',
+    'Тапиау',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Гурьевск',
+    'Нойхаузен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Краснознаменск',
+    'Лазденен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Ладушкин',
+    'Людвигсорт',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Мамоново',
+    'Хайлигенбайль',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Нестеров',
+    'Шталлупёнен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Озёрск',
+    'Даркемен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Пионерский',
+    'Нойкурен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Полесск',
+    'Лабиау',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Правдинск',
+    'Фридланд',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Приморск',
+    'Фишхаузен',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Светлый',
+    'Циммербуде',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
+    '39',
+    'Славск',
+    'Хайнрихсвальде',
+    'Восточная Пруссия · начало XX века',
+    'https://ru.wikipedia.org/wiki/Топонимия_Калининградской_области',
+  ],
+  [
     '63',
     'Тольятти',
     'Ставрополь',
@@ -179,10 +355,61 @@ const index = new Map(
     { city, former, period, url },
   ])
 );
-export function cityName(region, address) {
+// The registry sometimes omits the federal city. Only infer it for
+// unambiguous inner districts, never the municipal towns on the outskirts.
+export function cityAddress(region, address) {
+  if (
+    region === '78' &&
+    /^\s*(?:Центральный|Адмиралтейский|Петроградский|Василеостровский|Калининский|Выборгский|Московский|Невский|Фрунзенский|Красногвардейский|Кировский)\s+район\s*[,;]/i.test(
+      address
+    ) &&
+    !/санкт[- ]петербург/i.test(address)
+  )
+    return 'Санкт-Петербург, ' + address;
+  return address || '';
+}
+const settlements = new Map([
+  [
+    '33/мстера',
+    {
+      district: 'вязниковский район',
+      kind: 'поселок',
+      city: 'Мстёра',
+      former: 'Богоявленская слобода',
+      period: 'историческое название слободы',
+      url: 'https://www.pravenc.ru/text/2564270.html?mode=reader&reader=1',
+    },
+  ],
+  [
+    '72/ембаево',
+    {
+      district: 'тюменский район',
+      kind: 'село',
+      city: 'Ембаево',
+      former: 'Ембаевские Юрты',
+      period: 'историческое название села',
+      url: 'https://www.yurga72.ru/279209.html',
+    },
+  ],
+]);
+export function cityName(region, address, pt) {
   let result;
-  for (const raw of (address || '').split(/[,;]/)) {
+  for (const raw of cityAddress(region, address).split(/[,;]/)) {
     const part = key(raw).replace(/ г\.о\.$/, '');
+    if (region === '33' || region === '72') {
+      const match = part.match(/^(поселок |пос\.\s*|п\.\s*|село |с\.\s*)(.+)$/);
+      if (match) {
+        const place = settlements.get(region + '/' + match[2]);
+        if (
+          place &&
+          place.kind === (match[1].startsWith('п') ? 'поселок' : 'село') &&
+          address.split(/[,;]/).some((fragment) => key(fragment) === place.district)
+        )
+          result = place;
+        else return;
+        continue;
+      }
+    }
     if (/^(?:ул\.|улица |проспект |площадь |пер\.|переулок |дом |д\.\s*\d)/.test(part)) break;
     if (
       /^(?:пос\.|поселок |пгт\.? |село |с\.\s*[^0-9]|деревня |дер\. |д\.\s*[а-я]|станица |хутор )/.test(
@@ -200,5 +427,13 @@ export function cityName(region, address) {
     )
       result = undefined;
   }
+  // Кяхта includes both the trading settlement and the former town of Троицкосавск.
+  // Limit the name to the northern historic centre. https://www.consultant.ru/document/cons_doc_LAW_422997/d6aa86838d3e698cac332ff3bfe9cb80522530bd/
+  if (
+    result?.city === 'Кяхта' &&
+    !(pt?.[1] >= 50.35 && pt[1] <= 50.365 && pt[0] >= 106.44 && pt[0] <= 106.46)
+  )
+    return;
+
   return result;
 }

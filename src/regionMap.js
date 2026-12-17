@@ -6,7 +6,19 @@ import { geographicPoint } from './nearby.mjs';
 import { paintOldLabels } from './oldLabels';
 import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { eagle, mark, eras, neutral, featured } from './eras';
-import { toPoint, regionBase, byName, districts, city, fmt, cat, catalogueImages, photos } from './data';
+import {
+  initialExtent,
+  lite,
+  toPoint,
+  regionBase,
+  byName,
+  districts,
+  city,
+  fmt,
+  cat,
+  catalogueImages,
+  photos,
+} from './data';
 import { paintTiles, covered, watchTiles, retryTiles } from './geometry';
 export function mountRegion(
   region,
@@ -86,7 +98,11 @@ export function mountRegion(
     }
     redraw();
   }
+  let motion,
+    movedBeforeLoad = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function fit(force = false, previous = null) {
+    motion = null;
     if (scene.hidden || region.hidden || !scene.clientWidth || !scene.clientHeight) return;
     W = scene.clientWidth;
     H = scene.clientHeight;
@@ -138,32 +154,47 @@ export function mountRegion(
       redraw();
       return;
     }
+    const preview = national && waiting && initialExtent;
     if (
       catMode &&
-      nodes.length &&
+      (nodes.length || preview) &&
       (national ||
         a ||
         (subset && !force) ||
         nodes.length < 30 ||
         (atlas && nodes.length < cat.length && (q.value || kind.value || state.value)))
     ) {
-      const bounds = atlas && subset && !force ? [...subset] : nodes;
-      const xs = bounds.map((o) => o.pos[0]),
-        ys = bounds.map((o) => o.pos[1]);
-      X = (Math.min(...xs) + Math.max(...xs)) / 2;
-      Y = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const bounds = preview
+        ? preview.map(([lon, lat]) => ({ pos: toPoint({ lon, lat }) }))
+        : atlas && subset && !force
+          ? [...subset]
+          : nodes;
+      let left = Infinity,
+        top = Infinity,
+        right = -Infinity,
+        bottom = -Infinity;
+      for (const {
+        pos: [x, y],
+      } of bounds) {
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+      X = (left + right) / 2;
+      Y = (top + bottom) / 2;
       const cap = atlas && subset && !force ? 36 : covered(X, Y) ? 11 : 3;
       S = Math.max(
         base,
         Math.min(
           cap,
-          (W - 100) / Math.max(1, Math.max(...xs) - Math.min(...xs)),
-          (H - (atlas ? 164 : 95)) / Math.max(1, Math.max(...ys) - Math.min(...ys))
+          (W - 100) / Math.max(1, right - left),
+          (H - (atlas ? 164 : 95)) / Math.max(1, bottom - top)
         )
       );
       if (atlas) Y -= 18 / S;
     }
-    if (national && !nodes.length) {
+    if (national && !nodes.length && !preview) {
       [X, Y] = toPoint({ lon: 75, lat: 59 });
       S = 0.005;
     }
@@ -358,6 +389,14 @@ export function mountRegion(
   }
   function paint() {
     frame = 0;
+    if (motion) {
+      const { start, from, target, x, y } = motion;
+      const t = Math.min(1, (performance.now() - start) / 115);
+      const next = target * Math.pow(from / target, (1 - t) ** 3);
+      if (t === 1) motion = null;
+      zoom(next / S, x, y);
+      if (motion) redraw();
+    }
     if (!W || !H || scene.hidden || region.hidden) return;
     if (national) {
       constrainWorld();
@@ -377,9 +416,9 @@ export function mountRegion(
       labelLayout = layout;
     }
     hits = [];
-    if (national && waiting)
+    if (national && waiting && !initialExtent)
       drawOverview(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2);
-    else if (national) backdrop.paint(ctx, W, H, X, Y, S);
+    else if (national) backdrop.paint(ctx, W, H, X, Y, S, !!snapshot);
     else {
       ctx.fillStyle = '#efe9dc';
       ctx.fillRect(0, 0, W, H);
@@ -804,6 +843,19 @@ export function mountRegion(
     ctx.restore();
   }
 
+  // Animate discrete mouse notches and button clicks only. Trackpads and
+  // pinch gestures already supply continuous positions.
+  function stepZoom(f, x = W / 2, y = H / 2) {
+    if (!S || reducedMotion.matches) {
+      motion = null;
+      zoom(f, x, y);
+      return;
+    }
+    const previous = motion && (motion.target - S) * (f - 1) > 0 ? motion.target : S;
+    const target = Math.max(base, Math.min(atlas ? 36 : 12, previous * f));
+    motion = target === S ? null : { start: performance.now(), from: S, target, x, y };
+    redraw();
+  }
   function zoom(f, x = W / 2, y = H / 2) {
     if (!S || !Number.isFinite(f) || f <= 0) return;
     const n = Math.max(base, Math.min(atlas ? 36 : 12, S * f));
@@ -876,6 +928,7 @@ export function mountRegion(
   function pan(dx, dy) {
     dismissStack();
     if (national) {
+      if (waiting) movedBeforeLoad = true;
       X -= dx / S;
       Y -= dy / S;
       constrainWorld();
@@ -887,6 +940,7 @@ export function mountRegion(
     redraw();
   }
   cv.onpointerdown = (e) => {
+    motion = null;
     if (e.button !== 0 || pointers.size >= 2) return;
     cv.setPointerCapture(e.pointerId);
     const interrupted = !!snapshot;
@@ -972,9 +1026,15 @@ export function mountRegion(
     // Trackpads send fractional pixels, mice can send lines or whole pages.
     const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1;
     const delta = e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0032);
-    zoom(Math.exp(-Math.max(-0.45, Math.min(0.45, delta))), e.offsetX, e.offsetY);
+    const factor = Math.exp(-Math.max(-0.45, Math.min(0.45, delta)));
+    if (!e.ctrlKey && Math.abs(e.deltaY * unit) >= 90) stepZoom(factor, e.offsetX, e.offsetY);
+    else {
+      motion = null;
+      zoom(factor, e.offsetX, e.offsetY);
+    }
   };
   cv.onkeydown = (e) => {
+    motion = null;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (national && e.key === 'Escape') onOverview?.();
     else if (e.key === 'Enter' && atlas && picking?.current) onPoint(geographicPoint(X, Y));
@@ -1012,8 +1072,8 @@ export function mountRegion(
     S = base;
     redraw();
   };
-  zoomIn.onclick = () => zoom(1.85);
-  zoomOut.onclick = () => zoom(1 / 1.85);
+  zoomIn.onclick = () => stepZoom(1.85);
+  zoomOut.onclick = () => stepZoom(1 / 1.85);
   function atlasLabels(bubbles, used) {
     if (S < base * 1.35 || nodes.length < 2 || (!national && S >= 4 && nodes.length > 30 && S < 12))
       return;
@@ -1024,21 +1084,34 @@ export function mountRegion(
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.5;
     const named = new Set(centers.map((c) => c.center));
+    const query =
+      national && q.value
+        ? lite(q.value)
+            .split(' ')
+            .filter((w) => w.length >= 4)
+        : [];
+    const requested = (name) =>
+      name &&
+      query.length &&
+      lite(name)
+        .split(' ')
+        .some((word) => query.includes(word));
     for (const b of bubbles) {
       const o = b.items[0];
       if (b.featured) continue;
-      const streetPair =
+      const commonStreet =
         national &&
-        S >= 1.3 &&
-        o.former?.length === 1 &&
-        b.items.every((item) => item.former?.length === 1 && item.former[0] === o.former[0])
-          ? { former: o.former[0].before, city: o.former[0].after }
-          : null;
+        o.former?.find(
+          (street) =>
+            ((S >= 1.3 && o.former.length === 1) || requested(street.before)) &&
+            b.items.every((item) => item.former?.includes(street))
+        );
+      const streetPair = commonStreet ? { former: commonStreet.before, city: commonStreet.after } : null;
       const pair =
         streetPair ||
         (national &&
         S >= 0.012 &&
-        S < 1.3 &&
+        (S < 1.3 || requested(o.historicalCity?.former)) &&
         o.historicalCity &&
         b.items.every((item) => item.historicalCity === o.historicalCity)
           ? o.historicalCity
@@ -1048,7 +1121,7 @@ export function mountRegion(
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label =
         pair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
-      const dedup = streetPair ? o.former[0] : pair || label;
+      const dedup = commonStreet || pair || label;
       if (!label || named.has(dedup)) continue;
       let t = label;
       if (!pair) while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
@@ -1060,6 +1133,7 @@ export function mountRegion(
       const offset = objectOffsets.get(o);
       const offsets =
         offset && Math.abs(offset) === distance ? [offset, -offset] : [distance, -distance];
+      if (pair && requested(pair.former)) offsets.push(64, -64);
       for (const dy of offsets) {
         const y = b.y + dy;
         if (
@@ -1115,6 +1189,7 @@ export function mountRegion(
     updateNational(next) {
       if (!national || (filtered === next.filtered && focus === next.focus && subset === next.subset))
         return;
+      const keepView = waiting && movedBeforeLoad && next.unfiltered ? position() : null;
       waiting = false;
       filtered = next.filtered;
       focus = next.focus;
@@ -1123,7 +1198,7 @@ export function mountRegion(
       previousTap = null;
       hits = [];
       objectOffsets.clear();
-      fit();
+      fit(false, keepView);
     },
     pickCentre() {
       if (atlas && picking?.current && S) onPoint(geographicPoint(X, Y));

@@ -1,5 +1,5 @@
 import { period } from './period.mjs';
-import { streetNamesFor } from './imperialStreets.mjs';
+import { streetNamesFor, streetQueryTerms } from './imperialStreets.mjs';
 import { cityName } from './cityNames.mjs';
 import { describe, coordinateSource } from './empireDetails.mjs';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -13,6 +13,7 @@ import { Row, Record } from './Records';
 
 import './empire.css';
 
+const queryTerms = streetQueryTerms(lite);
 const stories = new Map(fullCatalog.filter((o) => o.reg && o.story?.text).map((o) => [o.reg, o.story]));
 const regionNames = new Map(regions.map(([id, name]) => [id, name]));
 async function load(id, signal) {
@@ -61,7 +62,7 @@ async function load(id, signal) {
       .map((raw) => {
         const [reg, title, year, address, pt, kind, category, key = id, , facts] = raw;
         const era = facts.dateInfo?.year ? period(year) : 'Имперский';
-        const historicalCity = cityName(key, address);
+        const historicalCity = cityName(key, address, pt);
         const former = streetNamesFor(key, address, pt, formerNames);
         return {
           historicalCity,
@@ -214,7 +215,7 @@ function Region({ id, select, back }) {
   }, [q]);
   const filtered = useMemo(() => {
     if (data && !query && !only) return data;
-    const words = lite(query).split(' ').filter(Boolean);
+    const words = queryTerms(query);
     return (data || []).filter((o) => (!only || o.pos) && words.every((w) => o.search.includes(w)));
   }, [data, query, only]);
   const rows = group || filtered;
@@ -256,7 +257,13 @@ function Region({ id, select, back }) {
     };
   }, []);
   useLayoutEffect(() => {
-    if (data) map.current.updateNational({ filtered, focus, subset: group ? new Set(group) : null });
+    if (data)
+      map.current.updateNational({
+        unfiltered: id === 'all' && !query && !only && !focus && !group,
+        filtered,
+        focus,
+        subset: group ? new Set(group) : null,
+      });
   }, [filtered, focus, group, data]);
   function clear() {
     pin(null);

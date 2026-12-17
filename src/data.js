@@ -16,6 +16,7 @@ import { streetRecords, streetName } from './street.mjs';
 const source = document.getElementById('data');
 export const {
   empireMedia,
+  initialExtent,
   empire: empireData,
   history: archiveData,
   region: regionData,
