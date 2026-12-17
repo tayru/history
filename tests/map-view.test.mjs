@@ -134,7 +134,10 @@ test('Возврат из областного каталога сохраняе
   const offset = () => page.locator('#rgRows').evaluate((rows) => rows.scrollTop);
 
   await page.click('#cityOnly');
+  // This test compares persisted views. Do not snapshot a frame in mid-zoom.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.click('#rgZoomIn');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('#rgRows').evaluate((rows) => (rows.scrollTop = 320));
   await page.evaluate(() => new Promise(requestAnimationFrame));
   const before = await persist();
