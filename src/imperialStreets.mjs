@@ -8,13 +8,13 @@ const streetKey = (s) =>
 for (const [region, city, url, items] of streets) {
   const id = region + '/' + key(city);
   const index = cities.get(id) || new Map();
-  for (const [after, before, aliases = [], section] of items) {
+  for (const [after, before, aliases = [], section, period = section?.note] of items) {
     const info = {
       before,
       after,
       url,
       section,
-      note: city + ' · современное название — ' + after + '.' + (section ? ' ' + section.note : ''),
+      note: city + ' · современное название — ' + after + '.' + (period ? ' ' + period : ''),
     };
     for (const variant of [after, ...aliases]) {
       const k = streetKey(variant);

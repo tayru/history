@@ -14,7 +14,7 @@ const link = (k) => 'https://denisbrudanin.ru/history/#place=' + k;
 const status = (l) =>
   l === 'Public domain'
     ? 'Общественное достояние по источнику'
-    : /^(CC BY(-SA)? [234]\.0|CC0)$/.test(l)
+    : /^(CC BY(-SA)? (?:[234]\.0|2\.5)|CC0)$/.test(l)
       ? 'Открытая лицензия по метаданным'
       : l === 'Attribution'
         ? 'С указанием авторства по источнику'

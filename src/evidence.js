@@ -1,5 +1,3 @@
-import dates from './dates.json';
-import additions from './additions.json';
 import { period } from './period.mjs';
 import { archiveCredit } from './photoCredits.mjs';
 
@@ -15,7 +13,7 @@ export function indexEvidence(
   places,
   supplement,
   other = [],
-  { catalogueImages, catalogueSource, personal, past, photos, credits }
+  { catalogueImages, catalogueSource, personal, past, photos, credits, dates, additions }
 ) {
   o.era = o.epochs?.[0] || period(o.year);
   o.shot = dates[o.image];

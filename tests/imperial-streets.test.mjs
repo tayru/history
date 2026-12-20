@@ -7,6 +7,18 @@ import streets from '../data/imperial-streets.json' with { type: 'json' };
 import old from '../data/old-streets.json' with { type: 'json' };
 const find = oldNamesIndex(old);
 const names = (id, address, pt = []) => streetNamesFor(id, address, pt, find).map((x) => x.before);
+test('Отдельное название улицы имеет свою датировку, участки в Ярославле не смешиваются', () => {
+  const street = 'г. Ярославль, Советская ул.';
+  assert.deepEqual(names('76', street, [39.892077, 57.62851]), ['Ильинская улица']);
+  assert.deepEqual(names('76', street, [39.882582, 57.634787]), ['Лесная улица']);
+  assert.deepEqual(names('76', street, [39.885774, 57.631681]), []);
+  assert.deepEqual(names('76', street), []);
+  assert.deepEqual(names('76', 'г. Ростов, Советская ул.', [39.882582, 57.634787]), []);
+  const [road] = streetNamesFor('77', 'г. Москва, ул. Солянка, д. 5', [], find);
+  assert.equal(road.before, 'Яузская улица');
+  assert.match(road.note, /XVII века/);
+  assert.deepEqual(names('47', 'г. Гатчина, проспект 25 Октября'), ['Большой проспект']);
+});
 test('У каждой пары есть источник и точная привязка к городу', () => {
   for (const [id, city, url, rows] of streets) {
     assert(url.startsWith('https://'));
@@ -145,4 +157,77 @@ test('Городской округ сам по себе не определяе
   const district = 'Московская область, г. о. Подольск, ';
   assert.deepEqual(names('50', district + 'г. Подольск, ул. Февральская'), ['Думная улица']);
   assert.deepEqual(names('50', district + 'с. Покров, ул. Февральская'), []);
+});
+test('Датированные названия различают город, регион и участок улицы', async () => {
+  const { verifiedTowns, verifiedStreets } = await import('../src/verifiedNames.mjs');
+  assert.ok(verifiedTowns.has('54/' + cityName('54', 'г. Новосибирск, ул. Октябрьская, 9').former));
+  assert.ok(!verifiedTowns.has('53/Ново-Николаевск'));
+  assert.deepEqual(names('48', 'г. Лебедянь, ул. Советская, 1'), ['Дворянская улица']);
+  assert.ok(verifiedStreets.has('Лебедянь/Дворянская улица'));
+  assert.ok(!verifiedStreets.has('Самара/Соборная улица'));
+  assert.ok(verifiedStreets.has('Воронеж/Большая Садовая'));
+  assert.deepEqual(names('74', 'Касли, ул. Советская, 28'), ['Базарная улица']);
+  assert.deepEqual(names('44', 'Кострома, улица Козуева, 18'), ['Ново-Троицкая улица']);
+  assert.deepEqual(names('44', 'Кострома, улица Ерохова'), []);
+  assert.deepEqual(names('61', 'г. Таганрог, ул. Чехова, 69', [38.93131, 47.20695]), [
+    'Полицейская улица',
+  ]);
+  assert.deepEqual(names('61', 'г. Таганрог, ул. Чехова'), []);
+  assert.deepEqual(names('61', 'г. Таганрог, ул. Чехова', [38.876, 47.229]), []);
+});
+
+test('Прежние названия учитывают район, тип поселения, границы и время', async () => {
+  const { verifiedStreets, verifiedTowns } = await import('../src/verifiedNames.mjs');
+  for (const prefix of ['пгт.', 'п.г.т.', 'поселок городского типа']) {
+    assert.equal(cityName('86', 'Берёзовский район, ' + prefix + ' Березово').former, 'Берёзов');
+    assert.equal(cityName('86', 'Другой район, ' + prefix + ' Березово'), undefined);
+  }
+  assert.equal(cityName('19', 'Бейский район, с. Бондарево').former, 'Иудина');
+  assert.equal(cityName('19', 'Бейский район, д. Бондарево'), undefined);
+  assert.equal(cityName('83', 'МО "Канинский сельсовет", д. Нижняя Мгла').former, 'Верхняя Мгла');
+  assert.equal(cityName('90', 'Запорожье, остров Хортица'), undefined);
+  assert.equal(cityName('90', 'Запорожье').former, 'Александровск');
+  assert.deepEqual(names('14', 'г. Якутск, ул. Ярославского, 32'), ['Полицейская улица']);
+  assert.ok(verifiedStreets.has('Якутск/Полицейская улица'));
+  assert.deepEqual(names('49', 'г. Магадан, проспект Ленина, 4'), ['Колымское шоссе']);
+  assert.ok(!verifiedStreets.has('Магадан/Колымское шоссе'));
+  assert.ok(!verifiedTowns.has('08/Степной'));
+});
+
+test('Дореволюционные названия различают Ливны, Болхов и Мариинск', () => {
+  const addr = 'ул. Ленина, д. 11';
+  assert.deepEqual(names('57', 'Ливны, ' + addr), ['Соборная улица']);
+  assert.deepEqual(names('42', 'Мариинск, ' + addr), ['Большая Московская улица']);
+  const bolkhov = 'Орловская область, г. Болхов, ' + addr;
+  assert.deepEqual(names('57', bolkhov, [36.004682, 53.443848]), ['Никольская улица']);
+  assert.deepEqual(names('57', 'Болхов, ул.Ленина, д. 115', [35.999512, 53.454691]), ['Мостовая улица']);
+  for (const pt of [[], [36.006044, 53.449799], [35.98, 53.46]])
+    assert.deepEqual(names('57', bolkhov, pt), []);
+});
+
+test('Исторические улицы и площади в региональных адресах', async () => {
+  const { verifiedStreets } = await import('../src/verifiedNames.mjs');
+  assert.deepEqual(names('53', 'Сольцы, пр. Советский, д. 3'), ['Большая Псковская улица']);
+  assert.deepEqual(names('53', 'Валдай, пл.Свободы, 20'), ['Троицкая площадь']);
+  assert.deepEqual(names('53', 'Валдай, пр. Советский, д. 3'), []);
+  assert.deepEqual(names('22', 'г. Бийск, пр. Сергея Кирова, 7'), ['Барнаульская улица']);
+  assert.deepEqual(names('22', 'г. Бийск, ул. Кирова, 7'), []);
+  assert.deepEqual(names('75', 'г. Нерчинск, Советская ул., 32'), ['Большая улица']);
+  assert.deepEqual(names('64', 'г. Хвалынск, Советская ул., 32'), ['Московская улица']);
+  assert.deepEqual(names('02', 'Уфа, ул. Октябрьской Революции, 10'), ['Большая Казанская улица']);
+  assert.ok(verifiedStreets.has('Уфа/Большая Казанская улица'));
+  assert.ok(!verifiedStreets.has('Бийск/Барнаульская улица'));
+});
+
+test('Прежние названия Солигалича ограничены городом', () => {
+  assert.deepEqual(names('44', 'г. Солигалич, ул. Советская, 26'), ['Горошная улица']);
+  assert.deepEqual(names('44', 'г. Солигалич, ул. К.Либкнехта, 31'), ['Пятницкая улица']);
+  assert.deepEqual(names('44', 'Солигаличский район, с. Лосево, ул. Советская, 26'), []);
+});
+
+test('Галич и Судиславль различают одноимённые улицы Костромской области', () => {
+  assert.deepEqual(names('44', 'Галич, ул. Советская, 1'), ['Благовещенская улица']);
+  assert.deepEqual(names('44', 'Судиславский район, Судиславль, Советская улица, 36'), ['Богословская улица']);
+  assert.deepEqual(names('44', 'Чухлома, ул. Советская, 14'), []);
+  assert.deepEqual(names('44', 'Буй, ул. Карла Маркса, 5'), ['Костромская улица']);
 });

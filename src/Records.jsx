@@ -1,3 +1,5 @@
+import { ShareLink } from './ShareLink';
+import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
 import { isOverview } from './sharedHouses.mjs';
 import { StreetLink } from './StreetLink';
@@ -80,6 +82,8 @@ export function Row({
   onPin,
   preview,
   rightsFlag,
+  metres,
+  showEpisode,
   selected = false,
 }) {
   const { go, show, locate } = useApp();
@@ -91,10 +95,7 @@ export function Row({
         : [areaLabel(x.area), x.town !== x.area && x.town].filter(Boolean).join(' · ');
     const detail = onDetail || (() => show('record', { id: x.id, sequence, activeEra }));
     const lead = featured.get(x.id);
-    const img =
-      lead?.photo != null
-        ? photos[lead.photo].url
-        : catalogueImages[x.image] || x.personal || x.views[0]?.src;
+    const img = photos?.[lead?.photo]?.url || catalogueImages[x.image] || x.personal || x.views[0]?.src;
     const date = (
       <>
         <RecordDates o={x} />
@@ -111,8 +112,11 @@ export function Row({
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
             {preview || (img && <img loading="lazy" decoding="async" src={img} alt="" />)}
             <span>
-              <strong>{lead?.title || x.title}</strong>
+              <strong>
+                {lead?.title || (x.facts ? x.title.replace(/"([^"]+)"/g, '«$1»') : x.title)}
+              </strong>
 
+              {showEpisode && x.episode && <span className="pastLine">{x.episode.text}</span>}
               {(oldCity || x.facts) && x.former?.length > 0 && (
                 <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
               )}
@@ -130,7 +134,11 @@ export function Row({
                     ? x.address || place
                     : [x.town || x.area, x.address || x.kind].join(' · ')}
               </span>
-              <small className="placeDate">{date}</small>
+              <small className="placeDate">
+                {metres != null && <b>{metres} м · </b>}
+                {date}
+              </small>
+              {x.facts?.lostYear && <small className="noPin">Утрачен в {x.facts.lostYear} году</small>}
               {x.facts?.approx && <small className="noPin">Примерное положение</small>}
               {rightsFlag}
             </span>
@@ -326,9 +334,7 @@ function PhotoNote({ item }) {
   );
 }
 function fallbackPreview(event, item, fail) {
-  const img = event.currentTarget;
-  if (item.thumb && img.getAttribute('src') !== item.thumb) img.src = item.thumb;
-  else fail?.();
+  if (!tryNextImage(event.currentTarget, item.src, item.thumb)) fail?.();
 }
 function PhotoViewer({ items, index, select, close }) {
   const [zoom, setZoom] = useState(false);
@@ -528,10 +534,7 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
                 referrerPolicy="no-referrer"
                 src={v.thumb || v.src}
                 alt={v.title}
-                onError={(e) => {
-                  if (v.thumb && e.currentTarget.getAttribute('src') === v.thumb)
-                    e.currentTarget.src = v.src;
-                }}
+                onError={(e) => tryNextImage(e.currentTarget, v.thumb || v.src, v.src)}
               />
             </button>
             <Link url={v.url}>
@@ -637,23 +640,23 @@ export function RecordArms() {
 export function Record({ id, snapshot, sequence, activeEra, national, onLocate }) {
   const { locate, replace } = useApp(),
     o = national || idMap.get(id);
-  const streetIndex = avenue.indexOf(o);
+  const streetIndex = national ? -1 : avenue.indexOf(o);
   const badge = o.epochs.includes(activeEra) ? activeEra : o.era;
-  const order = sequence || avenue;
+  const order = sequence || (national ? [] : avenue);
   const position = order.indexOf(o);
   const next = position >= 0 ? order[position + 1] : null;
   const previous = position > 0 ? order[position - 1] : null;
   const step = (record) => replace('record', { id: record.id, sequence: order, activeEra });
-  const [name, url] = archiveData.editions[o.src] || regionData.editions[o.src] || [];
+  const [name, url] = national ? [] : archiveData.editions[o.src] || regionData.editions[o.src] || [];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
   const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
   const own = o.views.filter((v) => !inPair(v.src));
   const remaining = [...own, ...o.contextPhotos];
   const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
-  const m = supplement.meta[o.image],
+  const m = !national && supplement.meta[o.image],
     img = catalogueImages[o.image],
-    extra = supplement.extra.find((f) => f[5] === id);
+    extra = !national && supplement.extra.find((f) => f[5] === id);
 
   const [view, setView] = useState(() => history.state?.atlasPhoto);
   useLayoutEffect(() => {
@@ -661,7 +664,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
   }, []);
-  const frames = [...(places[o.photo]?.frames || [])].sort(
+  const frames = [...(places?.[o.photo]?.frames || [])].sort(
     (a, b) => a[1] - b[1] || a[2].localeCompare(b[2])
   );
   const storyFrames = frames.filter((f) => !inPair(photos[f[0]].url));
@@ -772,7 +775,12 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
       )}
       {o.externalPhotos?.map(([title, url]) => (
         <p className="regionalLink" key={url}>
-          <Link url={url}>Открыть на Викискладе · {title}</Link>
+          <Link url={url}>
+            {url.startsWith('https://ru.wikivoyage.org/')
+              ? 'Открыть в Викигиде'
+              : 'Открыть на Викискладе'}{' '}
+            · {title}
+          </Link>
         </p>
       ))}
       {galleryUrl && !storyGallery && (
@@ -807,7 +815,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
       'Построено в стиле конструктивизма'
     )
     .trim();
-  const timeline = events.filter((x) => x.objectId === id);
+  const [intro, ...details] = national ? summary.split('\n') : [summary];
+  const timeline = national ? [] : events.filter((x) => x.objectId === id);
   const hasHistory = !!(timeline.length || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || 'intro');
   const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
@@ -872,11 +881,13 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
             {badge === 'Имперский' && <RecordArms />}
+            {typeof window !== 'undefined' && <ShareLink compact />}
             <div className="etop">
-              {o.kind} · {national ? o.area : areaLabel(o.district)}
+              {o.kind && (!national || !intro.startsWith(o.kind)) && o.kind + ' · '}
+              {national ? o.area : areaLabel(o.district)}
             </div>
             <h2>{o.title}</h2>
-            {(o.year || national) && (
+            {(o.year || dateInfo) && (
               <div className="recordEra">
                 <RecordDates o={o} large activeEra={badge} />
                 {dateInfo && o.dates.length <= 1 ? (
@@ -884,7 +895,11 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                     {dateInfo.note} {dateInfo.url && <Link url={dateInfo.url}>Источник датировки</Link>}
                   </small>
                 ) : national ? (
-                  <small>Датировка по ЕГРКН может относиться к событию или перестройке.</small>
+                  <small>
+                    {o.reg.startsWith('Q')
+                      ? 'Датировка по Викиданным.'
+                      : 'Дата в ЕГРОКН может относиться к событию или перестройке.'}
+                  </small>
                 ) : o.dating ? (
                   <small>
                     {o.dating.note}{' '}
@@ -900,8 +915,38 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 )}
               </div>
             )}
-            <p className="description">{summary}</p>
-            {o.address && !summary.includes(o.address) && <p className="recordAddress">{o.address}</p>}
+            {o.episode && (
+              <section className="pastStory">
+                <h3>К 1913 году</h3>
+                <p>{o.episode.text}</p>
+                <Link url={o.episode.url}>{o.episode.source}</Link>
+              </section>
+            )}
+            <p className="description">{intro}</p>
+            {(o.tourLink || o.pairLink) && (
+              <div className="storyCrosslinks">
+                {o.pairLink && (
+                  <a href={o.pairLink}>
+                    <Icon name="columns-2" />
+                    Тогда и сейчас
+                  </a>
+                )}
+                {o.tourLink && (
+                  <a href={o.tourLink.href}>
+                    <Icon name="footprints" />
+                    {o.tourLink.title}
+                  </a>
+                )}
+              </div>
+            )}
+            {o.pilot && (
+              <p>
+                <a className="pilotReference" href={'#place=' + o.pilot}>
+                  Карточка в региональном архиве →
+                </a>
+              </p>
+            )}
+            {o.address && !intro.includes(o.address) && <p className="recordAddress">{o.address}</p>}
             {o.historicalCity && (
               <div className="cityHistory">
                 <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
@@ -914,13 +959,13 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             )}
             {o.former?.length > 0 && (
               <details className="formerNames">
-                <summary>{o.former.map((v) => v.before).join(' · ')} · до 1917 года</summary>
+                <summary>Прежде · {o.former.map((v) => v.before).join(' · ')}</summary>
                 {o.former.map((row) => (
                   <p key={row.before + row.after}>
                     {row.note} <Link url={row.url}>Источник</Link>
                   </p>
                 ))}
-                <p>Нумерация домов в атласе современная. До революции она могла отличаться.</p>
+                <p>В атласе указаны современные номера домов. Раньше они могли отличаться.</p>
               </details>
             )}
             {o.story && (
@@ -1107,7 +1152,11 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
           )}
           <div className="recordMore" hidden={section !== 'intro'}>
             {!hasMedia && !hasReferences && (
-              <p className="hFlag">В атласе пока нет изображений этого объекта.</p>
+              <p className="hFlag">
+                {national && o.hasPhoto
+                  ? 'Фотография доступна по ссылке на источник при подключении к сети.'
+                  : 'В атласе пока нет изображений этого объекта.'}
+              </p>
             )}
             {o.neighbours.length > 0 && (
               <details className="linked">
@@ -1120,7 +1169,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 ))}
               </details>
             )}
-            {related[id]?.length > 0 && (
+            {!national && related[id]?.length > 0 && (
               <details className="linked">
                 <summary>Связанные объекты · {related[id].length}</summary>
                 <div className="hphotos">
@@ -1200,7 +1249,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             )}
           </div>
           <details id="recordRefs">
-            <summary>Источники</summary>
+            <summary>{details.length ? 'Подробности и источники' : 'Источники'}</summary>
+            {details.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
             {o.references}
             {o.registry && (
               <p>

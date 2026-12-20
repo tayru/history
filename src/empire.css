@@ -171,3 +171,162 @@
     font-size: 12px;
   }
 }
+
+.placeSet {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.placeSet svg,
+.panelHandle svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(90deg);
+}
+.placeSet select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.placeSet:focus-within {
+  outline: 2px solid var(--red);
+}
+.earlyFilter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px var(--space);
+  font:
+    600 13px/1.35 Manrope,
+    Arial,
+    sans-serif;
+  min-height: 36px;
+  color: var(--ink);
+}
+.earlyFilter input {
+  accent-color: var(--red);
+  width: 17px;
+  height: 17px;
+}
+#region .panelHandle {
+  display: none;
+}
+@media (max-width: 850px) {
+  #region.atlas.national:not(.mapWide) .panelHandle {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    flex: none;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    background: var(--paper, #fff);
+    padding: 0 16px;
+    height: 34px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font:
+      600 12px Manrope,
+      Arial,
+      sans-serif;
+    gap: 4px;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .panelHandle:before {
+    content: '';
+    position: absolute;
+    width: 46px;
+    height: 4px;
+    border-radius: 4px;
+    background: #9eaaaf;
+    left: calc(50% - 23px);
+  }
+  .panelHandle:not([aria-expanded='true']) svg {
+    transform: rotate(-90deg);
+  }
+  #region.atlas.national:has(.panelHandle) .nationalControls {
+    padding-top: 6px;
+  }
+}
+
+.locationHint {
+  padding: 6px var(--space);
+  background: var(--atlas-tint);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    600 13px/1.45 Manrope,
+    Arial,
+    sans-serif;
+}
+.locationHint button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.locationHint svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pastInfo {
+  padding: 10px var(--space);
+  background: var(--atlas-tint);
+  font:
+    13px/1.45 Manrope,
+    Arial,
+    sans-serif;
+}
+.pastInfo b {
+  margin-right: 8px;
+}
+.pastInfo div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin-top: 4px;
+}
+.pastInfo :is(button, a) {
+  color: var(--red);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+#rgPanel .placeDetails .pastLine {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0;
+}
+.pastStory {
+  border-left: 3px solid var(--red);
+  padding-left: 16px;
+  margin: 18px 0;
+}
+.pastStory h3 {
+  font: 700 21px var(--serif);
+  margin-bottom: 6px;
+}
+.pastStory a {
+  font-size: 14px;
+}

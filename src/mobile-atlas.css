@@ -1,0 +1,118 @@
+/* Only the map/list view has a draggable handle. Keep the full-screen map,
+   walks, timeline and gallery independent of the catalogue layout. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #region.atlas.national:not(.mapWide):has(.panelHandle) {
+    & #rgScene {
+      height: clamp(228px, 35dvh, 360px);
+    }
+    &:has(.pastInfo) #rgScene {
+      height: clamp(218px, 32dvh, 340px);
+    }
+    & #rgPanel {
+      position: relative;
+    }
+    & .panelHandle {
+      width: 40%;
+      margin-left: auto;
+      height: 38px;
+      padding-inline: 0 var(--space);
+    }
+    & .panelHandle::before {
+      left: calc(25% - 23px);
+      width: 26px;
+    }
+    & .panelHandle::after {
+      content: '';
+      position: absolute;
+      inset: 0 100% -1px -150%;
+      background: inherit;
+      border-bottom: inherit;
+      pointer-events: none;
+    }
+    & .nationalControls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: 5px 6px;
+      padding-block: 6px 0;
+    }
+    & .scopeTitle {
+      display: contents;
+    }
+    & .regionSelect {
+      position: absolute;
+      left: var(--space);
+      top: 0;
+      z-index: 4;
+      height: 38px;
+      max-width: min(calc(60% - var(--space)), 70% - 44px);
+      gap: 4px;
+    }
+    & .regionSelect h2 {
+      font-size: 17px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    & .regionSelect svg {
+      flex: none;
+      width: 15px;
+    }
+    & .catalogueQuery {
+      grid-area: 1 / 1;
+      height: 40px;
+      padding-inline: 9px;
+      gap: 6px;
+    }
+    & .surprise {
+      grid-area: 1 / 2;
+      width: 38px;
+      height: 40px;
+    }
+    & .catalogueFilters {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto auto auto;
+      gap: 5px;
+    }
+    & .catalogueFilters > * {
+      padding-inline: 5px;
+      justify-content: center;
+      gap: 4px;
+    }
+    & .discoveryTools {
+      padding-block: 0;
+      min-height: 34px;
+    }
+    & .pastInfo {
+      padding-block: 5px 2px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    & .pastInfo div {
+      margin: 0;
+      gap: 0 8px;
+      justify-content: space-between;
+    }
+    & .pastInfo div a,
+    & .pastInfo div button {
+      min-height: 30px;
+    }
+    & .resultBar {
+      padding-block: 1px;
+      min-height: 36px;
+    }
+    & .toPilot {
+      padding-block: 6px;
+      min-height: 34px;
+    }
+    & .placeDetails {
+      padding-block: 10px;
+      gap: 9px;
+    }
+    & .placeDetails strong {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+  }
+}

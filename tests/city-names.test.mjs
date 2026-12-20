@@ -1,6 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cityName } from '../src/cityNames.mjs';
+test('Старое название относится к населённому пункту и не переносится на область', () => {
+  for (const [region, city, former] of [
+    ['16', 'Елабуга', 'Трёхсвятское'],
+    ['16', 'Чистополь', 'Чистое Поле'],
+    ['27', 'Хабаровск', 'Хабаровка'],
+    ['29', 'Архангельск', 'Новохолмогоры'],
+    ['62', 'Рязань', 'Переяславль-Рязанский'],
+  ]) {
+    const place = cityName(region, 'г. ' + city + ', ул. Ленина');
+    assert.equal(place.former, former);
+    assert.ok(place.period);
+    assert.match(place.url, /^https:\/\//);
+    assert.equal(cityName('00', 'г. ' + city), undefined);
+  }
+  assert.equal(cityName('62', 'Рязанская область, с. Старая Рязань'), undefined);
+  assert.equal(cityName('16', 'Елабужский район, с. Свиногорье'), undefined);
+  assert.equal(cityName('29', 'г. Архангельск, пос. Лесной'), undefined);
+});
 test('Город определяется по региону и адресу, независимо от названия улицы', () => {
   assert.equal(cityName('43', 'Кировская область, г. Киров, ул. Ленина').former, 'Вятка');
   assert.equal(cityName('40', 'Калужская область, г. Киров').former, 'Песочня');

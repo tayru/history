@@ -1,0 +1,256 @@
+.timeLens {
+  container-type: inline-size;
+  width: 100%;
+  max-width: min(2420px, max(1024px, 118svh));
+  margin-inline: auto;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.timeLens .tlHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(12px, 1.6cqw, 26px);
+}
+.timeLens h2 {
+  font: 700 clamp(24px, 3.2cqw, 52px)/1.14 var(--serif);
+  color: var(--claret);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.timeLens .tlModes {
+  display: flex;
+  flex: none;
+  gap: 20px;
+}
+.timeLens .tlModes button {
+  min-height: 44px;
+  padding: 0 2px;
+  border-bottom: 2px solid transparent;
+  color: #57635f;
+  font-size: clamp(13px, 1.4cqw, 19px);
+  font-weight: 700;
+  gap: 7px;
+  white-space: nowrap;
+  transition: none;
+}
+.timeLens .tlModes svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.timeLens .tlModes button:hover {
+  color: var(--atlas-green);
+}
+.timeLens .tlModes button[aria-pressed='true'] {
+  color: var(--claret);
+  border-bottom-color: currentColor;
+}
+.timeLens .tlModes button:disabled {
+  background: none;
+  opacity: 0.55;
+  cursor: default;
+}
+.timeLens button:focus-visible {
+  outline: 3px solid #b45c37;
+  outline-offset: 2px;
+}
+.timeLens .tlStage {
+  --grip: clamp(44px, 5.3cqw, 72px);
+  --height: clamp(212px, min(59cqw, 55svh), 1280px);
+  position: relative;
+  isolation: isolate;
+  height: var(--height);
+  overflow: hidden;
+  background: #1b2b26;
+  color: #fffdf8;
+  user-select: none;
+}
+.timeLens .tlFrame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #1b2b26;
+  overflow: hidden;
+}
+.timeLens .tlFrame[data-side='before'] {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.timeLens .tlFrame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.timeLens .tlYear {
+  position: absolute;
+  top: clamp(10px, 1.8cqw, 32px);
+  left: clamp(10px, 1.8cqw, 32px);
+  max-width: 76%;
+  padding: 4px 11px;
+  background: #132c27e8;
+  font: 700 clamp(16px, 2.1cqw, 35px)/1.2 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.timeLens .tlFrame[data-side='after'] .tlYear {
+  left: auto;
+  right: clamp(10px, 1.8cqw, 32px);
+}
+.timeLens .tlAdjacent {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1cqw, 20px);
+  background: none;
+  height: auto;
+}
+.timeLens .tlAdjacent .tlFrame {
+  position: relative;
+  height: clamp(220px, min(39cqw, 56svh), 960px);
+  clip-path: none;
+}
+.timeLens .tlAdjacent img {
+  object-fit: contain;
+}
+.timeLens .tlFallback {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.timeLens .tlFallback button {
+  min-height: 44px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.timeLens .tlStage input[type='range'] {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.timeLens .tlStage input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 1px;
+}
+.timeLens .tlStage input::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+}
+.timeLens .tlDivider {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.timeLens .tlDivider:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  transform: translateX(-50%);
+  width: 3px;
+  background: #fffdf4;
+  box-shadow: 0 0 6px #102e29ab;
+}
+.timeLens .tlDivider span {
+  position: absolute;
+  top: 50%;
+  left: clamp(var(--grip) / 2, var(--split), 100% - var(--grip) / 2);
+  transform: translate(-50%, -50%);
+  width: var(--grip);
+  height: var(--grip);
+  display: grid;
+  place-items: center;
+  border: 3px solid #fffdf4;
+  border-radius: 50%;
+  background: var(--claret);
+  box-shadow: 0 2px 12px #0f241e75;
+}
+.timeLens .tlDivider svg {
+  width: 70%;
+  height: 70%;
+  stroke-width: 2;
+}
+.timeLens .tlStage input:hover + .tlDivider span {
+  background: var(--atlas-green);
+}
+.timeLens .tlStage input:focus-visible + .tlDivider span {
+  outline: 3px solid #f4cd83;
+  outline-offset: 2px;
+}
+.timeLens .tlNote {
+  margin: clamp(14px, 1.8cqw, 28px) 0;
+  max-width: 78ch;
+  font: 400 clamp(17px, 2cqw, 30px)/1.45 var(--serif);
+}
+.timeLens .tlCredits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px clamp(14px, 2.6cqw, 48px);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(13px, 1.4cqw, 21px);
+}
+.timeLens .tlCredit b {
+  color: var(--claret);
+  font-variant-numeric: tabular-nums;
+}
+.timeLens .tlCredit > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: center;
+}
+.timeLens .tlCredit a {
+  display: inline-block;
+  min-height: 28px;
+  padding-block: 4px;
+  color: var(--atlas-green);
+  text-decoration-color: #12594985;
+}
+.timeLens .tlCredit a:hover {
+  text-decoration-thickness: 2px;
+}
+.timeLens .tlCredit a span {
+  display: inline;
+}
+.timeLens .tlGuide {
+  color: #58655e;
+  font-size: clamp(12px, 1.25cqw, 18px);
+  margin-top: 8px;
+}
+@container (max-width:620px) {
+  .timeLens .tlHead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .timeLens .tlModes button {
+    flex: 1;
+  }
+  .timeLens .tlAdjacent,
+  .timeLens .tlCredits {
+    grid-template-columns: 1fr;
+  }
+  .timeLens .tlAdjacent .tlFrame {
+    height: clamp(188px, 70cqw, 370px);
+  }
+  .timeLens .tlYear {
+    padding: 4px 9px;
+  }
+}

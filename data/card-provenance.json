@@ -1,0 +1,578 @@
+{
+  "0.jpg": {
+    "caption": "Привет из Воронежа. Гостиница «Гранд Отель»",
+    "publisher": "И. Е. Агафонов",
+    "note": "На левом поле указан издатель И. Е. Агафонов. В серии «Привет из Воронежа» гостиница показана при свете луны.",
+    "url": "https://vrnency.ru/vol-1/ve-1-o/a-00100-o",
+    "label": "Воронежская энциклопедия",
+    "reverse": false,
+    "publication": "imprint",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1277080081",
+    "originalSha1": "6f60c100102d18deb8a38f9240a1c0df717138b1"
+  },
+  "1.jpg": {
+    "caption": "Дом губернатора",
+    "number": "№ 16",
+    "note": "На лицевой стороне напечатан № 16. Число 58 слева относится к вагону конки.",
+    "catalogLead": "https://goskatalog.ru/portal/#/collections?id=52959849",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1303263138",
+    "originalSha1": "9921f00d48f9931c0c436021dd150bfcce10e2a4"
+  },
+  "3.jpg": {
+    "caption": "Привет из Воронежа. Вид на Никольскую церковь",
+    "publisher": "М. И. Агафонов",
+    "number": "№ 63",
+    "note": "На левом поле указан издатель М. И. Агафонов и номер открытки № 63.",
+    "url": "https://vrnency.ru/vol-1/ve-1-o/a-00100-o",
+    "label": "Воронежская энциклопедия",
+    "reverse": false,
+    "publication": "imprint",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261516043",
+    "originalSha1": "eb14cf308675f1b812300131c8e031d24401d35c"
+  },
+  "4.jpg": {
+    "caption": "Памятник Петру I",
+    "publisher": "магазин Е. Д. Шемякиной",
+    "note": "В выходных данных слева назван магазин Е. Д. Шемякиной в Воронеже.",
+    "url": "https://vrnency.ru/vol-1/ve-1-o/a-00100-o",
+    "label": "Воронежская энциклопедия",
+    "reverse": false,
+    "publication": "imprint",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1108187274",
+    "originalSha1": "09bd2f2f3611f0cbb7ace025c4b380414c014de3"
+  },
+  "5.jpg": {
+    "caption": "Театральная площадь",
+    "number": "№ 1",
+    "note": "Открытка № 1. Слева у площади можно прочесть вывеску мебельного магазина А. Лейкина.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=993450251",
+    "originalSha1": "6bfa1e3bdd9998ab72df258056ca4bf4981087f2"
+  },
+  "6.jpg": {
+    "caption": "Синагога",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1173118659",
+    "originalSha1": "e8133df6a47a97a7ffcc68f9856e60b6bfa31a63"
+  },
+  "7.jpg": {
+    "caption": "Вид с Каменного моста",
+    "number": "№ 30",
+    "note": "Открытка № 30. Подпись над панорамой указывает точку съёмки на Каменном мосту.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1093095415",
+    "originalSha1": "e68ef0fa381a2d7fd7bfc0f2f7f3f34d56020ef0"
+  },
+  "9.jpg": {
+    "caption": "Большая Дворянская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=981847793",
+    "originalSha1": "33ad1b86e34734278839780712ad530fd0a66e09"
+  },
+  "10.jpg": {
+    "caption": "Большая Дворянская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1091277697",
+    "originalSha1": "f74d5236d8941f6a060dd1620363464f4cbe0e84"
+  },
+  "11.jpg": {
+    "caption": "Большая Дворянская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1017569772",
+    "originalSha1": "cbe4893247d83837b1e36e8af949752ebd26d77f"
+  },
+  "31.jpg": {
+    "caption": "Большая Дворянская. Центральная гостиница",
+    "note": "Этот же вид Центральной гостиницы известен по нумерованной открытке. На данном оттиске номера не видно.",
+    "relatedView": "37.jpg",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1188938301",
+    "originalSha1": "f5f929bd90b34a14237bc67792cb460793117526"
+  },
+  "34.jpg": {
+    "caption": "Зимний городской театр и Дворянская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708224522",
+    "originalSha1": "ae840cb0b0241604c2c21674d504751f1d5c133c"
+  },
+  "37.jpg": {
+    "caption": "Большая Дворянская. Центральная гостиница",
+    "number": "№ 12",
+    "note": "Открытка № 12. В подписи рядом с названием гостиницы указана фамилия Самофалова.",
+    "relatedView": "31.jpg",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1002426742",
+    "originalSha1": "c42e76fba42e1b50be89fdf5547d211f8e09e53d"
+  },
+  "38.jpg": {
+    "caption": "Окружной суд",
+    "number": "№ 8",
+    "note": "На открытке № 8 здание подписано как Окружной суд.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708224459",
+    "originalSha1": "a7a819ef7599cbe4e7ab6eed694a073b1658c893"
+  },
+  "39.jpg": {
+    "caption": "Губернская мужская гимназия",
+    "note": "Название города напечатано на двух языках. Число 58 на снимке относится к вагону конки.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1308928581",
+    "originalSha1": "7425ad9436d3828e63a9e4713e87ddf665ef8e4b"
+  },
+  "52.jpg": {
+    "caption": "Городской зимний театр",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1189093585",
+    "originalSha1": "4c7ae3f030138e99f14adc86d2c17861823f8fc7"
+  },
+  "102.jpg": {
+    "caption": "Бристоль",
+    "number": "№ 14",
+    "note": "Открытка № 14 с видом «Бристоля».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708225333",
+    "originalSha1": "7db79610f05f047627db9b42147daedf4c71595a"
+  },
+  "103.jpg": {
+    "caption": "Большая Девицкая улица с полёта",
+    "number": "№ 26",
+    "note": "Открытка № 26. Для обозначения вида сверху издатель использовал слова «съ полета».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=882677299",
+    "originalSha1": "79a094cea964c6e9a12903e09b810ec42a59ce4c"
+  },
+  "104.jpg": {
+    "caption": "Городское управление, Мясницкая улица",
+    "number": "№ 4",
+    "note": "На открытке № 4 указано прежнее название улицы — Мясницкая.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1091659901",
+    "originalSha1": "ed1b475da36b80001759d1e0fc386a2870edf576"
+  },
+  "105.jpg": {
+    "caption": "Вокзал Юго-Восточных железных дорог",
+    "number": "№ 35",
+    "note": "Открытка № 35. Железная дорога обозначена сокращением «Ю. В. ж. д.».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1133904045",
+    "originalSha1": "e9f906c5fc61f98a6cc3a49187e2a583718a381c"
+  },
+  "106.jpg": {
+    "caption": "Нееловская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1120327698",
+    "originalSha1": "3a1edda0ef1dae143fdb323b4a470930c3029b97"
+  },
+  "107.jpg": {
+    "caption": "Ново-Московская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=881456737",
+    "originalSha1": "a38c89adaf3c548b94ffdd4d07e89ddae37731a6"
+  },
+  "108.jpg": {
+    "caption": "Садовая улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=982459318",
+    "originalSha1": "4479cd83e35082beb3c43b4f320442b32394236e"
+  },
+  "109.jpg": {
+    "caption": "Старо-Московская улица",
+    "number": "№ 9",
+    "note": "На открытке № 9 приведено старое название улицы — Старо-Московская.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1110570685",
+    "originalSha1": "a198414b547812a7f1078724a7be7d69cd5e63b2"
+  },
+  "110.jpg": {
+    "caption": "Большая Московская улица",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1214225625",
+    "originalSha1": "1b37cb65d7612d5943c2bb4e91b52897f032356a"
+  },
+  "111.jpg": {
+    "caption": "Старо-Московская улица",
+    "partialCaption": true,
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1175820943",
+    "originalSha1": "5419be6d1a0a80ed8462c546a2faffa11b823b07"
+  },
+  "113.jpg": {
+    "caption": "Большая Девицкая улица",
+    "number": "№ 25",
+    "note": "Открытка № 25 показывает Большую Девицкую улицу с уровня проезжей части.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708225351",
+    "originalSha1": "19856c19b3c2a436895643aa4340f1757a823ff4"
+  },
+  "114.jpg": {
+    "caption": "Вид на Старо-Московскую улицу от реки",
+    "number": "№ 2",
+    "note": "Открытка № 2. Направление взгляда обозначено в подписи словами «отъ рѣки».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1046008589",
+    "originalSha1": "810612bf999e06fd189061923b501b99f1cb2b98"
+  },
+  "115.jpg": {
+    "caption": "Вид с Чернявского моста",
+    "note": "В подписи на открытке сохранилась форма названия «съ Чернявскаго моста».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708225627",
+    "originalSha1": "8040a0f6f891db82bb4bab236ca9a02080f2bc5a"
+  },
+  "116.jpg": {
+    "caption": "Лесная Кольцовская улица",
+    "note": "В печатной подписи рядом стоят два названия улицы — Лесная и Кольцовская.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1189975865",
+    "originalSha1": "d31dad5d6b18ecc3d0a7979e922f383d2ee84e3f"
+  },
+  "118.jpg": {
+    "caption": "Большая Дворянская улица, дом Петровых",
+    "number": "№ 7",
+    "note": "На открытке № 7 указан дом Петровых на Большой Дворянской улице.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1128349919",
+    "originalSha1": "b2a27a5fa9fce7d3b9fb5b203fb86b5d02fd6973"
+  },
+  "119.jpg": {
+    "caption": "Дворянская улица",
+    "number": "№ 23",
+    "note": "Открытка № 23 с подписью «Дворянская улица».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=940767138",
+    "originalSha1": "921d5066de93032f6aeecaee8afb124707e65534"
+  },
+  "120.jpg": {
+    "caption": "Петровский сквер",
+    "number": "№ 24",
+    "note": "Открытка № 24. На переднем плане виден фонтан Петровского сквера.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708222845",
+    "originalSha1": "77d55490bd55e6088746e6d0445176cda5920e7c"
+  },
+  "121.jpg": {
+    "caption": "Первая классическая гимназия",
+    "number": "№ 9",
+    "note": "Открытка № 9 с видом Первой классической гимназии.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=775145937",
+    "originalSha1": "268858951f6740ef528e7af7df949428688ff34f"
+  },
+  "collection/11669211.jpg": {
+    "caption": "Митрофановский монастырь",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1119036523",
+    "originalSha1": "22fe70bb44124e989a2226057f001ba594a2597c"
+  },
+  "collection/11669220.jpg": {
+    "caption": "Митрофановский монастырь",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1114550608",
+    "originalSha1": "f9d00961280711a77baa9083eb5e01d90a7f6bb6"
+  },
+  "collection/11669233.jpg": {
+    "caption": "Митрофановский монастырь, Ильинская и Спасовская церкви",
+    "number": "№ 17",
+    "note": "Открытка № 17. Рядом с Митрофановским монастырём в подписи названы Ильинская и Спасовская церкви.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158763614",
+    "originalSha1": "05568f0b470595e53c4c9c9c93ba1fe106a4fce7"
+  },
+  "collection/11676324.jpg": {
+    "caption": "Павловск. Женская гимназия",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708223827",
+    "originalSha1": "f3b9beb6241bcfb3ef24f210d056ee80ba522661"
+  },
+  "collection/15924456.jpg": {
+    "caption": "Митрофанов монастырь",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1087263105",
+    "originalSha1": "11b2e1619c7406f974be976bb5702f0812c23b99"
+  },
+  "embedded/3630346000-0": {
+    "caption": "Слобода Лиски. Гора Шатрище",
+    "number": "№ 3",
+    "note": "На открытке № 3 название Лисок напечатано также латиницей. Гора в подписи названа «Шатрище».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1194771553",
+    "originalSha1": "a917bc409f5f1fbb5561122417a58edcaf909a7f"
+  },
+  "images/3630000000.jpg": {
+    "caption": "Митрофаньевский монастырь",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708225838",
+    "originalSha1": "b9c47f4a636405b5a2ded1e3e55134c45dd8af9f"
+  },
+  "images/3630000002.jpg": {
+    "caption": "Митрофановский монастырь",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1270454189",
+    "originalSha1": "858c69146b2a6eab5250d8e53c0f87fb49915687"
+  },
+  "images/3630002000.jpg": {
+    "caption": "Дворянское собрание",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708224988",
+    "originalSha1": "0efa2f85591bb8a3d589e0d6923a81e247d6c5b8"
+  },
+  "city:petersburg-1": {
+    "note": "Библиотека Конгресса США хранит альбуминовый отпечаток. Номер цифровой копии — LC-DIG-ppmsca-37959.",
+    "reverse": false,
+    "publication": "catalog",
+    "url": "https://loc.gov/pictures/resource/ppmsca.37959/",
+    "label": "Библиотека Конгресса США",
+    "catalogId": "LC-DIG-ppmsca-37959",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=982563985",
+    "originalSha1": "67b589cc6dbdc203a21fe4651b95f21ba02decc6"
+  },
+  "city:moscow-1": {
+    "photographer": "П. Павлов",
+    "note": "В качестве источника снимка П. Павлова на Викискладе указан сайт ГУМа.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=721113675",
+    "originalSha1": "ac21f3feaa961cdd04234c46323bf20a6ccf98c7"
+  },
+  "city:yaroslavl-1": {
+    "photographer": "С. М. Прокудин-Горский",
+    "note": "Источник репродукции — сборник «Ярославль в открытках и фотографиях», выпущенный в 2006 году.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1128164442",
+    "originalSha1": "9b57003ef980cd704adb978f486ce8f2a852d94c"
+  },
+  "city:kaluga-1": {
+    "note": "Открытка № 13 из серии «Калуга». Издателем в описании названо контрагентство А. С. Суворина и Ко.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 13",
+    "publisher": "контрагентство А. С. Суворина и Ко",
+    "publisherBasis": "commons",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1192020388",
+    "originalSha1": "785bc23939296b89fe170cb8a22946520ba2e14d"
+  },
+  "city:kazan-1": {
+    "note": "Название учебного заведения на открытке дано в короткой форме «Художественная школа».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=977971707",
+    "originalSha1": "5ad5f41498109acd3f7b602a988b65a4adc0f0b9"
+  },
+  "city:suzdal-1": {
+    "photographer": "С. М. Прокудин-Горский",
+    "note": "В каталоге коллекции Прокудина-Горского указана точка съёмки — колокольня Дмитриевской церкви.",
+    "reverse": false,
+    "publication": "catalog",
+    "url": "https://www.loc.gov/item/2018681150/",
+    "label": "Библиотека Конгресса США",
+    "catalogId": "LC-DIG-prokc-21447",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1227728095",
+    "originalSha1": "3314da27079517ccb511e9611ad8667558b84f72"
+  },
+  "city:kineshma-1": {
+    "photographer": "С. М. Прокудин-Горский",
+    "note": "На Викискладе контрольный отпечаток датирован 29 июня 1910 года.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1118390669",
+    "originalSha1": "f70fefa1ca2d85f4a7f98c9d77b3cb583658c1a0"
+  },
+  "city:tomsk-1": {
+    "note": "В сравнении использован фрагмент открытки № 30. На полном экземпляре можно рассмотреть её поля.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 30",
+    "url": "https://commons.wikimedia.org/wiki/File:010462_TSU_main_building.jpg",
+    "label": "Полная открытка",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1264335157",
+    "originalSha1": "eca31af02db3d08c8709c3843e75d94596dcdfd5"
+  },
+  "city:nizhny-1": {
+    "photographer": "Максим Дмитриев",
+    "note": "Открытка № 61. В подписи театр назван городским Николаевским.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 61",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=917890093",
+    "originalSha1": "79dfa94ebae82f891d4b64e52d6b125180106250"
+  },
+  "city:samara-1": {
+    "note": "На открытке № 17 указаны русское и латинское написания названия города.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 17",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1169406291",
+    "originalSha1": "fc55606eae2910debd7d672ee433aa2d41566e3c"
+  },
+  "city:omsk-1": {
+    "note": "На открытке № 66 собор назван Никольской церковью. В скобках упомянуто знамя Ермака.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 66",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1140956427",
+    "originalSha1": "99ba98207d74343c24b54688a310f84fa5b6a644"
+  },
+  "city:vladivostok-1": {
+    "note": "На открытке обозначен угол Светланской и Суйфунской улиц.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1241806721",
+    "originalSha1": "5937fd0e223ba7df7224f9d8bc4194114b42e7ae"
+  },
+  "city:chita-1": {
+    "note": "В описании указана частная коллекция. На открытке здание названо еврейским молитвенным домом.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1123692430",
+    "originalSha1": "71f7eaa63c8693193b24b75d3846e77c9fa27317"
+  },
+  "city:novosibirsk-1": {
+    "note": "На лицевой стороне рядом с церковью упомянут приют. Город в подписи назван Ново-Николаевском.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289486819",
+    "originalSha1": "ddc94e6a4e842eafd7ee928a397c644582cfcfc0"
+  },
+  "city:tobolsk-1": {
+    "photographer": "Иван Константинович Уссаковский",
+    "note": "Источник снимка — труд Д. И. Менделеева «Уральская железная промышленность в 1899 году».",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1019156936",
+    "originalSha1": "3df3ab761359d6eaac44bfb4f1250536e3cab19b"
+  },
+  "city:mozhaysk-1": {
+    "photographer": "Сергей Прокудин-Горский",
+    "note": "По каталогу Библиотеки Конгресса США Прокудин-Горский снимал собор с юго-запада.",
+    "reverse": false,
+    "publication": "catalog",
+    "url": "https://www.loc.gov/pictures/resource/ppmsc.04438/",
+    "label": "Библиотека Конгресса США",
+    "catalogId": "ppmsc.04438",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1309345738",
+    "originalSha1": "6f0a0fe418ed7599b3b2ffb5dbcf90ed3041571b"
+  },
+  "city:taganrog-1": {
+    "note": "Открытка № 15. Под изображением вокзала сохранилось письмо по-французски с двойной датой 29 февраля и 13 марта.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 15",
+    "inscription": "29–2 / 13–3 904",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240208795",
+    "originalSha1": "33be348d3c48320ff2c2768a0fff0d56be124f00"
+  },
+  "city:rostov-on-don-1": {
+    "note": "Открытка № 14. Русскую подпись «Городской дом» сопровождает французский перевод «maison de ville».",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 14",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1140916722",
+    "originalSha1": "0d076d64b3ca97650c14363a528c25d4b3cf1a7d"
+  },
+  "city:veliky-novgorod-1": {
+    "note": "В подписи на открытке 1812 год относится к памятнику ополчению.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1270913684",
+    "originalSha1": "a2654e190f5bc003e5c226f5417a76d3ca035a1d"
+  },
+  "city:smolensk-1": {
+    "photographer": "Сергей Прокудин-Горский",
+    "note": "В коллекции Прокудина-Горского сохранился стеклянный негатив. Его цифровая копия имеет номер LC-DIG-prok-00410.",
+    "reverse": false,
+    "publication": "catalog",
+    "url": "https://www.loc.gov/pictures/item/2018680017/marc/",
+    "label": "Библиотека Конгресса США",
+    "catalogId": "LC-DIG-prok-00410",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1177018497",
+    "originalSha1": "d40daae3c26ecb1211169a0e4d89d85e8df9db4c"
+  },
+  "city:ufa-1": {
+    "photographer": "Сергей Прокудин-Горский",
+    "note": "В каталоге Прокудина-Горского вид на главную мечеть со Случевской горы датирован 1910 годом.",
+    "reverse": false,
+    "publication": "catalog",
+    "url": "https://www.loc.gov/pictures/collection/prok/item/2018679535/",
+    "label": "Библиотека Конгресса США",
+    "catalogId": "2018679535",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1144670136",
+    "originalSha1": "3edcf52b93bb3c4ea38f46ec1e1eb2fdfc261766"
+  },
+  "city:yekaterinburg-1": {
+    "photographer": "Сергей Прокудин-Горский",
+    "note": "Год указан в имени файла. Точная дата в описании снимка отсутствует.",
+    "reverse": false,
+    "publication": "unverified",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158589285",
+    "originalSha1": "48d67b5d2850fe5b85fb832a9fefb2abe2ab5237"
+  },
+  "city:perm-1": {
+    "note": "Вдоль левого края виден издательский оттиск художественно-фотографического магазина. Фамилия читается не полностью.",
+    "reverse": false,
+    "publication": "imprint",
+    "partialImprint": true,
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1277448758",
+    "originalSha1": "11720d13170f7b8b5287a2400312345860436928"
+  },
+  "city:ulyanovsk-1": {
+    "note": "Открытка № 1 с видом Симбирска. В описании издателем указан магазин «Семья и школа» в Симбирске.",
+    "reverse": false,
+    "publication": "unverified",
+    "number": "№ 1",
+    "publisher": "магазин «Семья и школа» в Симбирске",
+    "publisherBasis": "commons",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1165541970",
+    "originalSha1": "ece0c44a7c38d8705e500ab2bf2d581b1824637f"
+  },
+  "city:tula-1": {
+    "note": "Подпись на открытке указывает Московскую заставу. Серия определена по категории Викисклада.",
+    "reverse": false,
+    "publication": "unverified",
+    "url": "https://commons.wikimedia.org/wiki/Category:Publishing_Card_of_Kampel_(Tula)",
+    "label": "Открытки издателя на Викискладе",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1124867654",
+    "originalSha1": "646b93fd6a8871ed6ddfc87fef536818f01525b0"
+  }
+}

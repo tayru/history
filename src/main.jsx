@@ -1,12 +1,16 @@
 import { overlayYears } from './mapArchive';
 import { createRoot } from 'react-dom/client';
-import { useEffect, useState, useRef } from 'react';
-import { idMap, places, routeStops } from './data';
+import { flushSync } from 'react-dom';
+import { Fragment, useEffect, useState, useRef } from 'react';
+import { idMap, places, routeStops, loadPilot, pilotReady } from './data';
 import { AppContext, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
 import { Gallery } from './Gallery';
 import { Empire } from './Empire';
+import { RegionPicker } from './RegionPicker';
+import { ShareLink } from './ShareLink';
+import { mapLink, readRoute, regionName } from './mapRoute.mjs';
 import { City } from './City';
 import { Overlay } from './Overlay';
 import { streetHash } from './street.mjs';
@@ -20,12 +24,22 @@ import './gallery-links.css';
 import './heritage.css';
 import './adaptive.css';
 import './street.css';
+import './edition.css';
+import './atlas-ui.css';
 
 const tabs = {
   atlas: 'Карта',
-  region: 'Область',
+  region: 'Каталог',
   history: 'История',
-  photos: 'Фотоархив',
+  photos: 'Фото',
+  walks: 'Прогулки',
+};
+const tabIcons = {
+  atlas: 'map',
+  region: 'book-open',
+  history: 'calendar-days',
+  photos: 'images',
+  walks: 'footprints',
 };
 function linkedOverlay() {
   if (window.location.hash === '#old-voronezh') return [{ type: 'oldCity' }];
@@ -33,14 +47,61 @@ function linkedOverlay() {
   if (window.location.hash === '#rights') return [{ type: 'rights', title: 'Источники и права' }];
   if (window.location.hash === '#about') return [{ type: 'info' }];
   const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
-  if (!idMap.has(id)) return [];
+  if (!idMap?.has(id)) return [];
   const result = [{ type: 'record', id }];
   const story = idMap.get(id).photo;
   if (story != null && history.state?.atlasStory === id)
     result.push({ type: 'story', p: places[story], i: 0 });
   return result;
 }
+function pilotAddress() {
+  const hash = window.location.hash;
+  if (!hash) return new URLSearchParams(location.search).has('plans');
+  return (
+    ['#voronezh', '#old-voronezh', streetHash].includes(hash) ||
+    new URLSearchParams(hash.slice(1)).has('place')
+  );
+}
+function Booking({ failed, retry, cancel }) {
+  return (
+    <div className="pilotLoading" role="status">
+      {failed ? (
+        <>
+          Не удалось загрузить каталог Воронежа. <button onClick={retry}>Повторить</button>
+        </>
+      ) : (
+        <>
+          <span aria-hidden="true" /> Загружаем Воронеж и область…
+        </>
+      )}
+      <button onClick={cancel}>К карте России</button>
+    </div>
+  );
+}
 function App() {
+  const [pilotLoad, setPilotLoad] = useState(null);
+  const requestId = useRef(0);
+  function openPilot(action) {
+    if (pilotReady) return action();
+    const id = ++requestId.current;
+    setPilotLoad({ action });
+    loadPilot().then(
+      () => {
+        if (id !== requestId.current) return;
+        setPilotLoad(null);
+        setLocation((prev) => ({ ...prev, p: prev.p || places[0] }));
+        action();
+      },
+      () => {
+        if (id === requestId.current) setPilotLoad({ failed: true, action });
+      }
+    );
+  }
+  function cancelPilot() {
+    requestId.current++;
+    setPilotLoad(null);
+  }
+
   const [requestedPlan] = useState(
     () => !window.location.hash && new URLSearchParams(window.location.search).get('plans')
   );
@@ -49,6 +110,9 @@ function App() {
   const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
+  const [route, setRoute] = useState(() =>
+    readRoute(window.location.hash === '#about' ? history.state?.returnHash || '' : window.location.hash)
+  );
   const [stack, renderStack] = useState(linkedOverlay);
   // Canvas callbacks can outlive a render. Keep their navigation state current.
   const overlays = useRef(stack);
@@ -66,10 +130,12 @@ function App() {
     setStack([]);
   }
   function locationWithoutHash() {
-    return window.location.href.split('#')[0];
+    return window.location.href.split('#')[0] + (wasNational.current ? mapLink(route) : '#voronezh');
   }
   useEffect(() => {
     function navigate() {
+      cancelPilot();
+      if (!pilotReady && pilotAddress()) return openPilot(navigate);
       const linked = linkedOverlay();
       const current = overlays.current;
       if (
@@ -78,6 +144,18 @@ function App() {
           history.state?.atlasPhoto?.id === current.at(-1).id)
       )
         return;
+      const hash = window.location.hash;
+      if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
+        const national = !hash || hash.startsWith('#region=');
+        preferredMap.current = national;
+        setEmpire(national);
+        if (national) setRoute(readRoute(hash));
+        if (national || wasNational.current) {
+          setMode('atlas');
+          setDirectory('atlas');
+          send(null);
+        }
+      }
       const index = current.findLastIndex((x) => x.type === linked[0]?.type && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
       else if (linked.length) setStack(linked);
@@ -89,18 +167,77 @@ function App() {
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
   const [location, setLocation] = useState({
-    p: places[0],
+    p: places?.[0],
     i: 0,
     action: startPlans ? 'plans' : '',
     initialYear,
   });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
-  const [empire, setEmpire] = useState(() => !startPlans && stack.length === 0);
+  const [empire, setEmpire] = useState(
+    () =>
+      !startPlans &&
+      window.location.hash !== '#voronezh' &&
+      (!stack.length ||
+        stack[0].type === 'rights' ||
+        (stack[0].type === 'info' && (!pilotReady || history.state?.national !== false)))
+  );
+  const wasNational = useRef(empire);
+  wasNational.current = empire;
   const preferredMap = useRef(empire);
-  function chooseMap(national) {
+  useEffect(() => {
+    const title =
+      stack.at(-1)?.title ||
+      (empire
+        ? (route.view === 'walks'
+            ? 'Прогулки · '
+            : route.view === 'compare'
+              ? 'Тогда и сейчас · '
+              : route.view === 'plans'
+                ? 'Планы городов · '
+                : '') + regionName(route.id)
+        : 'Воронеж и область');
+    document.title = title + ' · Исторический атлас России';
+  }, [stack, empire, route.id, route.view]);
+  function changeRoute(next, replace = false) {
+    cancelPilot();
+    const hash = mapLink(next);
+    if (window.location.hash !== hash)
+      history[replace ? 'replaceState' : 'pushState'](
+        next.object ? { atlasEmpire: true } : null,
+        '',
+        hash
+      );
+    setRoute(next);
+  }
+  function chooseRegion(code, view = 'map') {
+    if (code === 'voronezh' && !pilotReady) return openPilot(() => chooseRegion(code));
+    const national = code !== 'voronezh';
     preferredMap.current = national;
     setEmpire(national);
+    setStack([]);
+    setMode('atlas');
+    setDirectory('atlas');
     send(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('plans')) {
+      url.searchParams.delete('plans');
+      history.replaceState(history.state, '', url);
+    }
+    if (national) changeRoute(readRoute(mapLink({ id: code, view })));
+    else if (window.location.hash !== '#voronezh') history.pushState(null, '', '#voronezh');
+  }
+  function find() {
+    if (!empire) return show('search');
+    // Focus inside the original user gesture, including on mobile keyboards.
+    if (route.view === 'walks' || route.view === 'compare') {
+      flushSync(() => changeRoute(readRoute(mapLink({ id: route.id }))));
+    } else if (document.querySelector('.mapWide')) {
+      flushSync(() => document.getElementById('toggleMap')?.click());
+    }
+    const input = document.getElementById('rgQuery');
+    input?.focus();
+    input?.select();
+    input?.scrollIntoView({ block: 'nearest' });
   }
   function go(mode, params) {
     if (mode === 'atlas' && params) preferredMap.current = false;
@@ -160,7 +297,11 @@ function App() {
     if (type === 'story' && parent?.type === 'record')
       history.pushState({ atlasStory: parent.id }, '', window.location.href);
     if (type === 'info' && !parent && window.location.hash !== '#about')
-      history.pushState({ atlasAbout: true }, '', '#about');
+      history.pushState(
+        { atlasAbout: true, national: wasNational.current, returnHash: window.location.hash },
+        '',
+        '#about'
+      );
     if (type === 'oldCity' && window.location.hash !== '#old-voronezh')
       history.pushState({ atlasOld: true }, '', '#old-voronezh');
     if (type === 'street' && window.location.hash !== streetHash)
@@ -172,6 +313,10 @@ function App() {
     setStack([...base, { type, ...options }]);
   }
   function close() {
+    if (overlays.current.at(-1)?.type === 'empire') {
+      if (history.state?.atlasEmpire) return history.back();
+      changeRoute({ ...readRoute(window.location.hash), object: '' }, true);
+    }
     if (overlays.current.at(-1)?.type === 'rights' && window.location.hash === '#rights')
       history.replaceState(null, '', locationWithoutHash());
     if (overlays.current.at(-1)?.type === 'oldCity') {
@@ -215,7 +360,7 @@ function App() {
     setLocation({ p, i });
     clearOverlays();
   }
-  function openMap(action = '', p = location.p, i = location.i) {
+  function openMap(action = '', p = location.p || places[0], i = location.i) {
     if (period && p.frames[i][1] !== period) setPeriod(0);
     setLocation({ action, p, i });
     go('map');
@@ -238,12 +383,12 @@ function App() {
         (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyK'))
       ) {
         e.preventDefault();
-        show('search');
+        find();
       }
     }
     window.addEventListener('keydown', keys);
     return () => window.removeEventListener('keydown', keys);
-  }, [stack.length]);
+  }, [stack.length, empire, route]);
   const top = stack.at(-1);
   return (
     <AppContext.Provider
@@ -272,29 +417,75 @@ function App() {
       <a className="skip" href="#content">
         Перейти к содержанию
       </a>
-      <header>
-        <Brand national={empire} />
+      <header className={empire ? 'nationHead' : 'pilotHead'}>
+        <Brand
+          scope={empire ? (route.id === 'all' ? 'Россия' : regionName(route.id)) : 'Воронеж и область'}
+        />
         <nav aria-label="Разделы атласа">
-          {Object.entries(tabs).map(([m, title]) => (
-            <button
-              key={m}
-              data-nav={m}
-              aria-pressed={(mode === 'map' ? 'atlas' : mode) === m}
-              onClick={() => go(m)}
-            >
-              {title}
-            </button>
-          ))}
+          {empire ? (
+            <>
+              <button
+                data-nav="atlas"
+                aria-pressed={route.view === 'map'}
+                onClick={() => changeRoute({ ...route, view: 'map' })}
+              >
+                <Icon name="map" />
+                Карта
+              </button>
+              <RegionPicker id={route.id} onSelect={chooseRegion} />
+              <button
+                data-nav="timeline"
+                aria-pressed={route.view === 'timeline'}
+                onClick={() => changeRoute({ ...route, view: 'timeline' })}
+              >
+                <Icon name="calendar-days" />
+                История
+              </button>
+              <button
+                data-nav="photos"
+                aria-pressed={route.view === 'photos' || route.view === 'compare'}
+                onClick={() => changeRoute({ ...route, view: 'photos' })}
+              >
+                <Icon name="images" />
+                Фото
+              </button>
+              <button
+                data-nav="walks"
+                aria-pressed={route.view === 'walks'}
+                onClick={() => changeRoute(readRoute(mapLink({ id: route.id, view: 'walks' })))}
+              >
+                <Icon name="footprints" /> Прогулки
+              </button>
+            </>
+          ) : (
+            <>
+              {Object.entries(tabs).map(([m, title]) => (
+                <Fragment key={m}>
+                  <button
+                    data-nav={m}
+                    aria-pressed={(mode === 'map' ? 'atlas' : mode) === m}
+                    onClick={() => (m === 'walks' ? chooseRegion('36', 'walks') : go(m))}
+                  >
+                    <Icon name={tabIcons[m]} />
+                    {title}
+                  </button>
+                  {m === 'atlas' && <RegionPicker id="voronezh" onSelect={chooseRegion} />}
+                </Fragment>
+              ))}
+            </>
+          )}
         </nav>
         <button
           id="findAll"
-          aria-label="Поиск по атласу"
-          aria-keyshortcuts="/"
-          onClick={() => show('search')}
+          aria-label={empire ? 'Поиск по карте' : 'Поиск по атласу'}
+          title="Поиск (/)"
+          aria-keyshortcuts="/ Control+k Meta+k"
+          onClick={find}
         >
           <Icon name="search" />
           <span>Поиск</span>
         </button>
+        {(empire || mode === 'atlas') && <ShareLink />}
         <button id="info" aria-label="О проекте" onClick={() => show('info')}>
           <Icon name="info" />
           <span>О проекте</span>
@@ -303,18 +494,68 @@ function App() {
       <main id="content" tabIndex={-1}>
         <div hidden={mode !== directory}>
           {empire ? (
-            <Empire back={() => chooseMap(false)} />
+            <Empire
+              route={route}
+              change={changeRoute}
+              select={chooseRegion}
+              back={() => chooseRegion('voronezh')}
+            />
           ) : (
-            <Directory mode={directory} request={request} onEmpire={() => chooseMap(true)} />
+            <Directory mode={directory} request={request} onEmpire={() => chooseRegion('all')} />
           )}
         </div>
         {mode === 'map' && <City />}
         {mode === 'photos' && <Gallery />}
       </main>
+      {pilotLoad && (
+        <Booking
+          failed={pilotLoad.failed}
+          retry={() => openPilot(pilotLoad.action)}
+          cancel={() => {
+            cancelPilot();
+            chooseRegion('all');
+          }}
+        />
+      )}
       {top && (
         <Overlay key={stack.length + '-' + top.type + '-' + (top.id || top.p?.id || '')} item={top} />
       )}
     </AppContext.Provider>
   );
 }
-createRoot(document.getElementById('root')).render(<App />);
+function Start() {
+  const [boot, setBoot] = useState(() => (pilotReady || !pilotAddress() ? 'ready' : 'loading'));
+  useEffect(() => {
+    if (boot !== 'loading') return;
+    let current = true;
+    const update = () => {
+      if (current && !pilotAddress()) setBoot('ready');
+    };
+    window.addEventListener('popstate', update);
+    loadPilot().then(
+      () => {
+        if (current) setBoot('ready');
+      },
+      () => {
+        if (current) setBoot('failed');
+      }
+    );
+    return () => {
+      current = false;
+      window.removeEventListener('popstate', update);
+    };
+  }, [boot]);
+  return boot === 'ready' ? (
+    <App />
+  ) : (
+    <Booking
+      failed={boot === 'failed'}
+      retry={() => setBoot('loading')}
+      cancel={() => {
+        history.replaceState(null, '', window.location.pathname + '#region=all');
+        setBoot('ready');
+      }}
+    />
+  );
+}
+createRoot(document.getElementById('root')).render(<Start />);

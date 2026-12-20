@@ -12,7 +12,8 @@ export function archiveCredit(frame, credits) {
 }
 
 export function licenseName(label) {
+  if (label === 'FAL') return 'FAL 1.3';
   if (label === 'Attribution') return 'С указанием авторства';
-  if (label === 'Public domain') return 'Общественное достояние';
+  if (label === 'Public domain') return 'Общественное достояние по данным источника';
   return label;
 }

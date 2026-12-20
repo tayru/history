@@ -1,3 +1,4 @@
+import {onPilot} from './data';
 import {
   lite,
   renames,
@@ -33,6 +34,7 @@ function add(m, x, title, sub, extra = '', alias = '') {
   const index = lite([title, sub, dataIndex.get(x) || '', extra].join(' '));
   entries.push({ m, x, title, sub, index, head: lite(title), alias: lite(alias), id: entries.length });
 }
+onPilot(() => {
 for (const p of places)
   add(
     'photos',
@@ -91,6 +93,7 @@ for (const x of cat)
 for (const x of library)
   add('library', x, x.title, [x.period, x.org].filter(Boolean).join(' · '), x.access);
 
+});
 export { labels, entries };
 import { historicAddress } from './address.mjs';
 export function search(query) {

@@ -1,0 +1,710 @@
+[
+  {
+    "id": "petersburg-1",
+    "region": "78",
+    "city": "Санкт-Петербург",
+    "title": "Казанский собор с Невского проспекта",
+    "reg": "781520264950006",
+    "note": "Сопоставьте купол и правый край полукруглой колоннады. На старом снимке перед собором открытая площадь, на новом её занимают дорожки и стриженые кусты.",
+    "before": {
+      "file": "Kazan_Cathedral,_St._Petersburg,_Russia_LCCN2014646331.jpg",
+      "hash": "29",
+      "year": "около 1880",
+      "author": "Фотограф неизвестен · Библиотека Конгресса США",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kazan_Cathedral%2C_St._Petersburg%2C_Russia_LCCN2014646331.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=982563985"
+    },
+    "after": {
+      "file": "Казанский_собор_(осенним_днем)_3.jpg",
+      "hash": "5a",
+      "year": "2021",
+      "author": "Сергей Леончук",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%BE%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%BC_%D0%B4%D0%BD%D0%B5%D0%BC)_3.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973897223"
+    }
+  },
+  {
+    "id": "moscow-1",
+    "region": "77",
+    "city": "Москва",
+    "title": "Верхние торговые ряды на Красной площади",
+    "reg": "771811313190006",
+    "note": "Найдите две узкие башенки над центральным входом в ГУМ. На старой фотографии перед фасадом стоят конные экипажи, на новой площадь заполнили пешеходы.",
+    "before": {
+      "file": "Москва._Красная_пл._Торг.ряды_и_лобное_место._1897~1900_П.Павлов_1_19-3.jpg",
+      "hash": "75",
+      "year": "1897–1901",
+      "author": "П. Павлов",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BB._%D0%A2%D0%BE%D1%80%D0%B3.%D1%80%D1%8F%D0%B4%D1%8B_%D0%B8_%D0%BB%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5_%D0%BC%D0%B5%D1%81%D1%82%D0%BE._1897~1900_%D0%9F.%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2_1_19-3.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=721113675"
+    },
+    "after": {
+      "file": "GUM,_Moscow,_Russia.jpg",
+      "hash": "83",
+      "year": "2005",
+      "author": "Josef F. Stuefer",
+      "license": "CC BY 2.0",
+      "terms": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:GUM%2C_Moscow%2C_Russia.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1219141101"
+    }
+  },
+  {
+    "id": "yaroslavl-1",
+    "region": "76",
+    "city": "Ярославль",
+    "title": "Ильинско-Тихоновская церковь",
+    "reg": "771410039500006",
+    "note": "На снимке Прокудина-Горского над фронтоном видны две башенки. На новом фото за рядом колонн выступает только купол с золотой главкой.",
+    "before": {
+      "file": "JOF005-Church-eliah-tikhon-yar.jpg",
+      "hash": "d3",
+      "year": "1910",
+      "author": "С. М. Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:JOF005-Church-eliah-tikhon-yar.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1128164442"
+    },
+    "after": {
+      "file": "Восточный_фасад_Ильинско-Тихоновской_церкви_в_Рубленом_городе.jpg",
+      "hash": "3a",
+      "year": "2022",
+      "author": "Чуринъ",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_%D0%98%D0%BB%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%BE-%D0%A2%D0%B8%D1%85%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D0%B2_%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BE%D0%BC_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1041270567"
+    }
+  },
+  {
+    "id": "kaluga-1",
+    "region": "40",
+    "city": "Калуга",
+    "title": "Ворота Гостиного двора",
+    "reg": "401520254780006",
+    "note": "В центре старой открытки виден проезд с высоким фигурным завершением. На общем плане найдите те же ворота по белой кайме и ряду стрельчатых арок.",
+    "before": {
+      "file": "Kaluga._N13_Gates_of_trading_rows.jpg",
+      "hash": "fe",
+      "year": "1914",
+      "author": "Шерер, Набгольц и Ко · фотокопия",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaluga._N13_Gates_of_trading_rows.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1192020388",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Kaluga._N13_Gates_of_trading_rows.jpg"
+    },
+    "after": {
+      "file": "Ансамбль_Гостиного_двора,_Калуга,_Калужская_область_2.jpg",
+      "hash": "61",
+      "year": "2017",
+      "author": "Сергей Дорогань",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B2%D0%BE%D1%80%D0%B0%2C_%D0%9A%D0%B0%D0%BB%D1%83%D0%B3%D0%B0%2C_%D0%9A%D0%B0%D0%BB%D1%83%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C_2.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1066301982"
+    }
+  },
+  {
+    "id": "kazan-1",
+    "region": "16",
+    "city": "Казань",
+    "title": "Художественное училище",
+    "reg": "161711110620006",
+    "note": "Оба кадра показывают угол здания с высокой аркой у самой крыши. Проследите за рядами окон и сравните ограду на открытке с тротуаром у проезжей части.",
+    "before": {
+      "file": "Казань._Художественная_школа.2.JPG",
+      "hash": "e2",
+      "year": "до 1917",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%88%D0%BA%D0%BE%D0%BB%D0%B0.2.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=977971707",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e2/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%88%D0%BA%D0%BE%D0%BB%D0%B0.2.JPG"
+    },
+    "after": {
+      "file": "Художественное_училище_Казань.JPG",
+      "hash": "e7",
+      "year": "2015",
+      "author": "Anisantha",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5_%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246843988"
+    }
+  },
+  {
+    "id": "suzdal-1",
+    "region": "33",
+    "city": "Суздаль",
+    "title": "Ильинская церковь над Каменкой",
+    "reg": "331410133920056",
+    "note": "Изгиб Каменки ведёт взгляд к церкви на холме. На фотографии Прокудина-Горского видны луга по обеим сторонам реки, на более близком плане через воду проходит узкая переправа.",
+    "before": {
+      "file": "ElijahChurch-s2.jpg",
+      "hash": "89",
+      "year": "1912",
+      "author": "С. М. Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:ElijahChurch-s2.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1227728095"
+    },
+    "after": {
+      "file": "Ильинская_церковь_и_река_Каменка.jpg",
+      "hash": "bf",
+      "year": "2014",
+      "author": "Spalexxx",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BB%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B8_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%B0.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=939197298"
+    }
+  },
+  {
+    "id": "kineshma-1",
+    "region": "37",
+    "city": "Кинешма",
+    "title": "Троицкий собор на Советской улице",
+    "reg": "371410267790026",
+    "note": "Сравните белый портик и высокое арочное окно справа от него. В новом кадре над портиком видны боковые главки и барабан центрального купола целиком.",
+    "before": {
+      "file": "Cathedral_in_Kineshma_by_Sergey_Prokudin-Gorsky_1910.jpg",
+      "hash": "8f",
+      "year": "1910",
+      "author": "С. М. Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_in_Kineshma_by_Sergey_Prokudin-Gorsky_1910.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1118390669",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Cathedral_in_Kineshma_by_Sergey_Prokudin-Gorsky_1910.jpg"
+    },
+    "after": {
+      "file": "Собор_Троицы_Живоначальной_в_Кинешме_(1838).jpg",
+      "hash": "50",
+      "year": "2009",
+      "author": "Belliy",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D1%8B_%D0%96%D0%B8%D0%B2%D0%BE%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%B2_%D0%9A%D0%B8%D0%BD%D0%B5%D1%88%D0%BC%D0%B5_(1838).jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246773353"
+    }
+  },
+  {
+    "id": "tomsk-1",
+    "region": "70",
+    "city": "Томск",
+    "title": "Главный корпус Томского университета",
+    "reg": "701410324400006",
+    "note": "Три арки входа и треугольный фронтон видны на обоих снимках. Сравните низкие посадки у здания на открытке с кронами деревьев, которые теперь закрывают часть окон.",
+    "before": {
+      "file": "Императорский_томский_университет_-_главный_корпус.jpg",
+      "hash": "6d",
+      "year": "1905",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%BE%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82_-_%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1264335157"
+    },
+    "after": {
+      "file": "Главный_корпус_Томского_Государственного_Университета.JPG",
+      "hash": "78",
+      "year": "2010",
+      "author": "Ksenyabagrintseva",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%A2%D0%BE%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1283039785"
+    }
+  },
+  {
+    "id": "nizhny-1",
+    "region": "52",
+    "city": "Нижний Новгород",
+    "title": "Городской театр на Большой Покровской",
+    "reg": "521410083080006",
+    "note": "Сравните скошенный угол здания и ряд высоких арок над входом. На дневном снимке у театра ждут извозчики, на зимнем вечернем кадре подсветка подчёркивает каждый этаж.",
+    "before": {
+      "file": "Nikolaevsky_Theatre_Nizhny_Novgorod.JPG",
+      "hash": "38",
+      "year": "1913",
+      "author": "Максим Дмитриев",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaevsky_Theatre_Nizhny_Novgorod.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=917890093"
+    },
+    "after": {
+      "file": "Nizhny_Novgorod_13-02-2024_Drama_Theatre.jpg",
+      "hash": "8a",
+      "year": "2024",
+      "author": "AlexTref871",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Nizhny_Novgorod_13-02-2024_Drama_Theatre.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1160178625"
+    }
+  },
+  {
+    "id": "samara-1",
+    "region": "63",
+    "city": "Самара",
+    "title": "Городской театр на площади Чапаева",
+    "reg": "631510247710006",
+    "note": "Слева и справа от главного входа поднимаются две шатровые башни. На открытке за ними видно небо, на новом снимке над скатом крыши выступает высокая надстройка.",
+    "before": {
+      "file": "Городской_театр_Самара.jpg",
+      "hash": "25",
+      "year": "до 1917",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1169406291"
+    },
+    "after": {
+      "file": "Самарский_городской_театр.JPG",
+      "hash": "f3",
+      "year": "2014",
+      "author": "Insider",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1270585337"
+    }
+  },
+  {
+    "id": "omsk-1",
+    "region": "55",
+    "city": "Омск",
+    "title": "Никольский казачий собор",
+    "reg": "551410057980006",
+    "note": "Сопоставьте купол и шпиль колокольни. На открытке они выделяются над просторной площадью, на новом снимке нижнюю часть собора почти скрывает листва.",
+    "before": {
+      "file": "Никольский_Казачий_собор._Омск.jpg",
+      "hash": "8d",
+      "year": "1915",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%9A%D0%B0%D0%B7%D0%B0%D1%87%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._%D0%9E%D0%BC%D1%81%D0%BA.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1140956427",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/8d/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%9A%D0%B0%D0%B7%D0%B0%D1%87%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._%D0%9E%D0%BC%D1%81%D0%BA.jpg"
+    },
+    "after": {
+      "file": "Свято-Никольский_казачий_собор._1833-1840.jpg",
+      "hash": "15",
+      "year": "2011",
+      "author": "Крылов Иван",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE-%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%B7%D0%B0%D1%87%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._1833-1840.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1223118423"
+    }
+  },
+  {
+    "id": "vladivostok-1",
+    "region": "25",
+    "city": "Владивосток",
+    "title": "Универмаг «Кунст и Альберс» на Светланской",
+    "reg": "251410165680005",
+    "note": "По ряду арочных окон и высокой башенке легко узнать угловой магазин. На открытке витрины прикрыты полосатыми навесами, в новом кадре вдоль фасада видны открытые окна и дорожные знаки.",
+    "before": {
+      "file": "Old_Vladivostok.jpg",
+      "hash": "52",
+      "year": "до 1917",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Vladivostok.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1241806721",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/52/Old_Vladivostok.jpg"
+    },
+    "after": {
+      "file": "Владивосток_Светланская_35_2025.jpg",
+      "hash": "b1",
+      "year": "2025",
+      "author": "Serhiomatviavelli",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA_%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_35_2025.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1294906314"
+    }
+  },
+  {
+    "id": "chita-1",
+    "region": "75",
+    "city": "Чита",
+    "title": "Здание синагоги на Ингодинской улице",
+    "reg": "231210000700005",
+    "note": "Сравните башни по сторонам входа. На открытке позади них возвышается большой купол, а на современной фотографии хорошо видна линия плоской крыши.",
+    "before": {
+      "file": "Chita._Synagogue_(03).jpg",
+      "hash": "48",
+      "year": "1910-е",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Chita._Synagogue_(03).jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1123692430"
+    },
+    "after": {
+      "file": "Чита,_синагога.jpg",
+      "hash": "75",
+      "year": "2018",
+      "author": "E.Kutysheva",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B8%D1%82%D0%B0%2C_%D1%81%D0%B8%D0%BD%D0%B0%D0%B3%D0%BE%D0%B3%D0%B0.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=696526679"
+    }
+  },
+  {
+    "id": "novosibirsk-1",
+    "region": "54",
+    "city": "Новосибирск",
+    "title": "Покровская церковь на Октябрьской улице",
+    "reg": "571410026890005",
+    "note": "На открытке с названием «Ново-Николаевск» по сторонам деревянной церкви видны низкие дома. На новом снимке за крышей и двумя башенками поднимается многоэтажное здание.",
+    "before": {
+      "file": "Pokrov_church_before_1910.jpg",
+      "hash": "d5",
+      "year": "до 1910",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Pokrov_church_before_1910.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289486819",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Pokrov_church_before_1910.jpg"
+    },
+    "after": {
+      "file": "Октябрьская,_9,_Новосибирск.jpg",
+      "hash": "06",
+      "year": "2012",
+      "author": "Фюсун",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2C_9%2C_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289486831"
+    }
+  },
+  {
+    "id": "tobolsk-1",
+    "region": "72",
+    "city": "Тобольск",
+    "title": "Старая губернская гимназия",
+    "reg": "731410014580006",
+    "note": "На фотографии Уссаковского центральный вход обрамляют высокие колонны. В том же месте на новом снимке видны три окна под невысоким треугольным фронтоном.",
+    "before": {
+      "file": "Тобольск._Бывшая_гимназия,_ныне_гимназический_пансион.png",
+      "hash": "34",
+      "year": "1899",
+      "author": "Иван Константинович Уссаковский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D0%B1%D0%BE%D0%BB%D1%8C%D1%81%D0%BA._%D0%91%D1%8B%D0%B2%D1%88%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F%2C_%D0%BD%D1%8B%D0%BD%D0%B5_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BD%D1%81%D0%B8%D0%BE%D0%BD.png",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1019156936"
+    },
+    "after": {
+      "file": "Buildings_in_Tobolsk_(2026-05-13)_-_0_21.jpg",
+      "hash": "79",
+      "year": "2026",
+      "author": "Vyacheslav Bukharov",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Buildings_in_Tobolsk_(2026-05-13)_-_0_21.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1250915318"
+    }
+  },
+  {
+    "id": "mozhaysk-1",
+    "region": "50",
+    "city": "Можайск",
+    "title": "Ново-Никольский собор над оврагом",
+    "reg": "501410411560006",
+    "note": "Проследите линию склона от деревянных домов до красных стен собора. На старом снимке между домами и храмом тянется открытая тропа. На новом склоны почти скрыты кронами.",
+    "before": {
+      "file": "Prokudin-Gorskii-24.jpg",
+      "hash": "34",
+      "year": "1911–1912",
+      "author": "Сергей Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Prokudin-Gorskii-24.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1309345738"
+    },
+    "after": {
+      "file": "Mozhayisk_StNicholasChurch.JPG",
+      "hash": "a2",
+      "year": "2012",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mozhayisk_StNicholasChurch.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=685656703"
+    }
+  },
+  {
+    "id": "taganrog-1",
+    "region": "61",
+    "city": "Таганрог",
+    "title": "Старый вокзал на площади Восстания",
+    "reg": "611510398290005",
+    "note": "Сосчитайте высокие арки между выступающими частями фасада. На открытке перед ними свободная площадь. На снимке 2021 года несколько арок закрывает паровоз.",
+    "before": {
+      "file": "Таганрог_Железнодорожный_вокзал2.jpg",
+      "hash": "4b",
+      "year": "1900–1917",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B0%D0%B3%D0%B0%D0%BD%D1%80%D0%BE%D0%B3_%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB2.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240208795"
+    },
+    "after": {
+      "file": "Taganrog-II_railway_station_building_-_front_cropped.jpg",
+      "hash": "29",
+      "year": "2021",
+      "author": "Alexander Roumega",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Taganrog-II_railway_station_building_-_front_cropped.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1095482794"
+    }
+  },
+  {
+    "id": "rostov-on-don-1",
+    "region": "61",
+    "city": "Ростов-на-Дону",
+    "title": "Городская дума на Большой Садовой",
+    "reg": "611510278960006",
+    "note": "На углу здания найдите купол, а под ним два яруса балконов. На открытке видны витрины по обе стороны от угла. На современном снимке левую часть фасада закрывают деревья.",
+    "before": {
+      "file": "Ростов_на_Дону_городской_дом.jpg",
+      "hash": "15",
+      "year": "1900–1917",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%94%D0%BE%D0%BD%D1%83_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BC.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1140916722"
+    },
+    "after": {
+      "file": "Rostov_City_Hall_2021.jpg",
+      "hash": "6f",
+      "year": "2021",
+      "author": "pavljenko",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostov_City_Hall_2021.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1039884573"
+    }
+  },
+  {
+    "id": "veliky-novgorod-1",
+    "region": "53",
+    "city": "Великий Новгород",
+    "title": "Дворянское собрание на Софийской площади",
+    "reg": "531410146620005",
+    "note": "Сравните центральные входы. За обелиском на открытке видны три высоких окна под фигурной крышей. На новом снимке перед входом стоят колонны, а по краям площади выросли деревья.",
+    "before": {
+      "file": "Gentry_Assembly_Building.jpg",
+      "hash": "03",
+      "year": "1911",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gentry_Assembly_Building.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1270913684"
+    },
+    "after": {
+      "file": "Великий_Новгород,_дворянское_собрание_сверху.jpg",
+      "hash": "44",
+      "year": "2021",
+      "author": "Красный",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217408676"
+    }
+  },
+  {
+    "id": "smolensk-1",
+    "region": "67",
+    "city": "Смоленск",
+    "title": "Успенский собор на Соборной горе",
+    "reg": "681210004760006",
+    "note": "Найдите собор над полосой деревянных крыш. На крупном плане различимы круглые окна под карнизом и узкие белые полосы, которые делят бирюзовый фасад.",
+    "before": {
+      "file": "Smolensk_Cathedral.jpg",
+      "hash": "25",
+      "year": "1911–1912",
+      "author": "Сергей Прокудин-Горский · цифровая обработка Олега Полякова",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Smolensk_Cathedral.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1177018497"
+    },
+    "after": {
+      "file": "Вид_вечером.jpg",
+      "hash": "f0",
+      "year": "2014",
+      "author": "Николай Смолянкин",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1243507937"
+    }
+  },
+  {
+    "id": "ufa-1",
+    "region": "02",
+    "city": "Уфа",
+    "title": "Первая соборная мечеть",
+    "reg": "021410052740005",
+    "note": "На обоих снимках мечеть возвышается над крышами домов. В 1910 году минарет виден справа от купола, сто лет спустя слева. Фотографы смотрели на мечеть с разных сторон.",
+    "before": {
+      "file": "Главная_мечеть_Уфы_(Местожительство_муфтия)._1910_год.Фотограф-Прокудин-Горский._-_panoramio.jpg",
+      "hash": "b3",
+      "year": "1910",
+      "author": "Сергей Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A3%D1%84%D1%8B_(%D0%9C%D0%B5%D1%81%D1%82%D0%BE%D0%B6%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE_%D0%BC%D1%83%D1%84%D1%82%D0%B8%D1%8F)._1910_%D0%B3%D0%BE%D0%B4.%D0%A4%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84-%D0%9F%D1%80%D0%BE%D0%BA%D1%83%D0%B4%D0%B8%D0%BD-%D0%93%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9._-_panoramio.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1144670136"
+    },
+    "after": {
+      "file": "Первая_соборная_мечеть._Взгляд_из_далека.JPG",
+      "hash": "f2",
+      "year": "2010",
+      "author": "Mucharraf",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C._%D0%92%D0%B7%D0%B3%D0%BB%D1%8F%D0%B4_%D0%B8%D0%B7_%D0%B4%D0%B0%D0%BB%D0%B5%D0%BA%D0%B0.JPG",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1252059730"
+    }
+  },
+  {
+    "id": "yekaterinburg-1",
+    "region": "66",
+    "city": "Екатеринбург",
+    "title": "Усадьба Расторгуевых и Харитоновых",
+    "reg": "661720842520006",
+    "note": "Найдите треугольный фронтон над шестью колоннами главного дома. У Прокудина-Горского виден длинный ряд построек справа. Зимний снимок позволяет рассмотреть второй портик за углом.",
+    "before": {
+      "file": "1910Усадьба_Расторгуевых-Харитоновых.jpg",
+      "hash": "70",
+      "year": "около 1910",
+      "author": "Сергей Прокудин-Горский",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:1910%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0_%D0%A0%D0%B0%D1%81%D1%82%D0%BE%D1%80%D0%B3%D1%83%D0%B5%D0%B2%D1%8B%D1%85-%D0%A5%D0%B0%D1%80%D0%B8%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D1%85.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158589285"
+    },
+    "after": {
+      "file": "Усадьба_Расторгуева-Харитонова_2019_02.jpg",
+      "hash": "be",
+      "year": "2019",
+      "author": "Мазур Владимир",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0_%D0%A0%D0%B0%D1%81%D1%82%D0%BE%D1%80%D0%B3%D1%83%D0%B5%D0%B2%D0%B0-%D0%A5%D0%B0%D1%80%D0%B8%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0_2019_02.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=786317844"
+    }
+  },
+  {
+    "id": "perm-1",
+    "region": "59",
+    "city": "Пермь",
+    "title": "Спасо-Преображенский собор",
+    "reg": "591610574830016",
+    "note": "Над домами на старой открытке видны купол и шпиль колокольни. На новом снимке колокольня ближе к зрителю, а за ней справа виден тот же купол. Обратите внимание на колонны у входа.",
+    "before": {
+      "file": "Кафедральный_собор_и_Консистория_555546.jpg",
+      "hash": "54",
+      "year": "1880–1902",
+      "author": "Фотограф неизвестен",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%B8_%D0%9A%D0%BE%D0%BD%D1%81%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_555546.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1277448758"
+    },
+    "after": {
+      "file": "Views_of_Perm_(July_2024)_-_1.jpg",
+      "hash": "c1",
+      "year": "2024",
+      "author": "Vyacheslav Bukharov",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_of_Perm_(July_2024)_-_1.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1316356699"
+    }
+  },
+  {
+    "id": "ulyanovsk-1",
+    "region": "73",
+    "city": "Ульяновск",
+    "title": "Памятник Карамзину в Симбирске",
+    "reg": "731510246110006",
+    "note": "Слева на постаменте виден портрет Карамзина в круглом медальоне, справа рельеф. Сравните узор ограды на открытке и на зимней фотографии.",
+    "before": {
+      "file": "Памятник_Н._М._Карамзину_(1)_(Симбирск).jpg",
+      "hash": "a6",
+      "year": "1910",
+      "author": "Фотограф неизвестен · издательство магазина «Семья и школа» в Симбирске",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9D._%D0%9C._%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B7%D0%B8%D0%BD%D1%83_(1)_(%D0%A1%D0%B8%D0%BC%D0%B1%D0%B8%D1%80%D1%81%D0%BA).jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1165541970",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9D._%D0%9C._%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B7%D0%B8%D0%BD%D1%83_%281%29_%28%D0%A1%D0%B8%D0%BC%D0%B1%D0%B8%D1%80%D1%81%D0%BA%29.jpg"
+    },
+    "after": {
+      "file": "Памятник_Карамзину_(4).jpg",
+      "hash": "df",
+      "year": "2020",
+      "author": "Segnaless",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B7%D0%B8%D0%BD%D1%83_(4).jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=991362314"
+    }
+  },
+  {
+    "id": "tula-1",
+    "region": "71",
+    "city": "Тула",
+    "title": "Храм Сергия Радонежского у Московской заставы",
+    "reg": "711710976300005",
+    "note": "На открытке храм виден между колокольней и обелисками заставы. На новом снимке можно различить кирпичные арки над окнами и светлые вставки под куполом.",
+    "before": {
+      "file": "Church_of_Saint_Sergius_of_Radonezh_(Tula).jpg",
+      "hash": "55",
+      "year": "до 1923 года",
+      "author": "Фотограф неизвестен · серия открыток М. А. Кампеля",
+      "license": "Public domain",
+      "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sergius_of_Radonezh_(Tula).jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1124867654"
+    },
+    "after": {
+      "file": "Saint_Sergius_Church_near_Moscow_Gate_(Tula,_Russia)_2.jpg",
+      "hash": "09",
+      "year": "2022",
+      "author": "Celest",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Sergius_Church_near_Moscow_Gate_(Tula%2C_Russia)_2.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=778116091",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/09/Saint_Sergius_Church_near_Moscow_Gate_%28Tula%2C_Russia%29_2.jpg"
+    }
+  }
+]

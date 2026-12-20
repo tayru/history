@@ -1,0 +1,119 @@
+#mapActions .actionBar .compactShare {
+  margin: 0;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+}
+#mapActions .compactShare > span:first-of-type {
+  display: none;
+}
+#mapActions .compactShare > svg {
+  display: block;
+}
+#timebar.planBar[role='group'] {
+  width: min(990px, calc(100% - 2 * var(--gap)));
+  gap: 10px;
+}
+#timebar.planBar .planChoices {
+  flex-basis: 182px;
+}
+#timebar.planBar .planCompare {
+  width: 120px;
+  min-height: 40px;
+}
+#timebar.planBar select {
+  padding-inline: 2px;
+}
+#timebar.planBar #opacity {
+  height: 40px;
+  touch-action: pan-y;
+  accent-color: #006d99;
+}
+#timebar.planBar .planReset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 4px;
+  min-height: 40px;
+  color: #075e80;
+  font-weight: 700;
+}
+#timebar.planBar .planReset output {
+  text-align: right;
+}
+#timebar.planBar .planReset span {
+  font-size: 19px;
+}
+#timebar.planBar .planReset:hover,
+#timebar.planBar .todaySwitch,
+#timebar.planBar .leavePlan {
+  background: #e8f1f5;
+  color: #075e80;
+}
+#timebar.planBar .restorePlan {
+  width: 100%;
+}
+@media (max-width: 880px) {
+  #timebar.planBar[role='group'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 2px 4px;
+    padding: 5px 7px;
+    width: min(490px, calc(100% - 2 * var(--gap)));
+    font-size: 13px;
+  }
+  #timebar.planBar .planChoices {
+    display: grid;
+    grid-template-columns: minmax(28px, 1fr) minmax(68px, 2fr) minmax(28px, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  #timebar.planBar .planChoices button {
+    min-height: 40px;
+    padding: 0;
+    line-height: 1;
+  }
+  #timebar.planBar .fadePlan {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 6px;
+  }
+  #timebar.planBar .planCompare {
+    max-width: 115px;
+    width: 115px;
+  }
+  #timebar.planBar .todaySwitch,
+  #timebar.planBar .leavePlan {
+    padding: 0 5px;
+    min-height: 40px;
+  }
+  #timebar.planBar .viewSheet {
+    padding: 0;
+    width: 36px;
+    grid-column: 3;
+  }
+  #timebar.planBar .viewSheet span {
+    display: none;
+  }
+  #timebar.planBar .leavePlan {
+    grid-column: 4;
+  }
+  #timebar.planBar:not(:has(.planCompare)) .planChoices {
+    grid-column: 1/4;
+  }
+}
+@media (max-width: 368px) {
+  #timebar.planBar .todaySwitch,
+  #timebar.planBar .leavePlan {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  #timebar.planBar .planChoices {
+    grid-template-columns: minmax(24px, 1fr) minmax(70px, 2fr) minmax(24px, 1fr);
+  }
+  #timebar.planBar .planCompare {
+    width: 105px;
+  }
+}

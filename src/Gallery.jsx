@@ -1,3 +1,4 @@
+import {onPilot} from './data';
 import { useLayoutEffect, useRef, useState } from 'react';
 import {
   periods,
@@ -120,7 +121,8 @@ export function Reading({ items }) {
     </div>
   ) : null;
 }
-const wiki = cat.filter((o) => o.hasPicture);
+let wiki;
+onPilot(() => {wiki = cat.filter((o) => o.hasPicture);});
 function Wiki({ items, area, kind, pairsOnly, set }) {
   const { show } = useApp(),
     [offset, page] = useState(0);

@@ -7,14 +7,35 @@ import { useApp, Icon, Picture, Button, MapCredit } from './ui';
 import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
+import { ShareLink } from './ShareLink';
+import './city-plans.css';
 
 import { mapArchive, planChoices, yearLabel, planNote } from './mapArchive';
+const defaultAlpha = 72;
+const defaultEdge = 50;
+
+function planSettings(year) {
+  const search = new URLSearchParams(year ? window.location.search : '');
+  const mode = search.get('blend');
+  const comparison = mode === 'ink' || mode === 'split' ? mode : 'fade';
+  const raw = search.get('amount');
+  const amount = /^\d{1,3}$/.test(raw) && Number(raw) <= 100 ? Number(raw) : null;
+  return {
+    comparison,
+    alpha: comparison !== 'split' && amount !== null ? amount : defaultAlpha,
+    edge: comparison === 'split' && amount !== null ? amount : defaultEdge,
+  };
+}
+
 function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
   const [last, setLast] = useState(null);
   useLayoutEffect(() => {
-    if (open) menu.current.scrollTop = 0;
+    if (open) {
+      menu.current.scrollTop = 0;
+      menu.current.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+    }
   }, [open]);
   return (
     <div id="plans" ref={menu} hidden={!open}>
@@ -40,8 +61,8 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
         ))}
       </div>
       <small className="transportHint">
-        1760-е и 1774 — проекты улиц. 1989 — электротранспорт. Для сравнения выберите внизу «Видимость»
-        или «Шторка». В режиме «Контуры» светлая бумага пропускает цвет современной карты.
+        1760-е и 1774 — проекты улиц. 1989 — электротранспорт. «Видимость» меняет прозрачность, «Контуры»
+        убирают светлый фон. «Шторку» можно двигать прямо по карте.
       </small>
       <label id="pinSwitch">
         <input
@@ -112,6 +133,8 @@ function PlanBar({
 }) {
   const { show } = useApp();
   const wipe = comparison === 'split';
+  const reset = wipe ? 'Вернуть шторку в центр' : 'Вернуть видимость старого плана к 72%';
+  const amount = wipe ? edge : alpha;
   return (
     <div id="timebar" className="planBar" role="group" aria-label="Сравнение планов">
       <div className="planChoices">
@@ -141,12 +164,14 @@ function PlanBar({
           ›
         </button>
       </div>
+      {!!plan && (
+        <button className="todaySwitch" onClick={() => setPlan(0)}>
+          Сегодня
+        </button>
+      )}
       <div className="fadePlan">
         {plan ? (
           <>
-            <button className="todaySwitch" onClick={() => setPlan(0)}>
-              Сегодня
-            </button>
             <select
               className="planCompare"
               aria-label="Способ сравнения"
@@ -160,13 +185,23 @@ function PlanBar({
             <input
               id="opacity"
               aria-label={wipe ? 'Граница сравнения' : 'Видимость старого плана'}
+              aria-valuetext={wipe ? 'План слева, ' + amount + '% карты' : amount + '%'}
               type="range"
               min="0"
               max="100"
-              value={wipe ? edge : alpha}
+              value={amount}
               onChange={(e) => (wipe ? setEdge : setAlpha)(+e.target.value)}
             />
-            <output htmlFor="opacity">{wipe ? edge : alpha}%</output>
+            <button
+              type="button"
+              className="planReset"
+              aria-label={reset}
+              title={reset}
+              onClick={() => (wipe ? setEdge(defaultEdge) : setAlpha(defaultAlpha))}
+            >
+              <output htmlFor="opacity">{amount}%</output>
+              <span aria-hidden="true">↺</span>
+            </button>
           </>
         ) : (
           <button className="todaySwitch restorePlan" onClick={() => setPlan(lastPlan)}>
@@ -199,13 +234,14 @@ export function City() {
     view = useRef(location.initialYear === 1989 ? { X: 1000, Y: 500, S: 0.039 } : undefined),
     prev = useRef(period);
   const startPlans = location.action === 'plans';
+  const [settings] = useState(() => planSettings(location.initialYear));
   const [panel, setPanel] = useState(startPlans && !location.initialYear),
     [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
-    [alpha, setAlpha] = useState(72),
+    [alpha, setAlpha] = useState(settings.alpha),
     [tram, setTram] = useState('both'),
-    [comparison, setComparison] = useState('fade'),
+    [comparison, setComparison] = useState(settings.comparison),
     [lastPlan, setLastPlan] = useState(location.initialYear || 1871),
-    [edge, setEdge] = useState(50),
+    [edge, setEdge] = useState(settings.edge),
     [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
   const walking = location.walking;
@@ -233,8 +269,8 @@ export function City() {
   const f = p.frames[i];
   function setPlan(year) {
     setPanel(false);
-    if (year && !alpha) setAlpha(72);
-    if (year && (edge === 0 || edge === 100)) setEdge(50);
+    if (year && !alpha) setAlpha(defaultAlpha);
+    if (year && (edge === 0 || edge === 100)) setEdge(defaultEdge);
     if (year) setLastPlan(year);
     changePlan(year);
     setHidden(true);
@@ -292,8 +328,10 @@ export function City() {
     function keys(e) {
       if (stack.length || e.ctrlKey || e.altKey) return;
       if (e.key === 'Escape') {
-        if (panel) setPanel(false);
-        else if (hidden) exitPlan();
+        if (panel) {
+          setPanel(false);
+          root.current.querySelector('#layers')?.focus({ preventScroll: true });
+        } else if (hidden) exitPlan();
         return;
       }
       if (hidden || panel || e.target.matches('input,select,textarea,canvas')) return;
@@ -387,6 +425,12 @@ export function City() {
               <Icon name="layers" />
               <span id="planLabel">{hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}</span>
             </button>
+            {hidden && !!plan && (
+              <ShareLink
+                compact
+                href={`?plans=${plan}&blend=${comparison}&amount=${split == null ? alpha : edge}`}
+              />
+            )}
             <button
               id="walk"
               hidden={hidden}

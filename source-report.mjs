@@ -38,7 +38,8 @@ const evidence = rows.map((line) => {
       ? Array.from(text.matchAll(/\{\{\s*(PD[^\n}|]{0,55})/gi), (m) => m[1])
       : [];
   const prior = previous.get(file);
-  const warning = /\{\{non-free content/i.test(text);
+  const warning =
+    /\{\{\s*(?:no[ _-]?fop|non[ _-]?free[ _-]?content|fair[ _-]?use|no[ _-]?licen[cs]e)/i.test(text);
   if (
     (prior && prior.originalSha1 !== info.sha1) ||
     (warning && !prior?.objectWarning) ||
@@ -71,7 +72,7 @@ const evidence = rows.map((line) => {
     artist,
     note,
     pd,
-    objectWarning: /\{\{non-free content/i.test(text),
+    objectWarning: warning,
     responseSha256: digest(raw),
   };
 });

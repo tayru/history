@@ -201,14 +201,21 @@ test('Подложка обновляется после задержки, пл�
   await page.click('#fdItems .streetLink');
   assert.equal(await page.locator('.streetRow').count(), 45);
   await page.check('#onlyPairs');
-  assert.equal(await page.locator('.streetRow').count(), 8);
+  assert.equal(await page.locator('.streetRow').count(), 6);
+  // Both historic photographs of the railway headquarters now open only at the source.
+  assert.equal(await page.locator('.streetRow [data-rid="3630023000"]').count(), 0);
+  await page.locator('.streetRow .placeDetails').first().click();
+  await page.click('dialog .close');
+  await page.waitForSelector('#onlyPairs');
+  assert.equal(await page.isChecked('#onlyPairs'), true);
+  await page.uncheck('#onlyPairs');
   await page.click('.streetRow [data-rid="3630023000"]');
   assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
   await page.click('[data-section="history"]');
   assert.equal(await page.locator('.recordEvent').count(), 2);
   await page.click('dialog .close');
   await page.waitForSelector('#onlyPairs');
-  assert.equal(await page.isChecked('#onlyPairs'), true);
+  assert.equal(await page.isChecked('#onlyPairs'), false);
   await page.click('.streetTools button');
   await page.click('.layerMenu summary');
   await page.click('#whatHere');
@@ -240,7 +247,10 @@ test('Подложка обновляется после задержки, пл�
   await page.waitForSelector('#showOldCity');
   assert.equal(await page.locator('.historicDirectory article').count(), data('old-streets').length);
   await page.click('[data-old-tab="views"]');
-  assert.equal(await page.locator('.oldViews figure').count(), 41);
+  // Six old views are now source links only. The image grid must omit them.
+  assert.equal(await page.locator('.oldViews figure').count(), 35);
+  for (const id of [2, 21, 32, 33, 112, 117])
+    assert.equal(await page.locator('.oldViews img[src="' + id + '.jpg"]').count(), 0);
   await page.locator('.oldViews button').first().click();
   await page.keyboard.press('Escape');
   await page.waitForSelector('.oldViews');
@@ -265,7 +275,8 @@ test('Подложка обновляется после задержки, пл�
   await page.evaluate(() => {
     const fillText = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {
-      if (this.canvas.id === 'rgCanvas' && text === 'Большая Дворянская') window.oldLabel = true;
+      if ((this.canvas.id === 'rgCanvas' || !this.canvas.isConnected) && text === 'Большая Дворянская')
+        window.oldLabel = true;
       return fillText.call(this, text, ...params);
     };
   });

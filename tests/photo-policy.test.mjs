@@ -15,7 +15,7 @@ const fields = {
   ImageDescription: 'Дом купца, Бобров, улица Кирова, 30. 361410064300005',
 };
 const own = '|source={{own}}\n{{self|cc-by-sa-4.0}}';
-function check(changes = {}, object = o, text = '', rights = own) {
+function check(changes = {}, object = o, text = '', rights = own, host = 'upload.wikimedia.org') {
   const extmetadata = Object.fromEntries(
     Object.entries({ ...fields, ...changes }).map(([k, value]) => [k, { value }])
   );
@@ -29,7 +29,7 @@ function check(changes = {}, object = o, text = '', rights = own) {
         {
           extmetadata,
           mime: 'image/jpeg',
-          thumburl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a.jpg',
+          thumburl: 'https://' + host + '/wikipedia/commons/thumb/a.jpg',
           descriptionurl: 'https://commons.wikimedia.org/wiki/File:a.jpg',
         },
       ],
@@ -39,6 +39,17 @@ function check(changes = {}, object = o, text = '', rights = own) {
 test('Точная привязка фото сохраняет авторство и ссылку на лицензию', () => {
   assert.equal(check().item.author, fields.Artist);
   assert.equal(check().item.terms, fields.LicenseUrl.slice(0, -1));
+});
+test('Для уменьшенной копии допустимы только серверы изображений Wikimedia', () => {
+  const cc0 = {
+    LicenseShortName: 'CC0',
+    LicenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  };
+  const result = check(cc0, o, '', '|source={{own}}\n{{self|cc-zero}}', 'thumb.wikimedia.org');
+  assert.equal(result.item.terms, 'https://creativecommons.org/publicdomain/zero/1.0');
+  assert.match(result.src, /^https:\/\/thumb\.wikimedia\.org\//);
+  for (const host of ['thumb.wikimedia.org.example.org', 'thumb.wikimedia.org@example.org', 'example.org'])
+    assert.ok(check({}, o, '', own, host).skip);
 });
 test('Автоподбор не импортирует копии из стороннего архива и спорные лицензии', () => {
   for (const rights of [

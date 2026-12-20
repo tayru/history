@@ -1,0 +1,131 @@
+.scanMain {
+  display: grid;
+  grid-template-rows: auto minmax(240px, 1fr) auto;
+  min-height: 0;
+  overflow: auto;
+}
+.scanNav,
+.scanMain footer {
+  padding: 14px 22px;
+}
+.scanNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  align-items: center;
+  font-size: 14px;
+}
+.scanNav strong {
+  font: 700 22px var(--serif);
+  margin-right: auto;
+}
+.scanBox {
+  position: relative;
+  background: #e6e2d9;
+  min-height: 0;
+  overflow: hidden;
+}
+.scanSheet {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.scanSheet:active {
+  cursor: grabbing;
+}
+.scanSheet img {
+  object-fit: contain;
+  max-width: none;
+  display: block;
+  user-select: none;
+}
+.scanZoom,
+.scanBox [role='status'] {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  box-shadow: 0 2px 7px #0002;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.scanZoom button {
+  height: 42px;
+  padding: 0 12px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.scanZoom button:not(:nth-child(2)) {
+  font-size: 21px;
+  width: 44px;
+}
+.scanZoom button:hover {
+  background: var(--atlas-tint);
+}
+.scanZoom button:disabled {
+  opacity: 0.45;
+}
+.scanBox [role='status'] {
+  display: block;
+  padding: 10px;
+  font-size: 13px;
+  white-space: normal;
+  width: max-content;
+  max-width: 90%;
+}
+.scanMain footer {
+  font-size: 14px;
+}
+.scanMain small {
+  color: #485760;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .planReader .pairList h2,
+  .scanNav strong {
+    display: none;
+  }
+  .planReader .pairList {
+    padding: 9px 14px;
+  }
+  .scanNav,
+  .scanMain footer {
+    padding: 9px 14px;
+  }
+  .scanMain {
+    min-height: calc(100dvh - var(--head) - 60px);
+    grid-template-rows: auto minmax(48dvh, 1fr) auto;
+  }
+  .planReader.comparePage {
+    display: block;
+    overflow: auto;
+  }
+  .planReader .pairItems {
+    display: none;
+  }
+  .planReader .pairList select {
+    display: block;
+    width: 100%;
+    height: 40px;
+  }
+}
+
+.scanMissing [role='status'] {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  padding: 24px;
+  text-align: center;
+  font-size: 15px;
+}
+.scanMissing h3 {
+  margin: 0 0 10px;
+  font: 700 22px var(--serif);
+}
+.scanMain small a {
+  white-space: nowrap;
+}

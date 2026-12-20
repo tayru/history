@@ -1,0 +1,569 @@
+/* Photo comparisons and local walks share the map header. */
+.comparePage {
+  height: calc(100dvh - var(--head));
+  display: grid;
+  grid-template-columns: clamp(290px, 27vw, 400px) minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.45 Manrope,
+    Arial,
+    sans-serif;
+}
+.comparePage a,
+.walkingGuide a,
+.storyCrosslinks a,
+.pairJump {
+  color: var(--red);
+  text-underline-offset: 3px;
+}
+.pairList {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: #f6f6f4;
+}
+.pairList h2 {
+  padding: 24px;
+  margin: 0;
+  font: 700 29px/1.15 var(--serif);
+}
+.pairList select {
+  display: none;
+}
+.pairItems {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pairItems a {
+  color: inherit;
+  text-decoration: none;
+  display: grid;
+  gap: 4px;
+  padding: 15px 24px;
+  border-top: 1px solid var(--line);
+}
+.pairItems a:hover,
+.walkStop:hover {
+  background: #edf1f3;
+}
+.pairItems a[aria-current] {
+  background: var(--atlas-tint);
+  box-shadow: inset 4px 0 var(--accent-blue);
+}
+.pairItems small,
+.pairItems span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #52636e;
+}
+.pairItems strong {
+  font: 700 19px/1.24 var(--serif);
+}
+.pairContent {
+  padding: clamp(20px, 2.4vw, 36px);
+  overflow: auto;
+}
+.pairTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  max-width: 1640px;
+  margin: 0 auto 15px;
+}
+.pairTop strong {
+  margin-right: auto;
+}
+.pairTop a,
+.storyCrosslinks a,
+.pairJump,
+.stopOpen {
+  font-family: Manrope, Arial, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  min-height: 36px;
+}
+.pairTop a:hover,
+.storyCrosslinks a:hover,
+.pairJump:hover,
+.stopOpen:hover {
+  text-decoration: underline;
+}
+.pairJump svg,
+.walkPicker svg,
+.pairTop a svg,
+.storyCrosslinks svg,
+.stopOpen svg,
+.walkMove svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.storyCrosslinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-block: 8px 12px;
+}
+.walkingGuide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font:
+    15px/1.48 Manrope,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+.walkChooser {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-right: 16px;
+  font-size: 14px;
+}
+.walkChooser a {
+  flex: none;
+  padding: 12px 0;
+}
+.walkPicker {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #075e80;
+  padding: 17px 24px;
+}
+.walkPicker svg {
+  transform: rotate(90deg);
+}
+.walkPicker:focus-within {
+  outline: 2px solid #00a9e1;
+  outline-offset: -3px;
+}
+.walkPicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.journeyText {
+  overflow: auto;
+  flex: 1;
+  padding: 20px 24px;
+  scrollbar-width: thin;
+}
+.journeyText h2 {
+  font: 700 clamp(25px, 2.05vw, 32px)/1.13 var(--serif);
+  margin: 0 0 12px;
+}
+.journeyText h3 {
+  font: 700 21px/1.16 var(--serif);
+  margin: 12px 0;
+}
+.journeyText p {
+  margin: 0 0 12px;
+}
+.journeyText > small {
+  display: block;
+  color: #546472;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.walkSource,
+.walkMeta {
+  font-size: 13px;
+  color: #51636e;
+}
+.walkStops {
+  padding: 12px 0 16px;
+  list-style: none;
+  margin: 0;
+}
+.walkStop {
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  min-height: 40px;
+  line-height: 1.28;
+  color: var(--ink);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.walkStop span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #075e80;
+  color: white;
+  font-size: 13px;
+}
+.walkStop[aria-current] span {
+  background: #ce342b;
+}
+.walkStop[aria-current] b {
+  color: #aa2c26;
+}
+.journeyText figure {
+  float: right;
+  margin: 0 0 12px 12px;
+  width: 37%;
+  max-width: 150px;
+}
+.journeyText figcaption {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.journeyText .stopPhoto {
+  width: 100%;
+  padding: 0;
+}
+.stopPhoto img {
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+}
+.journeyText article {
+  scroll-margin-top: 16px;
+  display: flow-root;
+}
+.journeyText .stopOpen,
+.walkPair {
+  font-weight: 700;
+  color: #075e80;
+  margin-top: 8px;
+}
+.walkMove {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+}
+.walkMove button {
+  padding: 10px 12px;
+  color: #075e80;
+  border: 1px solid var(--line);
+  gap: 8px;
+  border-radius: 3px;
+  min-height: 40px;
+}
+.walkMove > :last-child {
+  margin-left: auto;
+  font-weight: 700;
+}
+.walkMove button:last-child {
+  background: #075e80;
+  color: white;
+  border: 0;
+}
+.walkMove button:disabled {
+  opacity: 0.42;
+}
+#rgPanel > [hidden] {
+  display: none !important;
+}
+.walkingAtlas.mapWide .walkingGuide {
+  display: none;
+}
+@media (max-width: 850px) {
+  .comparePage {
+    display: block;
+    overflow: auto;
+  }
+  .pairList {
+    border: 0;
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pairList select {
+    display: block;
+    height: 40px;
+    width: 100%;
+    min-width: 0;
+    font-weight: 600;
+    background: white;
+    font-size: 14px;
+  }
+  .pairList h2 {
+    padding: 0 0 10px;
+    font: 700 22px/1 var(--serif);
+  }
+  .pairItems {
+    display: none;
+  }
+  .pairContent {
+    padding: 12px 16px 30px;
+    overflow: visible;
+  }
+  .pairTop {
+    gap: 4px 13px;
+    font-size: 13px;
+    margin: 0 0 4px;
+  }
+  .pairTop a {
+    font-size: 12px;
+  }
+  .walkingGuide {
+    height: auto;
+  }
+  .walkingGuide .journeyText {
+    flex: none;
+    display: block;
+    overflow: visible;
+    padding: 13px 18px;
+  }
+  .walkPicker {
+    padding: 13px 18px;
+  }
+  .walkMove {
+    position: sticky;
+    bottom: 0;
+    padding: 9px 16px max(9px, env(safe-area-inset-bottom));
+  }
+}
+
+#region.atlas #rgScene:not([data-layer='streets']) .streetCredit {
+  display: none;
+}
+#region.atlas #placesHere {
+  position: absolute;
+  bottom: 32px;
+  left: 14px;
+  z-index: 5;
+  padding: 0 12px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: #155975;
+  border: 1px solid white;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #0001;
+}
+#region.atlas #placesHere:hover {
+  background: #10445c;
+}
+#region.atlas #rgScene:has(#placesHere:not([hidden])) #rgLegend {
+  display: none;
+}
+@media (max-width: 850px) {
+  #region.atlas #placesHere {
+    bottom: 27px;
+    left: 9px;
+    min-height: 34px;
+  }
+}
+
+#region.atlas .discoveryTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 0 var(--space, 20px) 9px;
+  flex-wrap: wrap;
+}
+#region.atlas .discoveryTools:empty {
+  display: none;
+}
+#region.atlas .discoveryTools:has(> .pairJump:only-child) {
+  justify-content: flex-start;
+}
+#region.atlas .discoveryTools button,
+#region.atlas .discoveryTools .pairJump {
+  font:
+    700 13px/1.3 Manrope,
+    Arial,
+    sans-serif;
+  color: #075e80;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+#region.atlas .discoveryTools button span {
+  font-size: 12px;
+  color: #53636b;
+}
+#region.atlas .discoveryTools button[aria-pressed='true'] {
+  background: #e2f2fa;
+  box-shadow: 0 0 0 4px #e2f2fa;
+}
+#region.atlas .discoveryTools button:hover {
+  text-decoration: underline;
+}
+#region.atlas.walkingAtlas #rgLegend {
+  display: none;
+}
+.walkDirectory {
+  height: calc(100dvh - var(--head));
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    15px/1.45 Manrope,
+    Arial,
+    sans-serif;
+}
+.walkOverview {
+  max-width: 1390px;
+  padding: clamp(20px, 4vw, 60px);
+  margin: auto;
+}
+.walkHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.walkHeading input {
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  padding: 10px 12px;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #87969a;
+  border-radius: 4px;
+}
+.walkOverview h2 {
+  margin: 0;
+  font: 700 clamp(29px, 3vw, 46px)/1.07 var(--serif);
+  letter-spacing: -0.03em;
+}
+.walkOverview > p {
+  margin: 14px 0 28px;
+  color: #53636b;
+}
+.walkIndex {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4vw;
+}
+.walkIndex article {
+  border-top: 1px solid #cdd3d6;
+  padding: 22px 0;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.walkIndex article > a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  text-decoration: none;
+  color: inherit;
+}
+.walkIndex article > a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.walkCardInfo > span,
+.walkCardInfo small {
+  font-weight: 700;
+  color: #075e80;
+}
+.walkCardInfo small {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.walkCardInfo svg {
+  width: 17px;
+  height: 17px;
+}
+.walkCardInfo h3 {
+  margin: 5px 0 8px;
+  font: 700 clamp(21px, 1.7vw, 26px)/1.13 var(--serif);
+  letter-spacing: -0.02em;
+}
+.walkCardInfo p {
+  margin: 0 0 9px;
+  color: #3e464c;
+}
+.walkIndex article > a > :is(img, .thumbFallback) {
+  width: 29%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+.routeCredit {
+  text-align: right;
+  color: #5a6369;
+  font:
+    11px/1.4 Manrope,
+    Arial;
+  margin-top: 8px;
+}
+.routeCredit a {
+  color: inherit;
+}
+@media (max-width: 1000px) {
+  .walkIndex {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .walkOverview {
+    padding: 21px 16px;
+  }
+  .walkIndex article > a {
+    gap: 12px;
+  }
+  .walkCardInfo p {
+    display: none;
+  }
+  .walkIndex article {
+    padding: 18px 0;
+  }
+}
+@media (max-width: 440px) {
+  #region.atlas .discoveryTools button span {
+    display: none;
+  }
+  #region.atlas .discoveryTools button,
+  #region.atlas .discoveryTools .pairJump {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+#region.atlas.walkingAtlas .tileStatus {
+  bottom: 24px;
+}
+.walkPicker span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

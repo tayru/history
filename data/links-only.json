@@ -42,5 +42,503 @@
   "images/3600294000.jpg": {
     "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D0%B0_(%D0%9C%D0%B0%D0%BB%D1%8B%D0%B5_%D0%AF%D1%81%D1%8B%D1%80%D0%BA%D0%B8)_1.jpg",
     "reason": "Указаны две ссылки на domofoto.ru. Не удалось подтвердить условие CC BY на исходной странице."
+  },
+  "images/3630245000.jpg": {
+    "url": "https://ru.wikivoyage.org/wiki/Файл:%D0%91%D1%8E%D1%81%D1%82_%D0%93%D0%B5%D1%80%D0%BE%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%A1%D0%BE%D1%8E%D0%B7%D0%B0_%D0%90%D1%80%D1%82%D0%B0%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0_%D0%98.%D0%A4.jpg",
+    "reason": "Бюст И. Ф. Артамонова. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=761256"
+  },
+  "images/3630257000.jpg": {
+    "url": "https://ru.wikivoyage.org/wiki/Файл:Pushkin_memorial_in_Voronezh.JPG",
+    "reason": "Памятник А. С. Пушкину. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=266788"
+  },
+  "collection/62899534.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83.jpg",
+    "reason": "Памятник А. С. Пушкину. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=266788"
+  },
+  "collection/51056066.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90._%D0%A1._%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83_%D0%B2_%D0%B3%D0%BE%D1%80._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+    "reason": "Памятник А. С. Пушкину. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=266788"
+  },
+  "collection/95558833.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83.jpg",
+    "reason": "Памятник А. С. Пушкину. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=266788"
+  },
+  "collection/95558834.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83_1.jpg",
+    "reason": "Памятник А. С. Пушкину. На странице Викигида для скульптуры стоит пометка non-free content. Для показа фотографий требуется отдельная проверка прав на произведение.",
+    "warning": "https://ru.wikivoyage.org/w/index.php?oldid=266788"
+  },
+  "12.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F_%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%AE%D0%92%D0%96%D0%94.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1226109553",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1226109553",
+    "originalSha1": "7e6a7d05e4efa3df3aa2102e745afbc1838792e5",
+    "copySha256": "0e063bc28fb60f8ddee8843b1b3ffdba142ae97a9a9e598ee224d9b9a2326466"
+  },
+  "13.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%AE%D0%92%D0%96%D0%94_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1277586887",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1277586887",
+    "originalSha1": "2754855fdf29475afd23268f90752482b2017f36",
+    "copySha256": "4fa57ad8610b401c1bca6bb5db77813f1de184bb168a311caf747809cd099031"
+  },
+  "19.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%9F%D0%B5%D1%82%D1%80%D1%83I_1920.JPG",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1136226815",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1136226815",
+    "originalSha1": "7303c814939f1740d0015b338d3258a4bab9e99d",
+    "copySha256": "9cc05d5d90fac27b1455b03ddbc403ee046b1cad816a53ee8b87fc9d721c2f81"
+  },
+  "21.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:KONKA_1900_99_NZ_2.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1157262815",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1157262815",
+    "originalSha1": "6a671cbea3a0544f624500349bb6113264d31cf4",
+    "copySha256": "80945715187417a52ed958980009106e538ed993988ac4f5f5b3fb7281543dab"
+  },
+  "32.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D1%8B_II.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1200039552",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1200039552",
+    "originalSha1": "79daf1136f54978e2b57fee4a55dfd0d80054781",
+    "copySha256": "acd84ed197a5882f77fa89f33afd5f7c89ce7b7e7bab9c4bcb351454c90738f3"
+  },
+  "33.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1173586466",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1173586466",
+    "originalSha1": "77be331c6eb239b8a00768734792ec831fe68543",
+    "copySha256": "c6aca8cc408e65b170b13221daf9bf5a50823a43b48f55a0b2e7c48d80ac56bd"
+  },
+  "112.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%BD%D0%B0%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_3.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1117874293",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1117874293",
+    "originalSha1": "0c8f4035b2c93c706ed9d873bfda8b90f210d90d",
+    "copySha256": "59887a3e315357a577607e68f0548cdd44a67c45010dca994b444c2d4315d237"
+  },
+  "117.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:KONKA_1914_99_NZ.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=937824087",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=937824087",
+    "originalSha1": "b4139bdcd364ec8559d4ab0a0ef28ec70956e543",
+    "copySha256": "a45bae7718fee5df4f9d80158dcf789456841a369a74a85a91dc82182377df16"
+  },
+  "collection/114806627.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%BC%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D1%85%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4(1).jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1214940605",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1214940605",
+    "originalSha1": "56eaadf7b3e415dc9d9afe65726abe45d389234f",
+    "copySha256": "f49274c52fc18b0ca0a263da49ad521d5ebe89278926359bc3c05eb5b06ebbdc"
+  },
+  "collection/114806675.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%BC%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D1%85%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4(2).jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1270457947",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1270457947",
+    "originalSha1": "f8ee83bf9d1e3a830561052936fb046abb00f5f7",
+    "copySha256": "675166d6234a78adb750f1ed704c83d1f495756a33ba621b86a15799a937bcad"
+  },
+  "collection/11902692.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Sahzavod.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1264463847",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1264463847",
+    "originalSha1": "bf432aee1f00d18f9aa78abd72c86f9c3469ed73",
+    "copySha256": "1ac3325c2955fc49837d38ebf94c2ed1899a8ba541068202c60cb0adfe72a668"
+  },
+  "collection/27211715.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BD%D1%83%D1%82%D1%80%D0%B8_%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D1%8B_%D0%B2_%D0%93%D0%BE%D1%80%D0%BE%D0%B6%D0%B0%D0%BD%D0%BA%D0%B5.jpeg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1313347123",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1313347123",
+    "originalSha1": "677aae689c9902387e00fd39ed5c17846adc2abb",
+    "copySha256": "b0096b9e6b6e5312fdcafbb5724274f47676a71aab562541755f083dad4d8ee1"
+  },
+  "collection/27219127.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D1%86%D0%B0_%D0%B2_%D0%B1%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%BC_%D0%B4%D0%BE%D0%BC%D0%B5.jpg",
+    "reason": "Для архивного снимка не установлены автор и обстоятельства первого правомерного обнародования. Для вывода о сроке прав одной датировки кадра недостаточно.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1233174952",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1233174952",
+    "originalSha1": "61add0660f58418f441335f5d6632749881b0852",
+    "copySha256": "50de5213b6a1de1b928eb836b34cc6f57b6ffb3b900ff4a17dcf6647bf798cf5"
+  },
+  "74.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE%D1%87%D1%82%D0%B0%D0%BC%D1%82%D0%B0.jpg",
+    "reason": "Проверить права на оформление, иллюстрацию и воспроизведение почтового выпуска. Пометка PD-RU-exempt относится к статусу официального знака. Для других элементов нужны дополнительные основания.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1057680261",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1057680261",
+    "originalSha1": "29c1212bf4231a07aec6717e79f2fd41579f4273",
+    "copySha256": "89c069dacfa5ec65a8ff615d5bb77625721127b088c706e9cc56835775edde22"
+  },
+  "75.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%9C%D0%9A_1970_%D0%B3._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%AE%D0%B3%D0%BE-%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9_%D0%B6%D0%B5%D0%BB._%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B8.jpg",
+    "reason": "Проверить права на оформление, иллюстрацию и воспроизведение почтового выпуска. Пометка PD-RU-exempt относится к статусу официального знака. Для других элементов нужны дополнительные основания. Описание на Викискладе указывает Мурманск, название файла — Воронеж.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1173579265",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1173579265",
+    "originalSha1": "ff7cdef42e4098246b719213cd98ea8464cb1519",
+    "copySha256": "00496d81a5945055a53fba2b1e375c80a1bc907e5d2f4ef033ee12bbf7632660"
+  },
+  "76.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%9C%D0%9A._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%A3%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA_%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%B3%D0%BE_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0.jpg",
+    "reason": "Проверить права на оформление, иллюстрацию и воспроизведение почтового выпуска. Пометка PD-RU-exempt относится к статусу официального знака. Для других элементов нужны дополнительные основания.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1057680279",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1057680279",
+    "originalSha1": "9c9eb3c7de54c98abdf3b2b4071886aa920c546e",
+    "copySha256": "7a57f5e5a2ea75316bcbef81b6259cda72068193ac2cf31bf14ceaca60ae13cc"
+  },
+  "77.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE_%D0%B4%D0%BD%D1%8F_-_400_%D0%BB%D0%B5%D1%82_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%83%2C1986.jpg",
+    "reason": "Проверить права на оформление, иллюстрацию и воспроизведение почтового выпуска. Пометка PD-RU-exempt относится к статусу официального знака. Для других элементов нужны дополнительные основания.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1125672868",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1125672868",
+    "originalSha1": "5f53fe326e053e364b0d5adb8a0227cc9dcdbe72",
+    "copySha256": "d0c73441461de64060d0dcb16354603b15fd7cb678767dbe752e1cdde06864bf"
+  },
+  "78.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1986_CPA_5700.jpg",
+    "reason": "Проверить права на оформление, иллюстрацию и воспроизведение почтового выпуска. Пометка PD-RU-exempt относится к статусу официального знака. Для других элементов нужны дополнительные основания.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1288017079",
+    "checked": "2026-12-19T15:49:49Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1288017079",
+    "originalSha1": "85fec9b8c84fdb22d0e2e62a7404517c8f61b388",
+    "copySha256": "3626801e436b79489214304aeae654fd8d8e8f0e579d30005d88692f3d893f4f"
+  },
+  "2.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Nikitin_monument_in_Voronezh_(begining_of_the_XX_century).jpg",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1089475633",
+    "checked": "2026-12-19T15:49:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1089475633",
+    "originalSha1": "035428c2574adf12c5dabc28a820f7883631b175",
+    "copySha256": "9b01f1cc62c7df056f2a47722a629bb5294fd778a1583ec5742c87c8ccb727f1"
+  },
+  "43.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B8%D0%BD%D1%83.JPG",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1248176809",
+    "checked": "2026-12-19T15:52:17Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1248176809",
+    "originalSha1": "38d92c9c2746bd3d96d92f5f890ccf444681b51d",
+    "copySha256": "772ba063d182b4aa66788fbfa82e9fbf4af298af7d44c2f6ec8b519ec1e447c5"
+  },
+  "images/3610016000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Nikitin_mon.in_voronezh.JPG",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1272997357",
+    "checked": "2026-12-19T15:55:21Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1272997357",
+    "originalSha1": "14388db8003c903a3b4e488c510307b294e2bfdd",
+    "copySha256": "aba0c0b9ee767d2ac75f14171ae102552a30675ca8f1f4795faa678772fb24ec"
+  },
+  "collection/43574249.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Voronezh._Monument_I.S._Nikitinu.JPG",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1246377988",
+    "checked": "2026-12-19T15:53:30Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246377988",
+    "originalSha1": "aa3cfb772c62b406803f71c27870960d8a689577",
+    "copySha256": "b5ef4f962dccd2448dbdded6f3654c52aa25287e0581a65a156dc02771924e27"
+  },
+  "collection/62906619.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B8%D0%BD%D1%83,_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=927719373",
+    "checked": "2026-12-19T15:54:20Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=927719373",
+    "originalSha1": "fe40b7f9431d3d4e544304950fd473df72122c4f",
+    "copySha256": "e5f572293a28a47af19762378546e796de7afc087a3d5be0bafd33eb6aa7772e"
+  },
+  "collection/43774850.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BF%D0%BE%D1%8D%D1%82%D1%83_%D0%98._%D0%A1._%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B8%D0%BD%D1%83_%D0%B2_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D0%B5.JPG",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1246739376",
+    "checked": "2026-12-19T15:53:32Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246739376",
+    "originalSha1": "727ba6651cbbe4d1184956f36fac30465e38789f",
+    "copySha256": "cc500fb6da25a574faca5e35e98ab5cb952587c3994053f7b387ce964c30e872"
+  },
+  "collection/51958564.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%98%D0%B2%D0%B0%D0%BD%D1%83_%D0%A1%D0%B0%D0%B2%D0%B2%D0%B8%D1%87%D1%83_%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B8%D0%BD%D1%83.jpg",
+    "reason": "Центральный объект кадра — памятник поэту Никитину работы И. А. Шуклина на площади. Срок прав на скульптуру и разрешённые способы её показа требуют отдельной проверки.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1249512007",
+    "checked": "2026-12-19T15:54:12Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1249512007",
+    "originalSha1": "6313df366e168ba6c877790c441c9e4f67460c5a",
+    "copySha256": "6d7c9e6d7cbe4469a9c9c5ed3f6de706476b7cfa532c1dc53937deb6dbd981e0"
+  },
+  "images/3630262000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%BC%D1%83._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+    "reason": "На одном из видов памятника Пятницкому стоит предупреждение NoFoP-Russia. Исключены также другие виды с этим произведением в центре кадра.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "checked": "2026-12-19T15:55:37Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1249513776",
+    "originalSha1": "1ee050e249b183b9335bfd9b933c88bd5769da38",
+    "copySha256": "43853da992895258e67a02bf5ff5777bf6f38fed13952d6ed32bbf883a6ba2cb"
+  },
+  "collection/55027468.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:002._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9C.%D0%95.%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%BC%D1%83.jpg",
+    "reason": "На одном из видов памятника Пятницкому стоит предупреждение NoFoP-Russia. Исключены также другие виды с этим произведением в центре кадра.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "checked": "2026-12-19T15:54:16Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=921794396",
+    "originalSha1": "fdfef086396202da5c123f2ee24c80055ea12cef",
+    "copySha256": "13f9811c0558c80c05712b9334595c6d52f8e2122fe686df8dae0e23ddb8f857"
+  },
+  "collection/62908483.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%BC%D1%83.jpg",
+    "reason": "На одном из видов памятника Пятницкому стоит предупреждение NoFoP-Russia. Исключены также другие виды с этим произведением в центре кадра.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "checked": "2026-12-19T15:54:20Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "originalSha1": "90bd08c161e57fe9920e6c4039ba7022b735a543",
+    "copySha256": "cd7aee81bcf62499129207167df940e781c0b862acae7f01b0f6a2b315ee0d3d"
+  },
+  "collection/62908484.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%BC%D1%83_1.jpg",
+    "reason": "На одном из видов памятника Пятницкому стоит предупреждение NoFoP-Russia. Исключены также другие виды с этим произведением в центре кадра.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "checked": "2026-12-19T15:54:20Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=730272589",
+    "originalSha1": "f4ea03c8a9530f9c2cba86f10e21e9846efa5cf8",
+    "copySha256": "5aaab9459560af4a2fff4f87a9f3b0116474fbd77742226a904548565910ab13"
+  },
+  "collection/72436850.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%BC%D1%83,_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+    "reason": "На одном из видов памятника Пятницкому стоит предупреждение NoFoP-Russia. Исключены также другие виды с этим произведением в центре кадра.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=929569421",
+    "checked": "2026-12-19T15:54:23Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=924297475",
+    "originalSha1": "95ff32122338279efdeafe9da1ca140735ea5ea9",
+    "copySha256": "802ede00837b0b0475fb00d714e05dbdeceb2b4a78969bf99660c7c8b7cb3c5f"
+  },
+  "collection/43806052.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92_2015_%D0%B3%D0%BE%D0%B4%D1%83_%D0%B1%D1%8B%D0%BB%D0%B8_%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D1%8B_%D0%B1%D1%8E%D1%81%D1%82%D1%8B_%D0%B3%D0%B5%D1%80%D0%BE%D0%B5%D0%B2_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%A1%D0%BE%D1%8E%D0%B7%D0%B0_(%D0%B2%D0%B8%D0%B4_%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B0).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1246526052",
+    "checked": "2026-12-19T15:53:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246526052",
+    "originalSha1": "89f2eb5782782217939b5aa1d5c5e1bd74fe9935",
+    "copySha256": "a9f873da4fed2108b8c98b425284e47571bcdf6471320033f05a6de53b2db5eb"
+  },
+  "collection/43806053.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92_2015_%D0%B3%D0%BE%D0%B4%D1%83_%D0%B1%D1%8B%D0%BB%D0%B8_%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D1%8B_%D0%B1%D1%8E%D1%81%D1%82%D1%8B_%D0%B3%D0%B5%D1%80%D0%BE%D0%B5%D0%B2_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%A1%D0%BE%D1%8E%D0%B7%D0%B0_(%D0%B2%D0%B8%D0%B4_%D1%81%D0%BB%D0%B5%D0%B2%D0%B0).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1246526047",
+    "checked": "2026-12-19T15:53:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246526047",
+    "originalSha1": "d21c345f054f2b01eb891018bc77ce6127b08091",
+    "copySha256": "8aca4aca46f83ee89ca37e2dfcb6ba78324791ca4cca26bf2f460a2a6a63a4f0"
+  },
+  "collection/50795716.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Sergey_Prokofyevich_Denisov_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110886",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110886",
+    "originalSha1": "6ca7e9fe3961f2c5d80a489827c4632d95a1f505",
+    "copySha256": "1a7d97272d965bebc90c0ba7b9c0048a2be7189df575ed5ec2c2f40dbab6c517"
+  },
+  "collection/50795717.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Sergey_Prokofyevich_Denisov_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110893",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110893",
+    "originalSha1": "6ce585186683537ded06b5288e95f312c79dd204",
+    "copySha256": "2db7a0f8568d542a8718686fe43af7ace956c4e5d8579386a83a3ba716b88a91"
+  },
+  "collection/50797661.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Ivan_Alekseyevich_Pismenny_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110851",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110851",
+    "originalSha1": "d4e3f3760fe99245cb27e8ee37bfd35a5f5cafc1",
+    "copySha256": "ce9a2318598491ebcc0ac46819108a2924814db42dca552df62d3a5a4862dd48"
+  },
+  "collection/50797662.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Ivan_Alekseyevich_Pismenny_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110841",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110841",
+    "originalSha1": "c51ed16893c83ea8591a7361b4d368bec1ac45a1",
+    "copySha256": "f267c3462ac451d0b67f5d6b2d3c608617b461f8c5c739dd218ab7fbb1c503f7"
+  },
+  "collection/50797816.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Ilya_Neofitovich_Ponomarenko_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110829",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110829",
+    "originalSha1": "8ddab74bc088678567ec89ea920b5bbb886ee139",
+    "copySha256": "2f50002f7d82010eb692c99667a58e84218ee41b98c92452679926629c40a21a"
+  },
+  "collection/50797817.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Ilya_Neofitovich_Ponomarenko_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110836",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110836",
+    "originalSha1": "26a4dc9945f889c24c87b8c76f2aaafc0588e68d",
+    "copySha256": "1c40b7f87b3063576004ada3be08c8b7fd9aae0f2093747787eb66782fca0235"
+  },
+  "collection/50798355.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Vasily_Petrovich_Sharenko_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=931389355",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=931389355",
+    "originalSha1": "6b5f90fe3136f5762b4692150b5df29caf5be188",
+    "copySha256": "da21eaede502277589ee394124eca008a9b8df27acaf8fd47c2b215c487796ab"
+  },
+  "collection/50798356.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Vasily_Petrovich_Sharenko_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110898",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110898",
+    "originalSha1": "f31ee337ff9610de54f95cb81e7d8dcc5513fb14",
+    "copySha256": "4bf329a336b87551fdbd2619633c0a70455d59b589732682b2265c2bc126167d"
+  },
+  "collection/50798876.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Nikolay_Sergeyevich_Rudenko_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110881",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110881",
+    "originalSha1": "770871ce16cfddd248f5c87931383b0718001a70",
+    "copySha256": "162d097e3edee691eb1e77251302549030049a8edfe2875cd544c9a88fe88e5f"
+  },
+  "collection/50798877.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Nikolay_Sergeyevich_Rudenko_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110875",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110875",
+    "originalSha1": "2763659b6e6761dec57a2a0bb34d18b8793eb13e",
+    "copySha256": "3f866220c71104dd5c19f73f11764958fc90216c25e3d7a6ffa597c03abc8bc1"
+  },
+  "collection/50800750.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Vladimir_Alekseyevich_Saprykin_(2).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110911",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110911",
+    "originalSha1": "fbd2f7f62d4dfcb5e4eb970f75ff16139b608926",
+    "copySha256": "80a8fc2edd38608ecb97a100efed1cd20520eb4bbeb5501549ab0e0221c948e5"
+  },
+  "collection/50800751.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Bust_monument_to_Vladimir_Alekseyevich_Saprykin_(1).jpg",
+    "reason": "Отдельные бюсты в Ольховатке, установлены в 2015 году. Для показа крупным планом не подтверждены права на скульптуры. Ограничение касается также фрагментов исходных кадров.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1102110907",
+    "checked": "2026-12-19T15:54:00Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102110907",
+    "originalSha1": "c5c14ce2a76b471b1fcb3b0a785c0547ffa154fa",
+    "copySha256": "b2fc71e7e0c6f678dec4b978dbb6e2c5a9f3b57ba2119af7696bd15e92806819"
+  },
+  "collection/169792022.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B2_%D1%81%D0%B5%D0%BB%D0%B5_%D0%A9%D1%83%D1%87%D1%8C%D0%B5.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1314544911",
+    "checked": "2026-12-19T15:52:46Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1314544911",
+    "originalSha1": "0f03b811ef08b19bc1d0f13ac74b0a58f77321e8",
+    "copySha256": "5cbeb843bad8e6bbf33133ce8078acf4669bdd1caeb5c5827230536150360e09"
+  },
+  "collection/177238039.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%89%D0%B5_%D0%A2%D0%B8%D1%82%D1%87%D0%B8%D1%85%D0%B0.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1107372627",
+    "checked": "2026-12-19T15:52:48Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1107372627",
+    "originalSha1": "fe9b9881f9ce0ab9baac3310b1e30cffaca26dac",
+    "copySha256": "9d1c930fc13fbed5023b67ebcb604332f795b720d33be9f0e5746a131b766a15"
+  },
+  "images/3630333000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D0%BF%D0%BE_%D1%83%D0%BB._%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D1%8B%2C_70.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=880287840",
+    "checked": "2026-12-19T15:55:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=880287840",
+    "originalSha1": "a1b283de39f84f4b9e467e51feaed5f3b6acc5e8",
+    "copySha256": "e584313fb38ea23b5e55fd687559a8ddc66f5d71ab69b45d57623c572044a862"
+  },
+  "images/3630333001.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D0%BF%D0%BE_%D1%83%D0%BB%D0%B8%D1%86%D0%B5_%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D1%8B%2C_70.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1242343855",
+    "checked": "2026-12-19T15:55:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1242343855",
+    "originalSha1": "8dc519c22ea70e7831abbb15ba3ce4d421434b72",
+    "copySha256": "4b01311e928ac93acb05bd1a7172406d4bd0f94da37f2583a1de1c8ca9966345"
+  },
+  "images/3630333002.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D0%BF%D0%BE_%D1%83%D0%BB._%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D1%8B%2C_72.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=880281824",
+    "checked": "2026-12-19T15:55:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=880281824",
+    "originalSha1": "8db4dacad82f8fccd7e7d5500a62a793b9378489",
+    "copySha256": "ece8ce01a217dcb6697c7f3fadff46738e75138adc39333115b3a1bf0fc088e1"
+  },
+  "images/3630333003.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BF%D1%82%D0%B5%D0%BA%D0%B0%2C_%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D1%91%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B2_%D1%81%D1%82%D0%B0%D1%80%D0%B8%D0%BD%D0%BD%D0%BE%D0%BC_%D0%BA%D0%B8%D1%80%D0%BF%D0%B8%D1%87%D0%BD%D0%BE%D0%BC_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=880287990",
+    "checked": "2026-12-19T15:55:40Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=880287990",
+    "originalSha1": "18ce7ac5aa1c276e1d4717b8c085f13dd2c3a5c0",
+    "copySha256": "18e468ab04ba30bdda4dab8d39332e3685f955842abe2adfcf90d3b46e2be2d8"
+  },
+  "images/3630375000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%90%D0%BD%D0%BD%D0%B0_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+    "reason": "Перенос из WikiMapia. Требуется подтвердить авторство, условия исходной публикации и право предоставлять выбранную лицензию.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1154362008",
+    "checked": "2026-12-19T15:55:42Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1154362008",
+    "originalSha1": "457ab854016e3b14d81df838d985c96db195153d",
+    "copySha256": "5723dccca0f4b721f75fa33c320d6d76aefef013a1d7d548354b2c2a84550103"
+  },
+  "images/3600357000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Beryozovka_chirch.jpg",
+    "reason": "На странице файла указана необходимость проверки переноса между проектами. До уточнения оставлена ссылка.",
+    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+    "checked": "2026-12-19T15:55:20Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+    "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+    "copySha256": "f275e85c16309d8cac9bcd39b09ebd3022a00ffe51c6d7092625f49563452f34"
   }
 }

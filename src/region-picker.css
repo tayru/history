@@ -1,0 +1,213 @@
+#regionPicker {
+  gap: 6px;
+  white-space: nowrap;
+  padding-inline: 3px;
+}
+#regionPicker:focus-visible {
+  outline-width: 2px;
+  outline-offset: -1px;
+}
+#regionPicker > span {
+  padding: 2px 6px;
+  background: #e2eee7;
+  color: #125949;
+  font:
+    750 11px/1.35 Manrope,
+    Arial,
+    sans-serif;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#regionDirectory[open] {
+  --accent: #125949;
+  --gutter: clamp(14px, 3.2vw, 28px);
+  --visible-height: 100dvh;
+  max-width: min(94vw, 790px);
+  height: min(700px, 90dvh);
+  max-height: min(100dvh, var(--visible-height));
+  background: #fffdf6;
+  color: #282f29;
+  overflow: hidden;
+  border-radius: 14px;
+}
+#regionDirectory::backdrop {
+  background: #10251fa1;
+}
+.regionPickerBody {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+.regionPickerTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px var(--gutter) 12px;
+}
+.regionPickerTitle h2 {
+  color: #163f35;
+  font-size: clamp(23px, 4vw, 30px);
+}
+.regionPickerTitle button {
+  width: 44px;
+  height: 44px;
+  margin-inline-end: -8px;
+  border-radius: 50%;
+}
+.regionPickerSearch {
+  flex: none;
+  margin: 2px var(--gutter) 14px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid #bcbdaf;
+  border-radius: 8px;
+}
+.regionPickerSearch:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #12594933;
+}
+#regionDirectory input {
+  height: 46px;
+  min-width: 0;
+  width: 100%;
+  padding: 0 0 0 10px;
+  color: var(--ink);
+  outline: none !important;
+}
+#regionDirectory input::placeholder {
+  color: #646d65;
+}
+.regionPickerResults {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b6beaf transparent;
+  padding: 0 var(--gutter) max(16px, env(safe-area-inset-bottom));
+  overflow-anchor: none;
+}
+.regionPickerResults ul,
+.regionPickerShortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.regionPickerResults li {
+  border-bottom: 1px solid #e4e1d5;
+}
+.regionPickerResults a {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  min-height: 48px;
+  height: 100%;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  border-radius: 6px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.regionPickerResults small {
+  margin-left: auto;
+  color: #536959;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.regionPickerShortcuts a {
+  min-height: 54px;
+  background: #f0eee3;
+  color: #154e42;
+  font-weight: 750;
+}
+.regionPickerResults a:hover,
+.regionPickerTitle button:hover,
+.regionPickerEmpty button:hover {
+  background: #e2eee7;
+  color: var(--accent);
+}
+.regionPickerResults [aria-current='page'] {
+  color: #fff;
+  background: var(--accent);
+}
+.regionPickerResults [aria-current='page'] small {
+  color: #fff;
+}
+.regionPickerResults [aria-current='page'] > span:not([aria-hidden])::after {
+  content: '\00a0✓';
+}
+.regionPickerCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5b6157;
+  gap: 3px 14px;
+  margin: 0 0 6px;
+}
+.regionPickerCaption strong {
+  color: var(--accent);
+}
+.regionPickerShortcuts + .regionPickerCaption {
+  margin-top: 16px;
+}
+.regionPickerEmpty {
+  text-align: center;
+  padding: 32px 0;
+}
+.regionPickerEmpty button {
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  #regionDirectory[open] {
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    margin: 0;
+  }
+  .regionPickerTitle {
+    margin-block: 8px;
+  }
+  .regionPickerResults ul,
+  .regionPickerShortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .regionPickerShortcuts {
+    row-gap: 6px;
+  }
+  .regionPickerShortcuts a {
+    min-height: 46px;
+  }
+}
+#regionDirectory.compactPicker {
+  height: 100dvh;
+  margin-block: 0;
+}
+.compactPicker .regionPickerTitle {
+  position: absolute;
+  right: var(--gutter);
+  margin: 8px 0;
+}
+.compactPicker .regionPickerTitle h2 {
+  display: none;
+}
+.compactPicker .regionPickerSearch {
+  margin: 8px calc(var(--gutter) + 48px) 8px var(--gutter);
+}
+#regionDirectory.compactPicker input {
+  height: 42px;
+}

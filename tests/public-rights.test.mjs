@@ -1,3 +1,5 @@
+import { municipalPhotos } from '../municipal-photos.mjs';
+import { createHash } from 'node:crypto';
 import { mapFiles } from '../mapFiles.mjs';
 import { gunzipSync } from 'node:zlib';
 import { test } from 'node:test';
@@ -43,10 +45,71 @@ test('Для публикации нужны автор, источник и т�
 test('Публичная папка содержит только материалы из реестра и используемые карты', () => {
   const { photos, linked } = inventory(load);
   const html = readFileSync(new URL('../dist/web/index.html', import.meta.url), 'utf8');
-  const built = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
-  const expected = new Set(['index.html', ...Object.values(built.geo.blocks)]);
+  const shell = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
+  const archive = shell.archive.split('?')[0];
+  assert.equal(archive, 'voronezh.gz');
+  assert.equal(shell.geo, undefined);
+  assert.equal(shell.history, undefined);
+  const payload = gunzipSync(readFileSync('dist/web/' + archive)).toString();
+  assert.doesNotMatch(payload, /atlas-files\/|VrnHeritage\/|PastVu\//);
+  const built = { ...shell, ...JSON.parse(payload) };
+  const expected = new Set([
+    archive,
+    'index.html',
+    'CREDITS.csv',
+    'sources.json',
+    'osm-points.json',
+    ...Object.values(built.geo.blocks),
+  ]);
+  const proofs = load('data/city-plans-evidence');
+  for (const plan of load('data/city-plans')) {
+    const proof = proofs[plan.region];
+    const path = 'plans/' + plan.region + (plan.format === 'png' ? '.png' : '.jpg');
+    assert.equal(proof.source, plan.url);
+    assert.ok(proof.checked && proof.basis && proof.revision);
+    if (proof.linkOnly) {
+      assert.ok(!plan.image && !existsSync('dist/web/' + path));
+      continue;
+    }
+    assert.equal(plan.image, proof.original);
+    assert.equal(plan.license, 'Public domain');
+    if (plan.region === '64') {
+      assert.equal(plan.url, 'https://commons.wikimedia.org/wiki/File:1903_Saratov.png');
+      assert.ok(proof.templates.includes('PD-Russia-1996'));
+    } else assert.ok(proof.templates.some((t) => /^PD-old(?:-|$)/i.test(t)));
+    const bytes = readFileSync('dist/web/' + path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), proof.copySha256);
+    if (proof.preview)
+      assert.equal(
+        proof.preview.replace('https://thumb.wikimedia.org/', 'https://upload.wikimedia.org/'),
+        plan.image.replace('/commons/', '/commons/thumb/') +
+          (plan.region === '52' ? '/1920px-' : '/1280px-') +
+          plan.image.split('/').pop()
+      );
+    else assert.equal(createHash('sha1').update(bytes).digest('hex'), proof.originalSha1);
+    expected.add(path);
+  }
+  const csv = readFileSync('dist/web/CREDITS.csv', 'utf8');
+  assert.equal(csv, readFileSync('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n'));
+  const published = load('dist/web/sources');
+  const audit = load('data/source-audit');
+  assert.equal(published.creditsSha256, audit.creditsSha256);
+  assert.deepEqual(
+    published.evidence,
+    audit.evidence.map(({ file, checked, revision, originalSha1, license }) => ({
+      file,
+      checked,
+      revision,
+      originalSha1,
+      license,
+    }))
+  );
+  assert.ok(audit.evidence.every((v) => !v.objectWarning));
   // Only independently reviewed dates may differ from the raw inventory.
   const dates = new Map([
+    ['141710844570005', 2001],
+    ['741711243050005', 1963],
+    ['571411311280004', 1999],
     ['671510325750006', 1912],
     ['671510325810006', 1841],
     ['671410064410006', 1912],
@@ -56,9 +119,14 @@ test('Публичная папка содержит только материа
   ]);
   assert.equal(built.empire, undefined);
   const all = [];
+  const corrections = load('data/empire/coordinate-corrections');
+  const osm = load('data/empire/osm-points');
+  assert.deepEqual(load('dist/web/osm-points'), osm);
+  const points = { ...load('data/empire/point-expansion'), ...osm.records };
   const details = JSON.parse(gunzipSync(readFileSync('data/empire/details.json.gz')));
   for (const [id] of load('data/empire/index')) {
     assert.match(id, /^\d{2}$/);
+    expected.add('regions/' + id + '/map.gz');
     const file = 'empire/' + id + '.gz';
     const rows = JSON.parse(gunzipSync(readFileSync('dist/web/' + file)));
     assert.deepEqual(
@@ -72,18 +140,52 @@ test('Публичная папка содержит только материа
           dates.delete(row[0]);
         }
         const d = details[row[0]];
+        if (row[0] === '162411417810035') row[1] = 'Корпус 2 (Главный производственный корпус)';
+        if (row[0] === '671410103750005')
+          row[3] = 'Смоленская область, город Смоленск, ул. Коммунистическая, 6';
         row[3] ||= d.address || d.locality || '';
         if (!row[4].length && d.pt) row[4] = d.pt;
+        const correction = corrections[row[0]];
+        if (correction) {
+          assert.equal(correction.region, id);
+          assert.deepEqual(row[4], correction.previous);
+          assert.equal(correction.ref, d.ref);
+          assert.equal(correction.qid, d.qid);
+          assert.equal(rows[i][9].pointRevision, correction.revision);
+          assert.equal(rows[i][9].source, 'voyage');
+          row[4] = correction.pt;
+        }
+        const point = points[row[0]];
+        if (point) {
+          assert.equal(point.region, id);
+          assert.equal(row[4].length, 0);
+          assert.equal(point.ref, d.ref);
+          assert.equal(Boolean(rows[i][9].approx), Boolean(point.approx));
+          assert.equal(rows[i][9].pointRevision, point.revision);
+          assert.equal(rows[i][9].source, point.source);
+          row[4] = point.pt;
+        }
         return row;
       })
     );
-    assert.ok(rows.every((row) => row[7] === id && row.length === 10 && row[9].ref));
+    for (const row of rows) {
+      assert.equal(row[7], id);
+      assert.equal(row.length, 10);
+      if (/^Q[1-9]\d*$/.test(row[0])) {
+        assert.equal(row[9].qid, row[0]);
+        assert.equal(row[9].source, 'wd');
+        assert.ok(row[9].wdRevision && row[9].note && !row[9].ref);
+      } else {
+        assert.match(row[0], /^\d{15}$/);
+        assert.ok(row[9].ref);
+      }
+    }
     all.push(...rows);
     expected.add(file);
   }
   assert.equal(dates.size, 0);
   assert.deepEqual(JSON.parse(gunzipSync(readFileSync('dist/web/empire/all.gz'))), all);
-  assert.equal(all.filter((row) => row[4].length).length, 34432);
+  assert.equal(all.filter((row) => row[4].length).length, 34482 + Object.keys(points).length);
   expected.add('empire/all.gz');
   const pages = readingPages(built);
   assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
@@ -104,7 +206,14 @@ test('Публичная папка содержит только материа
     if (!linked[file]) expected.add(file);
     else {
       assert.equal(existsSync(new URL('../data/' + file, import.meta.url)), false);
-      assert.ok(item.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
+      assert.equal(item.url, linked[file].url);
+      if (['images/3630245000.jpg', 'images/3630257000.jpg'].includes(file)) {
+        assert.match(item.url, /^https:\/\/ru\.wikivoyage\.org\/wiki\/Файл:/);
+        assert.match(linked[file].warning, /^https:\/\/ru\.wikivoyage\.org\/w\/index\.php\?oldid=\d+$/);
+        assert.throws(() => checkCredit(item), /Права/);
+      } else {
+        assert.ok(item.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
+      }
       assert.ok(links.has(item.url), file);
     }
   }
@@ -125,6 +234,14 @@ test('Публичная папка содержит только материа
       assert.ok(readFileSync('dist/web/' + name).equals(readFileSync(source)), name);
       expected.add(name);
     }
+  }
+  for (const { id, file, bytes, p } of municipalPhotos()) {
+    expected.add(file);
+    assert.deepEqual(readFileSync('dist/web/' + file), bytes);
+    assert.equal(built.images[file], file);
+    assert.equal(built.empireMedia[id].credit[0], p.source);
+    assert.ok(built.empireMedia[id].credit[1].includes(p.author));
+    assert.equal(built.empireMedia[id].credit[3], p.licenseUrl);
   }
   checkWebTree('dist/web', expected);
   expected.delete('index.html');

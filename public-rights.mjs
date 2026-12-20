@@ -1,16 +1,13 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import pdReview from './data/pd-review.json' with { type: 'json' };
 import linked from './data/links-only.json' with { type: 'json' };
 
 const custom = '1 и 2 блоки НВАЭС.JPG';
-const voyage = new Map([
-  ['Pushkin memorial in Voronezh.JPG', 'CC BY-SA 3.0'],
-  ['Бюст Героя Советского Союза Артамонова И.Ф.jpg', 'CC BY-SA 4.0'],
-]);
 
 export function ccTerms(label) {
   if (label === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0';
-  const match = /^CC (BY(?:-SA)?) ([234]\.0)$/.exec(label);
+  const match = /^CC (BY(?:-SA)?) ((?:[234]\.0|2\.5))$/.exec(label);
   return match && 'https://creativecommons.org/licenses/' + match[1].toLowerCase() + '/' + match[2];
 }
 
@@ -35,10 +32,7 @@ export function checkCredit({ file, author, license, terms = '', url }) {
     stop('нужна страница файла');
   const name = decodeURIComponent(url.split('/wiki/')[1].replace(/^[^:]+:/, '')).replaceAll('_', ' ');
   if (!name.trim() || /[\\/\x00-\x1f]/.test(name)) stop('неверное имя источника');
-  if (
-    url.startsWith('https://ru.wikivoyage.org/') &&
-    (!voyage.has(name) || voyage.get(name) !== license)
-  )
+  if (url.startsWith('https://ru.wikivoyage.org/'))
     stop('проверить лицензию и права на изображённый объект');
   if (Object.hasOwn(linked, file) || linkedNames.has(name)) stop('разрешена только ссылка на источник');
   if (
@@ -67,7 +61,7 @@ export function checkCredit({ file, author, license, terms = '', url }) {
 
 const linkedNames = new Set(
   Object.values(linked).map(({ url }) =>
-    decodeURIComponent(url.split('/wiki/File:')[1]).replaceAll('_', ' ')
+    decodeURIComponent(url.split('/wiki/')[1].replace(/^[^:]+:/, '')).replaceAll('_', ' ')
   )
 );
 
@@ -92,6 +86,13 @@ export function useExternalLinks(data, catalog, index) {
       else album.pairs[p.id] = [a, b, pair[2]];
     }
   }
+  if (data.supplement)
+    data.supplement.extra = data.supplement.extra.filter(([id, period, date, title]) => {
+      const ref = linked[id + '.jpg'];
+      if (!ref) return true;
+      album.outside.push([null, period, date + ' · ' + title, ref.url]);
+      return false;
+    });
   for (const o of catalog) {
     const ref = linked['images/' + index[o.image] + '.jpg'];
     const links = [];
@@ -119,5 +120,27 @@ export function checkWebTree(root, expected, prefix = '') {
       checkWebTree(root, expected, path + '/');
     else if (!entry.isFile() || !expected.has(path))
       throw Error('Посторонний файл в публичной сборке · ' + path);
+  }
+}
+
+// A public-domain label by itself is insufficient evidence for a new local copy.
+export function checkPublicDomain(photos, evidence) {
+  const entries = new Map(evidence.map((x) => [x.file, x]));
+  for (const [key, item] of photos) {
+    if (item.mode !== 'В атласе' || item.license !== 'Public domain') continue;
+    const r = pdReview[key],
+      source = entries.get(key);
+    if (
+      !r ||
+      !['card', 'self', 'map', 'scherer', 'mey', 'de-bruyn'].includes(r.basis) ||
+      r.source !== item.url ||
+      r.copySha256 !== item.hash ||
+      !source ||
+      source.license !== item.license ||
+      source.originalSha1 !== r.originalSha1 ||
+      source.revision !== r.revision ||
+      !source.pd?.includes(r.template)
+    )
+      throw Error('Нужно проверить основание общественного достояния · ' + key);
   }
 }

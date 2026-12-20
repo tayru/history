@@ -2,7 +2,8 @@
   "name": "atlas-react",
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --test-concurrency=2",
+    "preview": "node preview.mjs",
     "audit:sources": "node audit-sources.mjs --refresh && node source-report.mjs",
     "transport": "node transport.mjs --export-transport",
     "photos:replace": "npm run rights && node photo-search.mjs --replace",
@@ -15,7 +16,7 @@
     "build:web": "node build.mjs --web"
   },
   "license": "UNLICENSED",
-  "description": "Историческая карта Воронежа и области",
+  "description": "Исторический атлас России с подробным разделом о Воронеже и области",
   "dependencies": {
     "esbuild": "^0.25.12",
     "fflate": "^0.8.4",

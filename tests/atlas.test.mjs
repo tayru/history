@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
+import { deflateRawSync } from 'node:zlib';
+import { transformSync } from 'esbuild';
+import * as fflate from 'fflate';
 
 test('Ссылки, фотографии и записи согласованы', () => {
   const data = (k) => JSON.parse(readFileSync(new URL('../data/' + k + '.json', import.meta.url)));
@@ -46,7 +49,11 @@ test('Автономный атлас в браузере', async (t) => {
   const close = () => click('dialog .close');
   const start = async () => {
     await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
-    assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), ['Россия', 'Воронеж и область']);
+    assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), [
+      'Россия',
+      'Выбрать регион',
+    ]);
+    await page.click('#regionPicker');
     await page.click('#openVoronezh');
   };
   await start();
@@ -56,7 +63,7 @@ test('Автономный атлас в браузере', async (t) => {
   await page.reload();
   await page.waitForSelector('.about h2 + .byline');
   await close();
-  await page.waitForFunction(() => !location.hash);
+  await page.waitForFunction(() => location.hash === '#voronezh');
   await click('#toggleMap');
   assert.equal(await page.isVisible('#rgPanel'), false);
   await click('#listReturn');
@@ -235,8 +242,8 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-action=endwalk]');
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
-  assert.equal(await page.locator('.tile').count(), 83);
-  assert.equal(await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count(), 6);
+  assert.equal(await page.locator('.tile').count(), 68);
+  assert.equal(await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count(), 21);
   await click('#rail [data-period="6"]');
   assert.ok((await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count()) > 0);
   await click('#all');
@@ -247,13 +254,13 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /18 из 886/);
+  assert.match(await page.innerText('#matchCount'), /14 из 875/);
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
   await close();
   await page.selectOption('#wikiArea', 'city');
-  assert.match(await page.innerText('#matchCount'), /467/);
+  assert.match(await page.innerText('#matchCount'), /464/);
   await start();
   assert.equal(await page.locator('[data-nav=saved], [data-save]').count(), 0);
   await page.setViewportSize({ width: 360, height: 740 });
@@ -285,7 +292,7 @@ test('Автономный атлас в браузере', async (t) => {
     ['Древность', 2],
     ['Средневековье', 16],
     ['Царство', 14],
-    ['Имперский', 1438],
+    ['Имперский', 1441],
     ['Революция', 113],
     ['Советский', 380],
     ['Современный', 13],
@@ -326,7 +333,7 @@ test('Автономный атлас в браузере', async (t) => {
   }
   for (const [value, total] of [
     ['uncertain', 753],
-    ['undated', 623],
+    ['undated', 620],
   ]) {
     await page.selectOption('.epochPicker select', value);
     assert.equal(await n(), total);
@@ -360,11 +367,11 @@ test('Автономный атлас в браузере', async (t) => {
     ['Ссылка на областной каталог', 908],
     ['Галереи храмов', 52],
     ['С описанием Викигида', 351],
-    ['С фото на Викискладе', 857],
+    ['С фото на Викискладе', 847],
     ['Архивные фото на PastVu', 226],
     ['Снимки в радиусе 100 м', 803],
     ['Архивные фото по ссылке', 7],
-    ['До 1990 и после 1999', 18],
+    ['До 1990 и после 1999', 14],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
@@ -406,9 +413,9 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'С фото');
-  assert.equal(await n(), 886);
+  assert.equal(await n(), 875);
   await click('#unmapped');
-  assert.equal(await n(), 87);
+  assert.equal(await n(), 84);
   await click('.placeDetails');
   await close();
   await click('#rgClear');
@@ -420,11 +427,50 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.backAtlas');
   assert.deepEqual(errors, []);
 });
-test('Подробная карта покрывает точки города и области и окрестности захоронения № 90', () => {
+test('Подробная карта покрывает исходные точки и захоронение № 90, областной слой — новые места', () => {
   const read = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
   const tiles = read('metro');
   const points = read('research').coordinates;
   const area = read('area');
+  // Only these new records fall outside the z14 extract. Exercise the same
+  // offline z11 rendering path as the application, keeping all prior checks.
+  const regional = new Set([
+    '3600402001',
+    '3630330002',
+    '3630330003',
+    '3630348001',
+    '3631357000',
+    '3631822000',
+    '3631843000',
+    '3631844000',
+    '3632016000',
+    '3632283000',
+  ]);
+  const blocks = {};
+  const code = transformSync(readFileSync(new URL('../src/geometry.js', import.meta.url), 'utf8'), {
+    format: 'cjs',
+  }).code;
+  const mod = {};
+  class Path {
+    lines = 0;
+    moveTo() {}
+    lineTo() {
+      this.lines++;
+    }
+  }
+  const modules = { './data': { geo: { blocks }, onPilot: (fn) => fn() }, fflate };
+  new Function('module', 'require', 'Path2D', code)(mod, (key) => modules[key], Path);
+  const noop = () => {};
+  const ctx = {
+    getTransform: () => ({ a: 1 }),
+    save: noop,
+    restore: noop,
+    beginPath: noop,
+    rect: noop,
+    clip: noop,
+    translate: noop,
+    scale: noop,
+  };
   for (let i = 18; i <= 24; i++) for (let j = -15; j <= -11; j++) assert.ok(tiles[[i, j]]?.data.length);
   for (const item of [...read('history').catalog, ...read('region').catalog]) {
     const place = points[item.id] || item;
@@ -432,10 +478,21 @@ test('Подробная карта покрывает точки города �
     const x = Math.floor(((place.lon + 180) / 360) * 16384) - 9976;
     const y =
       Math.floor((1 - Math.asinh(Math.tan((place.lat * Math.PI) / 180)) / Math.PI) * 8192) - 5436;
-    assert.ok(area['r' + Math.floor((x + 9976) / 8) + ',' + Math.floor((y + 5436) / 8)]?.data.length);
+    const key = 'r' + Math.floor((x + 9976) / 8) + ',' + Math.floor((y + 5436) / 8);
+    assert.ok(area[key]?.data.length, item.id);
     if (x >= -2 && x < 3 && y >= -3 && y < 3) continue;
-    assert.ok(tiles[[x, y]]?.data.length, place.title + ' ' + place.address);
+    if (regional.delete(item.id)) {
+      assert.match(place.url, /ru-monuments\.toolforge\.org/);
+      blocks[key] = deflateRawSync(JSON.stringify(area[key])).toString('base64');
+      const scale = 3 / 64;
+      let drawn = false;
+      mod.exports.paintTiles(ctx, -x * 4096 * scale, -y * 4096 * scale, scale, 192, 192, (paths) => {
+        drawn = paths.some((p) => p.lines > 0);
+      });
+      assert.ok(drawn, item.id);
+    } else assert.ok(tiles[[x, y]]?.data.length, item.title + ' ' + item.address);
   }
+  assert.equal(regional.size, 0);
 });
 
 test('У кадров фотоисторий и дополнительных фотографий явно указаны автор и условия', () => {
@@ -462,6 +519,7 @@ test('Карты RetroMap загружаются по одной только п
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 760 } });
   page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(30000);
   await page.route('https://retromap.ru/**', (route) =>
     route.fulfill({ contentType: 'text/html', body: 'map' })
   );
@@ -522,6 +580,7 @@ test('Подпись фото и публичный раздел прав на �
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 760 } });
   page.setDefaultTimeout(9000);
+  page.setDefaultNavigationTimeout(30000);
   await page.goto(new URL('../dist/Voronezh.html#place=3630190000', import.meta.url).href);
   const btn = page.locator('dialog .photoTerms button:visible').first();
   await btn.click();

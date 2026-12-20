@@ -1,4 +1,4 @@
-import { geo, regionBase, districts, cat } from './data';
+import { onPilot, geo, regionBase, districts, cat } from './data';
 import { inflateSync } from 'fflate';
 
 function compile(geo) {
@@ -33,17 +33,13 @@ function compile(geo) {
 // Local z14 coordinates relative to tile 9976,5436. The original 5 × 6
 // centre is one continuous layer, with additional blocks on every side.
 const unit = 4096;
-if (geo.preview) {
-  Object.assign(geo.blocks, geo.preview);
-  delete geo.preview;
-}
 let core, extraStreets;
 const cache = new Map();
 const central = (x, y) => x >= -2 && x < 3 && y >= -3 && y < 3;
 export function covered(x, y) {
   const i = Math.floor(x - 3584) >> 6,
     j = Math.floor(y - 7936) >> 6;
-  return central(i, j) || !!geo.blocks[i + ',' + j];
+  return !!geo && (central(i, j) || !!geo.blocks[i + ',' + j]);
 }
 const pending = new Map(),
   retryAfter = new Map(),
@@ -58,12 +54,19 @@ export function watchTiles(callback) {
 }
 const external = (path) => /^tiles\/[a-f0-9]{20}\.js$/.test(path);
 const groupsByPath = new Map();
+const pathsByKey = new Map();
+onPilot(() => {
+if (geo.preview) {
+  Object.assign(geo.blocks, geo.preview);
+  delete geo.preview;
+}
 for (const [key, path] of Object.entries(geo.blocks)) {
   if (!external(path)) continue;
+  pathsByKey.set(key,path);
   if (!groupsByPath.has(path)) groupsByPath.set(path, []);
   groupsByPath.get(path).push(key);
 }
-const pathsByKey = new Map([...groupsByPath].flatMap(([path, keys]) => keys.map((key) => [key, path])));
+});
 function requestGroup(path) {
   if (pending.has(path)) return pending.get(path);
   const job = new Promise((resolve, reject) => {

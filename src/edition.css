@@ -1,0 +1,1002 @@
+/* Shared shell for both atlas scales */
+:root {
+  --claret: #113f38;
+  --ink: #232f2c;
+  --paper: #fdfbf4;
+  --red: #125949;
+  --line: #dfded2;
+  --gold: #f3d599;
+  --charcoal: #164d43;
+  --atlas-green: #125949;
+  --shadow: 0 2px 6px #30271918, 0 6px 21px #3027190c;
+}
+header.nationHead,
+header.pilotHead {
+  background: #103f38;
+  border-bottom: 1px solid #b69559;
+}
+header .atlasRose {
+  width: 54px;
+  height: 54px;
+  color: var(--gold);
+  stroke-width: 1.3;
+}
+header .engraving {
+  opacity: 0.33;
+  max-width: 470px;
+}
+header .brand h1 {
+  letter-spacing: -0.03em;
+}
+header .brand h1 span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+header nav button {
+  font-size: 14px;
+  white-space: nowrap;
+  gap: 8px;
+}
+header nav svg,
+.shareLink svg,
+header #info svg {
+  width: 18px;
+  height: 18px;
+}
+header #regionPicker > span {
+  background: #ffffff1a;
+  color: #fff4d5;
+  border: 1px solid #ffe4a344;
+  font-weight: 600;
+}
+header #info {
+  border: none;
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+  margin-left: 12px;
+  color: #ffefd1;
+}
+header #info span {
+  display: none;
+}
+header #info svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.shareLink {
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 39px;
+  padding: 0 14px;
+  gap: 8px;
+  border: 1px solid #e8ddb862;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+header .shareLink {
+  margin-left: clamp(16px, 2.4vw, 36px);
+  color: var(--gold);
+}
+header .shareLink:hover {
+  background: #ffffff10;
+  color: white;
+}
+.shareLink [role='status']:empty {
+  display: none;
+}
+.shareLink [role='status'] {
+  position: absolute;
+  background: #fffdf6;
+  border: 1px solid #d5d3c4;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  color: #174e43;
+  font-size: 13px;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 8px 14px;
+  z-index: 10;
+}
+.compactShare {
+  color: var(--red);
+  margin: 0 0 12px;
+  border-color: #cddacf;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 9px;
+}
+.compactShare [role='status'] {
+  right: auto;
+  left: 0;
+}
+header button:focus-visible {
+  outline-color: var(--gold);
+}
+.atlas #rgScene .rgBtns,
+.atlas #rgScene .atlasBar > div,
+.atlas #rgScene .baseChoice {
+  border-radius: 9px;
+  box-shadow:
+    0 1px 5px #09272025,
+    0 5px 14px #14373212;
+  background: #fffdf8;
+}
+.atlas .atlasBar button {
+  border-radius: 6px;
+  padding-inline: 14px;
+}
+.atlas .atlasBar button[aria-pressed='true'] {
+  background: var(--atlas-green);
+  color: white;
+}
+.atlas .atlasBar button:not([aria-pressed='true']):hover {
+  color: var(--red);
+  background: #edf0e7;
+}
+.atlas .rgBtns button {
+  color: #264c41;
+}
+.atlas #rgPanel {
+  box-shadow: 3px 0 12px #1633240c;
+  background: var(--paper);
+}
+.atlas #rgRows {
+  scrollbar-width: thin;
+  scrollbar-color: #b9c9bd transparent;
+}
+.atlas .placeRow[data-selected='true'] {
+  background: #e5eee4;
+  box-shadow: inset 3px 0 #125949;
+}
+.atlas .placePin {
+  color: var(--red);
+  width: 35px;
+  height: 39px;
+  border-radius: 8px;
+}
+.atlas .placePin:hover,
+.atlas .placePin[aria-pressed='true'] {
+  background: #dfede6;
+  color: var(--red);
+}
+.atlas .placeDetails:hover strong {
+  color: var(--red);
+}
+.atlas .placeDetails img {
+  border-radius: 6px;
+  background: #e4e6d9;
+}
+#region.national .nationalControls {
+  flex: none;
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  padding: 20px var(--space) 16px;
+}
+.national .scopeTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.national .regionSelect {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.national .regionSelect h2 {
+  font: 700 clamp(24px, 2.12vw, 34px)/1.14 var(--serif);
+  color: var(--claret);
+  letter-spacing: -0.025em;
+}
+.regionSelect svg,
+.centuryFilter span:last-of-type svg {
+  transform: rotate(90deg);
+  color: var(--red);
+  stroke-width: 2;
+}
+.national .regionSelect select,
+.national .centuryFilter select,
+.national .baseChoice select {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font:
+    500 15px Manrope,
+    Arial,
+    sans-serif;
+}
+.national :is(.regionSelect, .centuryFilter, .baseChoice):focus-within {
+  outline: 3px solid #a85830;
+  outline-offset: 2px;
+}
+.national .surprise {
+  color: #406755;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.surprise svg {
+  width: 19px;
+  height: 19px;
+}
+.surprise:hover {
+  background: #e6eee6;
+}
+.surprise:disabled {
+  opacity: 0.4;
+}
+.catalogueQuery {
+  height: 46px;
+  background: #fffef9;
+  gap: 10px;
+  border: 1px solid #c9cbbc;
+  padding: 0 13px;
+  border-radius: 9px;
+  min-width: 0;
+}
+.catalogueQuery > svg {
+  width: 19px;
+  color: var(--atlas-green);
+  stroke-width: 2;
+}
+.catalogueQuery input {
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  outline: 0;
+  border: 0;
+  height: 100%;
+  font-size: 14px;
+}
+.catalogueQuery input:focus-visible {
+  outline: none;
+}
+.catalogueQuery:focus-within {
+  border-color: #125949;
+  box-shadow: 0 0 0 3px #1259491f;
+}
+.catalogueQuery kbd {
+  font:
+    600 12px Manrope,
+    Arial,
+    sans-serif;
+  border: 1px solid #dadccf;
+  color: #676f61;
+  border-radius: 5px;
+  width: 21px;
+  text-align: center;
+  line-height: 20px;
+}
+.catalogueFilters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.catalogueFilters button,
+.centuryFilter {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d6d7c9;
+  padding: 0 12px;
+  min-height: 34px;
+  border-radius: 99px;
+  background: #fffef9;
+  gap: 6px;
+  color: #324d43;
+  font-size: 12.5px;
+  font-weight: 650;
+  position: relative;
+  white-space: nowrap;
+}
+.catalogueFilters :is(button:hover, button[aria-pressed='true']),
+.centuryFilter[data-active='true'],
+.centuryFilter:hover {
+  border-color: #487b67;
+  background: #e3efe7;
+  color: var(--red);
+}
+.catalogueFilters svg {
+  width: 15px;
+  height: 15px;
+}
+.centuryFilter > svg:last-of-type {
+  width: 13px;
+}
+.national .resultBar {
+  padding: 10px var(--space);
+  border-block: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  background: #f5f4eb;
+  flex: none;
+  color: #32443e;
+  min-height: 44px;
+}
+.national .resultBar > span {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 5px;
+}
+.national #placeCount {
+  font:
+    700 12px/1.5 Manrope,
+    sans-serif;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  background: #dfebe2;
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+.resultBar a,
+.resultBar button {
+  color: #47685c;
+  font-weight: 600;
+  font-size: 12px;
+}
+.resultBar button svg {
+  width: 14px;
+  height: 14px;
+}
+.resultBar a {
+  text-decoration: none;
+  border-bottom: 1px solid #839d93;
+}
+.resultBar a:hover {
+  color: #0a3b2e;
+  border-color: currentColor;
+}
+.national .toPilot {
+  padding: 12px var(--space);
+  width: 100%;
+  background: #fbf0d7;
+  color: #71471d;
+  font-size: 13px;
+  font-weight: 700;
+  justify-content: space-between;
+}
+.national .toPilot svg {
+  width: 17px;
+}
+.national .placeDetails > span {
+  gap: 6px;
+}
+.national .placeDetails strong {
+  color: #232f2c;
+  font-size: clamp(17px, 1.28vw, 20px);
+  line-height: 1.24;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.national .placeDetails .rowAddress {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5f675f;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.national .placeDetails .placeDate {
+  color: #875228;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0;
+}
+.national .placeDetails .eraBadge {
+  display: none;
+}
+.national .placeRow {
+  position: relative;
+  padding: 1px 0;
+  gap: 8px;
+}
+.national .placeDetails {
+  padding: 17px 0;
+}
+.national .placeDetails img,
+.national .placeDetails .thumbFallback {
+  width: clamp(90px, 7.3vw, 120px);
+  height: clamp(88px, 6.6vw, 105px);
+  flex: none;
+}
+.national .placeDetails .creditHint {
+  position: absolute;
+  left: 5px;
+  top: calc(50% + clamp(44px, 3.3vw, 52px) - 19px);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: #132920c9;
+  border-radius: 3px;
+  padding: 1px 4px;
+  line-height: 1.4;
+}
+.national .placeDetails .noPin {
+  width: auto;
+  text-align: left;
+  color: #955625;
+}
+.national .placeDetails .thumbFallback,
+.national .thumbFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #e9eee4;
+  text-align: center;
+  font-size: 12px;
+  color: #476355;
+  border-radius: 6px;
+}
+.national .moreNational,
+.noResults button {
+  color: white;
+  background: var(--red);
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 18px auto;
+  display: flex;
+}
+.national .moreNational svg {
+  transform: rotate(90deg);
+  width: 15px;
+}
+.national .noResults {
+  padding: 32px 0;
+  text-align: center;
+  grid-column: 1/-1;
+}
+.noResults > svg {
+  margin: 0 auto 15px;
+  color: #48675c;
+}
+.national .dateHint {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5d645b;
+}
+.national .dateMarker {
+  font: 700 18px var(--serif);
+  color: #905728;
+  flex: none;
+  border-right: 2px solid #c5a15b;
+  padding: 12px 0;
+  min-width: 64px;
+}
+.timeAtlas .placeDetails .creditHint {
+  display: none;
+}
+.national .baseChoice {
+  top: 17px;
+  left: auto;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  color: #264c41;
+  font-size: 14px;
+  font-weight: 700;
+  height: 44px;
+  border: 0;
+}
+.national .baseChoice svg {
+  width: 17px;
+}
+.national #rgScene .rgBtns {
+  top: 76px;
+  overflow: hidden;
+}
+#region.national #rgLegend {
+  left: 20px;
+  bottom: 22px;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px #26423d17;
+  background: #fffdf4f2;
+  color: #23483f;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+#region.national #rgLegend:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #125949;
+}
+.national .nationalCredit {
+  color: #2c463d;
+  background: #fffdf4ea;
+  border-top-left-radius: 5px;
+}
+.nationalCredit a {
+  text-underline-offset: 2px;
+}
+#region.photoAtlas .rgInner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#region.photoAtlas #rgPanel {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#region.photoAtlas .nationalControls {
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px var(--space);
+}
+#region.photoAtlas #rgRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+  align-content: start;
+  gap: 20px;
+  padding: 22px var(--space);
+  overflow: auto;
+  width: 100%;
+}
+.galleryTile {
+  margin: 0;
+  min-width: 0;
+}
+.galleryTile button[data-rid] {
+  flex-direction: column;
+  align-items: flex-start;
+  font: 700 19px/1.3 var(--serif);
+  width: 100%;
+  text-align: left;
+}
+.galleryTile img,
+.galleryTile .thumbFallback {
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.galleryTile figcaption {
+  color: #626553;
+  font-size: 12px;
+  line-height: 1.55;
+  padding-block: 6px 14px;
+}
+.galleryTile .photoTerms {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  margin-top: 3px;
+}
+.galleryTile .photoTerms button {
+  text-align: left;
+  font-size: 12px;
+}
+.photoAtlas .moreNational,
+.photoAtlas .loadingPlaces {
+  grid-column: 1/-1;
+}
+@media (min-width: 851px) and (max-width: 1250px) {
+  header nav {
+    gap: 17px;
+  }
+  .catalogueFilters {
+    gap: 6px;
+  }
+  .catalogueFilters button,
+  .centuryFilter {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  header.pilotHead #findAll span,
+  header .shareLink > span:first-of-type {
+    display: none;
+  }
+  header .shareLink {
+    margin-left: 12px;
+    padding: 0;
+    width: 38px;
+    flex: none;
+  }
+  header nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1000px) {
+  header .engraving {
+    display: none;
+  }
+  header nav {
+    gap: 12px;
+  }
+  header nav button {
+    font-size: 12px;
+  }
+  header #info {
+    margin-left: 5px;
+  }
+  header .atlasRose {
+    width: 40px;
+    height: 40px;
+  }
+  header.pilotHead #regionPicker span {
+    display: none;
+  }
+  header.pilotHead .brand h1 {
+    font-size: 18px;
+  }
+  header.pilotHead .pitcher {
+    width: 39px;
+    height: 40px;
+  }
+  header .shareLink > span:first-of-type {
+    display: none;
+  }
+  header .shareLink {
+    margin-left: 10px;
+    width: 38px;
+    padding: 0;
+    flex: none;
+  }
+  #region.photoAtlas .nationalControls {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photoAtlas .catalogueFilters {
+    grid-column: 1/-1;
+  }
+  .national .atlasBar button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 850px) {
+  #region.national .nationalControls {
+    gap: 10px;
+    padding-block: 14px;
+  }
+  .national .regionSelect h2 {
+    font-size: 24px;
+  }
+  .national .baseChoice {
+    right: 10px;
+    top: 10px;
+    height: 41px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .national #rgScene .rgBtns {
+    top: 62px;
+  }
+  .national .catalogueQuery {
+    height: 42px;
+  }
+  .catalogueQuery input {
+    font-size: 16px;
+  }
+  .catalogueQuery kbd {
+    display: none;
+  }
+  .national .resultBar {
+    min-height: 40px;
+    padding-block: 7px;
+  }
+  .national .placeDetails {
+    padding: 13px 0;
+    gap: 12px;
+  }
+  .national .placeDetails img,
+  .national .placeDetails .thumbFallback {
+    width: 86px;
+    height: 80px;
+  }
+  .national .placeDetails .creditHint {
+    top: calc(50% + 21px);
+  }
+  .national .placeDetails strong {
+    font-size: 18px;
+  }
+  #region.national #rgLegend {
+    bottom: 23px;
+    left: 10px;
+    padding: 5px 8px;
+    font-size: 11px;
+    max-width: 85%;
+  }
+  .national .nationalCredit {
+    font-size: 10px;
+  }
+  .atlas .atlasBar button {
+    padding-inline: 9px;
+  }
+  header .brand h1 span {
+    font-size: 8px;
+  }
+  #region.photoAtlas #rgRows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .galleryTile button[data-rid] {
+    font-size: 16px;
+  }
+  .galleryTile .photoTerms button {
+    font-size: 11px;
+  }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  header .brand {
+    gap: 5px;
+  }
+  header.pilotHead .brand h1 {
+    font-size: 16px;
+  }
+  header.pilotHead .shareLink {
+    margin-left: 4px;
+    width: 31px;
+    height: 32px;
+    min-height: 30px;
+  }
+  header.pilotHead nav {
+    gap: 8px;
+  }
+  header.pilotHead .pitcher {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  header .shareLink {
+    position: absolute;
+    right: 55px;
+    top: 11px;
+    margin: 0;
+  }
+  header.pilotHead #findAll {
+    right: 100px;
+  }
+  header.pilotHead .brand h1 {
+    font-size: clamp(14px, 4.2vw, 20px);
+  }
+  header .brand h1 {
+    font-size: 21px;
+  }
+  header nav {
+    gap: 5px;
+  }
+  header.nationHead nav button {
+    font-size: clamp(11px, 3.25vw, 14px);
+  }
+  header.pilotHead nav button {
+    font-size: clamp(10px, 2.95vw, 14px);
+  }
+  header nav #regionPicker > span {
+    font-size: 10px;
+    padding: 0 4px;
+  }
+  #region.photoAtlas .nationalControls {
+    grid-template-columns: 1fr;
+  }
+  .catalogueFilters {
+    gap: 6px;
+  }
+  .catalogueFilters button,
+  .centuryFilter {
+    padding: 0 10px;
+    font-size: 12px;
+    min-height: 36px;
+    gap: 5px;
+  }
+}
+@media (max-width: 390px) {
+  .national .atlasBar button {
+    padding: 0 9px;
+  }
+  .catalogueFilters button,
+  .centuryFilter {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .national .baseChoice span,
+  .national .atlasBar svg {
+    display: none;
+  }
+  .national .baseChoice {
+    width: 39px;
+    justify-content: center;
+  }
+  .pilotHead .brand .pitcher {
+    display: none;
+  }
+  header.pilotHead .brand h1 {
+    font-size: 15px;
+  }
+  .national .placeDetails strong {
+    font-size: 16px;
+  }
+  .national .placeDetails .rowAddress {
+    font-size: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .catalogueFilters button,
+  .centuryFilter {
+    padding: 0 7px;
+    gap: 3px;
+  }
+  header nav #regionPicker > span {
+    display: none;
+  }
+  .national .placeDetails img,
+  .national .placeDetails .thumbFallback {
+    width: 74px;
+  }
+}
+@media (min-width: 480px) and (max-width: 850px) and (max-height: 500px) {
+  header .brand h1 {
+    font-size: 15px;
+  }
+  header nav button,
+  header.nationHead nav button,
+  header.pilotHead nav button {
+    font-size: 11px;
+  }
+  header .brand .pitcher,
+  header .brand .atlasRose,
+  header #regionPicker > span,
+  header .brand h1 span {
+    display: none;
+  }
+  header .shareLink {
+    position: static;
+    width: 32px;
+    min-height: 32px;
+    margin: 0 0 0 6px;
+  }
+  header.pilotHead nav {
+    gap: 6px;
+  }
+  header nav {
+    gap: 10px;
+    justify-content: space-around;
+    flex: 1;
+  }
+  header #info,
+  header.pilotHead #findAll {
+    margin: 0;
+    width: 30px;
+  }
+  header .brand {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+.national .placeDetails .oldAddress {
+  font-size: 12px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.national .placeDetails .oldAddress + .oldAddress {
+  display: none;
+}
+.national .placeDetails .rowAddress {
+  font-size: 12px;
+}
+.national .placeDetails .oldAddress:before {
+  content: 'Ранее · ';
+  font-weight: 500;
+  color: #72644d;
+}
+.national .placeDetails .thumbFallback + .creditHint {
+  display: none;
+}
+
+.galleryTile button[data-rid] strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.galleryTile figcaption {
+  overflow-wrap: anywhere;
+}
+
+.timeBands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.timeBands button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  position: relative;
+  padding: 6px 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 650;
+  overflow: hidden;
+}
+.timeBands button b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.timeBands button i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #49866c;
+}
+.timeBands button[aria-pressed='true'] {
+  color: white;
+  background: #164d43;
+  border-color: #164d43;
+}
+.timeBands button[aria-pressed='true'] i {
+  background: var(--gold);
+}
+.timeBands button:hover:not(:disabled) {
+  border-color: #164d43;
+}
+.timeBands button:disabled {
+  opacity: 0.55;
+}
+.national .dateMarker {
+  font-size: 16px;
+  box-sizing: border-box;
+  padding-right: 4px;
+  max-width: 76px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) and (max-height: 620px) {
+  #region.photoAtlas .rgInner,
+  #region.photoAtlas #rgPanel {
+    height: auto;
+    min-height: 100%;
+  }
+  #region.photoAtlas #rgRows {
+    overflow: visible;
+  }
+}
+@media (min-width: 851px) and (max-height: 660px) {
+  #region.timeAtlas .nationalControls {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .timeBands {
+    margin-bottom: 5px;
+  }
+  .timeBands button {
+    padding: 4px 5px 7px;
+    gap: 0;
+  }
+}

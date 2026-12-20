@@ -9,10 +9,12 @@ test('Воронеж и область открываются целиком, ф
     write: false,
     loader: { '.png': 'dataurl', '.svg': 'dataurl' },
   }).outputFiles[0].text;
-  const data = fs
+  const shell = JSON.parse(fs
     .readFileSync('dist/web/index.html', 'utf8')
     .split('id="data">')[1]
-    .split('</script>')[0];
+    .split('</script>')[0]);
+  const {archive,...base}=shell;
+  const data=JSON.stringify({...base, ...JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('dist/web/'+archive.split('?')[0]))) });
   const m = {};
   new Function('module', 'document', 'Image', 'Path2D', code)(
     m,

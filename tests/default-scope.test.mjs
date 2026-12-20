@@ -17,9 +17,10 @@ test('Россия открывается первой, Воронеж дост�
     await page.waitForSelector('#region.national .placeDetails');
     assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), [
       'Россия',
-      'Воронеж и область',
+      'Выбрать регион',
     ]);
     assert.equal(await page.locator('.atlasScope button').first().getAttribute('aria-pressed'), 'true');
+    await page.click('#regionPicker');
     await page.click('#openVoronezh');
     assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), [
       'Россия',
@@ -28,7 +29,7 @@ test('Россия открывается первой, Воронеж дост�
     ]);
     assert.equal((await page.innerText('#placeCount')).replace(/\s/g, ''), '4218');
     await page.locator('.atlasScope button').first().click();
-    await page.waitForSelector('#openVoronezh');
+    await page.waitForSelector('#region.national #rgCanvas');
   }
   await page.goto(url + '?from=link#place=3630190000');
   await page.waitForSelector('.recordSheet');

@@ -1,6 +1,24 @@
 const smolensk = 'https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/';
 const kamchatka = 'https://www.piragis.ru/books/petropavlovsk-kamchatsky/-10.html';
 const verified = {
+  141710844570005: [
+    2001,
+    'Установка бюста',
+    'В 1907–1913 годах И. И. Крафт был губернатором Якутской области. Бюст на площади Дружбы народов создал скульптор В. Печенев.',
+    'https://www.virtualyakutia.ru/node/319',
+  ],
+  741711243050005: [
+    1963,
+    'Установка памятника',
+    'В 1832 году горный инженер И. И. Редикорцев обнаружил пласт угля. Памятник ему в Копейске создали скульптор В. С. Зайков и архитектор М. Г. Семёнов.',
+    'https://pik174.ru/catalog/obekty-monumentalnogo-iskusstva/pamyatnik-i-i-redikortsevu-g-kopeysk-tsentralnaya-chast-goroda-/',
+  ],
+  571411311280004: [
+    1999,
+    'Открытие бюста',
+    'Бюст у Орловского университета открыли 6 июня к двухсотлетию со дня рождения поэта. Скульптор — Валерий Михеев.',
+    'https://rutraveller.ru/place/76679',
+  ],
   671510325750006: [
     1912,
     'Открытие',

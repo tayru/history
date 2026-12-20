@@ -5,6 +5,146 @@ const dictionary =
 // Names of settlements, never a claim about a building's address at construction.
 const rows = [
   [
+    '16',
+    'Елабуга',
+    'Трёхсвятское',
+    'село во второй половине XVI века, встречалось и имя Елабуга',
+    'https://tatarica.org/ru/razdely/municipalnye-obrazovaniya/gorodskie-poseleniya/elabuga',
+  ],
+  [
+    '16',
+    'Чистополь',
+    'Чистое Поле',
+    'село до преобразования в город в 1781 году',
+    'https://tatarica.org/ru/razdely/istoriya/novoe-vremya/chistopolskij-uezd',
+  ],
+  [
+    '27',
+    'Хабаровск',
+    'Хабаровка',
+    'с 1858 года, город с 1880 года до переименования в 1893 году',
+    'https://www.prlib.ru/news/1168007',
+  ],
+  [
+    '29',
+    'Архангельск',
+    'Новохолмогоры',
+    'официальное название до 1613 года',
+    'https://www.arhcity.ru/?page=0%2F38801',
+  ],
+  [
+    '62',
+    'Рязань',
+    'Переяславль-Рязанский',
+    'до переименования в 1778 году',
+    'https://www.prlib.ru/news/1165339',
+  ],
+  [
+    '08',
+    'Городовиковск',
+    'Башанта',
+    'калмыцкая ставка в 1909 году',
+    'https://ru.wikipedia.org/wiki/Городовиковск',
+  ],
+  [
+    '08',
+    'Элиста',
+    'Степной',
+    'в 1944–1957 годах',
+    'https://volgadiplomacy.ru/d/history/partnercities/i21',
+  ],
+  [
+    '93',
+    'Макеевка',
+    'Дмитриевск-Сталинский',
+    'до переименования в 1931 году',
+    'https://www.prlib.ru/section/1915414',
+  ],
+  [
+    '94',
+    'Луганск',
+    'Луганский завод',
+    'посёлок до образования города в 1882 году',
+    'https://lib-lg.com/images/razdely_biblioteki/kraevedam/kraevedy/Strelcov/doc/LUGA-NOVA.pdf#page=2',
+  ],
+  [
+    '04',
+    'Горно-Алтайск',
+    'Улала',
+    'село в XIX веке',
+    'https://www.maima-altai.ru/admin/struktura/ekonom/%D0%9E%D0%9E%D0%9F%D0%A2%20%D0%95%D0%BB%D0%B0%D0%BD%D0%B4%D0%B0%20%D0%BE%D0%B1%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%93%D0%90%D0%93%D0%A3.pdf#page=53',
+  ],
+  [
+    '07',
+    'Прохладный',
+    'Прохладная',
+    'станица с 1825 года',
+    'https://www.mojgorod.ru/kabardbalk_r/prohladnyj/index.html',
+  ],
+  [
+    '09',
+    'Черкесск',
+    'Баталпашинская',
+    'станица в XIX веке',
+    'https://pokrovkchr.cerkov.ru/xram/istoriya-xrama/',
+  ],
+  [
+    '20',
+    'Грозный',
+    'Грозная',
+    'крепость с 1818 года, до преобразования в город',
+    'https://www.prlib.ru/news/1166375',
+  ],
+  [
+    '28',
+    'Свободный',
+    'Алексеевск',
+    'до переименования в 1917 году',
+    'https://invest.amurobl.ru/upload/iblock/f60/w6k4umd4mgsqq1otzn9pbe2msdgdzpk7/Investitsionnyy-pasport-goroda-Svobodnogo.pdf#page=4',
+  ],
+  [
+    '41',
+    'Петропавловск-Камчатский',
+    'Петропавловск',
+    'употреблялось до начала XX века',
+    'https://www.prlib.ru/history/619636',
+  ],
+  [
+    '51',
+    'Мурманск',
+    'Романов-на-Мурмане',
+    'при основании в 1916 году',
+    'https://www.prlib.ru/history/619599',
+  ],
+  [
+    '65',
+    'Корсаков',
+    'Корсаковский пост',
+    'в 1869 году',
+    'https://www.culture.ru/institutes/2668/korsakovskii-istoriko-kraevedcheskii-muzei',
+  ],
+  [
+    '79',
+    'Биробиджан',
+    'Тихонькая',
+    'название станции в 1912 году, у которой вырос город',
+    'https://www.biradm.ru/about_b/istoriya.php',
+  ],
+  [
+    '90',
+    'Запорожье',
+    'Александровск',
+    'уездный город с 1806 года, до переименования в 1921 году',
+    'https://history.niv.ru/doc/encyclopedia/soviet-historical/fc/slovar-199-3.htm',
+  ],
+  [
+    '91',
+    'Евпатория',
+    'Гезлев',
+    'до переименования в 1784 году',
+    'https://gazetacrimea.ru/upload/iblock/066/iwoj8lhvvun089uzglx5jwpdzubn3yxk/67_compressed.pdf#page=25',
+  ],
+  [
     '66',
     'Первоуральск',
     'Васильево-Шайтанский',
@@ -366,9 +506,66 @@ export function cityAddress(region, address) {
     !/санкт[- ]петербург/i.test(address)
   )
     return 'Санкт-Петербург, ' + address;
+  if (region === '41' && address)
+    return address.replace('Петропавловловск-Камчатский', 'Петропавловск-Камчатский');
   return address || '';
 }
 const settlements = new Map([
+  [
+    '06/альтиево',
+    {
+      district: 'назрановский район',
+      kind: 'село',
+      city: 'Альтиево',
+      former: 'Баркаджин',
+      period: 'в 1944–1958 годах, после депортации ингушей',
+      url: 'https://ru.wikipedia.org/wiki/Альтиевский_административный_округ',
+    },
+  ],
+  [
+    '06/насыр-корт',
+    {
+      district: 'назрановский район',
+      kind: 'село',
+      city: 'Насыр-Корт',
+      former: 'Ново-Дигорское',
+      period: 'в 1944–1958 годах, после депортации ингушей',
+      url: 'https://ru.wikipedia.org/wiki/Насыр-Кортский_административный_округ',
+    },
+  ],
+  [
+    '83/нижняя мгла',
+    {
+      district: 'канинский сельсовет',
+      kind: 'деревня',
+      city: 'Нижняя Мгла',
+      former: 'Верхняя Мгла',
+      period: 'до переселения жителей соседней деревни в 1930-х годах',
+      url: 'https://ru.djvu.online/file/BktHSbRCfo37g',
+    },
+  ],
+  [
+    '86/березово',
+    {
+      district: 'березовский район',
+      kind: 'поселок',
+      city: 'Берёзово',
+      former: 'Берёзов',
+      period: 'название укрепления в 1593 году',
+      url: 'https://admsurgut.ru/novosti/detail.php?ID=480989',
+    },
+  ],
+  [
+    '19/бондарево',
+    {
+      district: 'бейский район',
+      kind: 'село',
+      city: 'Бондарево',
+      former: 'Иудина',
+      period: 'деревня в 1851–1917 годах',
+      url: 'https://nbdrx.ru/razdeli/kzd/kzd2015.pdf#page=58',
+    },
+  ],
   [
     '33/мстера',
     {
@@ -393,17 +590,27 @@ const settlements = new Map([
   ],
 ]);
 export function cityName(region, address, pt) {
+  // The island was outside the historical town of Aleksandrovsk.
+  if (region === '90' && /хортиц/i.test(address)) return;
   let result;
   for (const raw of cityAddress(region, address).split(/[,;]/)) {
     const part = key(raw).replace(/ г\.о\.$/, '');
-    if (region === '33' || region === '72') {
-      const match = part.match(/^(поселок |пос\.\s*|п\.\s*|село |с\.\s*)(.+)$/);
+    if (['06', '19', '33', '72', '83', '86'].includes(region)) {
+      const match = part.match(
+        /^(деревня |д\.\s*(?=[а-я])|поселок городского типа |пгт\.? |п\.г\.т\. |поселок |пос\.\s*|п\.\s*|село |с\.\s*)(.+)$/
+      );
       if (match) {
         const place = settlements.get(region + '/' + match[2]);
         if (
           place &&
-          place.kind === (match[1].startsWith('п') ? 'поселок' : 'село') &&
-          address.split(/[,;]/).some((fragment) => key(fragment) === place.district)
+          place.kind === { п: 'поселок', д: 'деревня', с: 'село' }[match[1][0]] &&
+          address
+            .split(/[,;]/)
+            .some(
+              (fragment) =>
+                key(fragment).replace(/^(?:мо|муниципальное образование) ["«](.+)["»]$/, '$1') ===
+                place.district
+            )
         )
           result = place;
         else return;

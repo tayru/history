@@ -1,0 +1,119 @@
+.planRule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid white;
+  box-shadow: 0 0 3px #162c40;
+  pointer-events: none;
+  z-index: 1;
+}
+.ruleGrip {
+  position: absolute;
+  top: 45%;
+  left: -1px;
+  transform: translate(-50%, -50%);
+  background: var(--ink);
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  line-height: 1;
+  font-size: 21px;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+.overlayTools {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(418px, calc(100% - 20px));
+  padding: 4px 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px #0003;
+  font:
+    600 14px Manrope,
+    Arial,
+    sans-serif;
+  z-index: 3;
+}
+.overlayRow,
+.overlayTools label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+.overlayRow button,
+.overlayRow a {
+  min-height: 34px;
+  padding: 0 7px;
+  display: grid;
+  place-items: center;
+}
+.overlayRow a {
+  color: var(--red);
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+.overlayRow button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  border-radius: 2px;
+}
+.overlayRow button:last-child {
+  font-size: 22px;
+  width: 32px;
+}
+.overlayTools label {
+  padding: 0 6px;
+}
+.overlayTools input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--red);
+}
+.overlayTools output {
+  width: 48px;
+  text-align: right;
+  font-size: 12px;
+}
+#rgScene:has(.overlayTools) :is(#rgLegend, #placesHere) {
+  display: none;
+}
+@media (max-width: 850px) {
+  #region.atlas.national.planActive:not(.mapWide):has(.panelHandle):has(.overlayTools) #rgScene {
+    height: clamp(360px, 57dvh, 540px);
+  }
+  .overlayTools {
+    font-size: 12px;
+    padding: 3px;
+    bottom: 24px;
+  }
+  .overlayRow button,
+  .overlayRow a {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 355px) {
+  .overlayTools {
+    font-size: 11px;
+  }
+  .overlayRow button,
+  .overlayRow a {
+    padding: 0 2px;
+  }
+}
+
+#rgScene:has(.overlayTools) .tileStatus {
+  bottom: 110px;
+}
+#rgScene:has(.overlayTools) .tileStatus #tileRetry {
+  max-width: 100%;
+}

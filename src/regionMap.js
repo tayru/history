@@ -1,6 +1,9 @@
+import { paintPlan } from './planTransform.mjs';
+import { walkMarkers } from './journeys.mjs';
 import { clusterCache } from './clusters.mjs';
 import { baseMaps } from './baseMaps';
-import { overview as drawOverview } from './overview';
+import { localBorders } from './regionalLayer';
+import { countryBounds, overview as drawOverview, overviewNames } from './overview';
 import { individualPlaces } from './sharedHouses.mjs';
 import { geographicPoint } from './nearby.mjs';
 import { paintOldLabels } from './oldLabels';
@@ -42,6 +45,7 @@ export function mountRegion(
     drillInto,
     onStack,
     onOverview,
+    onStop,
     view,
     centre: initialCentre,
   }
@@ -56,6 +60,53 @@ export function mountRegion(
     state = $('rgState');
   // In-memory navigation restores the marker and keeps this viewport out of sessionStorage.
   let userPoint = view?.userPoint ?? null;
+  let walkStep = null;
+  let historicPlan = null,
+    cityExtent = null,
+    epoch = 0;
+  function centrePlan() {
+    const { transform: t, width, height } = historicPlan;
+    const [w, h] = historicPlan.span || [width, height];
+    [X, Y] = t.at(...(historicPlan.centre || [width / 2, height / 2]));
+    S = Math.max(
+      base,
+      Math.min(12, Math.max(W / (w * Math.hypot(t.a, t.b)), H / (h * Math.hypot(t.c, t.d))) * 1.12)
+    );
+    redraw();
+  }
+  let layer = null,
+    wholeRegion = false,
+    localOnly = false,
+    useStreets = false,
+    panBounds;
+  const regional = national && area.value !== 'all';
+  const here = document.createElement('button');
+  here.id = 'placesHere';
+  here.hidden = true;
+  const legendNode = $('rgLegend');
+  if (atlas) legendNode.after(here);
+  let visibleFrame;
+  function visiblePlaces() {
+    // Image and tile arrivals can redraw an unchanged viewport repeatedly.
+    if (
+      visibleFrame?.nodes === nodes &&
+      visibleFrame.X === X &&
+      visibleFrame.Y === Y &&
+      visibleFrame.W === W &&
+      visibleFrame.H === H &&
+      visibleFrame.S === S
+    )
+      return visibleFrame.items;
+    const dx = W / (2 * S),
+      dy = H / (2 * S);
+    const items = nodes.filter(({ pos }) => Math.abs(X - pos[0]) < dx && Math.abs(Y - pos[1]) < dy);
+    visibleFrame = { nodes, X, Y, W, H, S, items };
+    return items;
+  }
+  here.onclick = () => {
+    const items = visiblePlaces();
+    if (items.length) drillInto(items);
+  };
   let stackPending = atlas && subset && !focus;
   function dismissStack() {
     stackPending = false;
@@ -63,8 +114,46 @@ export function mountRegion(
   }
   const previews = new Map();
   const landmarkOffsets = new Map();
-  const ctx = cv.getContext('2d'),
-    layers = Array.from({ length: 5 }, () => new Path2D());
+  const screen = cv.getContext('2d');
+  let ctx = screen;
+  // The list can highlight an existing hit without repainting or moving the map.
+  // Cache membership by the item array: pan frames reuse it while coordinates change.
+  const memberIds = new WeakMap();
+  let highlighted, ring;
+  function showHighlight() {
+    if (highlighted && !moving && !motion && !previewing) {
+      for (const { x, y, r, items } of hits) {
+        if (!items || x == null || x < 0 || x > W || y < 0 || y > H) continue;
+        if (items.length < 64) {
+          if (!items.some((o) => o.reg === highlighted)) continue;
+        } else {
+          let ids = memberIds.get(items);
+          if (!ids) {
+            ids = new Set();
+            for (const o of items) ids.add(o.reg);
+            memberIds.set(items, ids);
+          }
+          if (!ids.has(highlighted)) continue;
+        }
+        if (!ring) {
+          ring = document.createElement('span');
+          ring.className = 'rgHighlight';
+          ring.setAttribute('aria-hidden', 'true');
+          ring.style.cssText =
+            'position:absolute;left:0;top:0;pointer-events:none;z-index:1;box-sizing:border-box;' +
+            'border-radius:50%;border:3px solid #e83e34;box-shadow:0 0 0 2px #fff,inset 0 0 0 1px #fff';
+          cv.after(ring);
+        }
+        const radius = r + 5;
+        ring.style.width = ring.style.height = 2 * radius + 'px';
+        ring.style.transform = 'translate(' + (x - radius) + 'px,' + (y - radius) + 'px)';
+        ring.hidden = false;
+        return;
+      }
+    }
+    if (ring) ring.hidden = true;
+  }
+  const layers = Array.from({ length: 5 }, () => new Path2D());
   if (!national)
     for (const [id, x, y, ...p] of regionBase) {
       const path = layers[id];
@@ -99,16 +188,32 @@ export function mountRegion(
     redraw();
   }
   let motion,
+    userAdjusted = false,
     movedBeforeLoad = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function fit(force = false, previous = null) {
+    stopPreview();
     motion = null;
+    if (!previous) userAdjusted = false;
+    here.hidden = true;
     if (scene.hidden || region.hidden || !scene.clientWidth || !scene.clientHeight) return;
     W = scene.clientWidth;
     H = scene.clientHeight;
     const a = area.value,
       catMode = section === 'catalog';
     nodes = catMode ? filtered.filter((o) => o.pos) : [];
+    visibleFrame = null;
+    if (layer) {
+      panBounds = [...layer.bounds];
+      for (const {
+        pos: [x, y],
+      } of nodes) {
+        panBounds[0] = Math.min(panBounds[0], x);
+        panBounds[1] = Math.min(panBounds[1], y);
+        panBounds[2] = Math.max(panBounds[2], x);
+        panBounds[3] = Math.max(panBounds[3], y);
+      }
+    }
     centers = national
       ? []
       : atlas
@@ -139,6 +244,56 @@ export function mountRegion(
       ? Math.min((W - (W < 500 ? 56 : 90)) / 14500, (H - 116) / 12000)
       : Math.min((W - 42) / 14500, (H - 55) / 12000);
     base = national ? Math.max(W, H) / 1048576 : Math.max(0.001, base);
+    if (national && !regional) {
+      const [l, t, r, b] = countryBounds;
+      base = Math.max(
+        0.00025,
+        Math.min((W - (W < 500 ? 48 : 78)) / (r - l), (H - (H < 380 ? 108 : 128)) / (b - t))
+      );
+      if (!previous && (waiting || wholeRegion || (!nodes.length && !focus))) {
+        X = (l + r) / 2;
+        Y = (t + b) / 2 - 12 / base;
+        S = base;
+        redraw();
+        return;
+      }
+    }
+    if (layer) {
+      const [x0, y0, x1, y1] = layer.bounds;
+      base = Math.max(
+        0.0005,
+        Math.min((W - (W < 500 ? 65 : 114)) / (x1 - x0), (H - (H < 400 ? 118 : 160)) / (y1 - y0))
+      );
+      if (
+        cityExtent?.length &&
+        !historicPlan &&
+        !previous &&
+        (force || (!subset && !focus && !q.value))
+      ) {
+        const xs = cityExtent.map((o) => o.pos[0]),
+          ys = cityExtent.map((o) => o.pos[1]);
+        const l = Math.min(...xs),
+          r = Math.max(...xs),
+          t = Math.min(...ys),
+          b = Math.max(...ys);
+        X = (l + r) / 2;
+        Y = (t + b) / 2;
+        S = Math.max(base, Math.min(11, (W - 90) / Math.max(1, r - l), (H - 108) / Math.max(1, b - t)));
+        redraw();
+        return;
+      }
+      if (historicPlan && !previous && (force || (!subset && !focus && !q.value))) return centrePlan();
+      if (
+        (!previous || previous.overview) &&
+        (wholeRegion || (!nodes.length && !focus) || (force && walkStep === null && !q.value && !subset))
+      ) {
+        S = base;
+        X = (x0 + x1) / 2;
+        Y = (y0 + y1) / 2 - 12 / S;
+        redraw();
+        return;
+      }
+    }
     if (previous?.S > 0 && !previous.overview) {
       // Preserve the geographic centre and scale, even across a mobile breakpoint.
       X = previous.X;
@@ -154,7 +309,7 @@ export function mountRegion(
       redraw();
       return;
     }
-    const preview = national && waiting && initialExtent;
+    const preview = national && waiting && area.value === 'all' && initialExtent;
     if (
       catMode &&
       (nodes.length || preview) &&
@@ -183,16 +338,17 @@ export function mountRegion(
       }
       X = (left + right) / 2;
       Y = (top + bottom) / 2;
-      const cap = atlas && subset && !force ? 36 : covered(X, Y) ? 11 : 3;
+      const cap =
+        walkStep !== null || (atlas && subset && !force) ? 36 : national || covered(X, Y) ? 11 : 3;
       S = Math.max(
         base,
         Math.min(
           cap,
-          (W - 100) / Math.max(1, right - left),
-          (H - (atlas ? 164 : 95)) / Math.max(1, bottom - top)
+          (W - (walkStep !== null ? 152 : 106)) / Math.max(1, right - left),
+          (H - (walkStep !== null ? 180 : atlas ? 164 : 95)) / Math.max(1, bottom - top)
         )
       );
-      if (atlas) Y -= 18 / S;
+      if (atlas && walkStep === null) Y -= 18 / S;
     }
     if (national && !nodes.length && !preview) {
       [X, Y] = toPoint({ lon: 75, lat: 59 });
@@ -200,7 +356,7 @@ export function mountRegion(
     }
     if (focus && !force) {
       [X, Y] = focus.pos;
-      S = covered(X, Y) ? 18 : 3;
+      S = national ? 6 : covered(X, Y) ? 18 : 3;
       redraw();
     } else if (initialCentre && !force && nodes.length > 1) centre();
     else redraw();
@@ -208,69 +364,88 @@ export function mountRegion(
   // The city tiles use z14 and the regional tiles z8, both with 4096 units per tile.
   const busy = $('tileBusy'),
     retry = $('tileRetry');
-  let timer,
-    lastView,
-    snapshot,
-    snapshotTimer,
-    loadingMap = false;
-  function releaseSnapshot() {
-    if (!snapshot) return;
-    scene.removeAttribute('data-transition');
-    clearTimeout(snapshotTimer);
-    snapshot?.remove();
-    snapshot = null;
+  let timer;
+  // Retain a margin of local vector geography around the viewport. During a
+  // gesture, composite the last frame instead of rasterising paths and computing
+  // every label again. Never request additional network tiles for that margin.
+  const buffer = document.createElement('canvas');
+  let rendered,
+    previewTimer,
+    moving = false,
+    previewing = false,
+    pad = 0;
+  function stopPreview() {
+    clearTimeout(previewTimer);
+    moving = previewing = false;
+    rendered = null;
   }
-  // Keep markers and geography together during a discrete camera jump.
-  function transition() {
-    const prev = lastView;
-    lastView = { x: X, y: Y, scale: S, w: W, h: H, waiting };
-    if (!prev || (prev.x === X && prev.y === Y && prev.scale === S && prev.w === W && prev.h === H))
-      return;
-    releaseSnapshot();
-    if (
-      backdrop.mode === 'ya' ||
-      loadingMap ||
-      prev.waiting ||
-      pointers.size ||
-      prev.w !== W ||
-      prev.h !== H
-    )
-      return;
-    if (
-      Math.max(S / prev.scale, prev.scale / S) < 2 &&
-      Math.abs(X - prev.x) * S < W &&
-      Math.abs(Y - prev.y) * S < H
-    )
-      return;
-    snapshot = document.createElement('canvas');
-    snapshot.width = cv.width;
-    snapshot.height = cv.height;
-    snapshot.setAttribute('aria-hidden', 'true');
-    snapshot.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
-    const copy = snapshot.getContext('2d');
-    backdrop.copyBase?.(copy, cv.width, cv.height);
-    copy.drawImage(cv, 0, 0);
-    scene.setAttribute('data-transition', '');
-    cv.after(snapshot);
-    snapshotTimer = setTimeout(releaseSnapshot, 1800);
+  function interact() {
+    moving = true;
+    if (ring && !ring.hidden) ring.hidden = true;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+      if (pointers.size) return;
+      moving = false;
+      if (previewing || userAdjusted) redraw();
+    }, 100);
   }
-  const backdrop = national
-    ? baseMaps(
-        redraw,
-        showStatus,
-        (...args) => {
-          drawOverview(...args);
-          if (S >= 0.7 && covered(X, Y)) cityDetail();
-        },
-        scene,
-        notifyBase
-      )
-    : null;
+  function composite(r, dx, dy) {
+    const w = cv.width,
+      h = cv.height;
+    const bw = buffer.width * r,
+      bh = buffer.height * r;
+    screen.setTransform(1, 0, 0, 1, 0, 0);
+    screen.drawImage(buffer, (w - bw) / 2 + dx, (h - bh) / 2 + dy, bw, bh);
+  }
+  function prepareFrame(d) {
+    const useBuffer = !historicPlan && (!national || !useStreets);
+    if (
+      rendered &&
+      (moving || motion) &&
+      W === rendered.w &&
+      H === rendered.h &&
+      rendered.waiting === waiting &&
+      useBuffer
+    ) {
+      const r = S / rendered.scale,
+        dx = (rendered.x - X) * S * d,
+        dy = (rendered.y - Y) * S * d;
+      if (
+        r < 3.6 &&
+        Math.abs(dx) * 2 + cv.width <= buffer.width * r &&
+        Math.abs(dy) * 2 + cv.height <= buffer.height * r
+      ) {
+        composite(r, dx, dy);
+        previewing = true;
+        return false;
+      }
+    }
+    previewing = false;
+    rendered = null;
+    pad = 0;
+    ctx = screen;
+    if (useBuffer) {
+      pad = Math.round(Math.min(304, Math.max(108, W * 0.19)));
+      const margin = Math.round(pad * d);
+      pad = margin / d;
+      if (buffer.width !== cv.width + 2 * margin) buffer.width = cv.width + 2 * margin;
+      if (buffer.height !== cv.height + 2 * margin) buffer.height = cv.height + 2 * margin;
+      ctx = buffer.getContext('2d');
+    }
+    ctx.setTransform(d, 0, 0, d, pad * d, pad * d);
+    return true;
+  }
+  function geography(context, w, h, scale, left, top) {
+    if (layer) return layer.draw(context, S, px(0), py(0));
+    if (!pad) return drawOverview(context, w, h, scale, left, top);
+    context.save();
+    context.translate(-pad, -pad);
+    drawOverview(context, w + 2 * pad, h + 2 * pad, scale, left - pad, top - pad);
+    context.restore();
+  }
+  const backdrop = national ? baseMaps(redraw, showStatus, geography, scene, notifyBase) : null;
   retry.onclick = national ? backdrop.retry : retryTiles;
   function showStatus({ loading, failed }) {
-    loadingMap = loading && !failed;
-    if (!loadingMap) releaseSnapshot();
-    else if (snapshot) busy.hidden = false;
     retry.hidden = !failed;
     if (!loading || failed) {
       clearTimeout(timer);
@@ -291,16 +466,18 @@ export function mountRegion(
     const x = px(3584),
       y = py(7936),
       s = S / 64;
+    ctx.save();
+    ctx.translate(-pad, -pad);
     const streets = paintTiles(
       ctx,
-      x,
-      y,
+      x + pad,
+      y + pad,
       s,
-      W,
-      H,
+      W + 2 * pad,
+      H + 2 * pad,
       (paths) => {
         ctx.fillStyle = '#eee9d9';
-        ctx.fillRect(-x / s, -y / s, W / s, H / s);
+        ctx.fillRect((-x - pad) / s, (-y - pad) / s, (W + pad * 2) / s, (H + pad * 2) / s);
         const fill = (i, c) => {
           ctx.fillStyle = c;
           ctx.fill(paths[i]);
@@ -325,6 +502,7 @@ export function mountRegion(
       status,
       oldCity || streetNames?.current
     );
+    ctx.restore();
     if (!national) showStatus(status);
     const pins = anchors(x, y, s, W, H, !!streetNames?.current);
     if (!streets) return null;
@@ -377,8 +555,26 @@ export function mountRegion(
   let labelLayout;
   const groupNodes = clusterCache();
   const clusterColors = new WeakMap();
+  const foldedPlaces = new WeakMap();
+  function placesFor(items) {
+    if (national || items.length < 3) return items;
+    let places = foldedPlaces.get(items);
+    if (!places) {
+      places = individualPlaces(items);
+      foldedPlaces.set(items, places);
+    }
+    return places;
+  }
   // One world centred on Russia. Longitudes east of 180° are stored unwrapped.
   function constrainWorld() {
+    if (layer || S < 0.013) {
+      const [l, t, r, b] = layer ? panBounds : countryBounds;
+      const dx = (W * 0.22) / S,
+        dy = (H * 0.22) / S;
+      X = Math.min(r + dx, Math.max(l - dx, X));
+      Y = Math.min(b + dy, Math.max(t - dy, Y));
+      return;
+    }
     const world = 1048576;
     const cx = (((100 + 180) / 360) * 256 - 155) * 4096;
     const cy = (128 - 83) * 4096;
@@ -398,16 +594,25 @@ export function mountRegion(
       if (motion) redraw();
     }
     if (!W || !H || scene.hidden || region.hidden) return;
-    if (national) {
-      constrainWorld();
-      transition();
-    }
+    if (national) constrainWorld();
     zoomIn.disabled = S >= (atlas ? 36 : 12);
     zoomOut.disabled = S <= base;
-    const d = Math.min(2, devicePixelRatio || 1);
+    const d = Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt(2700000 / (W * H))));
     if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
     if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (national) {
+      localOnly = localBorders(X, Y, W, H, S);
+      const minScale = layer ? Math.max(0.125, base * 1.35) : 0.013;
+      useStreets =
+        !waiting &&
+        !localOnly &&
+        location.protocol !== 'file:' &&
+        backdrop.mode !== 'atlas' &&
+        (backdrop.mode === 'osm' ? S >= minScale : !layer || S > base * 1.02);
+      const kind = useStreets ? 'streets' : regional ? 'region' : 'country';
+      if (scene.dataset.layer !== kind) scene.dataset.layer = kind;
+    }
+    if (!prepareFrame(d)) return;
     const layout = [W, H, S, !!streetNames?.current].join('/');
     if (layout !== labelLayout) {
       centreOffsets.clear();
@@ -416,12 +621,24 @@ export function mountRegion(
       labelLayout = layout;
     }
     hits = [];
-    if (national && waiting && !initialExtent)
-      drawOverview(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2);
-    else if (national) backdrop.paint(ctx, W, H, X, Y, S, !!snapshot);
-    else {
+    if (national) {
+      if (!useStreets) showStatus({});
+      if (regional) {
+        ctx.fillStyle = '#efece3';
+        ctx.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
+        layer?.draw(
+          ctx,
+          S,
+          px(0),
+          py(0),
+          useStreets ? () => backdrop.paint(ctx, W, H, X, Y, S, !moving && !motion) : null
+        );
+      } else if (!useStreets)
+        geography(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2);
+      else backdrop.paint(ctx, W, H, X, Y, S, !moving && !motion);
+    } else {
       ctx.fillStyle = '#efe9dc';
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(-pad, -pad, W + 2 * pad, H + 2 * pad);
       ctx.save();
       ctx.translate(px(0), py(0));
       ctx.scale(S, S);
@@ -445,6 +662,14 @@ export function mountRegion(
       ctx.restore();
       line(0, '#aa987b', 1.4);
       ctx.restore();
+    }
+    if (historicPlan) {
+      paintPlan(ctx, historicPlan, px, py, S, W, H);
+      if (historicPlan.hideMarks) {
+        here.hidden = true;
+        if (ring) ring.hidden = true;
+        return;
+      }
     }
     const closeUp = !national && cityDetail();
     if (selectedStreet && S >= 1) {
@@ -489,23 +714,77 @@ export function mountRegion(
       ctx.stroke();
     }
     let bubbles = [];
-    if (!overview) {
+    if (walkStep !== null) {
+      const stops = nodes.map((o, i) => ({
+        x: px(o.pos[0]),
+        y: py(o.pos[1]) + ((useStreets && backdrop)?.dy?.(py(o.pos[1])) || 0),
+        o,
+        i,
+      }));
+      ctx.save();
+      ctx.beginPath();
+      for (const { x, y } of stops) ctx.lineTo(x, y);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#ffffffed';
+      ctx.stroke();
+      ctx.strokeStyle = '#006da0';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 14px Manrope,Arial';
+      const markers = walkMarkers(stops, W, H);
+      for (const { x, y, anchor } of markers) {
+        if (!anchor) continue;
+        ctx.beginPath();
+        ctx.moveTo(...anchor);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = '#075e80';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        dot(...anchor, 3, false);
+      }
+      for (const { x, y, o, i } of markers.sort(
+        (a, b) => Number(a.i === walkStep) - Number(b.i === walkStep)
+      )) {
+        const active = i === walkStep;
+        ctx.beginPath();
+        ctx.arc(x, y, active ? 19 : 14, 0, Math.PI * 2);
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.fillStyle = active ? '#ce342b' : '#075e80';
+        ctx.fill();
+        ctx.fillStyle = 'white';
+        ctx.fillText(String(i + 1), x, y + 0.5);
+        hits.push({ x, y, r: 19, items: [o], stop: i });
+        used.push([x - 21, y - 21, x + 21, y + 21]);
+      }
+      ctx.restore();
+    } else if (!overview) {
       const gap =
-        oldCity && S < 20
-          ? 76
-          : atlas
-            ? small
-              ? S < 10
-                ? Math.max(40, Math.min(77, (S * 77) / 4))
-                : 40
-              : S < 14
-                ? Math.max(45, Math.min(75, (S * 75) / 4))
-                : 45
-            : small
-              ? 29
-              : 36;
+        national && S < 0.015
+          ? small
+            ? 32
+            : 47
+          : oldCity && S < 20
+            ? 76
+            : atlas
+              ? small
+                ? S < 10
+                  ? Math.max(40, Math.min(77, (S * 77) / 4))
+                  : 40
+                : S < 14
+                  ? Math.max(45, Math.min(75, (S * 75) / 4))
+                  : 45
+              : small
+                ? 29
+                : 36;
       bubbles = groupNodes(nodes, focus, W, H, X, Y, S, gap);
-      if (backdrop?.mode === 'ya') bubbles = bubbles.map((b) => ({ ...b, y: b.y + backdrop.dy(b.y) }));
+      if (useStreets && backdrop.mode === 'ya')
+        bubbles = bubbles.map((b) => ({ ...b, y: b.y + backdrop.dy(b.y) }));
       // Fitting the selection cannot separate coincident or very close coordinates.
       if (stackPending) {
         stackPending = false;
@@ -520,12 +799,12 @@ export function mountRegion(
       if (focus)
         bubbles = bubbles.concat({
           x: px(focus.pos[0]),
-          y: py(focus.pos[1]) + (backdrop?.dy(py(focus.pos[1])) || 0),
+          y: py(focus.pos[1]) + ((useStreets && backdrop)?.dy?.(py(focus.pos[1])) || 0),
           items: [focus],
           featured: true,
         });
       for (const { x, y, items } of bubbles) {
-        if (x < -24 || x > W + 24 || y < -24 || y > H + 24) continue;
+        if (x < -24 - pad || x > W + 24 + pad || y < -24 - pad || y > H + 24 + pad) continue;
         const picked = items[0] === focus;
         if (picked) {
           ctx.beginPath();
@@ -536,7 +815,7 @@ export function mountRegion(
           ctx.lineWidth = 2.5;
           ctx.stroke();
         }
-        const visibleItems = national ? items : individualPlaces(items),
+        const visibleItems = placesFor(items),
           n = visibleItems.length,
           r =
             national && n >= 1000
@@ -572,7 +851,35 @@ export function mountRegion(
             hits.push({ box, items, picked });
           }
         }
-        if (n === 1)
+        if (national) {
+          ctx.save();
+          const radius =
+            n === 1 ? (picked ? 11 : 6) : historicPlan ? Math.max(11, r - 2) : r + (small ? 0 : 1);
+          const accent = picked ? '#da372f' : n >= 1000 ? '#144263' : '#006d99';
+          ctx.beginPath();
+          ctx.arc(x, y, radius + 2.3, 0, Math.PI * 2);
+
+          ctx.fillStyle = '#fffcf0';
+          ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+          if (n > 1) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'white';
+            ctx.font = '700 ' + (small ? '11' : '12') + 'px Manrope,Arial';
+            ctx.fillText(n, x, y + 0.5);
+          } else if (items[0].facts?.approx) {
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fffcf0';
+            ctx.fill();
+          }
+          ctx.restore();
+        } else if (n === 1)
           mark(ctx, markerEra(items[0]), x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
           let counts = clusterColors.get(visibleItems);
@@ -609,16 +916,32 @@ export function mountRegion(
           ctx.fillText(n, x, y + 0.5);
         }
         hits.push({ x, y, r: picked ? 23 : Math.max(atlas ? 15 : 10, r + 5), items, picked });
-        const pad = picked ? 24 : n === 1 ? 13 : r + 5;
-        used.push([x - pad, y - pad, x + pad, y + pad]);
+        const hitMargin = picked ? 24 : n === 1 ? 13 : r + 5;
+        used.push([x - hitMargin, y - hitMargin, x + hitMargin, y + hitMargin]);
       }
+    }
+    if (layer && !useStreets && walkStep === null) layer.labels(ctx, W, H, px, py, used);
+    if (national && !regional && !useStreets) {
+      overviewNames(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2, used);
     }
     if (national && nodes.length) {
       const inFrame = hits.some((hit) => hit.x >= 0 && hit.x <= W && hit.y >= 0 && hit.y <= H);
       const legend = $('rgLegend');
       legend.hidden = inFrame && nodes.length === 1;
-      const caption = inFrame ? 'На карте · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
+      const caption = inFrame ? 'С координатами · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
       if (legend.textContent !== caption) legend.textContent = caption;
+    }
+    if (atlas && !moving && !motion) {
+      const n =
+        userAdjusted && !subset && !focus && walkStep === null && nodes.length > 1
+          ? visiblePlaces().length
+          : 0;
+      here.hidden = !n || n === nodes.length;
+      if (!here.hidden) {
+        const label = 'Показать в списке · ' + fmt(n);
+        if (here.textContent !== label) here.textContent = label;
+        here.title = 'Показать эти места списком';
+      }
     }
     const paired =
       !oldCity && streetNames?.current && closeUp
@@ -719,7 +1042,7 @@ export function mountRegion(
       }
     }
     labelStreets(closeUp, used, paired);
-    if (atlas && !focus) atlasLabels(bubbles, used);
+    if (atlas && !focus && !historicPlan) atlasLabels(bubbles, used);
     if (userPoint) {
       ctx.save();
       ctx.beginPath();
@@ -731,6 +1054,11 @@ export function mountRegion(
       ctx.fill();
       ctx.restore();
     }
+    if (ctx !== screen) {
+      rendered = { w: W, h: H, x: X, y: Y, scale: S, waiting };
+      composite(1, 0, 0);
+    }
+    if (highlighted) showHighlight();
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
   function landmarkLabels(bubbles, used, small) {
@@ -752,7 +1080,7 @@ export function mountRegion(
       const x = Math.round(b.x),
         y = Math.round(b.y);
       const short = small ? title.replace(/^Дом «|^Гостиница «|»$/g, '') : title;
-      const url = photo != null ? photos[photo].url : catalogueImages[o.image];
+      const url = photos[photo]?.url || catalogueImages[o.image];
       if (!small && url && !previews.has(url)) {
         const image = new Image();
         previews.set(url, image);
@@ -853,6 +1181,7 @@ export function mountRegion(
     }
     const previous = motion && (motion.target - S) * (f - 1) > 0 ? motion.target : S;
     const target = Math.max(base, Math.min(atlas ? 36 : 12, previous * f));
+    if (ring && target !== S) ring.hidden = true;
     motion = target === S ? null : { start: performance.now(), from: S, target, x, y };
     redraw();
   }
@@ -910,6 +1239,10 @@ export function mountRegion(
       else previousTap = { x, y, time };
       return;
     }
+    if (Number.isInteger(h.stop)) {
+      onStop?.(h.stop);
+      return;
+    }
     if (h.d) {
       open(section === 'local' ? 'local' : 'districts', h.d.name);
       return;
@@ -927,6 +1260,7 @@ export function mountRegion(
   const pointers = new Map();
   function pan(dx, dy) {
     dismissStack();
+    userAdjusted = true;
     if (national) {
       if (waiting) movedBeforeLoad = true;
       X -= dx / S;
@@ -943,9 +1277,12 @@ export function mountRegion(
     motion = null;
     if (e.button !== 0 || pointers.size >= 2) return;
     cv.setPointerCapture(e.pointerId);
-    const interrupted = !!snapshot;
-    releaseSnapshot();
-    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, drag: interrupted });
+    if (previewing) {
+      moving = false;
+      cancelAnimationFrame(frame);
+      paint();
+    }
+    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, drag: false });
     if (pointers.size === 2) {
       previousTap = null;
       for (const p of pointers.values()) p.drag = true;
@@ -957,7 +1294,7 @@ export function mountRegion(
       x = e.offsetX,
       y = e.offsetY;
     if (!p) {
-      if (snapshot || pointers.size || e.pointerType === 'touch') return;
+      if (previewing || pointers.size || e.pointerType === 'touch') return;
       const h = locate(x, y);
       if (h && hovered === h) return;
       hovered = h;
@@ -973,7 +1310,7 @@ export function mountRegion(
         );
         return;
       }
-      const visible = h?.items && individualPlaces(h.items);
+      const visible = h?.items && placesFor(h.items);
       cv.title = visible
         ? h.items.length === 1
           ? [h.items[0].title, ...(h.items[0].epochs || []).map((key) => eras[key].name)].join(' · ')
@@ -990,6 +1327,7 @@ export function mountRegion(
       dy = y - p.y;
     if (!p.drag && Math.hypot(dx, dy) <= 6) return;
     p.drag = true;
+    interact();
     hovered = null;
     previousTap = null;
     cv.title = '';
@@ -1007,18 +1345,32 @@ export function mountRegion(
   cv.onpointerup = (e) => {
     const p = pointers.get(e.pointerId);
     pointers.delete(e.pointerId);
-    if (!pointers.size) cv.style.cursor = 'grab';
+    if (!pointers.size) {
+      cv.style.cursor = 'grab';
+      if (previewing || moving) {
+        clearTimeout(previewTimer);
+        moving = false;
+        redraw();
+      }
+    }
     if (p && !p.drag && Math.hypot(e.offsetX - p.x, e.offsetY - p.y) <= 6)
       tap(e.offsetX, e.offsetY, e.pointerType === 'touch', e.timeStamp);
   };
   cv.onpointercancel = cv.onlostpointercapture = (e) => {
     if (!pointers.delete(e.pointerId)) return;
     previousTap = null;
-    if (!pointers.size) cv.style.cursor = 'grab';
+    if (!pointers.size) {
+      cv.style.cursor = 'grab';
+      if (previewing || moving) {
+        clearTimeout(previewTimer);
+        moving = false;
+        redraw();
+      }
+    }
   };
   cv.onwheel = (e) => {
     if (!e.deltaY) return;
-    releaseSnapshot();
+    interact();
     cv.title = '';
     hovered = null;
     e.preventDefault();
@@ -1178,18 +1530,57 @@ export function mountRegion(
   eagle.addEventListener('load', redraw);
   fit(false, view);
   const observer = new ResizeObserver(() => {
-    if (scene.clientWidth !== W || scene.clientHeight !== H) fit(false, S ? position() : view);
+    if (scene.clientWidth !== W || scene.clientHeight !== H)
+      fit(false, S && (!national || userAdjusted) ? position() : view);
   });
   observer.observe(scene);
   return {
+    setHistoricPlan(next) {
+      const changed = !!next !== !!historicPlan;
+      historicPlan = next;
+      if (changed) {
+        stopPreview();
+        motion = null;
+        if (next && W && H && !focus) centrePlan();
+      }
+      redraw();
+    },
+    highlight(reg) {
+      highlighted = reg == null ? null : String(reg);
+      showHighlight();
+    },
     selectBase(next) {
-      releaseSnapshot();
+      stopPreview();
       backdrop.select(next);
     },
     updateNational(next) {
+      const preserveEpoch =
+        epoch && next.epoch && epoch !== next.epoch && !focus && !subset && !next.focus && !next.subset;
+      epoch = next.epoch;
+      cityExtent = next.cityExtent;
+      layer = next.layer;
+      wholeRegion = next.unfiltered;
+      if (
+        next.filtered === filtered &&
+        next.walkStep !== null &&
+        next.walkStep !== undefined &&
+        next.walkStep !== walkStep
+      ) {
+        walkStep = next.walkStep;
+        const o = nodes[walkStep];
+        if (
+          o &&
+          (px(o.pos[0]) < 36 || px(o.pos[0]) > W - 50 || py(o.pos[1]) < 70 || py(o.pos[1]) > H - 56)
+        )
+          fit(true);
+        else redraw();
+        return;
+      }
+      walkStep = next.walkStep ?? null;
       if (!national || (filtered === next.filtered && focus === next.focus && subset === next.subset))
         return;
-      const keepView = waiting && movedBeforeLoad && next.unfiltered ? position() : null;
+      const keepView =
+        preserveEpoch || (waiting && !layer && movedBeforeLoad && next.unfiltered) ? position() : null;
       waiting = false;
       filtered = next.filtered;
       focus = next.focus;
@@ -1221,7 +1612,10 @@ export function mountRegion(
     destroy() {
       eagle.removeEventListener('load', redraw);
       unwatch();
-      releaseSnapshot();
+      stopPreview();
+      buffer.width = buffer.height = 0;
+      here.remove();
+      ring?.remove();
       backdrop?.destroy();
       clearTimeout(timer);
       busy.hidden = retry.hidden = true;

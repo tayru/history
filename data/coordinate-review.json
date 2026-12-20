@@ -1,0 +1,312 @@
+[
+  {
+    "id": "47",
+    "reg": "472511441610005",
+    "before": [
+      79.391066,
+      56.758763
+    ],
+    "after": [
+      28.60798,
+      59.370787
+    ],
+    "evidence": [
+      "https://www.wikidata.org/w/index.php?oldid=2427078908",
+      "https://ru.wikivoyage.org/w/index.php?oldid=781826#4731339000",
+      "https://base.garant.ru/411827802/"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562311384510034",
+    "before": [
+      101.363722,
+      62.607548
+    ],
+    "after": [
+      55.108772,
+      51.761121
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562311384510034",
+      "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630546000"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562321386740004",
+    "before": [
+      101.012159,
+      61.703162
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562321386740004"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562211362770015",
+    "before": [
+      101.012159,
+      61.952506
+    ],
+    "after": [
+      55.09702,
+      51.7659
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562211362770015",
+      "https://www.wikidata.org/w/index.php?oldid=2424482920",
+      "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630093002"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562211362090015",
+    "before": [
+      100.836378,
+      61.952506
+    ],
+    "after": [
+      55.096556,
+      51.770973
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562211362090015",
+      "https://www.wikidata.org/w/index.php?oldid=2424829580",
+      "https://ru.wikivoyage.org/w/index.php?oldid=770731"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562211362090025",
+    "before": [
+      100.836378,
+      61.952506
+    ],
+    "after": [
+      55.096441,
+      51.771155
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562211362090025",
+      "https://www.wikidata.org/w/index.php?oldid=2424829592",
+      "https://ru.wikivoyage.org/w/index.php?oldid=770731"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562311387040005",
+    "before": [
+      100.484816,
+      61.619595
+    ],
+    "after": [
+      55.09316,
+      51.758741
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562311387040005",
+      "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630111000"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562311384510024",
+    "before": [
+      100.309034,
+      61.619595
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562311384510024"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562311384510014",
+    "before": [
+      100.309034,
+      62.281813
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562311384510014"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562511443740005",
+    "before": [
+      99.605909,
+      62.281813
+    ],
+    "after": [
+      58.619007,
+      51.213301
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562511443740005",
+      "https://www.wikidata.org/w/index.php?oldid=2454686426",
+      "https://ru.wikivoyage.org/w/index.php?oldid=780887"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562221362090005",
+    "before": [
+      99.605909,
+      61.869617
+    ],
+    "after": [
+      55.09645,
+      51.77099
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562221362090005",
+      "https://www.wikidata.org/w/index.php?oldid=2424829565",
+      "https://ru.wikivoyage.org/w/index.php?oldid=770731"
+    ]
+  },
+  {
+    "id": "56",
+    "reg": "562511443710004",
+    "before": [
+      99.254347,
+      61.451781
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=562511443710004"
+    ]
+  },
+  {
+    "id": "12",
+    "reg": "121730838430005",
+    "before": [
+      62.512752,
+      56.008774
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=121730838430005",
+      "https://ru.wikivoyage.org/w/index.php?oldid=766446"
+    ]
+  },
+  {
+    "id": "12",
+    "reg": "121730838330005",
+    "before": [
+      62.323394,
+      55.857832
+    ],
+    "after": [],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=121730838330005",
+      "https://ru.wikivoyage.org/w/index.php?oldid=766446"
+    ]
+  },
+  {
+    "id": "12",
+    "reg": "121610415860005",
+    "before": [
+      62.326571,
+      56.353221
+    ],
+    "after": [
+      49.052642,
+      57.228705
+    ],
+    "evidence": [
+      "https://ru-monuments.toolforge.org/get_info.php?id=121610415860005",
+      "https://www.wikidata.org/w/index.php?oldid=2431947018",
+      "https://ru.wikivoyage.org/w/index.php?oldid=784041"
+    ]
+  },
+  {
+    "id": "50",
+    "reg": "501410390640006",
+    "before": [
+      36.0108,
+      55.509874
+    ],
+    "after": [
+      35.82738,
+      55.51924
+    ],
+    "evidence": [
+      "https://ru.wikivoyage.org/w/index.php?oldid=659557#5010271019",
+      "https://www.wikidata.org/w/index.php?oldid=1991091081#P625",
+      "https://borodinoru.ru/monuments/tomb1812/mogila-generala-p-i-bagrationa.html"
+    ]
+  },
+  {
+    "id": "50",
+    "reg": "501410390860006",
+    "before": [
+      36.014485,
+      55.509128
+    ],
+    "after": [
+      35.84434,
+      55.5082
+    ],
+    "evidence": [
+      "https://ru.wikivoyage.org/w/index.php?oldid=659557#5010271100",
+      "https://www.wikidata.org/w/index.php?oldid=1991092112#P625",
+      "https://rutraveller.ru/place/142509"
+    ]
+  },
+  {
+    "id": "50",
+    "reg": "501410390240006",
+    "before": [
+      36.014496,
+      55.50915
+    ],
+    "after": [
+      35.83154,
+      55.50054
+    ],
+    "evidence": [
+      "https://ru.wikivoyage.org/w/index.php?oldid=659557#5010271097",
+      "https://www.wikidata.org/w/index.php?oldid=1991092079#P625",
+      "https://borodinoru.ru/monuments/monument1812/1-j-konnoj-bataree-lejb-gvardii-artillerijskoj-brigady-kapitana-r-i-zaharova.html"
+    ]
+  },
+  {
+    "id": "50",
+    "reg": "501410391310006",
+    "before": [
+      36.014441,
+      55.509136
+    ],
+    "after": [
+      35.8491,
+      55.50286
+    ],
+    "evidence": [
+      "https://ru.wikivoyage.org/w/index.php?oldid=659557#5010271008",
+      "https://www.wikidata.org/w/index.php?oldid=1991090889#P625",
+      "https://borodinoru.ru/monuments/monument1812/lejb-gvardii-litovskomu-polku-ot-moskovskogo-polka.html"
+    ]
+  },
+  {
+    "id": "50",
+    "reg": "501410408460006",
+    "before": [
+      36.014469,
+      55.509144
+    ],
+    "after": [
+      35.82011,
+      55.51303
+    ],
+    "evidence": [
+      "https://ru.wikivoyage.org/w/index.php?oldid=659557#5010271072",
+      "https://www.wikidata.org/w/index.php?oldid=2474952904#P625",
+      "https://base.garant.ru/414720113/"
+    ]
+  }
+]

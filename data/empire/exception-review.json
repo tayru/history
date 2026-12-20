@@ -1,0 +1,589 @@
+{
+  "summary": {
+    "count": 34,
+    "files": 34,
+    "legacy": 0,
+    "fal": 0,
+    "creditChanged": 8,
+    "verified": 12,
+    "withheld": 22
+  },
+  "records": {
+    "501410412840005": {
+      "file": "GeorgPodtereb_1.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:GeorgPodtereb_1.jpeg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.508744&lon=36.906939&z=14&m=b&show=/user/393666",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.508744&lon=36.906939&z=14&m=b&show=/user/393666",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1313232885",
+      "originalSha1": "912a295b35cfe67637c9044e75205a867fc580ac",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "a0ab694ef54ff3adbd69097a692cf8c87180226f84a2931578cbe9df358aabaf"
+    },
+    "481510380080005": {
+      "file": "Дом_купца_Федотова_(дворянское_собрание).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D0%BA%D1%83%D0%BF%D1%86%D0%B0_%D0%A4%D0%B5%D0%B4%D0%BE%D1%82%D0%BE%D0%B2%D0%B0_(%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5).jpg",
+      "author": "https://s16-n425.livejournal.com/",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "https://s16-n425.livejournal.com/",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=496030993",
+      "originalSha1": "1e5c842edeeb1d73b62f68083a02273c6eacf6fe",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "618524f7dc5d2d285eb687d11787209b6082dc19447cae0f6ef570be698d7d94"
+    },
+    "331510306610005": {
+      "file": "Url0017.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0017.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=692334037",
+      "originalSha1": "28e3d992909c5fdf89a65293f42ff1acb81c79b9",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "52e2c578f6ddcacf84f591fd6f07a860746bea9eea69838c9fa64e5bb2d8f91b"
+    },
+    "501410395910005": {
+      "file": "Church_Rogdestveno_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Rogdestveno_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.955543&lon=36.381912&z=14&m=b&show=/user/1137856",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.955543&lon=36.381912&z=14&m=b&show=/user/1137856",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1228740322",
+      "originalSha1": "e3a6bc36cbe94d972debd5abd4e94baba1ad9371",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "c5fecbe2af1365ae83e0b273c2ac3f8d1f9edc4a1a0c180c721271ab80925a3b"
+    },
+    "501410356160005": {
+      "file": "Beliy_Rast_Church_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Beliy_Rast_Church_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.135364&lon=37.410078&z=14&m=b&show=/user/56600/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.135364&lon=37.410078&z=14&m=b&show=/user/56600/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1181782081",
+      "originalSha1": "78fd925e9013231f0e3445cd8493e42637bcb519",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "dbb909cd5a5c640fc31953a6d7bc93ed5f779a868e021b896c469842b0166f5c"
+    },
+    "501410808530126": {
+      "file": "St._Nicholas_Nicholskoe-Gagarino_3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Nicholas_Nicholskoe-Gagarino_3.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.888502&lon=36.530056&z=14&m=b&show=/user/725275",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.888502&lon=36.530056&z=14&m=b&show=/user/725275",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1314543868",
+      "originalSha1": "0acafa8fa28a671b45f03d2a863a038d1dee3816",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "62e13adc6a7375dedafa2ef971140b21e00d678b565301182ab8f62fd4b7103b"
+    },
+    "501410357070005": {
+      "file": "Olyavidovo_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Olyavidovo_2.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.509786&lon=37.749538&z=13&m=b&show=/user/1637040/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.509786&lon=37.749538&z=13&m=b&show=/user/1637040/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1184457706",
+      "originalSha1": "8e29c0e05d49050a35cf45c7ff11bb938caf62dc",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "0bd22b4ba0179bea8ea177b91888a50b5a2dd58e7160989b1cc8b0abfcee98fa"
+    },
+    "501410417160005": {
+      "file": "NaberezhnayaCh_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:NaberezhnayaCh_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.249209&lon=36.196003&z=15&m=b&show=/user/375460",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.249209&lon=36.196003&z=15&m=b&show=/user/375460",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1178914748",
+      "originalSha1": "985a74cdd28a25ced2e78c8f6d0dd05f3038d333",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "37419fedce615bb5bce60729b8be94425bfd73d9da6b944cc7aea3f916c7be1f"
+    },
+    "501410417170005": {
+      "file": "DmitSol_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:DmitSol_2.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.222659&lon=36.192141&z=14&m=b&show=/user/974765",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.222659&lon=36.192141&z=14&m=b&show=/user/974765",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1207285698",
+      "originalSha1": "3ca6b230a688f7846f4c76ad9396c743858981d4",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "78a9385f60f0b409a1536ad85b88076c6948b8fdb01168585ab29c34017dceba"
+    },
+    "331510317900075": {
+      "file": "Url0025.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0025.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1098657140",
+      "originalSha1": "de796282cb44a44654517c3b5fbe3e68ca29b30a",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "eef21f416c184f111ac426e56391bb356d116d0eda7f9767e0529c64c87bbfe0"
+    },
+    "771620972410006": {
+      "file": "Рогожское_снег_весна_2015_г..jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%BE%D0%B3%D0%BE%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BD%D0%B5%D0%B3_%D0%B2%D0%B5%D1%81%D0%BD%D0%B0_2015_%D0%B3..jpg",
+      "author": "Savelyev alexandr ( cccccoooookkkkk@mail.ru )",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Savelyev alexandr",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1260322853",
+      "originalSha1": "bb27630bc559cf4475ff3ae6a58e86de5cce2e4b",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "4eeaa44ec158456a6e6e353c3d36abb4660071f460c4f92a7a7e8c2feaeb265d"
+    },
+    "501410396090005": {
+      "file": "Church_Tuchkovo.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Tuchkovo.jpeg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.603781&lon=36.440760&z=18&m=b&show=/user/1377560",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.603781&lon=36.440760&z=18&m=b&show=/user/1377560",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1145742951",
+      "originalSha1": "4764762cf16128a0678f283c9f8aec85b4d4322f",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "f41cbc84585a9e2eb810ed02e2104bfa5915c0645afb9a01b1c9fbc8b01da4fa"
+    },
+    "501410357130005": {
+      "file": "Church_Ochevo_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Ochevo_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.464956&lon=37.536850&z=12&m=b&show=/user/1183273/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.464956&lon=37.536850&z=12&m=b&show=/user/1183273/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1181651313",
+      "originalSha1": "4af92a4230dbb5d18904aee7b1141d3b255aadbc",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "99cf3e53748642409f261e8a48f1c9c2dc55281e90194f107f162721ede676ef"
+    },
+    "021410065530005": {
+      "file": "Church_of_the_Theotokos_of_Kazan_(Verhny_Avzyan).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_the_Theotokos_of_Kazan_(Verhny_Avzyan).jpg",
+      "author": "@дриано",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0",
+      "credit": "@дриано",
+      "status": "verified",
+      "reasons": [],
+      "basis": "panoramio-review",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1138663507",
+      "originalSha1": "fda04e14129ba0777f52d30ce88fa565e52a2028",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "b0024630d5505f2eb57f11cee03987e9bddaa35ff4acf6fde2aeb919500c9f18"
+    },
+    "501410060050015": {
+      "file": "Church_Filatova_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Filatova_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.970232&lon=36.682212&z=17&m=b&show=/user/1225792",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.970232&lon=36.682212&z=17&m=b&show=/user/1225792",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=858340092",
+      "originalSha1": "f021869e2938e8a0b245e526533bcdce62cbba4d",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "2525085aa7f7c9d94f537bcd304001cc9a3f3e6bf3992bbfe2295d604acc00cd"
+    },
+    "331510317900035": {
+      "file": "Url0026.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0026.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1005794858",
+      "originalSha1": "14d6af528a15f316b331575d46fcfb4a43354d37",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "b58a6cb450a837a7cea3440dd72cb73c5a03f4e705a3ef21591950c000c0808f"
+    },
+    "421410066570005": {
+      "file": "Церковь_возле_Жд_вокзала_-_panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B2%D0%BE%D0%B7%D0%BB%D0%B5_%D0%96%D0%B4_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%D0%B0_-_panoramio.jpg",
+      "author": "@@@@@@@@@@@@",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "@@@@@@@@@@@@",
+      "status": "verified",
+      "reasons": [],
+      "basis": "panoramio-review",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1294854909",
+      "originalSha1": "10ab233b412ccfde257a91c31e48045fda302ff6",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "3c9582dc20ee2f958d986a66412d72a449c01315ed203a693cb148a62a305a49"
+    },
+    "501410358650005": {
+      "file": "Cherneevo_church_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cherneevo_church_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.460736&lon=37.022510&z=15&m=b&show=/user/678223/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.460736&lon=37.022510&z=15&m=b&show=/user/678223/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=855560797",
+      "originalSha1": "65bcda088778699fa2e4379045399658c6f87108",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "9c165861fa4c2442305df9636951501a8d8e36a2554f7e773bf1c45345077a9a"
+    },
+    "501410358570005": {
+      "file": "Churc_Spas-Kamenka_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Churc_Spas-Kamenka_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.151096&lon=37.457714&z=15&m=b&show=/user/846294/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.151096&lon=37.457714&z=15&m=b&show=/user/846294/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1181855096",
+      "originalSha1": "1a56841f5a2a8f257961af3a9b92b355a84e4cb2",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "994e60ceaef304e68fb1c1a43149d685ecb9bc4787d0528632d800acb7ecaaaa"
+    },
+    "501410373160005": {
+      "file": "Andreevskoe_Mozhay_3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Andreevskoe_Mozhay_3.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.369747&lon=36.004944&z=13&m=b&show=/user/1693425",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.369747&lon=36.004944&z=13&m=b&show=/user/1693425",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1145742805",
+      "originalSha1": "517c8c4dff21ec5e6cf78755e55f09bd0204f072",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "fb32153eb5da4fb1b85510a1e20878f31e054879f677dc6098d53be6f3ec14e1"
+    },
+    "502311398440005": {
+      "file": "Church_Bogorodskoe.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Bogorodskoe.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.425020&lon=36.224842&z=14&m=b&show=/user/889482",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.425020&lon=36.224842&z=14&m=b&show=/user/889482",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=858329220",
+      "originalSha1": "2001a5bab20101205888d797e68d8b0fe2b6709e",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "320b3d07fcfcf793e95e70ed591cafc7e6a93af4268b511221b111da3d457dbb"
+    },
+    "331410181440005": {
+      "file": "Url0022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0022.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1098657659",
+      "originalSha1": "02a78237e74da2d100761507e90e419163c3512e",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "95d40483d1a72d518f8d9750d65ce25186479bb64e01b93e50158cd67bde689b"
+    },
+    "331510207250005": {
+      "file": "Url0010.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0010.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=679411330",
+      "originalSha1": "b22f4c1434aa86c9a52b258fcc9a22cb2a82865e",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "16269921b83e2016c3c91a56d84ad62affa937cd41ad5922ca395c910e941791"
+    },
+    "331510317900065": {
+      "file": "Url0014.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0014.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1028795750",
+      "originalSha1": "97ee10bc9e0d05d4efe9e459d96c85d00f434ce3",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "cfb4dbe7f31a9a96467b6c20611f7ae85ab251cf709eecd5c2d51c9f260239f6"
+    },
+    "501410396230006": {
+      "file": "Church_Komlevo_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Komlevo_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.732523&lon=36.119442&z=16&m=b&show=/user/1526180",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.732523&lon=36.119442&z=16&m=b&show=/user/1526180",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1175684716",
+      "originalSha1": "061f8d8d2b4ebe4338159493c413540698efdb59",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "53c956b6d89a30526b0858728e18e6f81491906fa801101e8c65f3e4d86dbbab"
+    },
+    "331510317900045": {
+      "file": "Url0028.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Url0028.jpg",
+      "author": "Юрлов Алексей (naftik86@mail.ru)",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Юрлов Алексей",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=933101255",
+      "originalSha1": "07d24871a560e43b6175f945cc1963eb115d430c",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "ce88d23b74e49d0071a07aacab7b746e8c9f4f25b52aecbde7ef1577804a3f30"
+    },
+    "501421231000005": {
+      "file": "Church_Porechye_4.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_Porechye_4.jpeg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.617940&lon=36.517686&z=17&m=b&show=/user/1469800",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.617940&lon=36.517686&z=17&m=b&show=/user/1469800",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1175793827",
+      "originalSha1": "a8353a624bd864638376ff9342240f9782fc790d",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "d989ee0a851bff17b4f4e580258e2315abb22441c875e3e715bf899cf0e8972b"
+    },
+    "501410417460005": {
+      "file": "SpasKositsy_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SpasKositsy_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.256535&lon=36.326594&z=16&m=b&show=/user/341975",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.256535&lon=36.326594&z=16&m=b&show=/user/341975",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1067014072",
+      "originalSha1": "be9bbba3f2eabc2e48e6e6e044f79bf2d34db81a",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "07aa4b21c36b7cdff387497b24e2640773afc012f2898c6c408cfe9d229e4c31"
+    },
+    "501410426970006": {
+      "file": "Churchsadki_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Churchsadki_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.880186&lon=37.083621&z=17&m=b&show=/user/725275",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.880186&lon=37.083621&z=17&m=b&show=/user/725275",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1145740063",
+      "originalSha1": "ec89fa76a971cac6957d7d079186be9a5addee81",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "3a71131abadacee8f0acc0cf1cbd972140f4fea97053b8ea217d2437e1df1a36"
+    },
+    "501410417150005": {
+      "file": "DmitSol_3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:DmitSol_3.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.222659&lon=36.192141&z=14&m=b&show=/user/1183273",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.222659&lon=36.192141&z=14&m=b&show=/user/1183273",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1029650485",
+      "originalSha1": "2a923a503a0f10a30ee014b6f53075c636b3bddf",
+      "checked": "2026-12-19T15:58:47Z",
+      "responseSha256": "73975009cc4785b800854eacfcc3c1374f7abfcfd6c3ce5a10cb01d74bf85eb5"
+    },
+    "161610461990025": {
+      "file": "Engelgardt_observatory.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Engelgardt_observatory.JPG",
+      "author": "http://ru.wikipedia.org/wiki/Участник:Winer",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://ru.wikipedia.org/wiki/Участник:Winer",
+      "status": "verified",
+      "reasons": [],
+      "basis": "self",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1230159561",
+      "originalSha1": "62f3fa64b482f4d0d0e6dfd9ec6633d395a8be12",
+      "checked": "2026-12-19T15:58:49Z",
+      "responseSha256": "2653bde2ca168741a688e989d7454c30539264515e5627884e94d73abacd1633"
+    },
+    "501410357210005": {
+      "file": "Peresvetovo_Dmitr_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Peresvetovo_Dmitr_2.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.393479&lon=37.569294&z=13&m=b&show=/user/1637040/",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.393479&lon=37.569294&z=13&m=b&show=/user/1637040/",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1216057911",
+      "originalSha1": "017c7966db65c0fb1b78a2d17428118552ffa21c",
+      "checked": "2026-12-19T15:58:49Z",
+      "responseSha256": "ee756954351d3d369ad885419ebabe3fa895cc71aa11ef2c88a352901efae10e"
+    },
+    "501411229090025": {
+      "file": "Churc_Nadezhdino_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Churc_Nadezhdino_1.jpg",
+      "author": "http://wikimapia.org/#lang=ru&lat=56.473253&lon=37.430248&z=14&m=b&show=/guest/528624435",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=56.473253&lon=37.430248&z=14&m=b&show=/guest/528624435",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1306315730",
+      "originalSha1": "b302be8a091727efb07a9367279011041a55a837",
+      "checked": "2026-12-19T15:58:49Z",
+      "responseSha256": "ce262836008dc7d8888f6986ccdbb8ac369af3cba1c3d48d1ab32425b235b530"
+    },
+    "501410364720005": {
+      "file": "MansurCh_3.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:MansurCh_3.jpeg",
+      "author": "http://wikimapia.org/#lang=ru&lat=55.862356&lon=36.617689&z=15&m=b&show=/user/104895",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "http://wikimapia.org/#lang=ru&lat=55.862356&lon=36.617689&z=15&m=b&show=/user/104895",
+      "status": "link-only",
+      "reasons": [
+        "third-party-source",
+        "verify-original-contributor"
+      ],
+      "basis": "unconfirmed",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1313205003",
+      "originalSha1": "5392daf8dfe8cca3ffd2ab7182f8731633805980",
+      "checked": "2026-12-19T15:58:49Z",
+      "responseSha256": "cac939f131c04bbf84968ac57356aacfce453dab9f872bf6ad614bd5fe501879"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { useState, createContext, useContext, useLayoutEffect, useRef } from 'react';
-import { icons, places, photos, credits } from './data';
+import { icons, places, photos, credits, cardNotes } from './data';
 import { archiveCredit, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
@@ -83,21 +83,24 @@ export function MapCredit() {
 export function PhotoCredit({ credit, url, date }) {
   const [opened, setOpened] = useState(null);
   const expanded = opened === (url || credit);
+  const card = cardNotes[url];
   if (!credit?.[0]) return url ? <Link url={url}>Источник</Link> : null;
   const [author, label, terms] = credit;
   const reuse =
-    label === 'Public domain'
-      ? 'Источник обозначил материал как общественное достояние. Проверьте статус для своей страны.'
-      : label === 'CC0'
-        ? 'Условия CC0 допускают повторное использование без обязательного указания автора.'
-        : label === 'Attribution'
-          ? 'При использовании укажите правообладателя.'
-          : label?.startsWith('CC BY')
-            ? 'Укажите автора, источник, лицензию и изменения.' +
-              (label.includes('-SA')
-                ? ' При публикации переработки сохраните лицензию или выберите совместимую по её условиям.'
-                : '')
-            : 'Для повторной публикации уточните условия у правообладателя.';
+    label === 'FAL'
+      ? 'Укажите автора, дайте ссылки на оригинал и FAL 1.3. Для переработки укажите изменения и их автора, сохраните FAL или совместимую лицензию.'
+      : label === 'Public domain'
+        ? 'Источник обозначил материал как общественное достояние. Проверьте статус для своей страны.'
+        : label === 'CC0'
+          ? 'Условия CC0 допускают повторное использование без обязательного указания автора.'
+          : label === 'Attribution'
+            ? 'При использовании укажите правообладателя.'
+            : label?.startsWith('CC BY')
+              ? 'Укажите автора, источник, лицензию и изменения.' +
+                (label.includes('-SA')
+                  ? ' При публикации переработки сохраните лицензию или выберите совместимую по её условиям.'
+                  : '')
+              : 'Для повторной публикации уточните условия у правообладателя.';
   return (
     <span className="photoTerms">
       <button
@@ -115,7 +118,22 @@ export function PhotoCredit({ credit, url, date }) {
             {url && <Link url={url}>Первоисточник</Link>}{' '}
             {terms && terms !== url ? <Link url={terms}>{licenseName(label)}</Link> : licenseName(label)}
           </span>
-          <span>Копия для атласа. Размер может быть уменьшен, миниатюра кадрирована.</span>
+          <span>
+            {label === 'FAL'
+              ? 'Уменьшенная копия Викисклада. В списке видна часть кадра.'
+              : 'Копия для атласа. Размер может быть уменьшен, миниатюра кадрирована.'}
+          </span>
+          {card && (
+            <span>
+              {card.note}
+              {card.url && (
+                <>
+                  {' '}
+                  <Link url={card.url}>{card.label}</Link>
+                </>
+              )}
+            </span>
+          )}
           <span>{reuse}</span>
           <a href="#rights" target="_blank" rel="noopener noreferrer">
             Источники и права ↗

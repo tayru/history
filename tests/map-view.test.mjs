@@ -3,6 +3,45 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 
+// The gesture preview is an affine copy of the previous vector drawing.
+// Measure labels on the canvas finally presented to the reader.
+function observeLabels(mode) {
+  const proto = CanvasRenderingContext2D.prototype;
+  const { fillRect, fillText, drawImage } = proto;
+  const bySurface = new WeakMap();
+  window[mode] = {};
+  proto.fillRect = function (x, y, w, h) {
+    if (x <= 0 && y <= 0 && w > 300) bySurface.set(this.canvas, {});
+    return fillRect.call(this, x, y, w, h);
+  };
+  proto.fillText = function (label, x, y, ...args) {
+    const relevant =
+      mode === 'pair' ? ['2-я Девицкая', 'ул. Свободы'].includes(label) : this.font.includes('Georgia');
+    if (relevant) {
+      const m = this.getTransform();
+      const p = mode === 'pair' ? { x: m.e, y: m.f } : m.transformPoint({ x, y });
+      const labels = bySurface.get(this.canvas) || {};
+      labels[label] = [p.x, p.y];
+      bySurface.set(this.canvas, labels);
+      if (this.canvas.id === 'rgCanvas') window[mode] = labels;
+    }
+    return fillText.call(this, label, x, y, ...args);
+  };
+  proto.drawImage = function (image, x, y, w, h, ...rest) {
+    if (this.canvas.id === 'rgCanvas' && bySurface.has(image)) {
+      const current = {};
+      for (const [name, [a, b]] of Object.entries(bySurface.get(image))) {
+        const cx = x + (a * w) / image.width,
+          cy = y + (b * h) / image.height;
+        if (cx >= 0 && cy >= 0 && cx < this.canvas.width && cy < this.canvas.height)
+          current[name] = [cx, cy];
+      }
+      window[mode] = current;
+    }
+    return drawImage.call(this, image, ...Array.prototype.slice.call(arguments, 1));
+  };
+}
+
 test('Приближение к 2-й Девицкой сохраняет обе строки у курсора', async (t) => {
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
@@ -18,23 +57,10 @@ test('Приближение к 2-й Девицкой сохраняет обе 
         'atlas-view-v1',
         JSON.stringify({ X: 3584 - 1570 / 64, Y: 7936 + 3480 / 64, S: 23 })
       );
-      const proto = CanvasRenderingContext2D.prototype,
-        text = proto.fillText,
-        fill = proto.fillRect;
-      window.pair = {};
-      proto.fillRect = function (x, y, w, h) {
-        if (this.canvas.id === 'rgCanvas' && x === 0 && y === 0 && w > 300) window.pair = {};
-        return fill.call(this, x, y, w, h);
-      };
-      proto.fillText = function (label, ...args) {
-        if (this.canvas.id === 'rgCanvas' && ['2-я Девицкая', 'ул. Свободы'].includes(label)) {
-          const m = this.getTransform();
-          window.pair[label] = [m.e, m.f];
-        }
-        return text.call(this, label, ...args);
-      };
     });
+    await page.addInitScript(observeLabels, 'pair');
     await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+    await page.click('#regionPicker');
     await page.click('#openVoronezh');
     await page.waitForFunction(() => Object.keys(window.pair).length === 2);
     await page.evaluate(async () => {
@@ -69,23 +95,7 @@ test('Подписи улиц при перетаскивании смещают
     });
     await page.goto(new URL('../dist/Voronezh.html#old-voronezh', import.meta.url).href);
     await page.click('#showOldCity');
-    await page.evaluate(() => {
-      const proto = CanvasRenderingContext2D.prototype,
-        text = proto.fillText,
-        fill = proto.fillRect;
-      window.labels = {};
-      proto.fillRect = function (x, y, w, h) {
-        if (this.canvas.id === 'rgCanvas' && x === 0 && y === 0 && w > 300) window.labels = {};
-        return fill.call(this, x, y, w, h);
-      };
-      proto.fillText = function (label, x, y, ...rest) {
-        if (this.canvas.id === 'rgCanvas' && this.font.includes('Georgia')) {
-          const point = this.getTransform().transformPoint({ x, y });
-          window.labels[label] = [point.x, point.y];
-        }
-        return text.call(this, label, x, y, ...rest);
-      };
-    });
+    await page.evaluate(observeLabels, 'labels');
     await page.click('#rgZoomIn');
     await page.waitForFunction(() => Object.keys(window.labels).length > 0);
     const box = await page.locator('#rgCanvas').boundingBox();
@@ -106,7 +116,10 @@ test('Подписи улиц при перетаскивании смещают
       for (const [name, [a, b]] of Object.entries(next)) {
         if (!prev[name]) continue;
         count++;
-        assert.ok(Math.hypot(a - prev[name][0] - 8, b - prev[name][1] - 3) < 1, name + ' ' + width);
+        assert.ok(
+          Math.hypot(a - prev[name][0] - 8, b - prev[name][1] - 3) < 1,
+          [name, width, i, a, b, ...prev[name]].join(' ')
+        );
       }
       prev = next;
     }
@@ -125,6 +138,7 @@ test('Возврат из областного каталога сохраняе
   page.setDefaultTimeout(7500);
   page.setDefaultNavigationTimeout(30000);
   await page.goto(new URL('../dist/Voronezh.html', import.meta.url).href);
+  await page.click('#regionPicker');
   await page.click('#openVoronezh');
   const persist = () =>
     page.evaluate(() => {
@@ -151,7 +165,7 @@ test('Возврат из областного каталога сохраняе
     window.drawn = [];
     const fill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {
-      if (this.canvas.id === 'rgCanvas') window.drawn.push(text);
+      if (this.canvas.id === 'rgCanvas' || !this.canvas.isConnected) window.drawn.push(text);
       return fill.call(this, text, ...params);
     };
   });

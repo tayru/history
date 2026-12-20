@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { commonsThumbs, tryNextImage } from './commonsThumbs.mjs';
 import { Link } from './ui';
-import { empireMedia, catalogueImages, collection, fullCatalog } from './data';
-import links from '../data/empire/links.json';
+import { empireMedia, catalogueImages, bridge } from './data';
 const byReg = new Map();
 const normalize = (url) => decodeURIComponent(url).replaceAll(' ', '_');
 function add(reg, photo) {
@@ -11,36 +11,41 @@ function add(reg, photo) {
   byReg.set(reg, group);
 }
 for (const [reg, meta] of Object.entries(empireMedia || {})) {
-  const [url, author, license, terms] = links[reg];
+  const [url, author, license, terms] = meta.credit;
   add(reg, {
     url,
     author,
     license,
     terms,
+    checked: meta.checked,
+    publisher: meta.publisher,
     src: meta.remote || catalogueImages[meta.image],
     thumb: meta.thumb,
     remote: !!meta.remote,
   });
 }
-for (const o of fullCatalog) {
+for (const o of bridge) {
   if (!o.reg) continue;
-  for (const item of collection[o.id] || []) if (!item.context) add(o.reg, item);
+  for (const item of o.items || []) if (!item.context) add(o.reg, item);
 }
-export function registerPictures(rows) {
+// Keep compact archive tuples until a thumbnail, attribution or record is visible.
+// This also avoids generating 3 URLs for every off-screen place in the country.
+const pending = new Map();
+export const hasPictures = (reg) => pending.has(reg) || byReg.has(reg);
+export const hasLocalPicture = (reg) => byReg.get(reg)?.some((item) => !item.remote);
+export function registerPictures(rows, mediaField = 8) {
   for (const row of rows) {
     const reg = row[0],
-      meta = row[8];
-    if (!meta || byReg.get(reg)?.some((p) => p.verified)) continue;
+      meta = row[mediaField];
+    if (meta && !byReg.get(reg)?.some((p) => p.verified)) pending.set(reg, meta);
+  }
+}
+export function picturesFor(reg) {
+  const meta = pending.get(reg);
+  if (meta) {
+    pending.delete(reg);
     const [file, author, license, terms, hash, verified, source] = meta;
-    const key = encodeURIComponent(file);
-    const suffix =
-      key.length > 160 && new TextEncoder().encode(file).length > 160
-        ? /\.png$/i.test(file)
-          ? 'thumbnail.png'
-          : 'thumbnail.jpg'
-        : key;
-    const base =
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/' + hash[0] + '/' + hash + '/' + key + '/';
+    const { remote, thumb } = commonsThumbs(file, hash, meta[7]);
     add(reg, {
       author,
       license,
@@ -48,13 +53,13 @@ export function registerPictures(rows) {
       verified,
       source,
       remote: true,
-      url: 'https://commons.wikimedia.org/wiki/File:' + key,
-      src: base + '960px-' + suffix,
-      thumb: base + '250px-' + suffix,
+      url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file),
+      src: remote,
+      thumb,
     });
   }
+  return byReg.get(reg);
 }
-export const picturesFor = (reg) => byReg.get(reg);
 function caution(o, p) {
   if (
     /скульптур|памятник\s|мемориал|барельеф|бюст|монумент|статуя|обелиск|надгроб|медный всадник/i.test(
@@ -63,7 +68,7 @@ function caution(o, p) {
   )
     return 'Проверьте права на изображённое произведение';
   if (p.license === 'Public domain') return 'Проверьте основание общественного достояния';
-  if (p.license === 'FAL') return 'Особые условия свободной лицензии FAL';
+  if (p.license === 'FAL') return 'Уменьшенная копия Викисклада · FAL 1.3';
   if (p.remote) return 'Лицензия из метаданных. Дополнительные ограничения не проверены';
   return '';
 }
@@ -73,8 +78,10 @@ export function riskLabel(o) {
   ) : null;
 }
 export function Preview({ p }) {
-  const [failed, set] = useState(false);
-  if (!p || failed) return null;
+  const [failed, set] = useState(null);
+  if (!p) return null;
+  if (failed === p.src || (p.remote && (location.protocol === 'file:' || !navigator.onLine)))
+    return <span className="thumbFallback">Фото в источнике</span>;
   return (
     <img
       loading="lazy"
@@ -82,27 +89,35 @@ export function Preview({ p }) {
       referrerPolicy="no-referrer"
       data-loading="true"
       onLoad={(e) => e.currentTarget.removeAttribute('data-loading')}
+      title={p.author + ' · ' + p.license + ' · Миниатюра кадрирована'}
       src={p.thumb || p.src}
       alt=""
-      onError={() => set(true)}
+      onError={(e) => {
+        if (!tryNextImage(e.currentTarget, p.thumb || p.src)) set(p.src);
+      }}
     />
   );
 }
 export function recordPhotos(o) {
   return (picturesFor(o.reg) || []).map((p) => ({
     ...p,
-    title: p.title || o.title,
+    title: p.title || (p.verified && o.facts?.depictedPart) || o.title,
     warning: caution(o, p),
-    provenance: p.verified && (
+    provenance: (p.verified || p.checked) && (
       <small style={{ display: 'block' }}>
-        Метаданные Викисклада · {p.verified.split('-').reverse().join('.')}
+        {p.verified && o.facts?.depictedPart && (
+          <span style={{ display: 'block' }}>На снимке — {o.facts.depictedPart}</span>
+        )}
+        <Link url={p.url}>{p.publisher || 'Метаданные Викисклада'}</Link> · {(p.verified || p.checked).split('-').reverse().join('.')}
         {p.source && (
           <>
             {' '}
             ·{' '}
             <Link
               url={
-                p.source.startsWith('Q')
+                p.source === o.reg
+                  ? 'https://ru-monuments.toolforge.org/get_info.php?id=' + o.reg
+                  : p.source.startsWith('Q')
                   ? 'https://www.wikidata.org/wiki/' + p.source
                   : 'https://ru.wikivoyage.org/wiki/' + encodeURI(p.source.replaceAll(' ', '_'))
               }

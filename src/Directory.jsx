@@ -19,6 +19,8 @@ import {
   uniq,
   archiveData,
   supplement,
+  places,
+  pairs,
 } from './data';
 import { epochKeys } from './period.mjs';
 import { streetQuery } from './street.mjs';
@@ -30,6 +32,30 @@ import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
+import './pilot.css';
+
+const photoFilter = 'С фото';
+const pairFilter = 'До 1990 и после 1999';
+
+function CompareButton({ focus, items }) {
+  const { show } = useApp();
+  const curated = places.filter((place) => pairs[place.id]);
+  if (!curated.length) return null;
+  const preferred = pairs[focus?.photo] ? focus : items.find((o) => pairs[o.photo]);
+  const p = places[preferred?.photo] || curated[0];
+  return (
+    <button
+      id="pilotCompare"
+      title={'Сравнить фотографии разных лет · ' + p.title}
+      aria-haspopup="dialog"
+      onClick={() => show('compare', { p })}
+    >
+      <Icon name="columns-2" />
+      Тогда и сейчас
+    </button>
+  );
+}
+
 function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
   const menu = useRef(null);
   const [message, setMessage] = useState('');
@@ -158,10 +184,10 @@ const labels = {
 };
 const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
 const filters = {
-  'С фото': hasObjectPhoto,
+  [photoFilter]: hasObjectPhoto,
   'Имперские объекты': (x) => epochKeys(x).includes('Имперский'),
   'Советские объекты': (x) => epochKeys(x).includes('Советский'),
-  'До 1990 и после 1999': (x) => x.pair,
+  [pairFilter]: (x) => x.pair,
   'Архив до 1990 года': (x) => x.archive,
   'Снимки с 2020 года': (x) => x.recent,
   'Ссылка на областной каталог': (x) => x.regionUrl,
@@ -643,6 +669,26 @@ export function Directory({ mode, request, onEmpire }) {
     s.related != null
   );
   const clear = hasFilters || !!s.subset;
+  const visibleStatus = [photoFilter, pairFilter].includes(s.t) ? '' : s.t;
+  const extraFilters = [s.k, s.a, visibleStatus, s.coverage].filter(Boolean).length;
+  function toggleFilters() {
+    setExpanded(!expanded);
+    if (expanded || !matchMedia('(max-width: 850px)').matches) return;
+    requestAnimationFrame(() => {
+      const el = root.current;
+      const panel = el?.querySelector('#rgPanel');
+      if (!panel || !el.classList.contains('moreFilters')) return;
+      const bounds = el.getBoundingClientRect();
+      const footer = panel.querySelector('#atlasPages')?.getBoundingClientRect();
+      const bottom = Math.min(bounds.bottom, footer?.top ?? bounds.bottom);
+      const clipped = panel.querySelector('#rgTools').getBoundingClientRect().bottom - bottom;
+      // Keep the map in view when the controls already fit above the sticky footer.
+      if (clipped > 0) {
+        const top = panel.getBoundingClientRect().top - bounds.top;
+        el.scrollTop += Math.min(Math.max(0, top), clipped + 4);
+      }
+    });
+  }
   function showAllHere() {
     trail.current = [];
     restore.current = { view: engine.current?.position() };
@@ -898,18 +944,16 @@ export function Directory({ mode, request, onEmpire }) {
         <div id="rgPanel">
           {atlas && (
             <div className="atlasTitle atlasOnly">
-              <h2>
-                Каталог мест{' '}
-                <span id="placeCount" role="status">
-                  {fmt(n)}
-                </span>
-              </h2>
+              <h2>Каталог мест</h2>
+              <span id="placeCount" className="sr" role="status" aria-label="Количество мест">
+                {fmt(n)}
+              </span>
               <button
                 id="atlasOptions"
                 className="atlasOnly"
                 aria-controls="rgTools"
                 aria-expanded={expanded}
-                onClick={() => setExpanded(!expanded)}
+                onClick={toggleFilters}
               >
                 <svg
                   width="18"
@@ -925,25 +969,47 @@ export function Directory({ mode, request, onEmpire }) {
                   <circle cx="15.5" cy="17" r="2.5" />
                 </svg>
                 Фильтры
-                {[s.k, s.a, s.t, s.coverage].some(Boolean)
-                  ? ' · ' + [s.k, s.a, s.t, s.coverage].filter(Boolean).length
-                  : ''}
+                {extraFilters ? ' · ' + extraFilters : ''}
               </button>
             </div>
           )}
           <div id="rgTools">
             {tools}
+            {atlas && !expanded && !wide && (
+              <div className="pilotShortcuts">
+                <div role="group" aria-label="Фотографии в каталоге">
+                  {[photoFilter, pairFilter].map((filter) => (
+                    <button
+                      key={filter}
+                      aria-pressed={s.t === filter}
+                      aria-label={
+                        filter === pairFilter ? 'С парами снимков до 1990 года и с 2000 года' : undefined
+                      }
+                      title={
+                        filter === pairFilter
+                          ? 'Снимки до 1990 года и с 2000 года'
+                          : 'Места с фотографиями'
+                      }
+                      onClick={() => change({ t: s.t === filter ? '' : filter })}
+                    >
+                      {filter === pairFilter ? 'С парами' : filter}
+                    </button>
+                  ))}
+                </div>
+                <CompareButton focus={s.focus} items={listItems} />
+              </div>
+            )}
             {atlas &&
               !s.subset &&
               clear &&
               !expanded &&
-              (s.a || s.k || s.t || s.town || s.coverage || s.subset || s.q) && (
+              (s.a || s.k || visibleStatus || s.town || s.coverage || s.q) && (
                 <div className="activeFilters">
                   <span>
                     {[
                       s.oldCity ? 'До 1917 года' : s.a,
                       s.k,
-                      s.t,
+                      visibleStatus,
                       s.town,
                       s.coverage === 'mapped' ? 'На карте' : s.coverage ? 'Без координат' : '',
                     ]
@@ -1082,7 +1148,7 @@ export function Directory({ mode, request, onEmpire }) {
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
               {atlas && (
-                <button onClick={onEmpire} title="Российская империя по регионам">
+                <button onClick={onEmpire} title="Общая карта регионов">
                   Россия
                 </button>
               )}
@@ -1140,9 +1206,12 @@ export function Directory({ mode, request, onEmpire }) {
           </div>
           <div id="rgLegend" className={atlas && n && mapped && !clear ? 'quietLegend' : undefined} />
           {atlas && wide && (
-            <button id="listReturn" onClick={toggleMap}>
-              <Icon name="list-ordered" />К списку · {fmt(n)}
-            </button>
+            <div className="pilotMapActions">
+              <button id="listReturn" onClick={toggleMap}>
+                <Icon name="list-ordered" />К списку · {fmt(n)}
+              </button>
+              {!choosing && !groupList && <CompareButton focus={s.focus} items={listItems} />}
+            </div>
           )}
           {atlas && (clear || s.focus) && (
             <div className="mapReturn">

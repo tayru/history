@@ -1,0 +1,1318 @@
+{
+  "051711214570005": {
+    "pt": [
+      48.1538392,
+      41.7069078
+    ],
+    "region": "05",
+    "ref": "05-159732",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "052211352610005": {
+    "pt": [
+      48.288255,
+      42.058593
+    ],
+    "region": "05",
+    "ref": "05-177980",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "0530015000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=776844#0530015000",
+    "match": "name-address"
+  },
+  "111710880550006": {
+    "pt": [
+      52.275333,
+      65.423903
+    ],
+    "region": "11",
+    "ref": "11-121427",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "описание предмета охраны"
+  },
+  "121711021430005": {
+    "pt": [
+      48.025198,
+      56.0434
+    ],
+    "region": "12",
+    "ref": "12-130441",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "Полный адрес"
+  },
+  "121731021060005": {
+    "pt": [
+      48.2674104,
+      57.0694131
+    ],
+    "region": "12",
+    "ref": "12-138052",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "121731021140005": {
+    "pt": [
+      48.3059798,
+      56.992011
+    ],
+    "region": "12",
+    "ref": "12-138092",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810015": {
+    "pt": [
+      50.615675,
+      55.3675445
+    ],
+    "region": "16",
+    "ref": "16-191332",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810025": {
+    "pt": [
+      50.6153277,
+      55.3674414
+    ],
+    "region": "16",
+    "ref": "16-191334",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810035": {
+    "pt": [
+      50.6144144,
+      55.3672864
+    ],
+    "region": "16",
+    "ref": "16-191335",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810045": {
+    "pt": [
+      50.615026,
+      55.3677385
+    ],
+    "region": "16",
+    "ref": "16-191336",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810055": {
+    "pt": [
+      50.6137948,
+      55.367059
+    ],
+    "region": "16",
+    "ref": "16-191337",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810065": {
+    "pt": [
+      50.6128306,
+      55.3683129
+    ],
+    "region": "16",
+    "ref": "16-191338",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162411417810075": {
+    "pt": [
+      50.6148127,
+      55.368303
+    ],
+    "region": "16",
+    "ref": "16-191339",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "162421417810005": {
+    "pt": [
+      50.6149133,
+      55.367636
+    ],
+    "region": "16",
+    "ref": "16-191328",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "231610566360005": {
+    "pt": [
+      38.9717,
+      45.01429
+    ],
+    "region": "23",
+    "ref": "23-78789",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "2304567000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=783332#2304567000",
+    "match": "name-address"
+  },
+  "231711141120005": {
+    "pt": [
+      38.971349554,
+      45.04464451
+    ],
+    "region": "23",
+    "ref": "23-152202",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "описание предмета охраны"
+  },
+  "261410161050005": {
+    "pt": [
+      42.7259121,
+      43.9003024
+    ],
+    "region": "26",
+    "ref": "26-41152",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "261610490970005": {
+    "pt": [
+      44.1653813,
+      44.7789539
+    ],
+    "region": "26",
+    "ref": "26-78453",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "261721220970005": {
+    "pt": [
+      41.967704,
+      45.0555385
+    ],
+    "region": "26",
+    "ref": "26-122724",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "382111367830005": {
+    "pt": [
+      104.269657,
+      52.285564
+    ],
+    "region": "38",
+    "ref": "38-179784",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3810044001",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=784537#3810044001",
+    "match": "name-address"
+  },
+  "382311395250005": {
+    "pt": [
+      104.022376,
+      52.737501
+    ],
+    "region": "38",
+    "ref": "38-189011",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3800001002",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=715367#3800001002",
+    "match": "name-address"
+  },
+  "382311395790005": {
+    "pt": [
+      103.66337,
+      52.75994
+    ],
+    "region": "38",
+    "ref": "38-188001",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3833139000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=624115#3833139000",
+    "match": "name-address"
+  },
+  "382311395880005": {
+    "pt": [
+      104.8675007,
+      51.85123
+    ],
+    "region": "38",
+    "ref": "38-187622",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3800001021",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=715367#3800001021",
+    "match": "name-address"
+  },
+  "382311395900005": {
+    "pt": [
+      104.870899,
+      51.849197
+    ],
+    "region": "38",
+    "ref": "38-187624",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3800001022",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=715367#3800001022",
+    "match": "name-address"
+  },
+  "382311396220005": {
+    "pt": [
+      104.40013,
+      52.44325
+    ],
+    "region": "38",
+    "ref": "38-187619",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "3800000687",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=715367#3800000687",
+    "match": "name-address"
+  },
+  "382411428720005": {
+    "pt": [
+      101.6806677,
+      56.2199596
+    ],
+    "region": "38",
+    "ref": "38-192803",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011335880015": {
+    "pt": [
+      36.273051,
+      54.5303558
+    ],
+    "region": "40",
+    "ref": "40-173064",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011335880025": {
+    "pt": [
+      36.2733916,
+      54.5297954
+    ],
+    "region": "40",
+    "ref": "40-173060",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011335880045": {
+    "pt": [
+      36.2748105,
+      54.5309178
+    ],
+    "region": "40",
+    "ref": "40-173068",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011335880055": {
+    "pt": [
+      36.2725762,
+      54.5300731
+    ],
+    "region": "40",
+    "ref": "40-173041",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011335880065": {
+    "pt": [
+      36.2731556,
+      54.5303851
+    ],
+    "region": "40",
+    "ref": "40-173067",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011336120005": {
+    "pt": [
+      36.2614397,
+      54.5134937
+    ],
+    "region": "40",
+    "ref": "40-173094",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402011336210005": {
+    "pt": [
+      35.7908676,
+      54.031145
+    ],
+    "region": "40",
+    "ref": "40-173302",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402111336740005": {
+    "pt": [
+      34.3102289,
+      53.9118036
+    ],
+    "region": "40",
+    "ref": "40-176900",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402111353520005": {
+    "pt": [
+      35.8596542,
+      54.9672266
+    ],
+    "region": "40",
+    "ref": "40-176907",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "402121370710015": {
+    "pt": [
+      36.9513874,
+      55.1944196
+    ],
+    "region": "40",
+    "ref": "40-178457",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "562111416320005": {
+    "pt": [
+      55.095323,
+      51.760012
+    ],
+    "region": "56",
+    "ref": "56-178048",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5600313002",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5600313002",
+    "match": "name-address"
+  },
+  "562311379250006": {
+    "pt": [
+      55.10222,
+      51.76194
+    ],
+    "region": "56",
+    "ref": "56-180863",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5610016000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5610016000",
+    "match": "name-address"
+  },
+  "562311383940005": {
+    "pt": [
+      55.105541,
+      51.76303
+    ],
+    "region": "56",
+    "ref": "56-187641",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630374000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630374000",
+    "match": "name-address"
+  },
+  "562311384080005": {
+    "pt": [
+      55.099895,
+      51.774996
+    ],
+    "region": "56",
+    "ref": "56-187643",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630197000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630197000",
+    "match": "name-address"
+  },
+  "562311384270005": {
+    "pt": [
+      55.10252,
+      51.766252
+    ],
+    "region": "56",
+    "ref": "56-187704",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630202000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630202000",
+    "match": "name-address"
+  },
+  "562311384280005": {
+    "pt": [
+      55.100664,
+      51.766701
+    ],
+    "region": "56",
+    "ref": "56-187800",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630281000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630281000",
+    "match": "name-address"
+  },
+  "562311388250005": {
+    "pt": [
+      55.098845,
+      51.770093
+    ],
+    "region": "56",
+    "ref": "56-188100",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630288000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630288000",
+    "match": "name-address"
+  },
+  "562311388380005": {
+    "pt": [
+      55.091806,
+      51.757213
+    ],
+    "region": "56",
+    "ref": "56-188089",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630140000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630140000",
+    "match": "name-address"
+  },
+  "562311389590005": {
+    "pt": [
+      55.088208,
+      51.763771
+    ],
+    "region": "56",
+    "ref": "56-188199",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630363000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630363000",
+    "match": "name-address"
+  },
+  "562311390010005": {
+    "pt": [
+      55.088305,
+      51.767307
+    ],
+    "region": "56",
+    "ref": "56-188614",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630367000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630367000",
+    "match": "name-address"
+  },
+  "562311390020005": {
+    "pt": [
+      55.088071,
+      51.764992
+    ],
+    "region": "56",
+    "ref": "56-188618",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630368000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630368000",
+    "match": "name-address"
+  },
+  "562321393550005": {
+    "pt": [
+      55.087972,
+      51.765701
+    ],
+    "region": "56",
+    "ref": "56-188747",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630370000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630370000",
+    "match": "name-address"
+  },
+  "562321398480005": {
+    "pt": [
+      55.099938,
+      51.775402
+    ],
+    "region": "56",
+    "ref": "56-178433",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630198000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630198000",
+    "match": "name-address"
+  },
+  "562411406300005": {
+    "pt": [
+      55.09454,
+      51.76212
+    ],
+    "region": "56",
+    "ref": "56-190113",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630158000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630158000",
+    "match": "name-address"
+  },
+  "562411406770005": {
+    "pt": [
+      55.096025,
+      51.765495
+    ],
+    "region": "56",
+    "ref": "56-190146",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630092000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=748767#5630092000",
+    "match": "name-address"
+  },
+  "562411407170004": {
+    "pt": [
+      55.096042,
+      51.78031
+    ],
+    "region": "56",
+    "ref": "56-190271",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630293000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630293000",
+    "match": "name-address"
+  },
+  "562411409400005": {
+    "pt": [
+      55.09478,
+      51.760973
+    ],
+    "region": "56",
+    "ref": "56-190558",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "5630303000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=770731#5630303000",
+    "match": "name-address"
+  },
+  "612011341610005": {
+    "pt": [
+      39.6987737,
+      47.2172151
+    ],
+    "region": "61",
+    "ref": "61-172496",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "631610641870005": {
+    "pt": [
+      49.009117,
+      53.075232
+    ],
+    "region": "63",
+    "ref": "63-99884",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330775000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787983#6330775000",
+    "match": "reg"
+  },
+  "631711292700006": {
+    "pt": [
+      49.453077,
+      53.085702
+    ],
+    "region": "63",
+    "ref": "63-139750",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6300000269",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787983#6300000269",
+    "match": "reg"
+  },
+  "632111358380005": {
+    "pt": [
+      50.477828,
+      52.392415
+    ],
+    "region": "63",
+    "ref": "63-180516",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330373003",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787986#6330373003",
+    "match": "reg"
+  },
+  "632111359710005": {
+    "pt": [
+      50.473989,
+      52.393685
+    ],
+    "region": "63",
+    "ref": "63-180515",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330373006",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787986#6330373006",
+    "match": "reg"
+  },
+  "632211349430005": {
+    "pt": [
+      51.49223,
+      52.922157
+    ],
+    "region": "63",
+    "ref": "63-182502",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330404000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787796#6330404000",
+    "match": "reg"
+  },
+  "632211358390005": {
+    "pt": [
+      50.482079,
+      52.390403
+    ],
+    "region": "63",
+    "ref": "63-180596",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330372000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787986#6330372000",
+    "match": "reg"
+  },
+  "632211358400005": {
+    "pt": [
+      50.480052,
+      52.389628
+    ],
+    "region": "63",
+    "ref": "63-180598",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "6330365000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=787986#6330365000",
+    "match": "reg"
+  },
+  "642011368100015": {
+    "pt": [
+      47.3922702,
+      52.0408042
+    ],
+    "region": "64",
+    "ref": "64-172651",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "642011368100025": {
+    "pt": [
+      47.3924658,
+      52.0409056
+    ],
+    "region": "64",
+    "ref": "64-172652",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "671410103750005": {
+    "pt": [
+      32.0469961521141,
+      54.7804886101904
+    ],
+    "region": "67",
+    "ref": "67-30260",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "732011339050004": {
+    "pt": [
+      46.8840161,
+      54.2800689
+    ],
+    "region": "73",
+    "ref": "73-173095",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711260530005": {
+    "pt": [
+      33.5228059,
+      44.5942207
+    ],
+    "region": "92",
+    "ref": "92-159563",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263400005": {
+    "pt": [
+      33.5229415,
+      44.5962988
+    ],
+    "region": "92",
+    "ref": "92-159672",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263440005": {
+    "pt": [
+      33.5231394,
+      44.5932041
+    ],
+    "region": "92",
+    "ref": "92-159650",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263450005": {
+    "pt": [
+      33.5234348,
+      44.5966888
+    ],
+    "region": "92",
+    "ref": "92-159760",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263470005": {
+    "pt": [
+      33.5226531,
+      44.5967441
+    ],
+    "region": "92",
+    "ref": "92-159765",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263480005": {
+    "pt": [
+      33.5237013,
+      44.5983581
+    ],
+    "region": "92",
+    "ref": "92-159900",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263500005": {
+    "pt": [
+      33.5234028,
+      44.5971273
+    ],
+    "region": "92",
+    "ref": "92-159990",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263510005": {
+    "pt": [
+      33.5237352,
+      44.5981757
+    ],
+    "region": "92",
+    "ref": "92-159999",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263540005": {
+    "pt": [
+      33.5478628,
+      44.60431
+    ],
+    "region": "92",
+    "ref": "92-160178",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263590005": {
+    "pt": [
+      33.5487887,
+      44.6033644
+    ],
+    "region": "92",
+    "ref": "92-160099",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263600005": {
+    "pt": [
+      33.5493951,
+      44.6042672
+    ],
+    "region": "92",
+    "ref": "92-160103",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263610005": {
+    "pt": [
+      33.5481209,
+      44.6034036
+    ],
+    "region": "92",
+    "ref": "92-160116",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263620005": {
+    "pt": [
+      33.548411,
+      44.6029242
+    ],
+    "region": "92",
+    "ref": "92-160164",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263630005": {
+    "pt": [
+      33.5497934,
+      44.6042023
+    ],
+    "region": "92",
+    "ref": "92-160165",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263640005": {
+    "pt": [
+      33.5477099,
+      44.6037028
+    ],
+    "region": "92",
+    "ref": "92-160163",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263650005": {
+    "pt": [
+      33.5475681,
+      44.6059315
+    ],
+    "region": "92",
+    "ref": "92-160167",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263660005": {
+    "pt": [
+      33.5496911,
+      44.6032187
+    ],
+    "region": "92",
+    "ref": "92-160093",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263670005": {
+    "pt": [
+      33.5496038,
+      44.603689
+    ],
+    "region": "92",
+    "ref": "92-160076",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "921711263690005": {
+    "pt": [
+      33.5495884,
+      44.6034797
+    ],
+    "region": "92",
+    "ref": "92-160023",
+    "checked": "2026-12-19",
+    "source": "registry",
+    "revision": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/",
+    "dataset": "https://opendata.mkrf.ru/opendata/7705851331-egrkn/data-70-structure-16.csv.zip",
+    "field": "На карте"
+  },
+  "052211350760005": {
+    "pt": [
+      48.302269,
+      42.057053
+    ],
+    "region": "05",
+    "ref": "05-177959",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "0530017000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=776844#0530017000",
+    "match": "name-address",
+    "approx": true
+  },
+  "052211350800005": {
+    "pt": [
+      48.295406,
+      42.055239
+    ],
+    "region": "05",
+    "ref": "05-177961",
+    "checked": "2026-12-19",
+    "source": "voyage",
+    "voyageId": "0530019000",
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=776844#0530019000",
+    "match": "name-address",
+    "approx": true
+  },
+  "382311395840005": {
+    "region": "38",
+    "ref": "38-187616",
+    "pt": [
+      104.152709,
+      52.632196
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2023/07/doc_72_2566.pdf#page=54",
+    "match": "building-plan",
+    "approx": true,
+    "order": "23.05.2023 № 76-238-спр"
+  },
+  "382421412630005": {
+    "region": "38",
+    "ref": "38-190843",
+    "pt": [
+      104.470756,
+      52.599153
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/pravo/wp-content/uploads/sm-issue-print/2024/06/Oblast_62.pdf#page=29",
+    "match": "building-plan",
+    "approx": true,
+    "order": "12.03.2024 № 76-218-спр"
+  },
+  "382411407880005": {
+    "region": "38",
+    "ref": "38-190365",
+    "pt": [
+      99.024037,
+      54.895774
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/05/oblast_53_2695.pdf#page=23",
+    "match": "building-plan",
+    "approx": true,
+    "order": "31.01.2024 № 76-63-спр"
+  },
+  "382411407980005": {
+    "region": "38",
+    "ref": "38-190376",
+    "pt": [
+      99.02228,
+      54.898272
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/05/oblast_53_2695.pdf#page=27",
+    "match": "building-plan",
+    "approx": true,
+    "order": "31.01.2024 № 76-72-спр"
+  },
+  "382411408000005": {
+    "region": "38",
+    "ref": "38-190378",
+    "pt": [
+      99.024742,
+      54.895873
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/05/oblast_53_2695.pdf#page=29",
+    "match": "building-plan",
+    "approx": true,
+    "order": "31.01.2024 № 76-74-спр"
+  },
+  "382411408070005": {
+    "region": "38",
+    "ref": "38-190391",
+    "pt": [
+      99.02274,
+      54.897797
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/05/oblast_53_2695.pdf#page=36",
+    "match": "building-plan",
+    "approx": true,
+    "order": "31.01.2024 № 76-81-спр"
+  },
+  "382411409620005": {
+    "region": "38",
+    "ref": "38-190588",
+    "pt": [
+      103.08691,
+      52.878014
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_127_2769.pdf#page=53",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-199-спр"
+  },
+  "382411409650005": {
+    "region": "38",
+    "ref": "38-190591",
+    "pt": [
+      103.084183,
+      52.873365
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_127_2769.pdf#page=54",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-202-спр"
+  },
+  "382411409570015": {
+    "region": "38",
+    "ref": "38-190611",
+    "pt": [
+      103.082482,
+      52.871071
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_127_2769.pdf#page=55",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-203-спр"
+  },
+  "382411409570025": {
+    "region": "38",
+    "ref": "38-190612",
+    "pt": [
+      103.082345,
+      52.870902
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_127_2769.pdf#page=55",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-203-спр"
+  },
+  "382411409640005": {
+    "region": "38",
+    "ref": "38-190590",
+    "pt": [
+      103.079799,
+      52.868303
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_129_2771.pdf#page=49",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-201-спр"
+  },
+  "382411409580015": {
+    "region": "38",
+    "ref": "38-190614",
+    "pt": [
+      103.085378,
+      52.876357
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_129_2771.pdf#page=50",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-204-спр"
+  },
+  "382411409580035": {
+    "region": "38",
+    "ref": "38-190617",
+    "pt": [
+      103.085631,
+      52.876329
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_129_2771.pdf#page=50",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-204-спр"
+  },
+  "382411409580055": {
+    "region": "38",
+    "ref": "38-190615",
+    "pt": [
+      103.085452,
+      52.876163
+    ],
+    "checked": "2026-12-19",
+    "source": "decree",
+    "revision": "https://www.ogirk.ru/wp-content/uploads/sm-issue-print/2024/11/oblast_129_2771.pdf#page=50",
+    "match": "building-plan",
+    "approx": true,
+    "order": "16.02.2024 № 76-204-спр"
+  }
+}

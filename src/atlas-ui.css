@@ -1,0 +1,641 @@
+.pilotLoading {
+  position: fixed;
+  inset: auto 0 24px;
+  margin: auto;
+  width: fit-content;
+  max-width: 92vw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  z-index: 90;
+  background: #242a30;
+  color: white;
+  box-shadow: 0 3px 20px #0001;
+}
+.pilotLoading button {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pilotLoading span {
+  width: 12px;
+  height: 12px;
+  background: #00a9e1;
+  animation: pulse 1.2s ease infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Overall typography and a shared masthead for the map and the pilot. */
+:root {
+  --head: 72px;
+  --ink: #242a30;
+  --claret: #20272f;
+  --charcoal: #2c3540;
+  --paper: #fdfcf8;
+  --line: #d9ddde;
+  --muted: #5e6871;
+  --red: #075e80;
+  --atlas-green: var(--red);
+  --accent-blue: #00a9e1;
+  --accent-red: #e83e34;
+  --atlas-tint: #e7f3f8;
+  --shadow: 0 2px 6px #101c2a1c;
+}
+header:is(.nationHead, .pilotHead) {
+  display: flex;
+  align-items: center;
+  height: var(--head);
+  padding: 0 clamp(16px, 1.8vw, 36px);
+  color: #fdfcf8;
+  background: var(--claret);
+  box-shadow: none;
+  border: 0;
+}
+header:is(.nationHead, .pilotHead) .brand {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  margin-right: auto;
+  height: auto;
+}
+header:is(.nationHead, .pilotHead) .brand h1 {
+  font: 700 clamp(21px, 1.84vw, 34px)/1.04 var(--serif);
+  letter-spacing: -0.034em;
+}
+header .brand h1 .brandPoint {
+  display: inline;
+  font: inherit;
+  letter-spacing: 0;
+  color: var(--accent-red);
+}
+header .brandScope {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font:
+    600 12px/1.2 Manrope,
+    sans-serif;
+  color: #bfcbd2;
+  letter-spacing: 0.015em;
+}
+header:is(.nationHead, .pilotHead) nav {
+  position: static;
+  margin: 0;
+  height: 100%;
+  gap: clamp(16px, 1.9vw, 38px);
+  border: 0;
+}
+header:is(.nationHead, .pilotHead) nav button,
+header nav #regionPicker {
+  padding: 0;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 650;
+  gap: 7px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+header nav #regionPicker > span {
+  border: none;
+  padding: 0;
+  background: none;
+  color: #bfcbd2;
+  font:
+    600 12px/1 Manrope,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header nav button[aria-pressed='true'],
+header:is(.nationHead, .pilotHead) button:hover,
+header.pilotHead #findAll:hover {
+  color: white;
+}
+header nav button[aria-pressed='true']:after {
+  background: var(--accent-blue);
+  height: 3px;
+}
+header nav button:not([aria-pressed='true']):hover:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #afbfc7;
+}
+header:is(.nationHead, .pilotHead) .shareLink,
+header:is(.nationHead, .pilotHead) :is(#findAll, #info) {
+  position: relative;
+  inset: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  min-height: 40px;
+  height: 40px;
+  width: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--paper);
+  background: none;
+}
+header:is(.nationHead, .pilotHead) nav + :is(.shareLink, #findAll, #info) {
+  margin-left: clamp(14px, 2.1vw, 48px);
+}
+header:is(.nationHead, .pilotHead) :is(.shareLink, #findAll, #info):hover {
+  background: #ffffff14;
+}
+header:is(.nationHead, .pilotHead) :is(#findAll, #info) > span {
+  display: none;
+}
+header:is(.nationHead, .pilotHead) :is(#findAll, #info, .shareLink) svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+header .shareLink:active {
+  scale: none;
+}
+header .shareLink [role='status'] {
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  pointer-events: none;
+  z-index: 5;
+}
+header button:focus-visible {
+  outline-color: var(--accent-blue);
+}
+@media (min-width: 1200px) {
+  header:is(.nationHead, .pilotHead) button.shareLink {
+    width: auto;
+    padding-inline: 12px;
+  }
+  header:is(.nationHead, .pilotHead) .shareLink > span:first-of-type {
+    display: inline;
+  }
+}
+@media (max-width: 1199px) {
+  header:is(.nationHead, .pilotHead) .shareLink > span:first-of-type {
+    display: none;
+  }
+}
+@media (max-width: 1079px) {
+  :root {
+    --head: 64px;
+  }
+  header:is(.nationHead, .pilotHead) .brand h1 {
+    font-size: 20px;
+  }
+  header:is(.nationHead, .pilotHead) nav {
+    gap: clamp(12px, 1.7vw, 18px);
+  }
+  header:is(.nationHead, .pilotHead) nav button {
+    font-size: 13px;
+  }
+  header:is(.nationHead, .pilotHead) nav button svg,
+  header nav #regionPicker > span {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  header:is(.nationHead, .pilotHead) {
+    padding-inline: 10px;
+  }
+  header:is(.nationHead, .pilotHead) nav {
+    gap: 12px;
+  }
+  header:is(.nationHead, .pilotHead) nav + :is(.shareLink, #findAll, #info) {
+    margin-left: 7px;
+  }
+  header:is(.nationHead, .pilotHead) .brand h1 {
+    font-size: 18px;
+  }
+  header:is(.nationHead, .pilotHead) :is(.shareLink, #findAll, #info) {
+    width: 36px;
+  }
+}
+@media (max-width: 759px) {
+  :root {
+    --head: 98px;
+  }
+  header:is(.nationHead, .pilotHead) {
+    padding: 0 8px 44px 12px;
+  }
+  header:is(.nationHead, .pilotHead) .brand h1 {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  header:is(.nationHead, .pilotHead) .brand {
+    gap: 2px;
+  }
+  header .brandScope {
+    font-size: 11.5px;
+  }
+  header .shareLink [role='status'] {
+    position: fixed;
+    inset: auto auto calc(16px + env(safe-area-inset-bottom)) 50%;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    transform: translateX(-50%);
+    color: white;
+    background: var(--claret);
+    border-color: var(--claret);
+  }
+  header:is(.nationHead, .pilotHead) nav {
+    position: absolute;
+    inset: auto 0 0;
+    height: 44px;
+    gap: 0;
+    padding-inline: 5px;
+    justify-content: space-around;
+    border-top: 1px solid #ffffff26;
+  }
+  header:is(.nationHead, .pilotHead) nav button,
+  header nav #regionPicker {
+    font-size: clamp(11.5px, 3.35vw, 15px);
+    padding-inline: 2px;
+  }
+  header.pilotHead nav:has(> :nth-child(6)) button {
+    font-size: clamp(11.5px, 3.26vw, 15px);
+    min-width: 36px;
+  }
+}
+@media (min-width: 480px) and (max-width: 850px) and (max-height: 500px) {
+  :root {
+    --head: 48px;
+  }
+  header:is(.nationHead, .pilotHead) {
+    padding: 0 6px;
+  }
+  header:is(.nationHead, .pilotHead) .brand {
+    display: none;
+  }
+  header:is(.nationHead, .pilotHead) nav {
+    border: 0;
+    position: static;
+    height: 100%;
+    flex: 1;
+    justify-content: space-around;
+    gap: 3px;
+    padding: 0;
+  }
+  header:is(.nationHead, .pilotHead) nav button,
+  header.pilotHead nav:has(> :nth-child(6)) button,
+  header nav #regionPicker {
+    font-size: clamp(12px, 2.3vw, 14px);
+  }
+}
+@media (max-width: 350px) {
+  header:is(.nationHead, .pilotHead) {
+    padding-inline: 8px 3px;
+  }
+  header:is(.nationHead, .pilotHead) nav {
+    padding-inline: 2px;
+  }
+  header:is(.nationHead, .pilotHead) nav + :is(.shareLink, #findAll, #info) {
+    margin-left: 0;
+  }
+  header:is(.nationHead, .pilotHead) .brand h1 {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pilotLoading span {
+    animation: none;
+  }
+}
+
+/* Map controls keep their position and geometry when changing scale. */
+#region.atlas #rgScene :is(.rgBtns, .atlasScope, .baseChoice, .layerMenu summary),
+#region.atlas #rgLegend {
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  background: var(--paper);
+}
+#region.atlas #rgScene .layerMenu[open] summary {
+  background: var(--claret);
+  color: white;
+}
+#region.atlas #rgScene .rgBtns button,
+#region.atlas .atlasBar button {
+  color: var(--ink);
+  border-radius: 2px;
+}
+#region.atlas #rgScene .rgBtns button:hover,
+#region.atlas .atlasBar button:not([aria-pressed='true']):hover {
+  background: var(--atlas-tint);
+}
+#region.atlas .atlasScope button[aria-pressed='true'] {
+  background: var(--claret);
+  color: white;
+}
+#region.atlas #rgLegend:before {
+  background: var(--red);
+}
+#region.atlas .nationalCredit,
+#region.atlas .nationalCredit a {
+  color: #36434b;
+}
+#region.atlas #rgPanel {
+  box-shadow: none;
+}
+#region.atlas #rgRows {
+  scrollbar-color: #b9c3c9 transparent;
+}
+#region.atlas .atlasTitle h2,
+.national .regionSelect h2 {
+  font-size: clamp(23px, 2.02vw, 32px);
+  letter-spacing: -0.03em;
+}
+#region.atlas .atlasTitle,
+#region.national:not(.photoAtlas) .nationalControls {
+  padding-top: 16px;
+}
+#region.atlas #rgTools label,
+#region.atlas #rgTools select,
+#region.atlas .catalogueQuery,
+#region.atlas #atlasOptions,
+#region.atlas .catalogueFilters > *,
+#region.atlas .pilotShortcuts [aria-pressed] {
+  color: var(--ink);
+  background: #fff;
+  border-color: #cdd3d6;
+  border-radius: 3px;
+}
+#region.atlas .catalogueQuery,
+#region.atlas #rgTools > label {
+  height: 44px;
+}
+#region.atlas .catalogueQuery input::placeholder,
+#region.atlas #rgTools input::placeholder {
+  color: #626d74;
+  opacity: 1;
+}
+/* finder.css forces a second outline inside fields with a focused label. */
+#region.atlas .catalogueQuery input:focus-visible,
+#region.atlas #rgTools label input:focus-visible,
+#regionDirectory .regionPickerSearch input:focus-visible {
+  outline: none !important;
+}
+#region.atlas #rgTools label:focus-within,
+#region.atlas .catalogueQuery:focus-within,
+#regionDirectory .regionPickerSearch:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+#region.atlas .catalogueFilters > *,
+#region.atlas .pilotShortcuts [aria-pressed] {
+  min-height: 36px;
+  font-weight: 650;
+}
+#region.atlas .catalogueFilters > :hover,
+#region.atlas #atlasOptions:hover,
+#region.atlas .pilotShortcuts [aria-pressed='false']:hover {
+  background: var(--atlas-tint);
+  border-color: #90b3c3;
+}
+#region.atlas .catalogueFilters > :is([aria-pressed='true'], [data-active='true']),
+#region.atlas #atlasOptions[aria-expanded='true'],
+#region.atlas .pilotShortcuts [aria-pressed='true'] {
+  background: var(--claret);
+  border-color: var(--claret);
+  color: white;
+}
+#region.atlas .centuryFilter[data-active='true'] svg {
+  color: inherit;
+}
+#rgPanel .resultBar {
+  background: transparent;
+  padding-block: 6px;
+  min-height: 40px;
+  border-top: 0;
+  color: var(--muted);
+}
+#rgPanel .resultBar #placeCount {
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  background: none;
+  color: var(--ink);
+}
+#rgPanel .resultBar :is(a, button),
+.national .surprise {
+  color: var(--red);
+}
+#rgPanel .resultBar a {
+  border-color: #8ea4af;
+}
+#rgPanel .resultBar button {
+  min-height: 28px;
+}
+#rgPanel .toPilot {
+  background: var(--atlas-tint);
+  color: var(--red);
+  padding-block: 10px;
+}
+#rgPanel .toPilot:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#rgPanel .placeDetails strong {
+  font-size: clamp(18px, 1.34vw, 21px);
+  color: var(--ink);
+}
+#rgPanel .placeDetails:hover strong {
+  color: var(--red);
+}
+#rgPanel .placeDetails .rowAddress,
+#rgPanel .placeDetails .oldAddress:before,
+#rgPanel .dateHint,
+#rgPanel .noPin,
+#rgPanel .galleryTile figcaption {
+  color: #56626a;
+}
+#rgPanel .placeDetails .placeDate,
+#rgPanel .dateMarker {
+  color: #354e5b;
+}
+#rgPanel .dateMarker {
+  border-color: #a6bbc4;
+}
+#rgPanel .placeDetails img,
+#rgPanel .placeDetails .thumbFallback,
+#rgPanel .galleryTile :is(img, .thumbFallback) {
+  border-radius: 2px;
+  background: #edf0f0;
+  color: #4b6069;
+}
+#rgPanel .placeDetails .thumbFallback ~ span .creditHint {
+  display: none;
+}
+#rgPanel .placePin:is(:hover, [aria-pressed='true']),
+.national .surprise:hover {
+  background: var(--atlas-tint);
+}
+#rgPanel .placeRow[data-selected='true'] {
+  background: var(--atlas-tint);
+  box-shadow: inset 3px 0 var(--accent-blue);
+}
+#rgPanel .placeRow[data-selected='true'] .placeDetails {
+  padding-left: 8px;
+}
+#rgPanel .placeDetails .eraBadge {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  font-weight: 650;
+}
+#rgPanel .placeDetails .eraSymbol {
+  margin-inline: 0 3px;
+}
+#rgPanel .placeDetails .placeDate {
+  gap: 4px 8px;
+}
+#rgPanel .moreNational,
+#rgPanel .noResults button {
+  border-radius: 3px;
+}
+@media (max-width: 850px) {
+  #region.atlas .atlasTitle,
+  #region.national:not(.photoAtlas) .nationalControls {
+    padding-top: 12px;
+  }
+  #region.atlas #rgScene .rgBtns {
+    top: 62px;
+  }
+  #region.atlas .atlasTitle h2,
+  .national .regionSelect h2 {
+    font-size: 23px;
+  }
+  #rgPanel .placeDetails strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 390px) {
+  #rgPanel .placeDetails strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 355px) {
+  #region.atlas .catalogueFilters > * {
+    font-size: 11.5px;
+  }
+  #region.atlas #rgTools label {
+    padding-inline-start: 8px;
+  }
+}
+#regionDirectory[open] {
+  --accent: var(--red);
+  background: var(--paper);
+  color: var(--ink);
+}
+#regionDirectory :is(.regionPickerTitle h2, .regionPickerResults small) {
+  color: var(--ink);
+}
+#regionDirectory .regionPickerSearch {
+  border-color: #cdd3d6;
+  border-radius: 3px;
+}
+#regionDirectory .regionPickerResults a {
+  border-radius: 3px;
+}
+#regionDirectory .regionPickerShortcuts a {
+  background: #eef1f1;
+  color: var(--ink);
+}
+#regionDirectory .regionPickerResults a:hover {
+  color: var(--red);
+  background: var(--atlas-tint);
+}
+#regionDirectory .regionPickerResults [aria-current='page'] {
+  background: var(--claret);
+  color: white;
+}
+#regionDirectory .regionPickerResults [aria-current='page'] small {
+  color: white;
+}
+
+/* A date may be a period, such as “Начало XX века”. Keep it on its own side. */
+.timeLens .tlStage:not(.tlAdjacent) .tlYear {
+  max-width: calc(40% - 12px);
+  text-wrap: balance;
+  text-align: center;
+}
+.walkingGuide .stopPhoto .thumbFallback {
+  background: #edf0f0;
+  color: #4b6069;
+  border-radius: 2px;
+}
+
+/* A side panel leaves the whole-country map taller than it is wide on tablets. */
+@media (min-width: 851px) and (max-width: 1100px) and (min-height: 800px) and (max-aspect-ratio: 6/5) {
+  #region.countryView:not(.mapWide, .photoAtlas, .timeAtlas, .walkingAtlas) {
+    & .rgInner {
+      flex-direction: column-reverse;
+    }
+    & #rgScene {
+      flex: none;
+      height: clamp(410px, 51dvh, 540px);
+    }
+    & #rgPanel {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border-right: 0;
+      display: grid;
+      grid-template-columns: 198px minmax(0, 1fr) 325px;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      column-gap: 12px;
+      align-items: center;
+      padding: 12px 18px 0;
+    }
+    & .nationalControls {
+      display: contents;
+    }
+    & .discoveryTools {
+      grid-column: 1 / 3;
+      justify-content: flex-start;
+      gap: 30px;
+      padding: 0;
+    }
+    & .resultBar {
+      padding-inline: 0;
+      border-bottom: 0;
+    }
+    & #rgPanel > .dateHint {
+      grid-column: 1 / -1;
+    }
+    & #rgPanel:has(> .dateHint) {
+      grid-template-rows: auto auto auto minmax(0, 1fr);
+    }
+    & #rgRows {
+      display: grid;
+      grid-column: 1 / -1;
+      align-self: stretch;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      column-gap: 22px;
+      overflow: auto;
+      padding-inline: 0;
+      border-top: 1px solid var(--line);
+    }
+    & #rgRows > :not(.placeRow) {
+      grid-column: 1 / -1;
+    }
+  }
+}

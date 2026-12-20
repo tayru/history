@@ -7,6 +7,7 @@ export function inspectPhoto(o, candidate, page) {
   const license = field('LicenseShortName');
   const terms = field('LicenseUrl')
     .replace(/^http:/, 'https:')
+    .replace(/\/deed\.en$/, '')
     .replace(/\/$/, '');
   const expected = ccTerms(license);
   if (
@@ -90,7 +91,7 @@ export function inspectPhoto(o, candidate, page) {
   if (
     !Number.isSafeInteger(page.pageid) ||
     info.mime !== 'image/jpeg' ||
-    !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(info.thumburl) ||
+    !/^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(info.thumburl) ||
     !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(info.descriptionurl)
   )
     return { skip: 'Неподходящий файл' };

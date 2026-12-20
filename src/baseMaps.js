@@ -91,7 +91,7 @@ export function baseMaps(redraw, status, overview, scene, notify) {
       select('osm');
       notify('osm', 'Карта недоступна. Включена основная.');
     }
-    if (next !== mode && next !== 'osm') {
+    if (next !== mode && ['ya', 'gl'].includes(next)) {
       notify(next, 'Подключаем карту…');
       timeout = setTimeout(fail, 12000);
       try {
@@ -125,11 +125,17 @@ export function baseMaps(redraw, status, overview, scene, notify) {
       active.destroy();
       mode = next;
       scene.dataset.base = mode;
-      active = { osm: nationalLayer, ya: yandex, gl: libre }[mode](
+      active = {
+        osm: nationalLayer,
+        street: nationalLayer,
+        atlas: nationalLayer,
+        ya: yandex,
+        gl: libre,
+      }[mode](
         redraw,
         status,
         overview,
-        mode === 'osm'
+        !['ya', 'gl'].includes(mode)
           ? undefined
           : () => {
               if (current !== renderer) return;
@@ -147,6 +153,12 @@ export function baseMaps(redraw, status, overview, scene, notify) {
       return mode;
     },
     paint(...args) {
+      const [ctx, w, h, x, y, scale] = args;
+      if (location.protocol === 'file:' || mode === 'atlas' || (mode === 'osm' && scale < 0.013)) {
+        overview(ctx, w, h, scale, (x + 155 * 4096) * scale - w / 2, (y + 83 * 4096) * scale - h / 2);
+        status({ loading: false, failed: false });
+        return;
+      }
       try {
         active.paint(...args);
       } catch (e) {

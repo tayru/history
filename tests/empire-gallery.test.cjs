@@ -7,14 +7,11 @@ const data = JSON.parse(
 const rows = JSON.parse(z.gunzipSync(fs.readFileSync('dist/web/empire/all.gz')));
 const input = fs
   .readFileSync('src/EmpireGallery.jsx', 'utf8')
+  .replace("from './commonsThumbs.mjs'", "from '../src/commonsThumbs.mjs'")
   .replace("import { Link } from './ui';", 'const Link=({url,children})=><a href={url}>{children}</a>;')
   .replace(
-    "import { empireMedia, catalogueImages, collection, fullCatalog } from './data';",
-    'const {empireMedia,images:catalogueImages,collection}=data,fullCatalog=[...data.history.catalog,...data.region.catalog];'
-  )
-  .replace(
-    "import links from '../data/empire/links.json';",
-    "const links=require('../data/empire/links.json');"
+    "import { empireMedia, catalogueImages, bridge } from './data';",
+    'const {empireMedia,images:catalogueImages,bridge}=data;'
   );
 const api = {};
 const js = require('esbuild').transformSync(input, {
@@ -34,11 +31,11 @@ let cards = 0,
   risk = 0,
   local = 0;
 const unique = new Set();
-for (const [reg, title] of rows) {
+for (const [reg, title, , , , , , , , facts] of rows) {
   const pictures = picturesFor(reg);
   if (!pictures) continue;
   cards++;
-  const o = { reg, title };
+  const o = { reg, title, facts };
   if (riskLabel(o)) risk++;
   for (const p of recordPhotos(o)) {
     total++;
@@ -46,8 +43,14 @@ for (const [reg, title] of rows) {
     if (p.remote) {
       const file = decodeURIComponent(p.url.split('/wiki/File:')[1]);
       const hash = require('node:crypto').createHash('md5').update(file).digest('hex');
-      assert(p.src.includes('/thumb/' + hash[0] + '/' + hash.slice(0, 2) + '/'));
-      if (Buffer.byteLength(file) > 160) assert.match(p.src, /960px-thumbnail\.(jpg|png)$/);
+      const audit = require('../data/empire/photo-expansion.json')[reg];
+      if (audit?.smallOriginal) {
+        assert.equal(decodeURIComponent(p.src), decodeURIComponent(audit.preview));
+        assert.match(p.src, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+      } else {
+        assert(p.src.includes('/thumb/' + hash[0] + '/' + hash.slice(0, 2) + '/'));
+        if (Buffer.byteLength(file) > 160) assert.match(p.src, /960px-thumbnail\.(jpg|png)$/);
+      }
       if (p.verified) assert(p.source && p.verified);
     }
     if (!p.remote) {
@@ -57,6 +60,7 @@ for (const [reg, title] of rows) {
     assert(p.src && p.url && p.author && p.license && p.terms);
     if (p.remote) assert(p.warning);
     if (p.verified) assert(render(p.provenance).includes('Викисклада'));
+    if (p.verified && facts?.depictedPart) assert.equal(p.title, facts.depictedPart);
   }
 }
 console.log({ cards, total, unique: unique.size, risk, local });
@@ -98,6 +102,7 @@ const services = {
 };
 const mod = {};
 const history = { state: {} };
+const routes = [];
 new Function(
   'module',
   'require',
@@ -106,6 +111,10 @@ new Function(
   'stories',
   'describe',
   'coordinateSource',
+  'routes',
+  'pairFor',
+  'nearby',
+  'mapLink',
   code
 )(
   mod,
@@ -113,14 +122,19 @@ new Function(
   history,
   recordPhotos,
   new Map(),
-  () => 'Справка',
-  () => 'Каталог'
+  () => 'Справка\nУчётный номер — 12-345.',
+  () => 'Каталог',
+  routes,
+  empty,
+  () => [],
+  require('../src/mapRoute.mjs').mapLink
 );
 for (const withMedia of [false, true])
   for (const located of [false, true]) {
     const [reg, title] = rows.find(([key]) => Boolean(picturesFor(key)) === withMedia);
     const o = {
       id: 'ru-' + reg,
+      code: '36',
       reg,
       title,
       area: 'Регион',
@@ -133,6 +147,11 @@ for (const withMedia of [false, true])
     const card = () => render(el(mod.exports.Sheet, { o }));
     const html = card();
     assert(html.includes('recordArms') && html.includes('recordRefs') && html.includes('Справка'));
+    assert(html.includes('class="description">Справка</p>'));
+    assert(html.indexOf('Учётный номер — 12-345.') > html.indexOf('id="recordRefs"'));
+    routes.push({ id: 'walk-test', title: 'Пробный маршрут', stops: [{ reg: 'start' }, { reg }] });
+    assert(card().includes('href="#region=36&amp;view=walks&amp;tour=walk-test&amp;step=2"'));
+    routes.pop();
     assert.equal(html.includes('data-showpoint'), located);
     assert.equal(html.includes('class="recordCover"'), withMedia);
     assert.equal(html.includes('data-section="photos"'), withMedia);

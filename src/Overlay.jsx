@@ -1,3 +1,4 @@
+import { totalPlaces, regionCount } from './mapRoute.mjs';
 import { mapArchive, planNote } from './mapArchive';
 import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
@@ -24,7 +25,8 @@ import {
   photos,
   details,
   archiveData,
-  regionData,
+  loadPilot,
+  pilotInfo,
   licenses,
   events,
   sortedFrames,
@@ -686,6 +688,7 @@ function About() {
   async function download() {
     setDownloadState('loading');
     try {
+      await loadPilot();
       const geo = await completeGeometry();
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(geo)], { type: 'application/json' }));
@@ -701,10 +704,15 @@ function About() {
     <div className="article about">
       <h2>О проекте</h2>
       <ProjectAuthor />
-      <StreetLink />
       <p>
-        Исторический атлас Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
-        {idMap.size.toLocaleString('ru-RU')} объектах.
+        На общей карте {totalPlaces.toLocaleString('ru-RU')} объектов в {regionCount} региональных
+        каталогах. В основном это наследие имперского периода. Состав и названия разделов отражают
+        структуру источников, а не определяют статус территорий или исторические границы. Количество мест
+        на карте зависит от наличия координат. Даты и привязки могут быть приблизительными.
+      </p>
+      <p>
+        Отдельный раздел Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
+        {pilotInfo.count.toLocaleString('ru-RU')} объектах.
       </p>
       <p>
         <a href="#rights" target="_blank" rel="noopener noreferrer">
@@ -723,9 +731,22 @@ function About() {
           Автор, источник и условия использования указаны под снимком или в его увеличенном виде.
           Фотографии уменьшены, миниатюры могут быть обрезаны. Для обработанных версий снимков CC BY-SA
           сохраняется та же лицензия и её версия.{' '}
-          <Link url="https://github.com/tayru/history/blob/main/data/CREDITS.csv">
-            Авторы и лицензии всех снимков и планов
-          </Link>
+          {__PUBLISHED__ ? (
+            <>
+              <a href="CREDITS.csv" download>
+                Реестр местных копий и планов · CSV
+              </a>
+              {' · '}
+              <a href="sources.json" download>
+                Сверка с редакциями источников · JSON
+              </a>
+            </>
+          ) : (
+            <>
+              Сведения о правах указаны в карточках. В исходниках проекта есть таблица{' '}
+              <code>data/CREDITS.csv</code> и файл сверки <code>data/source-audit.json</code>.
+            </>
+          )}
         </p>
         <p>
           Лицензия на фотографию относится к самому снимку. У скульптуры в кадре могут быть свои
@@ -760,9 +781,11 @@ function About() {
         Цифра на метке показывает, сколько записей рядом. Нажмите на группу, чтобы увидеть их в списке.
         Места без координат можно найти по названию или адресу.
       </p>
-      <p>Поиск по всем разделам открывается клавишей /.</p>
+      <p>
+        Клавиша / открывает поиск в выбранном разделе. Можно искать по современным и прежним названиям.
+      </p>
       <details>
-        <summary>Как читать даты и планы</summary>
+        <summary>Планы и фотографии Воронежа</summary>
         <p>
           Шкала отбирает снимки по датировке. Ракурсы парных видов могут отличаться. Планы XVIII и XIX
           веков и план 1910 года совмещены приблизительно по улицам центра. Схему электротранспорта на
@@ -773,22 +796,13 @@ function About() {
         </p>
       </details>
       <details>
-        <summary>Источники и геоданные</summary>
+        <summary>Материалы Воронежа и геоданные</summary>
         <p>
-          Знак атласа повторяет мотив{' '}
-          <Link url="https://base.garant.ru/18185439/53f89421bbdaf741eb2d1ecc4ddb4c33/">
-            герба Воронежа
-          </Link>{' '}
-          — серебряный кувшин на золотых камнях.
-        </p>
-        <p>
-          Панорама города в шапке — фрагмент гравюры Корнелиуса де Бруина.{' '}
-          <Link url="https://commons.wikimedia.org/wiki/File:К_de_Bruin.JPG">Гравюра на Викискладе</Link>
-          . Для имперской эпохи использован{' '}
+          Для имперской эпохи использован{' '}
           <Link url="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg">
             малый герб Российской империи
           </Link>
-          . Оба изображения отмечены на Викискладе как общественное достояние.
+          . Изображение отмечено на Викискладе как общественное достояние.
         </p>
         <p>
           Дополнительные фотографии и сведения о зданиях —{' '}
@@ -797,16 +811,16 @@ function About() {
           расположения объекта.
         </p>
         <p>
-          В каталоге {idMap.size} записей, включая части ансамблей и утраченные объекты. Дата может
-          относиться к постройке, перестройке или событию. Сохранность и статус стоит сверить с
-          действующим реестром.
+          В воронежском каталоге {pilotInfo.count} записей, включая части ансамблей и утраченные объекты.
+          Дата может относиться к постройке, перестройке или событию. Сохранность и статус стоит сверить
+          с действующим реестром.
         </p>
         <p>
-          {archiveData.license} {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>
+          {pilotInfo.city} {pilotInfo.area} <Link url={pilotInfo.terms}>CC BY-SA 4.0</Link>
         </p>
         <p>
           Границы современные. В списке поселений есть упразднённые и одноимённые места.{' '}
-          <Link url={regionData.locurl}>Указатель</Link>
+          <Link url={pilotInfo.locations}>Указатель</Link>
         </p>
         <p>
           © <Link url="https://www.openstreetmap.org/copyright">OpenStreetMap</Link> ·{' '}
@@ -820,15 +834,9 @@ function About() {
             ? 'Подготовка карты…'
             : downloadState === 'error'
               ? 'Не удалось загрузить карту. Повторить'
-              : 'Скачать геоданные (JSON)'}
+              : 'Геоданные Воронежа (JSON)'}
         </button>
-        <Refs
-          items={[
-            ...Object.values(archiveData.library),
-            ...Object.values(archiveData.editions),
-            ...Object.values(regionData.editions),
-          ]}
-        />
+        <Refs items={pilotInfo.references} />
       </details>
       <details>
         <summary>Лицензии, шрифты и значки</summary>
@@ -937,11 +945,12 @@ function PlaceList({ item }) {
     </section>
   );
 }
-const earlyViews = [...allFrames, ...extraFrames].filter(({ f }) => f[1] === 1 || f[1] === 2);
-const imperialHistory = archiveData.events
-  .filter((x) => x.year > 1721 && x.year < 1917)
-  .sort((a, b) => a.year - b.year);
 function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
+  const earlyViews = [...allFrames, ...extraFrames].filter(({ f }) => f[1] === 1 || f[1] === 2);
+  const imperialHistory = archiveData.events
+    .filter((x) => x.year > 1721 && x.year < 1917)
+    .sort((a, b) => a.year - b.year);
+
   const { go, openMap, show } = useApp();
   const [active, setActive] = useState(tab);
   useLayoutEffect(() => {
@@ -1108,7 +1117,11 @@ export function Overlay({ item }) {
               ? 'Проспект Революции'
               : type === 'nearby'
                 ? 'Что здесь было?'
-                : p?.title || f?.[3] || item.title || idMap.get(id)?.title || 'Воронеж и область'
+                : p?.title ||
+                  f?.[3] ||
+                  item.title ||
+                  idMap?.get(id)?.title ||
+                  (type === 'rights' ? 'Источники и права' : 'Исторический атлас России')
       }
       css={css[type]}
       close={close}
@@ -1196,20 +1209,36 @@ function Rights() {
           Сверка с редакциями источников
         </Link>
       </p>
+      <h3>Региональные каталоги</h3>
+      <p>
+        Данные ЕГРОКН,{' '}
+        <Link url="https://www.wikidata.org/wiki/Wikidata:Licensing">Викиданные · CC0</Link> и списки
+        участников Викигида. Выборки из Викигида отредактированы и доступны по{' '}
+        <Link url="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</Link>. Ссылки на
+        записи, редакции и сведения об авторстве находятся в карточках.
+      </p>
+      <p>
+        Удалённые фотографии загружаются с Викисклада при наличии сети. Лицензия на снимок и права на
+        изображённое произведение проверяются отдельно. Подпись отражает данные источника на момент
+        сверки.
+      </p>
       <h3>Фотографии и тексты</h3>
       <p>
         Миниатюры могут быть обрезаны, фотографии уменьшены. Для переработок CC BY-SA сохраняется
-        лицензия исходника. Права на изображённые произведения и логотипы проверяются отдельно.
+        лицензия исходника. Для снимков под{' '}
+        <Link url="https://artlibre.org/licence/lal/en/">FAL 1.3</Link> в подписи есть автор и ссылка на
+        оригинал. При переработке укажите изменения и их автора, сохраните FAL или совместимую лицензию.
+        Права на изображённые произведения и логотипы проверяются отдельно.
       </p>
       <p>
-        {archiveData.license} {regionData.license} <Link url={archiveData.terms}>CC BY-SA 4.0</Link>.
-        Сведения отобраны и отредактированы. Материалы областного каталога и PastVu доступны по ссылкам
-        на источники.
+        {pilotInfo.city} {pilotInfo.area} <Link url={pilotInfo.terms}>CC BY-SA 4.0</Link>. Сведения
+        отобраны и отредактированы. Материалы областного каталога и PastVu доступны по ссылкам на
+        источники.
       </p>
-      <h3>Электротранспорт 1989 года</h3>
+      <h3>Воронеж · электротранспорт 1989 года</h3>
       <p>
         Антон Буслов · 2006 ·{' '}
-        <Link url={photos[1989].source}>
+        <Link url={pilotInfo.transport}>
           Схема движения трамваев и троллейбусов в городе Воронеже в 1989 году
         </Link>
         . В атласе удалён фон скана, скорректирована привязка. Линии и конечные перерисованы, продолжение
@@ -1223,6 +1252,16 @@ function Rights() {
         </Link>
       </p>
       <h3>Картография и оформление</h3>
+      <p>
+        Контуры регионов, крупные дороги, водоёмы и часть названий городов взяты из{' '}
+        <Link url="https://www.naturalearthdata.com/about/terms-of-use/">
+          Natural Earth · общественное достояние
+        </Link>
+        . Часть городов подписана по адресам из каталога. Показано современное административное деление
+        по российским источникам. В отношении Крыма, Севастополя и четырёх регионов на юго-востоке
+        Украины эта схема отличается от международно признанных границ. Линии упрощены, не отражают
+        фактический контроль и не предназначены для определения точного положения границ.
+      </p>
       <p>
         © <Link url="https://www.openstreetmap.org/copyright">Участники OpenStreetMap</Link> ·
         OpenFreeMap · OpenMapTiles · ODbL 1.0. Геоданные отобраны и упрощены. Внешние карты открываются в
