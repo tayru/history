@@ -124,9 +124,13 @@ def verify_flickr(entry):
 
 
 if __name__=='__main__':
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('domophoto', HERE / 'verify-domophoto.py')
+    domophoto = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(domophoto)
     for ident,e in json.loads((HERE/'data/empire/municipal-photos.json').read_text('utf8')).items():
         check(re.fullmatch(r'\d{15}',ident),'object id')
-        jpg=verify_flickr(e) if e['source'].startswith('https://www.flickr.com/') else verify(e)
+        jpg=verify_flickr(e) if e['source'].startswith('https://www.flickr.com/') else domophoto.verify_domo(e) if e['source'].startswith('https://domophoto.ru/') else verify(e)
         disk=(HERE/'data/municipal'/(ident+'.jpg')).read_bytes()
         check(digest(disk)==e['localSha256'],'local hash')
         print(ident,'verified', 'same render' if jpg==disk else 'different JPEG encoder')

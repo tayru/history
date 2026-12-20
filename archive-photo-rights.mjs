@@ -439,7 +439,315 @@ const released = new Map(Object.entries({
     "release": "https://commons.wikimedia.org/w/index.php?oldid=1113066971#Original_upload_log",
     "originalSha1": "d79e91bfaeae97112d7a5db6a067a10df284c7ea",
     "guideNumber": "7730926000"
+  },
+
+  "111510253660006": {
+    "basis": "PD-old-70-1923",
+    "file": "Северо-Екатерининский_канал.1890.Юлий_Шокальский.jpg",
+    "author": "Юлий Михайлович Шокальский, 1890",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BE-%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB.1890.%D0%AE%D0%BB%D0%B8%D0%B9_%D0%A8%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1190835416",
+    "release": "https://gallica.bnf.fr/ark:/12148/btv1b8594552g",
+    "originalSha1": "6acd7ba7cd7068c6a43d1c25705a0cc7b77fef75"
+  },
+  "562411406810045": {
+    "basis": "PD-old-100-1923",
+    "file": "Оренбург._Монастырь._Почтовая_открытка_№119.jpg",
+    "author": "Издатель и фотограф не установлены, почтовая открытка №119",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B5%D0%BD%D0%B1%D1%83%D1%80%D0%B3._%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C._%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BA%D0%B0_%E2%84%96119.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=963053463",
+    "release": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B5%D0%BD%D0%B1%D1%83%D1%80%D0%B3._%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C._%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BA%D0%B0_%E2%84%96119.jpg",
+    "originalSha1": "7cd2146d28c082a316418d939f9bcb4a317dc4b4"
+  },
+  "561510217000005": {
+    "basis": "PD-anonymous-70",
+    "file": "Оренбург_-_Женский_институт(3).jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B5%D0%BD%D0%B1%D1%83%D1%80%D0%B3_-_%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%283%29.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=803180675",
+    "release": "https://ogikm.ru/carte-postale/zhenskiy-institut",
+    "originalSha1": "89b7f6a42adcefb9b8674827572bbb67ddd61646"
+  },
+  "161711110190005": {
+    "basis": "PD-old-100",
+    "file": "Kazan_Theological_Academy.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:Kazan_Theological_Academy.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=731768296",
+    "release": "https://www.raifa.ru/www/pdf/RA-2014.pdf#page=48",
+    "originalSha1": "58fb63d9aad32b508dac9f3111de8a5804907d2e"
+  },
+  "701610686680005": {
+    "basis": "PD-Russia-expired",
+    "file": "Памятник_на_могиле_Э._Г._Салищева.jpg",
+    "author": "Неизвестный фотограф, газета «Сибирская жизнь» (1903 г.)",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B5_%D0%AD._%D0%93._%D0%A1%D0%B0%D0%BB%D0%B8%D1%89%D0%B5%D0%B2%D0%B0.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=998639520",
+    "release": "https://plasur.elpub.ru/jour/article/download/144/111#page=4",
+    "originalSha1": "95433031db089a3a3510cf00cb55abebde881540"
+  },
+  "351410059350005": {
+    "basis": "PD-user",
+    "file": "Типичный_деревянный_дом_в_Вологде.jpg",
+    "author": "Dasgrom (русская Википедия)",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D0%BF%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D0%B2_%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B5.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1198832778",
+    "release": "https://commons.wikimedia.org/w/index.php?oldid=1198832778#Original_upload_log",
+    "originalSha1": "394c7ea718f380a0abddcb33b00826bad86ac1f9"
+  },
+  "691610585570056": {
+    "basis": "PD-user",
+    "file": "6_июня_2008_Прямухино_Остатки_комплекса_зданий_усадьбы_Бакуниных_071.jpg",
+    "author": "Just (русская Википедия)",
+    "source": "https://commons.wikimedia.org/wiki/File:6_%D0%B8%D1%8E%D0%BD%D1%8F_2008_%D0%9F%D1%80%D1%8F%D0%BC%D1%83%D1%85%D0%B8%D0%BD%D0%BE_%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9_%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D1%8B_%D0%91%D0%B0%D0%BA%D1%83%D0%BD%D0%B8%D0%BD%D1%8B%D1%85_071.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=948484886",
+    "release": "https://commons.wikimedia.org/w/index.php?oldid=948484886#Original_upload_log",
+    "originalSha1": "10f027e922521d5123b13a818a29dcbc26b30fb6"
+  },
+  "381510386290005": {
+    "basis": "PD-old",
+    "file": "1-ая_Женская_гимназия.jpg",
+    "author": "Неизвестный фотограф, открытка 1912–1914 годов",
+    "source": "https://commons.wikimedia.org/wiki/File:1-%D0%B0%D1%8F_%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=927973290",
+    "release": "https://www.ogirk.ru/pravo/wp-content/uploads/sm-issue-print/2021/02/doc_20_1-8.pdf#page=4",
+    "originalSha1": "170f56bace9ab722bafcf34164284601bafeffd8"
+  },
+  "381720921600005": {
+    "basis": "PD-old",
+    "file": "Иркутск._Иерусалимская_улица_детская_больница_Базановых.jpg",
+    "author": "Неизвестный фотограф, открытое письмо 1910-х годов",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA._%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0_%D0%91%D0%B0%D0%B7%D0%B0%D0%BD%D0%BE%D0%B2%D1%8B%D1%85.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1126751275",
+    "release": "https://inark.net/irkutsk/object/1812316738?lc=ru",
+    "originalSha1": "77df4c7757d935e92516ad9b8ece2c28a2431080"
+  },
+  "401610648110006": {
+    "basis": "PD-anonymous-70",
+    "file": "Kaluga._N01_The_building_of_the_Syzran-Vyazma_Railway_Administration.jpg",
+    "author": "Фотокопия Шерер, Набгольц и Ко, издательство А. С. Суворина",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaluga._N01_The_building_of_the_Syzran-Vyazma_Railway_Administration.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1242082419",
+    "release": "https://journals.rcsi.science/2658-5685/article/download/368462/341612#page=5",
+    "originalSha1": "ab0339e8e4b4a0beddf948677622a3ec84bfcf5c"
+  },
+  "661710917170005": {
+    "basis": "PD-old-70-1923",
+    "file": "Магнитно-метеорологическая_обсерватория._Екатеринбург.1890.Юлий_Шокальский.jpg",
+    "author": "Юлий Михайлович Шокальский, 1890",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%BE-%D0%BC%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F._%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3.1890.%D0%AE%D0%BB%D0%B8%D0%B9_%D0%A8%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1294362617",
+    "release": "https://gallica.bnf.fr/ark:/12148/btv1b8594552g",
+    "originalSha1": "0885c360fef26132b00049d083f9eacdbe8b131d"
+  },
+  "761210001110005": {
+    "basis": "PD-anonymous-70",
+    "file": "Gymnasium_of_P._Antipova.jpg",
+    "author": "Неизвестный фотограф, открытка из собрания Ярославского музея-заповедника",
+    "source": "https://commons.wikimedia.org/wiki/File:Gymnasium_of_P._Antipova.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1287504326",
+    "release": "https://commons.wikimedia.org/wiki/File:Gymnasium_of_P._Antipova.jpg",
+    "originalSha1": "f32442770490f949b7e7891c8099fe659d758169"
+  },
+  "761410191340006": {
+    "basis": "PD-anonymous-70",
+    "file": "JOF204-Moskovskij-vokzal.jpg",
+    "author": "Издатель В. М. Ябелов; фотограф не установлен",
+    "source": "https://commons.wikimedia.org/wiki/File:JOF204-Moskovskij-vokzal.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1265894975",
+    "release": "https://yaroslavl.dzvr.ru/",
+    "originalSha1": "39c6630d8848bbc047eb61f309ec57f9b0345136"
+  },
+  "161410163380006": {
+    "basis": "PD-anonymous-70",
+    "file": "Казань_Азимовская_мечеть.jpg",
+    "author": "Неизвестный фотограф, дореволюционная почтовая открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%90%D0%B7%D0%B8%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1315994050",
+    "release": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%90%D0%B7%D0%B8%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg",
+    "originalSha1": "99ea26a903e6625733397b193c6e35601abec4f4"
+  },
+  "681711293700005": {
+    "basis": "PD-old-100-1923",
+    "file": "Козлов._Коммерческое_училище._Почтовая_открытка.jpg",
+    "author": "Издатель и фотограф не установлены, почтовая открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2._%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5._%D0%9F%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BA%D0%B0.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1267502220",
+    "release": "https://tambweb.ru/%D0%9A%D0%9E%D0%9C%D0%9C%D0%95%CC%81%D0%A0%D0%A7%D0%95%D0%A1%D0%9A%D0%9E%D0%93%D0%9E_%D0%A3%D0%A7%D0%98%CC%81%D0%9B%D0%98%D0%A9%D0%90_%D0%97%D0%94%D0%90%CC%81%D0%9D%D0%98%D0%95",
+    "originalSha1": "f7723dc240f47780835b2b2a3fc84ad5ad9d5824"
+  },
+  "611410865610005": {
+    "basis": "PD-anonymous-70",
+    "file": "Вид_на_Кадетский_корпус.jpg",
+    "author": "Неизвестный фотограф, дореволюционная фотографическая открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9A%D0%B0%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1176138371",
+    "release": "https://journals-bsu.com/index.php/history/article/download/44/44#page=14",
+    "originalSha1": "7106cae4ee178e81111b2851899bf09a4f4e56d7"
+  },
+  "611410307580005": {
+    "basis": "PD-Russia",
+    "file": "Новочеркасск_Духовное_училище_цв._2.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%BE%D1%87%D0%B5%D1%80%D0%BA%D0%B0%D1%81%D1%81%D0%BA_%D0%94%D1%83%D1%85%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5_%D1%86%D0%B2._2.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1199555764",
+    "release": "https://rostov-gov.ru/doc/87411",
+    "originalSha1": "b532b0fdc949aa67a1f90fc95e266f19cfd7bc63"
+  },
+  "761510381120006": {
+    "basis": "PD-old",
+    "file": "Volkov.old.jpg",
+    "author": "Неизвестный фотограф, открытка 1911–1917 годов",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkov.old.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1196890334",
+    "release": "https://commons.wikimedia.org/wiki/File:Volkov.old.jpg",
+    "originalSha1": "4bb8197c7235581570170bde97c99a6a9ee27879"
+  },
+  "642511431930004": {
+    "basis": "PD-anonymous-70",
+    "file": "Балашов_Железнодорожный_мост_через_Хопер.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BB%D0%B0%D1%88%D0%BE%D0%B2_%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%A5%D0%BE%D0%BF%D0%B5%D1%80.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=954354641",
+    "release": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BB%D0%B0%D1%88%D0%BE%D0%B2_%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%A5%D0%BE%D0%BF%D0%B5%D1%80.jpg",
+    "originalSha1": "b8d708550bb12c80dc20c9af4169af46b6da6efe"
+  },
+  "361510309120005": {
+    "basis": "PD-anonymous-70",
+    "file": "Глазная_лечебница_ведомства_императрицы_Марии_Фёдоровны.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B7%D0%BD%D0%B0%D1%8F_%D0%BB%D0%B5%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D1%86%D0%B0_%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%B0_%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D1%80%D0%B8%D1%86%D1%8B_%D0%9C%D0%B0%D1%80%D0%B8%D0%B8_%D0%A4%D1%91%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%BD%D1%8B.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261961611",
+    "release": "https://visit-voronezh.ru/guide/chto-posetit/monuments/aleksandro-mariinskaya-glaznaya-lechebnicza.html",
+    "originalSha1": "91fd54954b9dd540477379e5d9facb76d795e042"
+  },
+  "361510201110005": {
+    "basis": "PD-anonymous-70",
+    "file": "Крестьянский_и_дворянский_банк._Старо-Московская_улица.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%B0%D0%BD%D0%BA._%D0%A1%D1%82%D0%B0%D1%80%D0%BE-%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=925016906",
+    "release": "https://visit-voronezh.ru/guide/chto-posetit/monuments/dvoryanskij-i-krestyanskij-bank.html",
+    "originalSha1": "e13d878c2f1a88fb055125cab1ee6db1f0f1bcd1"
+  },
+  "361410056580006": {
+    "basis": "PD-anonymous-70",
+    "file": "Гостиница_Бристоль.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%91%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D1%8C.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708225333",
+    "release": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%91%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D1%8C.jpg",
+    "originalSha1": "7db79610f05f047627db9b42147daedf4c71595a"
+  },
+  "361410133840005": {
+    "basis": "PD-anonymous-70",
+    "file": "Духовная_семинария.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%83%D1%85%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D0%B8%D1%8F.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1304942921",
+    "release": "https://vpds.ru/about_the_university/history/",
+    "originalSha1": "107f057eb8d06948eef3552c18d7c762ea454cc1"
+  },
+  "361410132900005": {
+    "basis": "PD-anonymous-70",
+    "file": "Мариинская_женская_гимназия.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1122618036",
+    "release": "https://rus-towns.ru/voronezh-prospekt-revolyucii-dom-32/",
+    "originalSha1": "d15f54c523269e456edce0bcda936085dead21fa"
+  },
+  "361511405530005": {
+    "basis": "PD-anonymous-70",
+    "file": "Дворянская_ул.,_Центральная_гостиница_2.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB.%2C_%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_2.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=884097482",
+    "release": "https://vif-vrn.ru/viewtopic.php?t=1143",
+    "originalSha1": "c5fab7b50168c2d0f9cc9701f12b10a1900e23d6"
+  },
+  "161711093270005": {
+    "basis": "PD-anonymous-70",
+    "file": "Казань_Новогоршечная_улица_Епархиальное_женское_училище.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D1%80%D1%88%D0%B5%D1%87%D0%BD%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%95%D0%BF%D0%B0%D1%80%D1%85%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=983023057",
+    "release": "https://pravo.tatarstan.ru/file/npa/2020-06/588472/npa_588473.pdf#page=1",
+    "originalSha1": "b8f89887f7cd6e51bf5108e1c78ab5c2bfe432ee"
+  },
+  "161811313150466": {
+    "basis": "PD-anonymous-70",
+    "file": "Казань_Кремль_Внутренний_вид_Юнкерское_училище.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D1%8C_%D0%92%D0%BD%D1%83%D1%82%D1%80%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%D0%AE%D0%BD%D0%BA%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=692138580",
+    "release": "https://kazan-kremlin.ru/architectural-objects/korpus-yunkerskogo-uchilishha-2",
+    "originalSha1": "7f7a26ecd18455054db30943778aa66f6e17994f"
+  },
+  "301411300150005": {
+    "basis": "PD-anonymous-70",
+    "file": "Астрахань_Торговая_школа.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%B0%D0%BD%D1%8C_%D0%A2%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F_%D1%88%D0%BA%D0%BE%D0%BB%D0%B0.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240206535",
+    "release": "https://love-astrakhan.ru/sgt/zdanie-torgovoy-shkoly-im-kosovyh",
+    "originalSha1": "e408e08bc49710babea7070805ae12187e3a52b4"
+  },
+  "361610521010005": {
+    "basis": "PD-anonymous-70",
+    "file": "Павловск._Женская_гимназия.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA._%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=708223827",
+    "release": "https://base.garant.ru/18114259/89300effb84a59912210b23abe10a68f/",
+    "originalSha1": "f3b9beb6241bcfb3ef24f210d056ee80ba522661"
+  },
+  "361510406550005": {
+    "basis": "PD-anonymous-70",
+    "file": "Реальное_училище.jpg",
+    "author": "Неизвестный фотограф, дореволюционная открытка из частной коллекции",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1186971572",
+    "release": "https://journals.eco-vector.com/2542-0151/article/view/633612",
+    "originalSha1": "e0072d15a0875e0e1295d594388cac66a62320b6"
+  },
+  "161410330810026": {
+    "basis": "PD-anonymous-70",
+    "file": "Казань_Петропавловский_собор._Мариинская_женская_гимназия.jpg",
+    "author": "Неизвестный фотограф, открытка издательства «Шерер, Набгольц и Ко»",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240525342",
+    "release": "https://gorkiy.tatmuseum.ru/my-product/fotootkrytka-kazan-kasan-mariinskaya-zhenskaya-gimnaziya-i-petropavlovskaya-cerkov-konec-xix-nachalo-khkh-veka/",
+    "originalSha1": "aec8745819efd91a308c8cd1d77bcbfb98d08aa8"
+  },
+  "351711365770006": {
+    "basis": "PD-old-80-expired",
+    "file": "Петровское_Памятник_на_старом_месте_соединения_Вытегры_и_Ковжи.jpg",
+    "author": "Сергей Михайлович Прокудин-Горский, 1909; собрание Библиотеки Конгресса США",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BD%D0%B0_%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%BC_%D0%BC%D0%B5%D1%81%D1%82%D0%B5_%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%92%D1%8B%D1%82%D0%B5%D0%B3%D1%80%D1%8B_%D0%B8_%D0%9A%D0%BE%D0%B2%D0%B6%D0%B8.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1311104331",
+    "release": "https://www.loc.gov/rr/print/res/237_prok.html",
+    "originalSha1": "4a9fc1ec8561e4a83b7e2403575a161045ee04eb"
+  },
+  "701410162660005": {
+    "basis": "PD-anonymous-70",
+    "file": "Tomsk_seminary1.jpg",
+    "author": "Неизвестный фотограф; фотоальбом «Виды Томска», 1910",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomsk_seminary1.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1315449527",
+    "release": "https://elib.tomsk.ru/purl/1-11107/#00056.jpg",
+    "originalSha1": "96cf9ee424635a780144b566b2370175d28037f4"
+  },
+  "701410140330005": {
+    "basis": "PD-anonymous-70",
+    "file": "Алексеевское_реальное_училище.jpg",
+    "author": "Неизвестный фотограф; фотоальбом «Виды Томска», 1910",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B5_%D1%80%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5.jpg",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1005705687",
+    "release": "https://elib.tomsk.ru/purl/1-11107/#00053.jpg",
+    "originalSha1": "ad8fa093a1f58d7afa0238659218d114defa810a"
   }
+
 }));
 
 // Exact reviewed edition only. A Commons PD tag by itself is insufficient.

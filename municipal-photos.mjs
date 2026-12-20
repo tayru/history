@@ -14,16 +14,18 @@ export function municipalPhotos(entries = records) {
       /^https:\/\/pskov\.ru\/photo\/[\d.]+\/\d+$/.test(p.source) &&
       p.url.startsWith('https://pskov.ru/sites/default/files/galleries/' + p.source.split('/').pop() + '/') &&
       p.terms === 'https://pskov.ru/about/info' && p.author === 'pskov.ru';
-    const flickr = id === '392611474130004' &&
+    const flickrOld = id === '392611474130004' &&
       p.source === 'https://www.flickr.com/photos/trolleway/54732210077' &&
       p.author === 'Artem Svetlov' &&
       p.url === 'https://live.staticflickr.com/65535/54732210077_63a0033295_b.jpg' &&
       p.sha256 === '0acac75a3adfb4b5e57c44861ae44971978fda2ef7c312acf79dbdecdd275c45' &&
       p.localSha256 === p.sha256 && p.terms === p.licenseUrl;
+    const flickr = flickrOld || (id === '392211370470005' && p.source === 'https://www.flickr.com/photos/trolleway/54741264850' && p.author === 'Artem Svetlov' && p.url === 'https://live.staticflickr.com/65535/54741264850_4157c3c152_b.jpg' && p.sha256 === '8ca20459c1d99907ac0ce5825fdee3d0615028763d979bd9d7eac448686adde7' && p.localSha256 === p.sha256 && p.terms === p.licenseUrl);
+    const domo = /^https:\/\/domophoto\.ru\/photo\/\d+\/$/.test(p.source) && /^https:\/\/domophoto\.ru\/building\/\d+\/$/.test(p.building) && /^https:\/\/domophoto\.ru\/photo\/[\d/]+\.jpg(?:\?\d+)?$/.test(p.url) && p.url.split('?')[0].endsWith('/' + p.source.split('/').at(-2) + '.jpg') && p.terms === p.source && !!p.author && !!p.buildingTitle;
     if (
-      (!moscow && !flickr && !pskov) ||
-      p.license !== 'CC BY 4.0' ||
-      p.licenseUrl !== 'https://creativecommons.org/licenses/by/4.0/' ||
+      (!moscow && !flickr && !pskov && !domo) ||
+      !(p.license === 'CC BY 4.0' || (domo && p.license === 'CC BY-SA 4.0')) ||
+      p.licenseUrl !== (p.license === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : 'https://creativecommons.org/licenses/by/4.0/') ||
       !p.match || !p.rights || !p.changes || !Number.isFinite(Date.parse(p.checkedAt)) ||
       !/^[a-f0-9]{64}$/.test(p.sha256) || seen.has(p.sha256) || seen.has(p.localSha256)
     ) throw Error('Проверить источник фотографии ' + id);
