@@ -11,7 +11,7 @@ import { attachDetails } from './src/empireDetails.mjs';
 import { regionalMedia } from './regional-media.mjs';
 import { transportJSON } from './transport.mjs';
 import { permissionsFor } from './regional-access.mjs';
-import { readingPages } from './pages.mjs';
+import { atlasRoot, readingPages, voronezhRoot } from './pages.mjs';
 import { streetLines } from './src/streetLines.mjs';
 import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
@@ -636,6 +636,7 @@ const opts = {
   minify: !dev,
   define: {
     __PUBLISHED__: JSON.stringify(web),
+    __ATLAS_ROOT__: JSON.stringify(atlasRoot),
     __VORONEZH_ONLY__: JSON.stringify(voronezhOnly),
     __HAS_LIBRE__: JSON.stringify(web && existsSync('experiments/maplibre/dist/earth.pmtiles')),
     __YA_KEY__: JSON.stringify(
@@ -652,7 +653,7 @@ const head =
   '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#113f38"><title>' +
   (voronezhOnly ? 'Воронеж и область · Исторический атлас' : 'Исторический атлас России') + '</title>' +
   (voronezhOnly
-    ? `<link rel="preload" href="${shell.archive}" as="fetch" crossorigin="anonymous">`
+    ? `<link rel="canonical" href="${voronezhRoot.replaceAll('&', '&amp;')}"><link rel="preload" href="${shell.archive}" as="fetch" crossorigin="anonymous">`
     : web
     ? `<script>{
         const p = new URLSearchParams(location.hash.slice(1));

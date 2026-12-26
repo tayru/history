@@ -2,7 +2,7 @@
 export const voronezhOnly = typeof __VORONEZH_ONLY__ !== 'undefined' && __VORONEZH_ONLY__;
 export function normalizeRegionalRoute(location, history) {
   const params = new URLSearchParams(location.hash.slice(1));
-  if (params.has('region') || (!location.hash && !new URLSearchParams(location.search).has('plans'))) {
-    history.replaceState(null, '', '#voronezh');
+  if (params.has('region') || location.hash === '#voronezh') {
+    history.replaceState(null, '', location.pathname + location.search);
   }
 }

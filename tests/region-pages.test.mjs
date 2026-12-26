@@ -8,7 +8,7 @@ import regions from '../data/empire/index.json' with { type: 'json' };
 import walks from '../data/city-walks.json' with { type: 'json' };
 import pairs from '../data/city-pairs.json' with { type: 'json' };
 import { mapLink, readRoute, regionName } from '../src/mapRoute.mjs';
-import { readingPages } from '../pages.mjs';
+import { readingPages, voronezhRoot } from '../pages.mjs';
 import { normalizeRegionalRoute } from '../src/edition.mjs';
 
 test('Воронежская сборка сохраняет местные страницы и не публикует другие регионы', () => {
@@ -18,19 +18,28 @@ test('Воронежская сборка сохраняет местные ст
   for (const [path, content] of pages) {
     assert.ok(!path.startsWith('regions/'));
     assert.doesNotMatch(content, /#region=|\/regions\/|Исторический атлас России/);
-    if (path.endsWith('.html')) assert.match(content, /Воронеж и область · Исторический атлас/);
+    assert.doesNotMatch(content, /#voronezh/);
+    if (path.endsWith('.html')) {
+      assert.match(content, /Воронеж и область · Исторический атлас/);
+      assert.ok(content.includes('<link rel="canonical" href="' + voronezhRoot + path.slice(0, -10) + '">'));
+    }
+    if (path === 'sitemap.xml') {
+      const urls = Array.from(content.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
+      assert.ok(urls.includes(voronezhRoot));
+      assert.ok(urls.every((url) => url.startsWith(voronezhRoot)));
+    }
   }
 });
 
-test('Корень и старые ссылки России ведут на постоянный адрес Воронежа без лишнего шага назад', () => {
-  for (const suffix of ['', '?source=qr', '#region=all', '#region=77&view=photos', '#region=36']) {
-    const url = new URL('https://example.org/history/' + suffix);
+test('У Воронежа отдельный адрес, старый хеш убирается без лишнего шага назад', () => {
+  for (const suffix of ['#voronezh', '?source=qr#voronezh', '#region=all', '#region=77&view=photos', '#region=36']) {
+    const url = new URL(voronezhRoot + suffix);
     const before = url.pathname + url.search;
-    normalizeRegionalRoute(url, { replaceState: (_, __, hash) => { url.hash = hash; } });
-    assert.equal(url.pathname + url.search + url.hash, before + '#voronezh');
+    normalizeRegionalRoute(url, { replaceState: (_, __, target) => { url.href = new URL(target, url).href; } });
+    assert.equal(url.pathname + url.search + url.hash, before);
   }
-  for (const suffix of ['#voronezh', '#place=3600047000', '#old-voronezh', '#about', '#rights', '?plans=all', '?plans=1871']) {
-    normalizeRegionalRoute(new URL('https://example.org/history/' + suffix), { replaceState: assert.fail });
+  for (const suffix of ['', '?source=qr', '#place=3600047000', '#old-voronezh', '#about', '#rights', '?plans=all', '?plans=1871']) {
+    normalizeRegionalRoute(new URL(voronezhRoot + suffix), { replaceState: assert.fail });
   }
 });
 
@@ -97,6 +106,8 @@ test('Публичный адрес атласа определяет canonical 
   });
   process.env.ATLAS_PUBLIC_URL = 'https://atlas.example/maps';
   const { readingPages } = await import('../pages.mjs?public');
+  const local = readingPages({ history, region }, { voronezhOnly: true });
+  assert.ok(local.get('sitemap.xml').includes('<loc>https://atlas.example/maps/voronezh/</loc>'));
   const pages = readingPages({ history, region });
   assert.ok(
     pages

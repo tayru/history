@@ -6,8 +6,8 @@ export function ShareLink({ compact = false, href }) {
   useEffect(() => () => clearTimeout(expire.current), []);
   async function copy() {
     const url = new URL(href || window.location.href, window.location.href);
-    if (!url.hash && !url.search)
-      url.hash = voronezhOnly || document.getElementById('cityOnly') ? 'voronezh' : 'region=all';
+    if (!voronezhOnly && !url.hash && !url.search)
+      url.hash = document.getElementById('cityOnly') ? 'voronezh' : 'region=all';
     try {
       await navigator.clipboard.writeText(url.href);
       show(url.protocol === 'file:' ? 'Локальная ссылка скопирована' : 'Ссылка скопирована');

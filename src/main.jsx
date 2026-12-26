@@ -28,6 +28,10 @@ import './street.css';
 import './edition.css';
 import './atlas-ui.css';
 
+// Offline and local previews keep both catalogues in a single document.
+const separateVoronezh =
+  !voronezhOnly && __PUBLISHED__ && window.location.href.split(/[?#]/)[0] === __ATLAS_ROOT__;
+
 const tabs = {
   atlas: 'Карта',
   region: 'Каталог',
@@ -63,6 +67,12 @@ function pilotAddress() {
     ['#voronezh', '#old-voronezh', streetHash].includes(hash) ||
     new URLSearchParams(hash.slice(1)).has('place')
   );
+}
+function redirectLocalBookmark() {
+  if (!separateVoronezh || !pilotAddress()) return false;
+  const { search, hash } = window.location;
+  window.location.replace('voronezh/' + search + (hash === '#voronezh' ? '' : hash));
+  return true;
 }
 function Booking({ failed, retry, cancel }) {
   return (
@@ -132,10 +142,13 @@ function App() {
     setStack([]);
   }
   function locationWithoutHash() {
-    return window.location.href.split('#')[0] + (wasNational.current ? mapLink(route) : '#voronezh');
+    const base = window.location.href.split('#')[0];
+    if (voronezhOnly) return base;
+    return base + (wasNational.current ? mapLink(route) : '#voronezh');
   }
   useEffect(() => {
     function navigate() {
+      if (redirectLocalBookmark()) return;
       if (voronezhOnly) normalizeRegionalRoute(window.location, history);
       cancelPilot();
       if (!pilotReady && pilotAddress()) return openPilot(navigate);
@@ -214,7 +227,11 @@ function App() {
     setRoute(next);
   }
   function chooseRegion(code, view = 'map') {
-    if (voronezhOnly && code !== 'voronezh') return;
+    if (voronezhOnly) return;
+    if (code === 'voronezh' && separateVoronezh) {
+      window.location.assign('voronezh/');
+      return;
+    }
     if (code === 'voronezh' && !pilotReady) return openPilot(() => chooseRegion(code));
     const national = code !== 'voronezh';
     preferredMap.current = national;
@@ -568,4 +585,6 @@ function Start() {
   );
 }
 if (voronezhOnly) normalizeRegionalRoute(window.location, history);
-createRoot(document.getElementById('root')).render(<Start />);
+if (!redirectLocalBookmark()) {
+  createRoot(document.getElementById('root')).render(<Start />);
+}

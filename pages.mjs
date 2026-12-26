@@ -16,7 +16,8 @@ function publicationRoot(value) {
   return root.href;
 }
 const site = publicationRoot(process.env.ATLAS_PUBLIC_URL);
-const domain = site || 'https://denisbrudanin.ru/history/';
+export const atlasRoot = site || 'https://denisbrudanin.ru/history/';
+export const voronezhRoot = new URL('voronezh/', atlasRoot).href;
 const esc = (s) =>
   String(s)
     .replaceAll('&', '&amp;')
@@ -47,6 +48,7 @@ function page(path, title, lead, content, voronezhOnly = false) {
   const national = path.startsWith('regions/');
   const root = path === 'regions/' ? '../' : '../../';
   const name = voronezhOnly ? 'Воронеж и область · Исторический атлас' : 'Исторический атлас России';
+  const domain = voronezhOnly ? voronezhRoot : atlasRoot;
   const canonical = national && !site ? '' : '<link rel="canonical" href="' + esc(domain + path) + '">';
   return (
     '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -72,7 +74,7 @@ function page(path, title, lead, content, voronezhOnly = false) {
     content +
     '</main>' +
     '<footer>' +
-    (national ? '' : '<a href="../../#voronezh">Воронеж и область · Все эпохи</a> · ') +
+    (national ? '' : '<a href="../../' + (voronezhOnly ? '' : '#voronezh') + '">Воронеж и область · Все эпохи</a> · ') +
     'Автор проекта — <a href="https://denisbrudanin.ru/">Денис Бруданин</a> · <a href="' +
     root +
     '#rights">Источники и права</a></footer></body></html>'
@@ -301,6 +303,7 @@ export function readingPages({ history, region }, { voronezhOnly = false } = {})
       voronezhOnly
     )
   );
+  const domain = voronezhOnly ? voronezhRoot : atlasRoot;
   const pathsToIndex = ['', streetPath, ...paths.values()];
   if (!voronezhOnly) regionPages(pages);
   if (!voronezhOnly && site) pathsToIndex.push('regions/', ...regions.map(([id]) => 'regions/' + id + '/'));
