@@ -134,3 +134,9 @@ if __name__=='__main__':
         disk=(HERE/'data/municipal'/(ident+'.jpg')).read_bytes()
         check(digest(disk)==e['localSha256'],'local hash')
         print(ident,'verified', 'same render' if jpg==disk else 'different JPEG encoder')
+    for ident,e in json.loads((HERE/'data/pilot-domophoto.json').read_text('utf8')).items():
+        check(re.fullmatch(r'\d+',ident) and e['source']==f'https://domophoto.ru/photo/{ident}/','photo id')
+        jpg=domophoto.verify_domo(e)
+        disk=(HERE/'data/domophoto'/(ident+'.jpg')).read_bytes()
+        check(digest(disk)==e['localSha256'],'local hash')
+        print(ident,'verified', 'same render' if jpg==disk else 'different JPEG encoder')

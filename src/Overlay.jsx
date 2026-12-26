@@ -1,4 +1,5 @@
 import { totalPlaces, regionCount } from './mapRoute.mjs';
+import { voronezhOnly } from './edition.mjs';
 import { mapArchive, planNote } from './mapArchive';
 import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
@@ -10,10 +11,13 @@ import { search, labels } from './search';
 import { StreetLink } from './StreetLink';
 import { streetQuery, streetName } from './street.mjs';
 import { placesNear } from './nearby.mjs';
+import { oldViews } from './oldViews.mjs';
 import {
   idMap,
   avenue,
   historicStreets,
+  collection,
+  past,
   allFrames,
   extraFrames,
   oldVoronezh,
@@ -55,6 +59,17 @@ import {
 } from './ui';
 import { Row, Record } from './Records';
 import { Reading } from './Gallery';
+
+function StreetPhoto({ id }) {
+  const frame = past.frames[id];
+  if (!frame) return null;
+  const [, start, end] = frame;
+  return (
+    <Link url={'https://pastvu.com/p/' + id}>
+      Фото {end && end !== start ? start + '–' + end : start} · PastVu
+    </Link>
+  );
+}
 
 function oldWords(query) {
   const words = lite(query).split(' ');
@@ -704,15 +719,19 @@ function About() {
     <div className="article about">
       <h2>О проекте</h2>
       <ProjectAuthor />
+      {!voronezhOnly && (
+        <p>
+          На общей карте {totalPlaces.toLocaleString('ru-RU')} объектов в {regionCount} региональных
+          каталогах. В основном это наследие имперского периода. Состав и названия разделов отражают
+          структуру источников, а не определяют статус территорий или исторические границы. Количество мест
+          на карте зависит от наличия координат. Даты и привязки могут быть приблизительными.
+        </p>
+      )}
       <p>
-        На общей карте {totalPlaces.toLocaleString('ru-RU')} объектов в {regionCount} региональных
-        каталогах. В основном это наследие имперского периода. Состав и названия разделов отражают
-        структуру источников, а не определяют статус территорий или исторические границы. Количество мест
-        на карте зависит от наличия координат. Даты и привязки могут быть приблизительными.
-      </p>
-      <p>
-        Отдельный раздел Воронежа и области объединяет старые планы, фотографии и сведения о{' '}
+        {voronezhOnly ? 'Исторический атлас' : 'Отдельный раздел'} Воронежа и области объединяет старые
+        планы, фотографии и сведения о{' '}
         {pilotInfo.count.toLocaleString('ru-RU')} объектах.
+        {voronezhOnly && ' Даты и координаты могут быть приблизительными.'}
       </p>
       <p>
         <a href="#rights" target="_blank" rel="noopener noreferrer">
@@ -945,8 +964,46 @@ function PlaceList({ item }) {
     </section>
   );
 }
+function ViewCaption({ view }) {
+  if (view.f) return <Credit f={view.f} />;
+  const { date, url, author, license, terms } = view.photo;
+  return (
+    <span className="src">
+      {view.title} · {date}
+      <PhotoCredit credit={[author, license, terms]} url={url} />
+    </span>
+  );
+}
+
+function OldViewReader({ views, start }) {
+  const [index, setIndex] = useState(start);
+  const view = views[index];
+  const move = (step) => setIndex((i) => (i + step + views.length) % views.length);
+  useLayoutEffect(() => {
+    function onKey(e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      move(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [views]);
+  return (
+    <section className="oldReader">
+      <div className="oldReaderNav">
+        <Button name="chevron-left" label="Предыдущий вид" onClick={() => move(-1)} />
+        <span aria-live="polite">{index + 1} из {views.length}</span>
+        <Button name="chevron-right" label="Следующий вид" onClick={() => move(1)} />
+      </div>
+      <img key={view.key} src={view.src} alt={view.title} draggable={false} />
+      <ViewCaption key={'credit-' + view.key} view={view} />
+    </section>
+  );
+}
+
 function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
-  const earlyViews = [...allFrames, ...extraFrames].filter(({ f }) => f[1] === 1 || f[1] === 2);
+  const earlyViews = useMemo(() => oldViews([...allFrames, ...extraFrames], photos, collection), []);
   const imperialHistory = archiveData.events
     .filter((x) => x.year > 1721 && x.year < 1917)
     .sort((a, b) => a.year - b.year);
@@ -1028,13 +1085,13 @@ function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
         </>
       ) : active === 'views' ? (
         <div className="oldViews">
-          {earlyViews.map(({ f }) => (
-            <figure key={f[0]}>
-              <button onClick={() => show('full', { f })}>
-                <img loading="lazy" src={photos[f[0]].url} alt={f[3]} />
+          {earlyViews.map((view, start) => (
+            <figure key={view.key}>
+              <button onClick={() => show('full', { views: earlyViews, start, title: 'Воронеж до 1917 года' })}>
+                <img loading="lazy" src={view.src} alt={view.title} />
               </button>
               <figcaption>
-                <Credit f={f} />
+                <ViewCaption view={view} />
               </figcaption>
             </figure>
           ))}
@@ -1068,6 +1125,7 @@ function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
               )}
               <p>
                 {row.note} <Link url={row.url}>Источник</Link>
+                {row.archiveId && <> · <StreetPhoto id={row.archiveId} /></>}
               </p>
               {row.paths.length > 0 ? (
                 <button className="historicFilter" onClick={() => onMap(row)}>
@@ -1094,6 +1152,9 @@ export function Overlay({ item }) {
   const { close } = useApp();
   const { type, f, p, id } = item;
   if (type === 'search') return <Finder />;
+  const atlasTitle = voronezhOnly
+    ? 'Исторический атлас Воронежа и области'
+    : 'Исторический атлас России';
   const css = {
     oldCity: 'placeListDialog',
     street: 'placeListDialog',
@@ -1121,7 +1182,7 @@ export function Overlay({ item }) {
                   f?.[3] ||
                   item.title ||
                   idMap?.get(id)?.title ||
-                  (type === 'rights' ? 'Источники и права' : 'Исторический атлас России')
+                  (type === 'rights' ? 'Источники и права' : atlasTitle)
       }
       css={css[type]}
       close={close}
@@ -1150,7 +1211,8 @@ export function Overlay({ item }) {
       )}
       {type === 'story' && <Story {...item} />}
       {type === 'compare' && <Comparison {...item} />}
-      {type === 'full' && (
+      {type === 'full' && item.views && <OldViewReader views={item.views} start={item.start} />}
+      {type === 'full' && !item.views && (
         <>
           <Picture f={f} />
           <Credit f={f} />
@@ -1209,7 +1271,14 @@ function Rights() {
           Сверка с редакциями источников
         </Link>
       </p>
-      <h3>Региональные каталоги</h3>
+      <p>
+        У фотографий с <Link url="https://domophoto.ru/rules/">ДомоФото</Link> условия зависят
+        от конкретного снимка. В атласе используются кадры с пометкой{' '}
+        <Link url="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</Link> или{' '}
+        <Link url="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</Link>.
+        В подписи указаны автор, ссылка на оригинал и сведения об изменениях.
+      </p>
+      <h3>{voronezhOnly ? 'Каталог Воронежа и области' : 'Региональные каталоги'}</h3>
       <p>
         Данные ЕГРОКН,{' '}
         <Link url="https://www.wikidata.org/wiki/Wikidata:Licensing">Викиданные · CC0</Link> и списки
@@ -1257,10 +1326,16 @@ function Rights() {
         <Link url="https://www.naturalearthdata.com/about/terms-of-use/">
           Natural Earth · общественное достояние
         </Link>
-        . Часть городов подписана по адресам из каталога. Показано современное административное деление
-        по российским источникам. В отношении Крыма, Севастополя и четырёх регионов на юго-востоке
-        Украины эта схема отличается от международно признанных границ. Линии упрощены, не отражают
-        фактический контроль и не предназначены для определения точного положения границ.
+        .
+        {!voronezhOnly && (
+          <>
+            {' '}
+            Часть городов подписана по адресам из каталога. Показано современное административное
+            деление по российским источникам. В отношении Крыма, Севастополя и четырёх регионов на
+            юго-востоке Украины эта схема отличается от международно признанных границ. Линии упрощены,
+            не отражают фактический контроль и не предназначены для определения точного положения границ.
+          </>
+        )}
       </p>
       <p>
         © <Link url="https://www.openstreetmap.org/copyright">Участники OpenStreetMap</Link> ·

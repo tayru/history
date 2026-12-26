@@ -1,3 +1,11 @@
+export function displayAuthor(author) {
+  return /^unknown author(?:\s*unknown author)?$/i.test(author) ? 'Автор неизвестен' : author;
+}
+
+export function editionNote(card) {
+  return card?.publication === 'unverified' ? 'Сведения об издании не подтверждены независимо.' : '';
+}
+
 export function archiveCredit(frame, credits) {
   if (frame[6]) return frame.slice(6, 9);
   const [author, code] = credits[frame[0]] || [];

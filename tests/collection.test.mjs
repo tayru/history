@@ -1,7 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { recordPhotos } from '../src/sharedHouses.mjs';
 const data = (k) => JSON.parse(readFileSync(new URL('../data/' + k + '.json', import.meta.url)));
+test('Для второго объекта берётся только конкретный проверенный ракурс с исходной лицензией', () => {
+  const collection = data('collection');
+  const park = recordPhotos(collection, '3630238004').find((v) => v.file === '43871428');
+  assert.equal(park.context, true);
+  for (const [target, origin, file] of [
+    ['3600334000', '3600334002', '43771674'],
+    ['3630327000', '3600038000', '43772418'],
+    ['3640054000', '3640054001', '99800339'],
+    ['3640008003', '3630018000', '43818336'],
+    ['3640016001', '3640016000', '63808872'],
+    ['3640018001', '3610028000', '21703260'],
+  ]) {
+    const source = collection[origin].find((item) => item.file === file);
+    const other = { ...source, file: 'another' };
+    assert.deepEqual(recordPhotos({ [origin]: [other] }, target), []);
+    assert.deepEqual(recordPhotos({ [origin]: [{ ...source, context: true }] }, target), []);
+    const views = recordPhotos({ [origin]: [source, other] }, target);
+    assert.equal(views.length, 1);
+    assert.deepEqual(views[0], { ...source, title: views[0].title, part: origin });
+    assert.equal(recordPhotos({ [origin]: [source], [target]: [source] }, target).length, 1);
+  }
+});
 test('Дополнительные фотографии и архивные ссылки', () => {
   const keys = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));
   const files = new Set();
@@ -66,7 +89,8 @@ test('Ссылки на областной каталог и дополните�
   assert.equal(ids.size, 277);
 });
 test('Общедоступная сборка не подключает локальные копии снимков', () => {
-  const html = readFileSync(new URL('../dist/Voronezh.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../dist/Voronezh.html', import.meta.url));
+  assert.ok(html.includes('data-section="images"') && html.includes('data-section="collection"'));
   assert.equal(html.includes('atlas-files/'), false);
   assert.equal(html.includes('"personal":{}'), true);
   assert.equal(html.includes('"copies":['), false);

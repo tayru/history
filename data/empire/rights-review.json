@@ -1,11 +1,11 @@
 {
   "summary": {
-    "count": 866,
-    "files": 865,
-    "legacy": 620,
+    "count": 865,
+    "files": 864,
+    "legacy": 619,
     "fal": 247,
     "creditChanged": 249,
-    "verified": 854,
+    "verified": 853,
     "withheld": 12
   },
   "records": {
@@ -9579,21 +9579,6 @@
       "originalSha1": "5e4471fba9c9fd57aa4be08dfd6b5fbe3ce254e5",
       "checked": "2026-12-19T15:50:17Z",
       "responseSha256": "8df8af7c12d3d00eabb589f88b4f03e1de7d9f157c0b81778f87518c9034f9a9"
-    },
-    "361410324500005": {
-      "file": "Бехтерева-6.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D1%85%D1%82%D0%B5%D1%80%D0%B5%D0%B2%D0%B0-6.jpg",
-      "author": "Павел Кулинич",
-      "license": "CC BY-SA 3.0",
-      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
-      "credit": "Павел Кулинич",
-      "status": "verified",
-      "reasons": [],
-      "basis": "self",
-      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1243456790",
-      "originalSha1": "b6040942753b05dbca3223aac7ce919381ea5fe7",
-      "checked": "2026-12-19T15:50:17Z",
-      "responseSha256": "dc9713f21b23443bd9234c7ec87bfd4a0731220298908848ee6ca1dc11cdc66a"
     },
     "361410058570005": {
       "file": "Училище_А._В._Шпольского.JPG",

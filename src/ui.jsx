@@ -1,6 +1,6 @@
 import { useState, createContext, useContext, useLayoutEffect, useRef } from 'react';
 import { icons, places, photos, credits, cardNotes } from './data';
-import { archiveCredit, licenseName } from './photoCredits.mjs';
+import { archiveCredit, displayAuthor, editionNote, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
 export function Icon({ name }) {
@@ -85,7 +85,8 @@ export function PhotoCredit({ credit, url, date }) {
   const expanded = opened === (url || credit);
   const card = cardNotes[url];
   if (!credit?.[0]) return url ? <Link url={url}>Источник</Link> : null;
-  const [author, label, terms] = credit;
+  const [name, label, terms] = credit;
+  const author = displayAuthor(name);
   const reuse =
     label === 'FAL'
       ? 'Укажите автора, дайте ссылки на оригинал и FAL 1.3. Для переработки укажите изменения и их автора, сохраните FAL или совместимую лицензию.'
@@ -108,22 +109,36 @@ export function PhotoCredit({ credit, url, date }) {
         aria-expanded={expanded}
         onClick={() => setOpened(expanded ? null : url || credit)}
       >
-        {author}
+        {card?.attributed ? 'Атрибуция Викисклада · ' : ''}{author}
         {date ? ' · ' + date : ''} · {licenseName(label)} {expanded ? '▴' : '▾'}
       </button>
       {expanded && (
         <span className="photoDisclosure">
-          <span>Автор · {author}</span>
+          {card?.sourceTitle && <span>Название на Викискладе · {card.sourceTitle}</span>}
+          <span>{card?.attributed ? 'По данным Викисклада' : 'Автор'} · {author}</span>
           <span>
             {url && <Link url={url}>Первоисточник</Link>}{' '}
             {terms && terms !== url ? <Link url={terms}>{licenseName(label)}</Link> : licenseName(label)}
           </span>
+          {card?.revision && (
+            <span>
+              <Link url={card.revision}>Редакция описания</Link>{card.checked && ' · Сверено ' + card.checked}
+            </span>
+          )}
           <span>
-            {label === 'FAL'
+            {card?.originalSize
+              ? 'JPEG Викисклада без изменений. В списке может быть видна часть кадра.'
+              : card?.reencoded
+              ? (card.reencoded === 'scaled' ? 'Размер уменьшен. ' : 'Размер сохранён. ') +
+                'JPEG перекодирован. В списке может быть видна часть кадра.'
+              : label === 'FAL'
               ? 'Уменьшенная копия Викисклада. В списке видна часть кадра.'
-              : 'Копия для атласа. Размер может быть уменьшен, миниатюра кадрирована.'}
+              : card?.note
+                ? 'В списке может быть видна только часть кадра.'
+                : 'Копия для атласа. Размер может быть уменьшен. В списке может быть видна часть кадра.'}
           </span>
-          {card && (
+          {editionNote(card) && <span>{editionNote(card)}</span>}
+          {card?.note && (
             <span>
               {card.note}
               {card.url && (

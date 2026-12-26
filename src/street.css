@@ -244,6 +244,17 @@
 .templeLinks a {
   padding-block: 5px;
 }
+.archiveMore summary {
+  padding-block: 7px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--claret);
+}
+.archiveMore[open] a {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+}
 .oldAddress,
 .formerNames summary {
   color: var(--claret);
@@ -306,7 +317,7 @@
   margin: 0;
   min-width: 0;
 }
-.oldViews button,
+.oldViews figure > button,
 .oldViews img {
   display: block;
   width: 100%;
@@ -314,6 +325,39 @@
   object-fit: contain;
   cursor: zoom-in;
   background: #eee7d9;
+}
+.oldReader {
+  width: min(94vw, 1040px);
+}
+.oldReaderNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 44px;
+  font-variant-numeric: tabular-nums;
+}
+.oldReaderNav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff3;
+  color: white;
+}
+.oldReaderNav button:hover {
+  background: #fff5;
+}
+.full .oldReader img {
+  max-width: 100%;
+  height: min(60dvh, 68vw);
+  width: 100%;
+}
+.full .oldReader .src {
+  display: block;
+  padding: 12px 18px 16px;
+}
+.full .oldReader .photoDisclosure a {
+  color: var(--claret);
 }
 .oldViews figcaption,
 .oldViews .src {

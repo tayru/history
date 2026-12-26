@@ -87,6 +87,10 @@ export function attachDetails(row, region, photo, detail) {
     result[4] = correction.pt;
     d.source = 'voyage';
     d.pointRevision = revision;
+    if (correction.complex) {
+      d.approx = true;
+      d.complexSource = correction.checkUrl;
+    }
   }
   if (!row[4].length && pt) result[4] = pt;
   if (!row[3]) result[3] = address || d.locality || '';

@@ -1,4 +1,5 @@
 import { ShareLink } from './ShareLink';
+import { hasPhotoSource } from './photoSources.mjs';
 import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
 import { isOverview } from './sharedHouses.mjs';
@@ -99,7 +100,7 @@ export function Row({
     const date = (
       <>
         <RecordDates o={x} />
-        {x.lost && <span>Утрачен</span>}
+        {x.lost && <span>{x.story?.unconfirmedLoss ? 'Утрата по Викигиду' : 'Утрачен'}</span>}
       </>
     );
     if (atlas)
@@ -653,7 +654,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
   const [article, retryArticle] = useArticle(o.article);
   const own = o.views.filter((v) => !inPair(v.src));
   const remaining = [...own, ...o.contextPhotos];
-  const otherPast = o.pastIds.filter((cid) => !inPair(personal[cid]));
+  const otherPast = o.pastIds.filter((cid) => {
+    if (personal[cid]) return !inPair(personal[cid]);
+    return !o.imperialPhotos?.some(({ url }) => url === 'https://pastvu.com/p/' + cid);
+  });
   const m = !national && supplement.meta[o.image],
     img = catalogueImages[o.image],
     extra = !national && supplement.extra.find((f) => f[5] === id);
@@ -737,15 +741,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
   const hasMedia = pictures.length > 0 || !!o.article;
   const galleryUrl = o.gallery && 'https://sobory.ru/article/?object=' + o.gallery;
   const storyGallery = galleryUrl && o.story?.url === galleryUrl;
-  const hasReferences = !!(
-    otherPast.length ||
-    o.story?.photoLink ||
-    o.externalPhotos?.length ||
-    o.templeLinks?.length ||
-    o.imperialPhotos?.length ||
-    o.regionUrl ||
-    o.gallery
-  );
+  const buildingUrl = Number.isSafeInteger(o.domophotoBuilding) && o.domophotoBuilding > 0
+    ? 'https://domophoto.ru/building/' + o.domophotoBuilding + '/'
+    : null;
+  const hasReferences = hasPhotoSource(o);
   const references = (
     <>
       {otherPast.length > 0 && (
@@ -771,6 +770,13 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
       {o.story?.photoLink && (
         <p className="regionalLink">
           <Link url={o.story.photoLink}>Открыть фотографию на Викискладе</Link>
+        </p>
+      )}
+      {buildingUrl && buildingUrl !== o.story?.url && (
+        <p className="regionalLink">
+          <Link url={buildingUrl}>
+            Фотографии по адресу на ДомоФото
+          </Link>
         </p>
       )}
       {o.externalPhotos?.map(([title, url]) => (
@@ -810,6 +816,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
           o.former || o.address?.includes('Карла Маркса') ? '' : m
         );
   const summary = (catalogDate ? description.replace(catalogDate, '') : description)
+    .replace(/Датировка в перечне не указана\./g, (text) => (o.year ? '' : text))
     .replace(
       'Стиль — конструктивизм. Построено в стиле конструктивизма',
       'Построено в стиле конструктивизма'
@@ -946,7 +953,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 </a>
               </p>
             )}
-            {o.address && !intro.includes(o.address) && <p className="recordAddress">{o.address}</p>}
+            {o.address && !o.governmentAddress && !intro.includes(o.address) && <p className="recordAddress">{o.address}</p>}
             {o.historicalCity && (
               <div className="cityHistory">
                 <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
@@ -970,15 +977,19 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             )}
             {o.story && (
               <div className="recordStory">
+                {o.story.contextOnly && <strong>Об адресе</strong>}
                 <p>{o.story.text}</p>
                 <p className="hsource">
-                  <Link url={o.story.url}>
+                  {o.story.citationOnly ? o.story.source : <Link url={o.story.url}>
                     {storyGallery
                       ? 'Источник и фотографии на Соборы.ру'
                       : o.story.url === o.regionUrl && !hasMedia
                         ? 'Источник и фотографии в областном каталоге'
                         : o.story.source}
-                  </Link>
+                  </Link>}
+                  {o.story.photoReport && (
+                    <> · <Link url={o.story.photoReport.url}>{o.story.photoReport.label}</Link></>
+                  )}
                 </p>
               </div>
             )}
@@ -986,11 +997,19 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             {!!o.imperialPhotos?.length && (
               <div className="templeLinks imperialLinks">
                 <strong>Дореволюционные виды в архивах</strong>
-                {o.imperialPhotos.map(({ title, url }) => (
+                {o.imperialPhotos.slice(0, 3).map(({ title, url }) => (
                   <Link key={url} url={url}>
                     {title}
                   </Link>
                 ))}
+                {o.imperialPhotos.length > 3 && (
+                  <details key={id} className="archiveMore">
+                    <summary>Ещё в архиве · {o.imperialPhotos.length - 3}</summary>
+                    {o.imperialPhotos.slice(3).map(({ title, url }) => (
+                      <Link key={url} url={url}>{title}</Link>
+                    ))}
+                  </details>
+                )}
               </div>
             )}
             {o.templeLinks?.length > 0 && (
@@ -1004,6 +1023,14 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
             )}
 
             {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
+            {o.governmentAddress && (
+              <p className="hsource">
+                {o.address} ·{' '}
+                <Link url={o.governmentAddress.url}>
+                  Областной перечень, № {o.governmentAddress.position}, стр. {o.governmentAddress.page}
+                </Link>
+              </p>
+            )}
             <div className="hphotos">
               {o.pos && (
                 <button data-showpoint={id} onClick={onLocate || (() => locate(o))}>

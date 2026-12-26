@@ -1,6 +1,6 @@
 import { gunzipSync, strFromU8 } from 'fflate';
 import { recordDates } from './period.mjs';
-import { recordPhotos } from './sharedHouses.mjs';
+import { bridgePhotos, recordPhotos } from './sharedHouses.mjs';
 import { indexEvidence } from './evidence';
 import { addressIndex, oldNamesIndex, modernSpelling } from './address.mjs';
 import { eras } from './eras';
@@ -10,6 +10,14 @@ import { streetRecords, streetName } from './street.mjs';
 const source = document.getElementById('data');
 let base = JSON.parse(source.textContent);
 source.remove();
+if (base.splitMedia) {
+  for (const part of document.querySelectorAll('script[type="application/json"][data-section]')) {
+    const key = part.dataset.section;
+    if (key !== 'images' && key !== 'collection') continue;
+    Object.assign(base[key] ??= {}, JSON.parse(part.textContent));
+    part.remove();
+  }
+}
 export const {
   cityScans,
   cardNotes = {},
@@ -245,7 +253,7 @@ export const bridge =
       id: o.id,
       reg: o.reg,
       story: o.story,
-      items: collection[o.id],
+      items: bridgePhotos(o, collection, catalogueImages),
     }));
 base = undefined;
 function indexPilot(input) {
@@ -290,7 +298,13 @@ function indexPilot(input) {
   const sortedFrames = (p) =>
     p.frames.map((f, i) => ({ f, i })).sort((a, b) => yearKey(a.f) - yearKey(b.f));
 
-  const extraFrames = supplement.extra.map((f) => ({
+  // A single postcard can illustrate several addresses but appears once in the gallery.
+  const seenFrames = new Set(allFrames.map(({ f }) => f[0]));
+  const extraFrames = supplement.extra.filter(([id]) => {
+    if (seenFrames.has(id)) return false;
+    seenFrames.add(id);
+    return true;
+  }).map((f) => ({
     f,
     p: { title: f[3], address: 'Воронеж', lead: f[4] },
     extra: true,
@@ -352,6 +366,11 @@ function indexPilot(input) {
   // Separate buildings can have identical names and street addresses.
   const byAddress = new Map();
   for (const o of fullCatalog) {
+    const listed = research.governmentAddresses?.[o.id];
+    if (!o.address && listed && listed.reg === o.reg && !research.addresses[o.reg]) {
+      o.address = listed.address;
+      o.governmentAddress = { ...listed, url: research.governmentSource + '#page=' + listed.page };
+    }
     if (!o.address) continue;
     const key = JSON.stringify([o.district, o.town, o.address, o.title]);
     const first = byAddress.get(key);
@@ -371,14 +390,39 @@ function indexPilot(input) {
       o.registryHistory = research.historyNotes[o.reg];
     }
     o.gallery = galleries[o.id];
+    o.domophotoBuilding = research.domophotoBuildings?.[o.id];
     o.templeLinks = templeLinks[o.id];
     o.imperialPhotos = imperialPhotos[o.id];
     o.catalogYear = o.year;
-    const images = recordPhotos(collection, o.id);
+    const images = [
+      ...recordPhotos(collection, o.id),
+      ...(o.licensedViews || []).map((v) => ({ ...v, src: catalogueImages[v.image] })),
+    ];
     o.contextPhotos = images.filter((v) => v.context);
+    if (o.id === '3640092000') {
+      const station = collection['3630012000']?.find((v) => v.file === '63808876');
+      if (station) o.contextPhotos.push({
+        ...station, context: true,
+        title: 'Станция Графская. За платформой видна башня. Снимок старше каталожной датировки, поэтому тождество башен не подтверждено.',
+      });
+    }
+    if (o.id === '3630029000') {
+      const church = idMap.get('3630029002')?.licensedViews?.find((v) => v.image === 'domophoto/208648.jpg');
+      if (church) o.contextPhotos.push({
+        ...church, src: catalogueImages[church.image], context: true,
+        title: 'Домовая церковь Алексия в усадьбе Сталь-фон-Гольдштейна. Вид со стороны алтаря.',
+      });
+    }
     const source = heritage[o.id];
     const date = research.years[o.id];
     if (!o.year && date) [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
+    // Keep the original catalogue period and apply the narrower date only to the reviewed record.
+    const construction = o.story?.construction;
+    if (construction && construction.catalogYear === o.catalogYear) {
+      o.year = construction.year;
+      o.yearUrl = o.story.url;
+      o.yearNote = construction.note;
+    }
     const point = research.coordinates[o.id];
     if (point && !Number.isFinite(o.lat)) {
       o.lat = point.lat;
@@ -420,9 +464,11 @@ function indexPilot(input) {
     o.neighbours = (past.nearby[o.id] || []).filter(
       ([cid]) =>
         !o.pastIds.includes(cid) &&
+        o.story?.photoReport?.url !== 'https://pastvu.com/p/' + cid &&
         !o.imperialPhotos?.some(({ url }) => url === 'https://pastvu.com/p/' + cid)
     );
-    o.hasNearby = o.neighbours.length > 0;
+    // A verified shot still counts within the radius when shown in the main archive.
+    o.hasNearby = past.nearby[o.id]?.some(([, metres]) => metres <= 100) ?? false;
     o.personal = personal[o.pastId];
     const parts = (research.ensembles[o.id] || []).map(({ id, title }) => {
       const child = idMap.get(id);

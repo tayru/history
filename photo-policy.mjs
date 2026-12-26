@@ -1,5 +1,16 @@
 import { ccTerms, checkCredit } from './public-rights.mjs';
 
+// A facade's address can also appear on close-ups of separately protected works.
+function needsSubjectReview(title, description, markup) {
+  const categories = [...markup.matchAll(/\[\[\s*(?:Category|Категория)\s*:\s*([^\]|]+)/gi)].map(
+    (match) => match[1]
+  );
+  const subject = [title, description, ...categories].join(' ').replaceAll('_', ' ');
+  return /(?:мемориальн|памятн)\p{L}*\s+доск|скульптур|бюст|барельеф|горельеф|мозаик|мурал|граффити|стату[яиюйе]|памятник\s+(?!архитектур|культур|истори|градостроительств)|\b(?:plaques?|sculptures?|busts?|statues?|reliefs?|mosaics?|murals?|graffiti)\b/iu.test(
+    subject
+  );
+}
+
 export function inspectPhoto(o, candidate, page) {
   const info = page?.imageinfo?.[0];
   if (!info) return { skip: 'Нет метаданных' };
@@ -48,6 +59,8 @@ export function inspectPhoto(o, candidate, page) {
   const ids = new Set(desc.match(/(?<!\d)36(?:\d{13}|\d{8})(?!\d)/g) || []);
   // Only parse heritage templates, never arbitrary numbers in upload history.
   const markup = text.replace(/<!--[\s\S]*?-->|<nowiki>[\s\S]*?<\/nowiki>/gi, '');
+  if (needsSubjectReview(page.title || candidate.title, desc, markup))
+    return { skip: 'Проверить права на изображённое произведение' };
   const sources = [...markup.matchAll(/\|\s*source\s*=\s*([^\n\r]+)/gi)];
   if (sources.length !== 1 || !/^\{\{\s*own\s*\}\}\s*$/i.test(sources[0][1]))
     return { skip: 'Нужно подтверждение прав на исходник' };
@@ -87,7 +100,17 @@ export function inspectPhoto(o, candidate, page) {
     names.push(alias.endsWith(suffix) ? alias.slice(0, -suffix.length) : alias);
   }
   if (!has(town) || !names.some(has)) return { skip: 'Не совпадают название или населённый пункт' };
-  if (!has(o.address)) return { skip: 'Не совпадает адрес' };
+  const address = ' ' + norm(o.address) + ' ';
+  if (
+    !has(o.address) ||
+    normalized
+      .split(address)
+      .slice(1)
+      .some((rest) =>
+        /^(?:(?:корпус|корп|к|строение|стр)\s*\d|лит(?:ер[аы]?)?\s*[а-яa-z](?: |$))/.test(rest)
+      )
+  )
+    return { skip: 'Не совпадает адрес' };
   if (
     !Number.isSafeInteger(page.pageid) ||
     info.mime !== 'image/jpeg' ||

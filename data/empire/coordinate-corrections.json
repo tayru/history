@@ -1556,5 +1556,45 @@
       29.76311,
       59.98959
     ]
+  },
+  "361411410340006": {
+    "region": "36",
+    "ref": "36-12557",
+    "previous": [
+      39.196748,
+      51.647331
+    ],
+    "pt": [
+      39.1863602,
+      51.6557186
+    ],
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=759252#3610014000",
+    "page": 14711,
+    "check": [
+      39.18625449715622,
+      51.65567623802013
+    ],
+    "complex": "3600528000",
+    "checkUrl": "https://visit-voronezh.ru/guide/chto-posetit/pamyatniki-i-skulpturyi/literaturnyij-nekropol.html"
+  },
+  "361411378600006": {
+    "region": "36",
+    "ref": "36-12562",
+    "previous": [
+      39.196748,
+      51.647331
+    ],
+    "pt": [
+      39.1863602,
+      51.6557186
+    ],
+    "revision": "https://ru.wikivoyage.org/w/index.php?oldid=759252#3610015000",
+    "page": 14711,
+    "check": [
+      39.18625449715622,
+      51.65567623802013
+    ],
+    "complex": "3600528000",
+    "checkUrl": "https://visit-voronezh.ru/guide/chto-posetit/pamyatniki-i-skulpturyi/literaturnyij-nekropol.html"
   }
 }

@@ -8,13 +8,18 @@ import {
 } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { inventory } from './media-inventory.mjs';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const data = (k) => JSON.parse(read('data/' + k + '.json', 'utf8'));
-const out = process.argv.includes('--replace') ? 'dist/replacements/' : 'dist/photo-search/';
-mkdirSync(out, { recursive: true });
-const objects = ['history', 'region'].flatMap((k) => data(k).catalog);
-const covered = new Set(JSON.parse(read('dist/rights/covered.json', 'utf8')));
+const city = process.argv.includes('--city');
 const replacements = process.argv.includes('--replace');
+const base = replacements ? 'dist/replacements/' : 'dist/photo-search/';
+const out = city ? base + 'city/' : base;
+mkdirSync(out, { recursive: true });
+const objects = (city ? ['history'] : ['history', 'region']).flatMap((k) => data(k).catalog);
+const covered = city
+  ? inventory((k) => JSON.parse(read(k + '.json', 'utf8'))).local
+  : new Set(JSON.parse(read('dist/rights/covered.json', 'utf8')));
 const regional = data('heritage');
 const targets = objects.filter((o) => !covered.has(o.id) && (!replacements || regional[o.id]));
 const candidates = new Map(),
@@ -99,17 +104,17 @@ if (process.argv.includes('--resume')) {
 }
 const cursor = out + 'geo-offset.txt';
 const geo = targets.filter(
-  (o) => o.kind === 'Архитектура' && !o.lost && o.lat && o.lon && o.address && o.reg
+  (o) => o.kind === 'Архитектура' && !o.lost && o.lat && o.lon && (city || (o.address && o.reg))
 );
-const start = existsSync(cursor) ? Number(read(cursor, 'utf8')) % geo.length : 0;
+const start = geo.length && existsSync(cursor) ? Number(read(cursor, 'utf8')) % geo.length : 0;
 let checked = 0;
-for (const o of replacements ? geo : geo.slice(start, start + 15)) {
+for (const o of replacements || city ? geo : geo.slice(start, start + 15)) {
   const res = await commons({
     list: 'geosearch',
     gscoord: o.lat + '|' + o.lon,
-    gsradius: 120,
+    gsradius: city ? 240 : 120,
     gsnamespace: 6,
-    gslimit: 50,
+    gslimit: city ? 100 : 50,
   });
   if (!res) break;
   for (const file of res.query.geosearch) add(o, file.title, 'geo');
@@ -173,7 +178,8 @@ write(
 );
 console.log('approved', approved.length, 'skipped', report.length, 'errors', errors.length);
 if (errors.length) process.exitCode = 1;
-else if (approved.length && !replacements) {
+// A broad city scan is a review queue only, even when all metadata checks pass.
+else if (approved.length && !replacements && !city) {
   const collection = data('collection');
   for (const { item, id, src } of approved) {
     const path = 'data/collection/' + item.file + '.jpg';

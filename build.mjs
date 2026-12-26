@@ -1,5 +1,6 @@
 import photoExpansion from './data/empire/photo-expansion.json' with { type: 'json' };
 import { municipalPhotos } from './municipal-photos.mjs';
+import { bridgePhotos } from './src/sharedHouses.mjs';
 import { readDetails } from './catalogue-details.mjs';
 import { cityName } from './src/cityNames.mjs';
 import { streetNamesFor } from './src/imperialStreets.mjs';
@@ -14,11 +15,11 @@ import { readingPages } from './pages.mjs';
 import { streetLines } from './src/streetLines.mjs';
 import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
-import { checkPublicDomain, checkWebTree, useExternalLinks } from './public-rights.mjs';
+import { checkedSources, checkPublicDomain, checkWebTree, useExternalLinks } from './public-rights.mjs';
 import { createHash } from 'node:crypto';
 import { gunzipSync, gzipSync, deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
-import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync, openSync, closeSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const json = (name) => JSON.parse(read('data/' + name + '.json', 'utf8'));
@@ -59,10 +60,16 @@ if (new Set(catalog.map((o) => o.id)).size !== catalog.length) throw Error('Dupl
 for (const o of catalog)
   if (!data.descriptions[o.id] || (o.image && !index[o.image])) throw Error('Missing data for ' + o.id);
 const web = process.argv.includes('--web');
+const voronezhOnly = process.argv.includes('--voronezh');
+if (voronezhOnly && !web) throw Error('Use npm run build:voronezh for the regional web edition');
+const webDir = voronezhOnly ? 'dist/voronezh/' : 'dist/web/';
 const local = process.argv.includes('--personal');
 if (local && (web || process.argv.includes('--dev'))) throw Error('Personal copies must remain offline');
-const { photos: reviewed, linked } = inventory((k) => JSON.parse(read(k + '.json', 'utf8')));
+const { photos: reviewed, linked, pilotPhotos, commons } = inventory((k) =>
+  JSON.parse(read(k + '.json', 'utf8'))
+);
 if (!local) useExternalLinks(data, catalog, index);
+for (const place of catalog) if (commons.has(place.id)) place.hasCommonsPhoto = true;
 // These source files belong to the detailed catalogue, including embedded pictures.
 data.research = Object.fromEntries(
   ['multi-dates', 'temple-links', 'stories', 'registry', 'galleries', 'research', 'imperial-photos'].map(
@@ -73,7 +80,7 @@ for (const name of ['dates', 'additions'])
   data.research[name] = JSON.parse(read('src/' + name + '.json', 'utf8'));
 const expected = new Set(['index.html']);
 let shell = data;
-if (web) for (const dir of ['images', 'collection']) mkdirSync('dist/web/' + dir, { recursive: true });
+if (web) for (const dir of ['images', 'collection']) mkdirSync(webDir + dir, { recursive: true });
 // Only the web version fetches outlying neighbourhoods on demand.
 if (web) {
   const groups = new Map();
@@ -98,12 +105,12 @@ if (web) {
     if (!groups.has(group)) groups.set(group, {});
     groups.get(group)[key] = packed;
   }
-  mkdirSync('dist/web/tiles', { recursive: true });
+  mkdirSync(webDir + 'tiles', { recursive: true });
   for (const group of groups.values()) {
     const content = 'document.currentScript.tiles=' + JSON.stringify(group) + ';';
     const path = 'tiles/' + createHash('sha256').update(content).digest('hex').slice(0, 20) + '.js';
     expected.add(path);
-    write('dist/web/' + path, content);
+    write(webDir + path, content);
     // Keep the complete tile manifest and preload the central overview for first paint.
     if ('r1247,679' in group) data.geo.preview = group;
     for (const key in group) data.geo.blocks[key] = path;
@@ -147,7 +154,7 @@ if (local)
       if (!validIds.has(id) || !Number.isInteger(ref)) throw Error(id);
       data.personal[ref] = copyPersonal('PastVu', id + '-' + ref);
     }
-const output = web ? 'dist/web/index.html' : local ? 'dist/Personal.html' : 'dist/Voronezh.html';
+const output = web ? webDir + 'index.html' : local ? 'dist/Personal.html' : 'dist/Voronezh.html';
 function image(path) {
   const png = existsSync('data/' + path + '.png');
   const filename = path + (png ? '.png' : '.jpg');
@@ -158,7 +165,7 @@ function image(path) {
   reviewed.get(filename).hash = digest(file);
   if (web || local) {
     const url = (local ? 'atlas-files/' : '') + path + (png ? '.png' : '.jpg');
-    write((local ? 'dist/' : 'dist/web/') + url, file);
+    write((local ? 'dist/' : webDir) + url, file);
     return url;
   }
   return 'data:image/' + (png ? 'png' : 'jpeg') + ';base64,' + file.toString('base64');
@@ -175,17 +182,21 @@ const municipalIds = new Set();
 data.images = Object.fromEntries(
   Object.entries(index).map(([name, id]) => [name, image('images/' + id)])
 );
-for (const { id, file, bytes, p } of municipalPhotos()) {
-  municipalIds.add(id);
+function publishLocalPhoto({ id, file, bytes, p }) {
   if (web || local) {
     const url = (local ? 'atlas-files/' : '') + file;
-    const dest = (local ? 'dist/' : 'dist/web/') + url;
+    const dest = (local ? 'dist/' : webDir) + url;
     mkdirSync(dirname(dest), { recursive: true });
     write(dest, bytes);
     if (web) expected.add(file);
     data.images[file] = url;
   } else data.images[file] = 'data:image/jpeg;base64,' + bytes.toString('base64');
   data.licenses += '\n\n' + [id, p.author, p.source, p.license, p.licenseUrl, p.terms, p.changes].join(' · ');
+}
+for (const entry of municipalPhotos()) {
+  if (voronezhOnly) continue;
+  municipalIds.add(entry.id);
+  publishLocalPhoto(entry);
 }
 const ids = new Set([
   1694,
@@ -337,6 +348,29 @@ for (const [placeId, oldId, newId, note] of json('pilot-comparisons')) {
 const pairFrames = new Map(json('city-pairs').map((p) => ['city:' + p.id, p.before]));
 const localFrames = json('pd-review');
 data.cardNotes = {};
+for (const o of catalog) {
+  const views = pilotPhotos.get(o.id);
+  if (!views) continue;
+  o.licensedViews = views.map((entry) => {
+    const { file, p, caption, year } = entry;
+    if (!data.images[file]) publishLocalPhoto(entry);
+    data.cardNotes[p.source] = {
+      note: caption + '. ' + p.changes,
+      url: p.building,
+      label: 'Здание на ДомоФото',
+    };
+    return {
+      image: file,
+      catalogueReg: p.national?.reg,
+      title: caption,
+      date: year,
+      url: p.source,
+      author: p.author,
+      license: p.license,
+      terms: p.licenseUrl,
+    };
+  });
+}
 for (const [id, entry] of Object.entries(json('card-provenance'))) {
   const local = localFrames[id];
   const frame = pairFrames.get(id);
@@ -347,8 +381,8 @@ for (const [id, entry] of Object.entries(json('card-provenance'))) {
     (local && local.originalSha1 !== entry.originalSha1)
   )
     throw Error('Проверить подпись ' + id);
-  const { note, url, label } = entry;
-  if (note) data.cardNotes[source] = { note, url, label };
+  const { note, url, label, publication, revision } = entry;
+  data.cardNotes[source] = { note, url, label, publication, revision };
 }
 const dev = process.argv.includes('--dev');
 // Resolve old street names once at build time. Keep reference identity across
@@ -367,11 +401,11 @@ const nationwide = [];
 const walkStops = new Set(json('city-walks').flatMap((w) => w.stops.map((o) => o.reg)));
 data.walkPreview = [];
 const details = detailsForPair;
-for (const [id] of json('empire/index')) {
+for (const [id] of voronezhOnly ? [] : json('empire/index')) {
   const regionPath = 'regions/' + id + '/map.gz';
   const geometry = read('data/region-maps/' + id + '.gz');
   if (web || dev) {
-    const dir = web ? 'dist/web/' : 'dist/';
+    const dir = web ? webDir : 'dist/';
     mkdirSync(dir + 'regions/' + id, { recursive: true });
     write(dir + regionPath, geometry);
     if (web) expected.add(regionPath);
@@ -394,14 +428,14 @@ for (const [id] of json('empire/index')) {
     }),
     bytes = gzipSync(JSON.stringify(rows));
   if (web || dev) {
-    const dir = web ? 'dist/web/' : 'dist/';
+    const dir = web ? webDir : 'dist/';
     mkdirSync(dir + 'empire', { recursive: true });
     write(dir + file, bytes);
     nationwide.push(...rows);
     if (web) expected.add(file);
   } else (data.empire ??= {})[id] = bytes.toString('base64');
 }
-if (web || dev) {
+if (!voronezhOnly && (web || dev)) {
   if (municipalIds.size || moreMedia.size) throw Error('Фото без объекта');
   // Fit the initial viewport before the browser finishes unpacking the catalogue.
   const positions = nationwide.filter((r) => r[4].length).map((r) => r[4]);
@@ -414,19 +448,44 @@ if (web || dev) {
     ];
   }
   const path = 'empire/all.gz';
-  write((web ? 'dist/web/' : 'dist/') + path, gzipSync(JSON.stringify(nationwide)));
+  write((web ? webDir : 'dist/') + path, gzipSync(JSON.stringify(nationwide)));
   if (web) expected.add(path);
 }
 for (const [file, record] of reviewed)
   if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
     throw Error('Файл из реестра не вошёл в сборку · ' + file);
 const audit = json('source-audit');
-if (!local) checkPublicDomain(reviewed, audit.evidence);
+if (!local) {
+  checkPublicDomain(reviewed, audit.evidence);
+  for (const [source, entry] of checkedSources(reviewed, audit.evidence)) {
+    const meta = data.cardNotes[source] ??= {};
+    meta.revision = entry.revision;
+    meta.sourceTitle = entry.sourceTitle;
+    if (entry.conversion) meta.reencoded = entry.conversion.resized ? 'scaled' : 'same-size';
+    meta.checked = entry.checked.slice(0, 10).split('-').reverse().join('.');
+    const frame = localFrames[entry.file];
+    if (frame?.basis === 'mey') {
+      meta.attributed = true;
+      meta.note = 'Ателье «Шерер, Набгольц и К°». Викисклад приписывает снимок Альберту Мею. В описании альбома 1868 года РОСФОТО не называет фотографа этого листа.';
+      meta.url = 'https://rosphoto.org/wp-content/uploads/2016/07/photography_in_museum_2012.pdf#page=57';
+      meta.label = 'РОСФОТО, с. 112';
+    } else if (entry.file === 'collection/138918076.jpg') {
+      meta.note = 'На Викискладе указан 1869 год. Тогда подготовили проект вокзала, а в эксплуатацию его ввели в 1871 году. Точная дата съёмки неизвестна.';
+      meta.url = 'https://dzv.rzdsupport.ru/stations/borisoglebsk';
+      meta.label = 'Дирекция железнодорожных вокзалов';
+    } else if (frame?.basis === 'nikitin-1913') {
+      meta.note = 'И. С. Никитин. Полное собрание сочинений. 3-е изд. Москва, А. С. Панафидина, 1913. Фотограф не указан. Год издания задаёт верхнюю границу даты снимка.';
+      meta.url = frame.book;
+      meta.label = 'Скан РГБ, лист ' + frame.folio;
+      meta.originalSize = createHash('sha1').update(read('data/' + entry.file)).digest('hex') === entry.originalSha1;
+    }
+  }
+}
 {
   if (!web) data.cityScans = {};
   const planEvidence = json('city-plans-evidence');
-  if (web) mkdirSync('dist/web/plans', { recursive: true });
-  for (const plan of json('city-plans')) {
+  if (web && !voronezhOnly) mkdirSync(webDir + 'plans', { recursive: true });
+  for (const plan of voronezhOnly ? [] : json('city-plans')) {
     const evidence = planEvidence[plan.region];
     if (
       !evidence ||
@@ -459,7 +518,7 @@ if (!local) checkPublicDomain(reviewed, audit.evidence);
       throw Error('Требуется проверка прав на план ' + plan.city);
     if (web) {
       expected.add(dest);
-      write('dist/web/' + dest, copy);
+      write(webDir + dest, copy);
     } else
       data.cityScans[plan.region] =
         (png ? 'data:image/png;base64,' : 'data:image/jpeg;base64,') + copy.toString('base64');
@@ -485,23 +544,23 @@ if (web) {
   }));
   for (const [file, contents] of [
     ['CREDITS.csv', csv],
-    ['osm-points.json', read('data/empire/osm-points.json', 'utf8')],
+    ...(voronezhOnly ? [] : [['osm-points.json', read('data/empire/osm-points.json', 'utf8')]]),
     ['sources.json', JSON.stringify({ creditsSha256: audit.creditsSha256, evidence: sourceRows })],
   ]) {
     expected.add(file);
-    write('dist/web/' + file, contents);
+    write(webDir + file, contents);
   }
   if (read('transport-1989.geojson', 'utf8').replaceAll('\r\n', '\n') !== transportJSON)
     throw Error('Обновите геометрию командой npm run transport');
-  for (const [file, contents] of readingPages(data)) {
+  for (const [file, contents] of readingPages(data, { voronezhOnly })) {
     expected.add(file);
-    mkdirSync(dirname('dist/web/' + file), { recursive: true });
-    write('dist/web/' + file, contents);
+    mkdirSync(dirname(webDir + file), { recursive: true });
+    write(webDir + file, contents);
   }
   if (existsSync('experiments/maplibre/dist/earth.pmtiles')) {
     for (const [file, source] of Object.entries(mapFiles)) {
       expected.add(file);
-      write('dist/web/' + file, read(source));
+      write(webDir + file, read(source));
     }
   }
   // Keep the national catalogue independent of the pilot. Only carry cross-links,
@@ -509,11 +568,11 @@ if (web) {
   const numbers = new Set(nationwide.map((row) => row[0]));
   const bridge = catalog
     .filter((o) => numbers.has(o.reg))
-    .map(({ id, reg }) => ({
-      id,
-      reg,
-      story: data.research.stories[id],
-      items: data.collection[id]?.filter((item) => !item.context),
+    .map((o) => ({
+      id: o.id,
+      reg: o.reg,
+      story: data.research.stories[o.id],
+      items: bridgePhotos(o, data.collection, data.images),
     }));
   const {
     walkPreview,
@@ -528,6 +587,9 @@ if (web) {
     ...pilot
   } = data;
   const cardNotes = {};
+  for (const { items } of bridge)
+    for (const v of items || [])
+      if (pilot.cardNotes[v.url]) cardNotes[v.url] = pilot.cardNotes[v.url];
   for (const { url } of [...pairFrames.values(), ...cityPairs.map((p) => p.before)]) {
     if (pilot.cardNotes[url]) {
       cardNotes[url] = pilot.cardNotes[url];
@@ -551,9 +613,14 @@ if (web) {
     bridge,
     archive: archive + '?v=' + revision,
   };
+  if (voronezhOnly) {
+    Object.assign(shell, {
+      walkPreview: [], empireMedia: {}, formerIndex: [], cityPairs: [], bridge: [],
+    });
+  }
   expected.add(archive);
-  write('dist/web/' + archive, bytes);
-  checkWebTree('dist/web', expected);
+  write(webDir + archive, bytes);
+  checkWebTree(webDir.slice(0, -1), expected);
   if (publicCredits(reviewed) !== read('data/CREDITS.csv', 'utf8').replaceAll('\r\n', '\n'))
     throw Error(
       'Изменились файлы или подписи. Сверьте права и обновите таблицу командой npm run credits.'
@@ -569,6 +636,7 @@ const opts = {
   minify: !dev,
   define: {
     __PUBLISHED__: JSON.stringify(web),
+    __VORONEZH_ONLY__: JSON.stringify(voronezhOnly),
     __HAS_LIBRE__: JSON.stringify(web && existsSync('experiments/maplibre/dist/earth.pmtiles')),
     __YA_KEY__: JSON.stringify(
       web
@@ -581,8 +649,11 @@ const opts = {
 };
 mkdirSync('dist', { recursive: true });
 const head =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#113f38"><title>Исторический атлас России</title>' +
-  (web
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#113f38"><title>' +
+  (voronezhOnly ? 'Воронеж и область · Исторический атлас' : 'Исторический атлас России') + '</title>' +
+  (voronezhOnly
+    ? `<link rel="preload" href="${shell.archive}" as="fetch" crossorigin="anonymous">`
+    : web
     ? `<script>{
         const p = new URLSearchParams(location.hash.slice(1));
         const code = p.get("region") || "all";
@@ -601,21 +672,55 @@ const head =
         }
       }</script>`
     : '');
-const payload =
+const bodyStart =
   '</head><body><div id="root"></div>' +
   (web
-    ? '<noscript><a href="regions/">Регионы</a> · <a href="streets/bolshaya-dvoryanskaya/">Большая Дворянская и проспект Революции</a></noscript>'
+    ? '<noscript>' + (voronezhOnly ? '' : '<a href="regions/">Регионы</a> · ') + '<a href="streets/bolshaya-dvoryanskaya/">Большая Дворянская и проспект Революции</a></noscript>'
     : '') +
-  '<script type="application/json" id="data">' +
-  JSON.stringify(shell).replaceAll('<', '\\u003c') +
-  '</script>';
+  '<script type="application/json" id="data">';
+
+// Keep the portable atlas in one file without constructing a single 500+ MB JS string.
+// The web build still has one JSON block and fetches the pilot catalogue on demand.
+function writePage(path, prefix, suffix) {
+  const fd = openSync(path, 'w');
+  const safeJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
+  const sections = web || local ? [] : ['collection', 'images'];
+  try {
+    const main = { ...shell };
+    if (sections.length) main.splitMedia = true;
+    for (const key of sections) delete main[key];
+    write(fd, prefix + bodyStart);
+    write(fd, safeJson(main));
+    write(fd, '</script>');
+    for (const key of sections) {
+      let chunk = [];
+      let size = 0;
+      function flush() {
+        if (!chunk.length) return;
+        write(fd, '<script type="application/json" data-section="' + key + '">{');
+        write(fd, chunk.join(','));
+        write(fd, '}</script>');
+        chunk = [];
+        size = 0;
+      }
+      for (const [id, value] of Object.entries(shell[key])) {
+        const row = safeJson(id) + ':' + safeJson(value);
+        if (size + row.length > 8 * 1024 * 1024) flush();
+        chunk.push(row);
+        size += row.length + 1;
+      }
+      flush();
+    }
+    write(fd, suffix);
+  } finally {
+    closeSync(fd);
+  }
+}
 if (dev) {
-  write(
+  writePage(
     'dist/index.html',
-    head +
-      '<link rel="stylesheet" href="app.css">' +
-      payload +
-      '<script src="app.js"></script></body></html>'
+    head + '<link rel="stylesheet" href="app.css">',
+    '<script src="app.js"></script></body></html>'
   );
   const ctx = await context(opts);
   await ctx.watch();
@@ -624,14 +729,10 @@ if (dev) {
 } else {
   const { outputFiles } = await build({ ...opts, write: false });
   const get = (ext) => outputFiles.find((f) => f.path.endsWith(ext)).text;
-  write(
+  writePage(
     output,
-    head +
-      '<style>' +
-      get('.css') +
-      '</style>' +
-      payload +
-      '<script>' +
+    head + '<style>' + get('.css') + '</style>',
+    '<script>' +
       get('.js').replace(/<\/script/gi, '<\\/script') +
       '</script></body></html>'
   );

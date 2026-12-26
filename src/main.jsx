@@ -1,3 +1,4 @@
+import { voronezhOnly, normalizeRegionalRoute } from './edition.mjs';
 import { overlayYears } from './mapArchive';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
@@ -55,6 +56,7 @@ function linkedOverlay() {
   return result;
 }
 function pilotAddress() {
+  if (voronezhOnly) return true;
   const hash = window.location.hash;
   if (!hash) return new URLSearchParams(location.search).has('plans');
   return (
@@ -74,7 +76,7 @@ function Booking({ failed, retry, cancel }) {
           <span aria-hidden="true" /> Загружаем Воронеж и область…
         </>
       )}
-      <button onClick={cancel}>К карте России</button>
+      {!voronezhOnly && <button onClick={cancel}>К карте России</button>}
     </div>
   );
 }
@@ -134,6 +136,7 @@ function App() {
   }
   useEffect(() => {
     function navigate() {
+      if (voronezhOnly) normalizeRegionalRoute(window.location, history);
       cancelPilot();
       if (!pilotReady && pilotAddress()) return openPilot(navigate);
       const linked = linkedOverlay();
@@ -146,7 +149,7 @@ function App() {
         return;
       const hash = window.location.hash;
       if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
-        const national = !hash || hash.startsWith('#region=');
+        const national = !voronezhOnly && (!hash || hash.startsWith('#region='));
         preferredMap.current = national;
         setEmpire(national);
         if (national) setRoute(readRoute(hash));
@@ -175,6 +178,7 @@ function App() {
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   const [empire, setEmpire] = useState(
     () =>
+      !voronezhOnly &&
       !startPlans &&
       window.location.hash !== '#voronezh' &&
       (!stack.length ||
@@ -196,7 +200,7 @@ function App() {
                 ? 'Планы городов · '
                 : '') + regionName(route.id)
         : 'Воронеж и область');
-    document.title = title + ' · Исторический атлас России';
+    document.title = title + (voronezhOnly ? ' · Исторический атлас' : ' · Исторический атлас России');
   }, [stack, empire, route.id, route.view]);
   function changeRoute(next, replace = false) {
     cancelPilot();
@@ -210,6 +214,7 @@ function App() {
     setRoute(next);
   }
   function chooseRegion(code, view = 'map') {
+    if (voronezhOnly && code !== 'voronezh') return;
     if (code === 'voronezh' && !pilotReady) return openPilot(() => chooseRegion(code));
     const national = code !== 'voronezh';
     preferredMap.current = national;
@@ -464,12 +469,16 @@ function App() {
                   <button
                     data-nav={m}
                     aria-pressed={(mode === 'map' ? 'atlas' : mode) === m}
-                    onClick={() => (m === 'walks' ? chooseRegion('36', 'walks') : go(m))}
+                    onClick={() => {
+                      if (m !== 'walks') return go(m);
+                      if (voronezhOnly) return openMap('walk');
+                      chooseRegion('36', 'walks');
+                    }}
                   >
                     <Icon name={tabIcons[m]} />
                     {title}
                   </button>
-                  {m === 'atlas' && <RegionPicker id="voronezh" onSelect={chooseRegion} />}
+                  {!voronezhOnly && m === 'atlas' && <RegionPicker id="voronezh" onSelect={chooseRegion} />}
                 </Fragment>
               ))}
             </>
@@ -501,7 +510,7 @@ function App() {
               back={() => chooseRegion('voronezh')}
             />
           ) : (
-            <Directory mode={directory} request={request} onEmpire={() => chooseRegion('all')} />
+            <Directory mode={directory} request={request} onEmpire={voronezhOnly ? undefined : () => chooseRegion('all')} />
           )}
         </div>
         {mode === 'map' && <City />}
@@ -558,4 +567,5 @@ function Start() {
     />
   );
 }
+if (voronezhOnly) normalizeRegionalRoute(window.location, history);
 createRoot(document.getElementById('root')).render(<Start />);

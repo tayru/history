@@ -1,5 +1,6 @@
 import { commonsThumbs } from './src/commonsThumbs.mjs';
 import { municipalPhotos } from './municipal-photos.mjs';
+import { originalFor } from './towiki-review.mjs';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { additionalMedia } from './empire-import.mjs';
@@ -78,7 +79,8 @@ export function regionalMedia(index, blocked) {
         !['confirmed', 'pending', 'link-only'].includes(check.status))
     )
       throw Error('Проверить изображённое произведение ' + id);
-    records[id] = check?.status === 'link-only' ? { ...r, status: 'link-only' } : r;
+    const stale = r.basis === 'towiki' && !originalFor(id, r);
+    records[id] = stale || check?.status === 'link-only' ? { ...r, status: 'link-only' } : r;
   }
   const rejected = new Set(
     Object.values(records)
@@ -171,6 +173,13 @@ export function regionalMedia(index, blocked) {
     ];
   }
   const extra = additionalMedia(accepted, blocked, legacy);
+  for (const [id, row] of extra) {
+    if (records[id]?.basis !== 'towiki') continue;
+    const proof = originalFor(id, records[id]);
+    if (!proof) throw Error('Нет подтверждения первоисточника ' + id);
+    if (proof.width < 960) row[7] = proof.width;
+    row[8] = [proof.originRevision, proof.title, proof.checkedAt.slice(0, 10)];
+  }
   for (const [id, r] of Object.entries(expansion)) {
     if (r.linkedBy === id && (
       !r.visual || !r.registryMatch?.trim() || !r.note?.includes(id) ||
@@ -193,14 +202,23 @@ export function regionalMedia(index, blocked) {
       throw Error('Проверить оригинал JPEG ' + id);
     row.push(r.previewWidth);
   }
+  const municipal = new Map();
   for (const { id, file, p } of municipalPhotos()) {
     if (main[id] || extra.has(id) || withheld.has(id)) throw Error('Повторное фото ' + id);
+    municipal.set(id, file);
     main[id] = {
       image: file,
       credit: [p.source, p.author + ' · ' + p.changes, p.license, p.licenseUrl],
       publisher: new URL(p.source).hostname.replace(/^www\./, ''),
       checked: p.checkedAt,
+      ...(id === '361610521020005' && p.source === 'https://domophoto.ru/photo/242868/'
+        ? {
+            caption: 'Проспект Революции, 13 в 2022 году, после разрушения исторического дома',
+            siteNote: 'Снимок сделан после разрушения дома. В 2019 году от исторического здания оставалась часть стен.',
+            siteSource: 'https://prokuratura-vrn.ru/print.php?id=10551',
+          }
+        : {}),
     };
   }
-  return { main, extra, links, withheld };
+  return { main, extra, links, withheld, municipal };
 }

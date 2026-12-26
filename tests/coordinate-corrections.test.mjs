@@ -7,6 +7,27 @@ import { applyCorrections } from '../coordinate-corrections.mjs';
 import { attachDetails } from '../src/empireDetails.mjs';
 import fixes from '../data/empire/coordinate-corrections.json' with { type: 'json' };
 
+test('Литературный некрополь отмечен общей точкой без ложной точности надгробий', () => {
+  const load = (file) => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url)));
+  const { coordinates } = load('research');
+  const { catalog } = load('history');
+  const complex = catalog.find((o) => o.id === '3600528000');
+  const details = readDetails();
+  const rows = JSON.parse(gunzipSync(readFileSync(new URL('../data/empire/36.gz', import.meta.url))));
+  for (const id of ['3610014000', '3610015000', '3600000412']) {
+    const point = coordinates[id];
+    assert.equal(point.precise, 'no');
+    assert.deepEqual([point.lon, point.lat], [complex.lon, complex.lat]);
+    if (id === '3600000412') continue;
+    const { reg } = catalog.find((o) => o.id === id);
+    const result = attachDetails(rows.find((r) => r[0] === reg), '36', null, details[reg]);
+    assert.equal(fixes[reg].complex, complex.id);
+    assert.equal(result[9].approx, true);
+    assert.equal(result[9].complexSource, point.url);
+    assert.deepEqual(result[4], [point.lon, point.lat]);
+  }
+});
+
 test('Исправления координат сверяют первичную позицию, регион и номер памятника', () => {
   const details = readDetails();
   applyCorrections(details);

@@ -1,14 +1,18 @@
 import { recordPhotos } from './src/sharedHouses.mjs';
 import { archiveCredit } from './src/photoCredits.mjs';
 import { checkCredit } from './public-rights.mjs';
-import { existsSync } from 'node:fs';
+import { municipalPhotos } from './municipal-photos.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 export function inventory(load) {
   const data = (k) => load('data/' + k);
   const linked = data('links-only');
-  const items = [...data('history').catalog, ...data('region').catalog];
+  const region = data('region').catalog;
+  const regionalIds = new Set(region.map((o) => o.id));
+  const items = [...data('history').catalog, ...region];
   const catalog = new Map(items.map((o) => [o.id, o]));
   const credits = data('photos'),
     sup = data('supplement'),
@@ -18,6 +22,7 @@ export function inventory(load) {
     parts = data('research').ensembles;
   const photos = new Map(),
     local = new Set(),
+    commons = new Set(),
     additions = load('src/additions');
   const wiki = 'https://commons.wikimedia.org/wiki/File:';
   const fileUrl = (name, base = wiki) => base + encodeURIComponent(name.replaceAll(' ', '_'));
@@ -57,10 +62,16 @@ export function inventory(load) {
     assert.equal(record.url, url, file);
     assert.deepEqual([record.author, record.license, record.terms], [author, license, terms], file);
     if (id) record.ids.add(id);
-    if (direct && id && mode === 'В атласе') local.add(id);
+    if (direct && id && mode === 'В атласе') {
+      local.add(id);
+      if (url.startsWith(wiki)) commons.add(id);
+    }
     photos.set(file, record);
   }
   for (const o of items) {
+    for (const part of parts[o.id] || []) {
+      if (part.image) assert.equal(catalog.get(part.id)?.image, part.image, o.id);
+    }
     for (const obj of [o, ...(parts[o.id] || []).map((x) => catalog.get(x.id))]) {
       if (!obj.image) continue;
       const n = obj.image,
@@ -117,7 +128,78 @@ export function inventory(load) {
   }
 
   for (const file in linked) assert.ok(photos.has(file) && linked[file].reason, file);
-  return { catalog, photos, local, additions, add, linked };
+  // These sources have their own rights ledger, separate from the Commons CSV.
+  const pilotPhotos = new Map();
+  const attach = (place, record, { caption, year }) => {
+    assert.ok(catalog.has(place) && caption && /^\d{4}$/.test(year), place);
+    const group = pilotPhotos.get(place) || [];
+    group.push({ ...record, caption, year });
+    pilotPhotos.set(place, group);
+    local.add(place);
+  };
+  const reused = new Map(municipalPhotos().map((entry) => [entry.id, entry]));
+  const originals = new Set([...reused.values()].map(({ p }) => p.sha256));
+  let national;
+  for (const entry of municipalPhotos(data('pilot-domophoto'), 'domophoto')) {
+    const { p } = entry;
+    const place = catalog.get(p.place);
+    assert.ok(place, p.source);
+    assert.equal(place.address, p.address, p.source);
+    // Rural entries often have no house number. A village name alone is not unique.
+    if (regionalIds.has(p.place) || !p.address || p.location) {
+      const { reg, title, district, town, lat, lon } = place;
+      assert.ok(town && district, p.source);
+      if (lat === null && lon === null) {
+        assert.match(reg, /^36\d{13}$/, p.source);
+        assert.match(p.address, /, \d+[а-я]?$/iu, p.source);
+        assert.equal(p.title.toLowerCase(), (town + ', ' + p.address).toLowerCase(), p.source);
+      } else {
+        assert.ok(Number.isFinite(lat) && Number.isFinite(lon), p.source);
+      }
+      assert.deepEqual(p.location, { reg, title, district, town, lat, lon }, p.source);
+    }
+    // A matching registry number can still point to a neighbouring church.
+    // Only share explicitly reviewed records with unchanged national coordinates.
+    if (p.national) {
+      national ??= new Map(
+        JSON.parse(gunzipSync(readFileSync(new URL('./data/empire/36.gz', import.meta.url))))
+          .map(([reg, title, , , pt]) => [reg, { reg, title, pt }])
+      );
+      assert.ok(p.location?.reg && p.national.reg === place.reg && Number.isFinite(place.lat), p.source);
+      assert.deepEqual(p.national, national.get(place.reg), p.source);
+      const [lon, lat] = p.national.pt;
+      const metres = 111000 * Math.hypot(lat - place.lat, (lon - place.lon) * Math.cos(lat * Math.PI / 180));
+      assert.ok(metres <= 30, p.source);
+    }
+    assert.ok(!originals.has(p.sha256), p.source);
+    originals.add(p.sha256);
+    attach(p.place, entry, p);
+    // The eastern facade identifies the main house within the Repnoye estate.
+    if (entry.id === '208654') {
+      const house = catalog.get('3630029001');
+      assert.deepEqual([p.place, place.reg, house.reg], ['3630029000', '361521410230005', '361511410230015']);
+      assert.equal(p.sha256, 'cba9dda43ab40d0dd9a47d7672b83ac40a82ba8cec9396c33bcf901b640ef25e');
+      attach(house.id, entry, p);
+    }
+  }
+  // Reuse only independently reviewed photographs, never infer a match from proximity.
+  for (const [place, link] of Object.entries(data('pilot-photo-links'))) {
+    const entry = reused.get(link.reg);
+    const record = catalog.get(place);
+    // Both buildings are visible in this frame. The city warehouse has no registry number.
+    if (place === '3640008002') {
+      assert.deepEqual([record.reg, record.title, record.address, record.lat, record.lon],
+        ['', 'Склад', 'Свечной переулок, 1', 51.6519944, 39.195807]);
+      assert.equal(link.reg, '361410050170005');
+      assert.equal(link.source, 'https://domophoto.ru/photo/179346/');
+      assert.equal(link.localSha256, 'f86a91faa758b44e48c7fb592a99cf5e84eb2a1a087d84f156a2ae65acc481c3');
+    } else {
+      assert.equal(record?.reg, link.reg, place);
+    }
+    assert.ok(entry && entry.p.source === link.source && entry.p.localSha256 === link.localSha256, place);
+    attach(place, entry, link);
+  }
+  return { catalog, photos, local, commons, additions, add, linked, pilotPhotos };
 }
 
 export const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');

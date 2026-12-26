@@ -32,6 +32,7 @@ import { featured } from './eras';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
+import { hasPhotoSource } from './photoSources.mjs';
 import './pilot.css';
 
 const photoFilter = 'С фото';
@@ -185,6 +186,7 @@ const labels = {
 const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
 const filters = {
   [photoFilter]: hasObjectPhoto,
+  'Фото только по ссылке': (x) => !hasObjectPhoto(x) && hasPhotoSource(x),
   'Имперские объекты': (x) => epochKeys(x).includes('Имперский'),
   'Советские объекты': (x) => epochKeys(x).includes('Советский'),
   [pairFilter]: (x) => x.pair,
@@ -193,11 +195,12 @@ const filters = {
   'Ссылка на областной каталог': (x) => x.regionUrl,
   'Галереи храмов': (x) => x.gallery || x.templeLinks?.length,
   'Архивные фото по ссылке': (x) => x.imperialPhotos?.length,
-  'Архивные фото на PastVu': (x) => x.pastId,
+  'Архивные фото на PastVu': (x) =>
+    x.pastId || x.imperialPhotos?.some(({ url }) => url.startsWith('https://pastvu.com/p/')),
   'Снимки в радиусе 100 м': (x) => x.hasNearby,
   'Несколько изображений': (x) => x.pictureCount + (x.article?.count || 0) > 1,
   'С описанием Викигида': (x) => supplement.notes[x.id],
-  'С фото на Викискладе': (x) => x.image,
+  'С фото на Викискладе': (x) => x.hasCommonsPhoto,
   'С фотоисториями': (x) => x.photo != null,
   Утраченные: (x) => x.lost,
   'Без датировки': (x) => !x.year,
@@ -1147,7 +1150,7 @@ export function Directory({ mode, request, onEmpire }) {
           {wide && groupList}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
-              {atlas && (
+              {atlas && onEmpire && (
                 <button onClick={onEmpire} title="Общая карта регионов">
                   Россия
                 </button>

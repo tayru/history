@@ -43,10 +43,10 @@ const style =
   '.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:0 24px}' +
   '.regions li{padding:0}.regions a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px}' +
   '.regions a:hover{background:#e7f1f5}.regions small{white-space:nowrap;font-variant-numeric:tabular-nums}';
-function page(path, title, lead, content) {
+function page(path, title, lead, content, voronezhOnly = false) {
   const national = path.startsWith('regions/');
   const root = path === 'regions/' ? '../' : '../../';
-  const name = 'Исторический атлас России';
+  const name = voronezhOnly ? 'Воронеж и область · Исторический атлас' : 'Исторический атлас России';
   const canonical = national && !site ? '' : '<link rel="canonical" href="' + esc(domain + path) + '">';
   return (
     '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -218,7 +218,7 @@ function regionPages(pages) {
 }
 
 // Only publish records with a sourced chronology. No client-side code or copied images.
-export function readingPages({ history, region }) {
+export function readingPages({ history, region }, { voronezhOnly = false } = {}) {
   const pages = new Map();
   const street = streetRecords(history.catalog);
   const rename = region.renames.find((r) => r.place === 'Воронеж' && r.after === streetName);
@@ -260,7 +260,7 @@ export function readingPages({ history, region }) {
         ? '<p><a href="../../' + streetPath + '">Все дома на проспекте Революции</a></p>'
         : '');
     paths.set(o.id, path);
-    pages.set(path + 'index.html', page(path, title, timeline[0].text, text));
+    pages.set(path + 'index.html', page(path, title, timeline[0].text, text, voronezhOnly));
   }
   const intro =
     'В ' +
@@ -297,12 +297,13 @@ export function readingPages({ history, region }) {
         '</ul><small>Адреса по материалам Викигида · ' +
         link(history.terms, 'CC BY-SA 4.0') +
         '</small>' +
-        refs([...new Set(street.map((o) => history.editions[o.src]))])
+        refs([...new Set(street.map((o) => history.editions[o.src]))]),
+      voronezhOnly
     )
   );
   const pathsToIndex = ['', streetPath, ...paths.values()];
-  regionPages(pages);
-  if (site) pathsToIndex.push('regions/', ...regions.map(([id]) => 'regions/' + id + '/'));
+  if (!voronezhOnly) regionPages(pages);
+  if (!voronezhOnly && site) pathsToIndex.push('regions/', ...regions.map(([id]) => 'regions/' + id + '/'));
   pages.set(
     'sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

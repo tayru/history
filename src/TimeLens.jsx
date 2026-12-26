@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { commonsThumbs, tryNextImage } from './commonsThumbs.mjs';
-import { licenseName } from './photoCredits.mjs';
+import { displayAuthor, editionNote, licenseName } from './photoCredits.mjs';
 import { cardNotes } from './data';
 import './time-lens.css';
 
@@ -17,17 +17,19 @@ function Reference({ href, children }) {
 function Attribution({ frame }) {
   const license = licenseName(frame.license);
   const card = cardNotes[frame.url];
+  const revision = frame.revision || card?.revision;
   return (
     <div className="tlCredit">
       <p>
-        <b>{frame.year}</b> · {frame.author}
+        <b>{frame.year}</b> · {card?.attributed && 'По данным Викисклада · '}{displayAuthor(frame.author)}
       </p>
       <div>
         <Reference href={frame.url}>Источник</Reference>
         {frame.terms ? <Reference href={frame.terms}>{license}</Reference> : license}
-        {frame.revision && <Reference href={frame.revision}>Версия описания</Reference>}
+        {revision && <Reference href={revision}>Версия описания</Reference>}
       </div>
-      {card && (
+      {editionNote(card) && <p className="cardNote">{editionNote(card)}</p>}
+      {card?.note && (
         <p className="cardNote">
           {card.note}
           {card.url && (

@@ -31,6 +31,8 @@ let cards = 0,
   risk = 0,
   local = 0;
 const unique = new Set();
+const originals = require('../data/empire/towiki-review.json').records;
+const checkedOrigins = new Set();
 for (const [reg, title, , , , , , , , facts] of rows) {
   const pictures = picturesFor(reg);
   if (!pictures) continue;
@@ -44,7 +46,21 @@ for (const [reg, title, , , , , , , , facts] of rows) {
       const file = decodeURIComponent(p.url.split('/wiki/File:')[1]);
       const hash = require('node:crypto').createHash('md5').update(file).digest('hex');
       const audit = require('../data/empire/photo-expansion.json')[reg];
-      if (audit?.smallOriginal) {
+      const proof = originals[reg];
+      if (proof) {
+        assert.equal(file, proof.file);
+        assert.equal(p.author, proof.author);
+        assert.equal(p.license, proof.license);
+        assert.equal(p.terms, proof.terms);
+        assert(render(p.provenance).includes(proof.originRevision));
+        assert(render(p.provenance).includes(proof.title));
+        checkedOrigins.add(reg);
+      }
+      if (proof && proof.width < 960) {
+        assert(proof.width >= 400 && /\.jpe?g$/i.test(file));
+        assert.equal(p.src, 'https://upload.wikimedia.org/wikipedia/commons/' +
+          hash[0] + '/' + hash.slice(0, 2) + '/' + encodeURIComponent(file));
+      } else if (audit?.smallOriginal) {
         assert.equal(decodeURIComponent(p.src), decodeURIComponent(audit.preview));
         assert.match(p.src, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
       } else {
@@ -64,6 +80,7 @@ for (const [reg, title, , , , , , , , facts] of rows) {
   }
 }
 console.log({ cards, total, unique: unique.size, risk, local });
+assert.deepStrictEqual(checkedOrigins, new Set(Object.keys(originals)));
 assert(cards >= 620 && total >= cards && unique.size > 620 && risk > 0 && local > 0);
 
 // Render the production record and national adapter together with isolated map and archive services.
@@ -80,6 +97,7 @@ const services = {
   useApp: () => ({}),
   useArticle: () => [],
   satellite1964: empty,
+  hasPhotoSource: require('../src/photoSources.mjs').hasPhotoSource,
   covered: () => false,
   archiveData: { editions: {} },
   regionData: { editions: {} },

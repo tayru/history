@@ -6,6 +6,8 @@ import { addressIndex, oldNamesIndex } from '../src/address.mjs';
 import { recordDates } from '../src/period.mjs';
 import { streetLines, streetView } from '../src/streetLines.mjs';
 import { streetRecords } from '../src/street.mjs';
+import { collectionViews, oldViews } from '../src/oldViews.mjs';
+import { hasPhotoSource } from '../src/photoSources.mjs';
 import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
 const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
@@ -43,14 +45,57 @@ test('Номер дома учитывает литеры и старые наз
 });
 const dataSources = data('history').sources;
 test('Дореволюционные фото сторонних архивов остаются ссылками на конкретные материалы', () => {
+  const museum = new Map([
+    ['https://museum-vrn.ru/eksponats/eksponat-7970/', '3600047000'],
+    ['https://voronezhliter.ru/kollekcii/eksponat-20571/', '3610016000'],
+    ['https://www.voronezhliter.ru/files/catalogs/katalog-bunin.pdf#page=64', '3630002000'],
+  ]);
+  const archive = data('imperial-photos');
+  for (const [url, id] of museum) assert.ok(archive[id]?.some((link) => link.url === url));
   const ids = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));
-  for (const [id, links] of Object.entries(data('imperial-photos'))) {
+  for (const [id, links] of Object.entries(archive)) {
     assert.ok(ids.has(id));
     assert.equal(new Set(links.map((l) => l.url)).size, links.length);
     for (const { title, url } of links) {
       assert.ok(title);
-      assert.match(url, /^https:\/\/(?:pastvu\.com\/p|russiainphoto\.ru\/photos)\/\d+\/?$/);
+      if (museum.has(url)) {
+        assert.equal(id, museum.get(url));
+        continue;
+      }
+      assert.match(url, /^https:\/\/(?:(?:pastvu\.com\/p|russiainphoto\.ru\/photos)\/\d+\/?|commons\.wikimedia\.org\/\?curid=\d+)$/);
     }
+  }
+});
+test('Обычная ссылка в справке и соседние кадры не считаются фотоисточниками', () => {
+  assert.equal(hasPhotoSource({ story: { url: 'https://example.org/' }, hasNearby: true }), false);
+  assert.ok(hasPhotoSource({ story: { sourceHasPhoto: true } }));
+  assert.ok(hasPhotoSource({ domophotoBuilding: 122215 }));
+  assert.ok(hasPhotoSource({ story: { photoReport: { url: 'https://example.org/' } } }));
+});
+test('Для исторических видов нужны проверенные локальные файлы и подписи', () => {
+  const proofs = data('pd-review');
+  const approved = Object.values(data('collection')).flat().filter((v) => collectionViews.has(v.file));
+  assert.equal(approved.length, 15);
+  for (const v of approved) {
+    const proof = proofs['collection/' + v.file + '.jpg'];
+    assert.equal(proof.source, v.url);
+    assert.equal(v.license, 'Public domain');
+    assert.match(proof.template, /^PD-/);
+    assert.ok(proof.revision && proof.originalSha1 && proof.copySha256 && v.author && v.date);
+  }
+  const [a, b] = approved;
+  const copy = { ...a, src: 'first.jpg' };
+  assert.equal(oldViews([], {}, { one: [copy], two: [copy, b] }).length, 1);
+  assert.equal(oldViews([], {}, { one: [{ ...copy, file: 'unknown' }] }).length, 0);
+});
+test('Уличные виды ведут к отдельным кадрам до 1917 года', () => {
+  const { frames } = data('nearby');
+  const entries = data('old-streets').filter((row) => row.archiveId);
+  assert.ok(entries.length >= 10);
+  for (const { archiveId } of entries) {
+    assert.ok(Number.isSafeInteger(archiveId) && archiveId > 0);
+    const [name, first, last] = frames[archiveId];
+    assert.ok(name && first > 1800 && first <= last && last < 1917);
   }
 });
 test('Улицы с привязкой открываются в пределах своего участка, спорные остаются в справочнике', () => {
@@ -201,7 +246,8 @@ test('Подложка обновляется после задержки, пл�
   await page.click('#fdItems .streetLink');
   assert.equal(await page.locator('.streetRow').count(), 45);
   await page.check('#onlyPairs');
-  assert.equal(await page.locator('.streetRow').count(), 6);
+  assert.equal(await page.locator('.streetRow').count(), 7);
+  assert.equal(await page.locator('.streetRow [data-rid="3600026000"]').count(), 1);
   // Both historic photographs of the railway headquarters now open only at the source.
   assert.equal(await page.locator('.streetRow [data-rid="3630023000"]').count(), 0);
   await page.locator('.streetRow .placeDetails').first().click();
@@ -248,16 +294,27 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.locator('.historicDirectory article').count(), data('old-streets').length);
   await page.click('[data-old-tab="views"]');
   // Six old views are now source links only. The image grid must omit them.
-  assert.equal(await page.locator('.oldViews figure').count(), 35);
+  assert.equal(await page.locator('.oldViews figure').count(), 50);
   for (const id of [2, 21, 32, 33, 112, 117])
     assert.equal(await page.locator('.oldViews img[src="' + id + '.jpg"]').count(), 0);
-  await page.locator('.oldViews button').first().click();
+  await page.locator('.oldViews figure > button').first().click();
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForSelector('.oldReader img[src^="collection/"]');
+  assert.equal(await page.innerText('.oldReaderNav span[aria-live]'), '50 из 50');
+  await page.click('.oldReader .photoTerms button');
+  await page.waitForSelector('.oldReader .photoDisclosure a[href^="https://commons.wikimedia.org/"]');
+  await page.click('.oldReader [aria-label="Следующий вид"]');
+  assert.equal(await page.innerText('.oldReaderNav span[aria-live]'), '1 из 50');
+  assert.equal(await page.locator('.oldReader .photoDisclosure').count(), 0);
   await page.keyboard.press('Escape');
   await page.waitForSelector('.oldViews');
   await page.click('[data-old-tab="events"]');
   assert.equal(await page.locator('.imperialEvent').count(), 46);
   await page.click('[data-old-tab="streets"]');
   await page.fill('#oldQuery', 'Большая Девицкая');
+  const directory = page.locator('.historicDirectory');
+  await directory.locator('article:has-text("Платонова") a[href="https://pastvu.com/p/172075"]').waitFor();
+  await directory.locator('article:has-text("9 Января") a[href="https://pastvu.com/p/182504"]').waitFor();
   await page.click('article:has-text("Платонова") .historicFilter');
   await page.click('#listReturn');
   assert.equal(await page.innerText('#placeCount'), '11');

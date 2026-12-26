@@ -12,8 +12,28 @@ const archive = JSON.parse(
   gunzipSync(readFileSync(new URL('../data/empire/commons.json.gz', import.meta.url)))
 );
 const { records, summary } = reviewed;
-const { main, extra, links, withheld } = regionalMedia(index, blocked);
+const { main, extra, links, withheld, municipal } = regionalMedia(index, blocked);
 const filename = (url) => decodeURIComponent(url.split('/wiki/File:')[1]).replaceAll(' ', '_');
+
+test('Локальные снимки из отдельного реестра принадлежат именно своим карточкам', () => {
+  const entries = JSON.parse(
+    readFileSync(new URL('../data/empire/municipal-photos.json', import.meta.url))
+  );
+  assert.equal(municipal.size, Object.keys(entries).length);
+  for (const [id, record] of Object.entries(entries)) {
+    assert.equal(municipal.get(id), 'municipal/' + id + '.jpg');
+    assert.equal(main[id].image, municipal.get(id));
+    assert.equal(main[id].credit[0], record.source);
+    assert.equal(main[id].credit[2], record.license);
+    assert.equal(main[id].credit[3], record.licenseUrl);
+    if (record.source.startsWith('https://domophoto.ru/')) {
+      assert.match(record.photoPageSha256, /^[0-9a-f]{64}$/);
+      assert.match(record.buildingPageSha256, /^[0-9a-f]{64}$/);
+      assert.notEqual(record.photoPageSha256, record.buildingPageSha256);
+    }
+    assert.ok(!withheld.has(id));
+  }
+});
 
 test('Сверка охватывает исходные привязки и FAL, все уточнения попадают в подписи', () => {
   const targets = new Set([

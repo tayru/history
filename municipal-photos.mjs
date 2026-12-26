@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import records from './data/empire/municipal-photos.json' with { type: 'json' };
 
-export function municipalPhotos(entries = records) {
+export function municipalPhotos(entries = records, folder = 'municipal') {
+  if (!['municipal', 'domophoto'].includes(folder)) throw Error('Неизвестный каталог фотографий');
   const seen = new Set();
   return Object.entries(entries).map(([id, p]) => {
     const moscow = /^77\d{13}$/.test(id) &&
@@ -29,7 +30,15 @@ export function municipalPhotos(entries = records) {
       !p.match || !p.rights || !p.changes || !Number.isFinite(Date.parse(p.checkedAt)) ||
       !/^[a-f0-9]{64}$/.test(p.sha256) || seen.has(p.sha256) || seen.has(p.localSha256)
     ) throw Error('Проверить источник фотографии ' + id);
-    const file = 'municipal/' + id + '.jpg';
+    if (domo && (!/^[a-f0-9]{64}$/.test(p.photoPageSha256) ||
+        !/^[a-f0-9]{64}$/.test(p.buildingPageSha256) || p.photoPageSha256 === p.buildingPageSha256))
+      throw Error('Нет подтверждения страниц ДомоФото ' + id);
+    if (folder === 'domophoto') {
+      if (!domo || !/^\d+$/.test(id) || p.source !== 'https://domophoto.ru/photo/' + id + '/' ||
+          !p.author.trim() || (!p.address && !p.location) || !p.caption || !/^\d{4}$/.test(p.year))
+        throw Error('Проверить публикацию ДомоФото ' + id);
+    } else if (!/^\d{15}$/.test(id)) throw Error('Проверить номер объекта ' + id);
+    const file = folder + '/' + id + '.jpg';
     const bytes = readFileSync(new URL('./data/' + file, import.meta.url));
     if (createHash('sha256').update(bytes).digest('hex') !== p.localSha256)
       throw Error('Изменилась копия фотографии ' + id);

@@ -271,7 +271,9 @@ function Sheet({ o, pin, items }) {
           title: 'Места поблизости · ' + (near.length - 1),
         };
     })(),
-    coordinateNote: (d.approx ? 'Приблизительно · ' : '') + coordinateSource(d),
+    coordinateNote:
+      (d.complexSource ? 'Приблизительно, по комплексу · ' : d.approx ? 'Приблизительно · ' : '') +
+      coordinateSource(d),
     views: recordPhotos(o).filter(
       (p) =>
         !p.remote ||
@@ -288,6 +290,9 @@ function Sheet({ o, pin, items }) {
         {d.pointRevision && (
           <p>
             <Link url={d.pointRevision}>Координаты · {coordinateSource(d)}</Link>
+            {d.complexSource && (
+              <> · <Link url={d.complexSource}>Расположение комплекса</Link></>
+            )}
             {d.source === 'osm' && (
               <>
                 {' '}· ориентир по {d.pointByName ? 'названию и местоположению' : 'современному адресу'}, внутри контура здания.{' '}
@@ -1202,7 +1207,7 @@ function Region({ route, change, select, back }) {
                     <figure className="galleryTile" key={o.id}>
                       <button onClick={() => detail(o)} data-rid={o.id}>
                         <Preview p={p} />
-                        <strong>{o.title}</strong>
+                        <strong>{p.siteNote ? p.title : o.title}</strong>
                       </button>
                       <figcaption>
                         {regionName(o.code)} · {o.year}

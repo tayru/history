@@ -15,7 +15,14 @@ const fields = {
   ImageDescription: 'Дом купца, Бобров, улица Кирова, 30. 361410064300005',
 };
 const own = '|source={{own}}\n{{self|cc-by-sa-4.0}}';
-function check(changes = {}, object = o, text = '', rights = own, host = 'upload.wikimedia.org') {
+function check(
+  changes = {},
+  object = o,
+  text = '',
+  rights = own,
+  host = 'upload.wikimedia.org',
+  title = 'File:a.jpg'
+) {
   const extmetadata = Object.fromEntries(
     Object.entries({ ...fields, ...changes }).map(([k, value]) => [k, { value }])
   );
@@ -24,6 +31,7 @@ function check(changes = {}, object = o, text = '', rights = own, host = 'upload
     { sources: ['geo'] },
     {
       pageid: 123,
+      title,
       revisions: [{ slots: { main: { '*': text + '\n' + rights } } }],
       imageinfo: [
         {
@@ -40,6 +48,30 @@ test('Точная привязка фото сохраняет авторств
   assert.equal(check().item.author, fields.Artist);
   assert.equal(check().item.terms, fields.LicenseUrl.slice(0, -1));
 });
+test('Лицензия на фото здания не подтверждает права на другие произведения в кадре', () => {
+  for (const label of [
+    'Мемориальная доска',
+    'Скульптура',
+    'Памятная доска',
+    'Бюст',
+    'Мозаика',
+    'Барельеф',
+    'Мурал',
+  ]) {
+    assert.ok(check({ ImageDescription: label + ' на фасаде. ' + fields.ImageDescription }).skip, label);
+    assert.ok(check({}, o, '', own, undefined, 'File:' + label + '.jpg').skip, label);
+  }
+  for (const category of ['Memorial_plaques_in_Voronezh', 'Sculptures in Russia', 'Murals', 'Statues'])
+    assert.ok(check({}, o, '[[Category:' + category + ']]').skip, category);
+  assert.ok(check({}, o, '[[Category:Cultural heritage monuments in Voronezh]]').item);
+});
+test('Дом 30 не равнозначен корпусу 3 или строению 2 этого дома', () => {
+  for (const suffix of [' корпус 3', ', к. 3', ' стр. 2', ' строение 2', ' лит. А'])
+    assert.ok(
+      check({ ImageDescription: fields.ImageDescription.replace('30.', '30' + suffix + '.') }).skip,
+      suffix
+    );
+});
 test('Для уменьшенной копии допустимы только серверы изображений Wikimedia', () => {
   const cc0 = {
     LicenseShortName: 'CC0',
@@ -48,7 +80,11 @@ test('Для уменьшенной копии допустимы только �
   const result = check(cc0, o, '', '|source={{own}}\n{{self|cc-zero}}', 'thumb.wikimedia.org');
   assert.equal(result.item.terms, 'https://creativecommons.org/publicdomain/zero/1.0');
   assert.match(result.src, /^https:\/\/thumb\.wikimedia\.org\//);
-  for (const host of ['thumb.wikimedia.org.example.org', 'thumb.wikimedia.org@example.org', 'example.org'])
+  for (const host of [
+    'thumb.wikimedia.org.example.org',
+    'thumb.wikimedia.org@example.org',
+    'example.org',
+  ])
     assert.ok(check({}, o, '', own, host).skip);
 });
 test('Автоподбор не импортирует копии из стороннего архива и спорные лицензии', () => {

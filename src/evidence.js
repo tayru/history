@@ -2,6 +2,11 @@ import { period } from './period.mjs';
 import { archiveCredit } from './photoCredits.mjs';
 
 function frameYear({ date }) {
+  // Upper bound for sorting and archive filters only. Show the original date in comparisons.
+  if (date === 'вторая половина XIX века') return 1900;
+  if (date === 'не позднее 1913') return 1913;
+  const approximate = /^ок(?:оло|\.)\s*(\d{4})$/iu.exec(date);
+  if (approximate) return Number(approximate[1]);
   if (date === 'Конец XIX — начало XX века') return 1900;
   if (date === 'Начало XX века') return 1900;
   if (date === 'до 7 ноября 1917') return 1917;

@@ -10,6 +10,7 @@ import { readingPages } from '../pages.mjs';
 import { archiveCredit } from '../src/photoCredits.mjs';
 import { permissionsFor } from '../regional-access.mjs';
 import { inventory } from '../media-inventory.mjs';
+import { bridgePhotos } from '../src/sharedHouses.mjs';
 
 const load = (k) => JSON.parse(readFileSync(new URL('../' + k + '.json', import.meta.url)));
 const base = {
@@ -243,21 +244,93 @@ test('Публичная папка содержит только материа
     assert.ok(built.empireMedia[id].credit[1].includes(p.author));
     assert.equal(built.empireMedia[id].credit[3], p.licenseUrl);
   }
+  const places = new Map([...built.history.catalog, ...built.region.catalog].map((o) => [o.id, o]));
+  const national = new Set(all.map((row) => row[0]));
+  for (const [place, items] of inventory(load).pilotPhotos) {
+    const views = places.get(place).licensedViews;
+    assert.equal(views.length, items.length);
+    for (const { p, file, bytes, year, caption } of items) {
+      expected.add(file);
+      assert.deepEqual(readFileSync('dist/web/' + file), bytes);
+      assert.equal(built.images[file], file);
+      const view = views.find((v) => v.image === file);
+      assert.equal(view.url, p.source);
+      assert.equal(view.author, p.author);
+      assert.equal(view.license, p.license);
+      assert.equal(view.terms, p.licenseUrl);
+      assert.equal(view.date, year);
+      assert.equal(view.title, caption);
+      assert.ok(built.cardNotes[view.url].note.includes(p.changes));
+      assert.equal(built.cardNotes[view.url].url, p.building);
+      const shared = shell.bridge.find((o) => o.id === place && o.reg === p.location?.reg);
+      if (p.national) {
+        assert.ok(national.has(p.national.reg));
+        assert.deepEqual(shared?.items?.find((v) => v.url === p.source), { ...view, src: file });
+        assert.deepEqual(shell.cardNotes[view.url], built.cardNotes[view.url]);
+      } else {
+        assert.ok(!shared?.items?.some((v) => v.url === p.source));
+      }
+    }
+  }
   checkWebTree('dist/web', expected);
   expected.delete('index.html');
   assert.throws(() => checkWebTree('dist/web', expected), /index.html/);
 });
+test('Снимки с другим или пустым номером ЕГРОКН не переходят в российский каталог', () => {
+  for (const [reg, catalogueReg] of [['', ''], ['123', '456'], ['123', undefined]]) {
+    const place = { reg, licensedViews: [{ catalogueReg, image: 'jpg' }] };
+    assert.equal(bridgePhotos(place, {}, { jpg: 'file' }), undefined);
+  }
+});
+test('Областная привязка требует подтверждённого места даже без номера дома', () => {
+  const missingPoint = load('data/pilot-domophoto');
+  Object.values(missingPoint).find((p) => p.location?.lat === null).title = 'Борисоглебск, Ленинская улица, 84';
+  assert.throws(() => inventory((k) => (k === 'data/pilot-domophoto' ? missingPoint : load(k))));
+  const changed = load('data/pilot-domophoto');
+  Object.values(changed).find((p) => p.national).national.pt[0] += 0.001;
+  assert.throws(() => inventory((k) => (k === 'data/pilot-domophoto' ? changed : load(k))));
+  for (const field of ['town', 'district', 'lat', 'lon', 'title', 'reg']) {
+    const records = load('data/pilot-domophoto');
+    const photo = Object.values(records).find((p) => p.location && !p.address);
+    photo.location[field] = null;
+    assert.throws(() => inventory((k) => (k === 'data/pilot-domophoto' ? records : load(k))));
+  }
+});
+test('Привязка ДомоФото требует совпадения карточки, снимка, источника и лицензии', () => {
+  const change = (name, field, value) => (k) => {
+    const records = load(k);
+    if (k === 'data/' + name) Object.values(records)[0][field] = value;
+    return records;
+  };
+  for (const [field, value] of [
+    ['address', 'Другой адрес'],
+    ['source', 'https://domophoto.ru/photo/999999999/'],
+    ['license', 'Copyright'],
+    ['localSha256', '0'.repeat(64)],
+    ['photoPageSha256', ''],
+  ])
+    assert.throws(() => inventory(change('pilot-domophoto', field, value)));
+  for (const field of ['reg', 'localSha256', 'source'])
+    assert.throws(() => inventory(change('pilot-photo-links', field, '')));
+});
 test('Допуск к снимку требует точного URL и ссылки на основание без передачи документа в браузер', () => {
   const src = 'https://vrn-heritage.ru/wp-content/uploads/2022/09/1.jpg';
-  const grant = { id: 1, src, author: 'Автор', proof: 'проверено' };
+  const document = Buffer.from('abc');
+  const grant = { id: 1, src, author: 'Автор', proof: 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' };
+  const readProof = (key) => { assert.equal(key, grant.proof); return document; };
   assert.deepEqual(permissionsFor(2, [grant]), []);
-  assert.deepEqual(permissionsFor(1, [grant]), [{ src, author: 'Автор' }]);
+  assert.deepEqual(permissionsFor(1, [grant], readProof), [{ src, author: 'Автор' }]);
+  assert.throws(() => permissionsFor(1, [grant], () => Buffer.from('other')));
+  assert.throws(() => permissionsFor(1, [grant], () => null));
+  assert.throws(() => permissionsFor(1, [grant, grant], readProof));
   for (const change of [
     { proof: '' },
+    { proof: 'проверено' },
+    { proof: '../document' },
     { author: '' },
     { src: src + '?next' },
     { src: src.replace('/09/', '/../') },
     { src: src.replace('.ru', '.ru.evil') },
   ])
-    assert.throws(() => permissionsFor(1, [{ ...grant, ...change }]));
+    assert.throws(() => permissionsFor(1, [{ ...grant, ...change }], () => document));
 });

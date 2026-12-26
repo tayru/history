@@ -870,7 +870,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/336074/",
     "buildingTitle": "Дербент, Улица Пушкина, 16 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "0b08eeaccbd2f00536488f4439f8fa17c682cd0f8f4a3f2f2433ecb1164f8a89",
+    "buildingPageSha256": "df8c79f4011bab6367b31f7aaa64a49e8ac2a316438bc2325995a9985d5dd393",
+    "pagesCheckedAt": "2026-12-26T10:18:59.925298+00:00"
   },
   "441510311550035": {
     "url": "https://domophoto.ru/photo/02/20/90/220905.jpg",
@@ -882,17 +885,20 @@
     "terms": "https://domophoto.ru/photo/220905/",
     "checkedAt": "2026-12-20",
     "sha256": "42d1004aa700020114fa82731ba1c50f367099a2fb0bf6736bd5ee38316e84fe",
-    "localSha256": "1c1af093e318ee3f4a5379bb10bb9102fe30b6a9f5f6cef0a964530c650e4c8c",
+    "localSha256": "e942b932616dacbe07bf8c84175547d6cc3fe2081c859f0fdb48d9d9a76546c7",
     "width": 1300,
     "height": 820,
     "localWidth": 1280,
     "localHeight": 807,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Кострома, Улица Симановского, 15 – Проекты 2-этажных домов до 1920 года — ДомоФото. Расстояние между точками каталогов 32.4 м. На странице фотографии прямо указано это здание; внешний вид проверен на снимке.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/265180/",
     "buildingTitle": "Кострома, Улица Симановского, 15 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "61cd737735b9d45afc169bc3becb6ee9b892152dfa95830e09374c4d728055bd",
+    "buildingPageSha256": "60dfcc1647534d088c6d186b4477125247e1d76a0c74fb7f133f66cfa0338a5f",
+    "pagesCheckedAt": "2026-12-26T10:18:59.945093+00:00"
   },
   "762111337650024": {
     "url": "https://domophoto.ru/photo/01/84/00/184007.jpg",
@@ -914,7 +920,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/232210/",
     "buildingTitle": "Тутаев, Казанская улица, 9 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "61073048bf6962fe36bd29490ce27aa43c656cc5d1eac4831d3dcaf789fc5525",
+    "buildingPageSha256": "62afb6dc82e885c25467e13d68f67456d123a5671b45ac048206cd7e2091a390",
+    "pagesCheckedAt": "2026-12-26T10:19:00.975488+00:00"
   },
   "762311387310004": {
     "url": "https://domophoto.ru/photo/00/87/35/87357.jpg",
@@ -936,7 +945,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/132937/",
     "buildingTitle": "Переславль-Залесский, Улица Нагорная Крестьянка, 3 – Православные сооружения — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1d3bf50d2860f35cecf3658a12f831a5a11ac60798f5df7f38dc49e8185256cf",
+    "buildingPageSha256": "57fc39ae0ca5d4ecbce087cfb1c568c6c1465e0b77955fa1c44c59feef4f18d1",
+    "pagesCheckedAt": "2026-12-26T10:19:00.992127+00:00"
   },
   "761410266350006": {
     "url": "https://domophoto.ru/photo/03/20/54/320541.jpg",
@@ -960,7 +972,10 @@
     "buildingTitle": "Данилов, Соборная площадь, 5 – Учебные заведения — ДомоФото",
     "registryIds": [
       "761410266350006"
-    ]
+    ],
+    "photoPageSha256": "590b375d0888bb043c8e544280f41fa7f6685886d4a4692e0b9a1f3f2716c004",
+    "buildingPageSha256": "6eddf1cce7b9703e0fb0c9731bfe565ea7c1af27ea86d3573fb721b0fd31523b",
+    "pagesCheckedAt": "2026-12-26T10:19:01.991116+00:00"
   },
   "501811313230005": {
     "url": "https://domophoto.ru/photo/02/58/77/258779.jpg",
@@ -982,7 +997,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/307948/",
     "buildingTitle": "Сергиев Посад, Проспект Красной Армии, 123 – Профессионально-технические училища, техникумы, колледжи — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "901e8c872f95e25f99a0464afb90e3c625aa69ebeb781c0b69242fbc895ae6af",
+    "buildingPageSha256": "dc153aec6f5d77cf29c3f98dd7cda6c0c2cd8ba2061aad028826f66881f6ce52",
+    "pagesCheckedAt": "2026-12-26T10:19:02.037282+00:00"
   },
   "612611454190005": {
     "url": "https://domophoto.ru/photo/02/34/09/234096.jpg",
@@ -994,17 +1012,20 @@
     "terms": "https://domophoto.ru/photo/234096/",
     "checkedAt": "2026-12-20",
     "sha256": "34e866d938f8d1a279e1deaba840eaf0b7bf749cdaf1085f9b7f706d0710a431",
-    "localSha256": "0f323fdad2fac0bc22eb8b92802d98be034209744cf5fba5cac2adb725c43d65",
+    "localSha256": "c4672e5b246d80d8d0f579ede7546a90f100a605c52a476869cd993ec27ab4a0",
     "width": 1300,
     "height": 820,
     "localWidth": 1280,
     "localHeight": 807,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Таганрог, Александровская улица, 13 / Добролюбовский переулок, 17 – Проекты домов до 1920 года — ДомоФото. Расстояние между точками каталогов 11.1 м. На странице фотографии прямо указано это здание; внешний вид проверен на снимке.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/279980/",
     "buildingTitle": "Таганрог, Александровская улица, 13 / Добролюбовский переулок, 17 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "970fcd115dba50fc5efcf4eda5baee2171a2b6d3f7512bf0cd5e419645146cad",
+    "buildingPageSha256": "f0009f959442b5358d30ad46f4fb0684ee62b3aefdd4f0f4809545c77035dcee",
+    "pagesCheckedAt": "2026-12-26T10:19:03.086457+00:00"
   },
   "241710987950005": {
     "url": "https://domophoto.ru/photo/02/77/64/277649.jpg",
@@ -1016,18 +1037,21 @@
     "terms": "https://domophoto.ru/photo/277649/",
     "checkedAt": "2026-12-20",
     "sha256": "50255507fbac1041402e83cf0ed8a147e6f4c4f395e519497f4afb775c3a97aa",
-    "localSha256": "58567f7c16f4293cf8c70728558d6c228300e325c524d35af190a6b9dd01849e",
+    "localSha256": "f1da3ea1b16a343580641e3c3c13bc46555538172dfa61186bbdfad8aa4b0621",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Ачинск, Партизанская улица, 11 – Проекты 2-этажных домов до 1920 года — ДомоФото. Расстояние между точками каталогов 0.1 м. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. На фотографии — двухэтажный кирпичный дом № 11 справа, в кадре также соседний дом 11А.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/323982/",
     "buildingTitle": "Ачинск, Партизанская улица, 11 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "двухэтажный кирпичный дом № 11 справа, в кадре также соседний дом 11А"
+    "depictedPart": "двухэтажный кирпичный дом № 11 справа, в кадре также соседний дом 11А",
+    "photoPageSha256": "a0a5ea71b89f73312d0739a58e046ee55f55770a5a55f762ab8a9b852971e2c2",
+    "buildingPageSha256": "9f30bef359bae7f30f14896d71469142a7215378a9949a916a927de2995cc8fe",
+    "pagesCheckedAt": "2026-12-26T10:19:03.523627+00:00"
   },
   "482411428430015": {
     "url": "https://domophoto.ru/photo/02/71/74/271741.jpg",
@@ -1049,7 +1073,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/297115/",
     "buildingTitle": "Лебедянь, Советская улица, 23 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "8d7bbb3370a1aa612b26bd8903a3df34c88c8010ba7dc42c6c168c47ce4aa9f6",
+    "buildingPageSha256": "238fe37ed11226e19a78719413931bbba185410c738aece92461e16295a7f9c4",
+    "pagesCheckedAt": "2026-12-26T10:19:04.228542+00:00"
   },
   "022111346090004": {
     "url": "https://domophoto.ru/photo/01/68/15/168150.jpg",
@@ -1061,17 +1088,20 @@
     "terms": "https://domophoto.ru/photo/168150/",
     "checkedAt": "2026-12-20",
     "sha256": "d3b5909dfe0b2192e9692f998efcf0f39ccca7e9117d00612a9b8796a46f74c7",
-    "localSha256": "b9c7ec761ac33ffea1cc9a81f04c5e520318c177e7d0552fe55cfd5d690afba6",
+    "localSha256": "0c6d50e9638fb7ac801679187ba45fc209fe82b658b023c5ad4206103b16d6d1",
     "width": 1510,
     "height": 988,
     "localWidth": 1280,
     "localHeight": 838,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Уфа, Улица Карла Маркса, 43 – Проекты домов до 1920 года — ДомоФото. Расстояние между точками каталогов 1.6 м. На странице фотографии прямо указано это здание; внешний вид проверен на снимке.",
     "rights": "На индивидуальной странице фото указан автор Андрей Раздорских и лицензия CC BY-SA 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/149888/",
     "buildingTitle": "Уфа, Улица Карла Маркса, 43 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "06e8a7e7173e632e192afb239abef9a95ce07dffc87fbf7076f5f29404117dd8",
+    "buildingPageSha256": "0a7a6a0ac93f0ef86f2a4b7bcb7b777aa8916e9cd2f87a053b9b9bb88762a0e0",
+    "pagesCheckedAt": "2026-12-26T10:19:04.561774+00:00"
   },
   "241410076810005": {
     "url": "https://domophoto.ru/photo/02/77/65/277657.jpg",
@@ -1083,17 +1113,20 @@
     "terms": "https://domophoto.ru/photo/277657/",
     "checkedAt": "2026-12-20",
     "sha256": "a3904758581df24e06943fbf5563ef3ccf8ce45c5665f8f5b25aecf6fad8796d",
-    "localSha256": "3b490d53e4faf3e9ebc131589de735089431d44e01d178e07bc38d3c43599298",
+    "localSha256": "ef066f7871272d491f4072910cba1aea5b07c67f76c88cdf31e5ff54c3c1a0ab",
     "width": 1300,
     "height": 824,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Ачинск, Улица Ленина, 20Г – Проекты домов до 1920 года — ДомоФото. Расстояние между точками каталогов 1.7 м. На странице фотографии прямо указано это здание; внешний вид проверен на снимке.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/323991/",
     "buildingTitle": "Ачинск, Улица Ленина, 20Г – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "3fee050fdfb7877a6badf599d062a83d3e409aa41259c445b04603795c8e7c5b",
+    "buildingPageSha256": "f5259e1c86c9f79f5cf6d18c54bb48b43b11dbb6329924e4951341e32323d783",
+    "pagesCheckedAt": "2026-12-26T10:19:05.324309+00:00"
   },
   "361610521020005": {
     "url": "https://domophoto.ru/photo/02/42/86/242868.jpg",
@@ -1115,7 +1148,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/289158/",
     "buildingTitle": "Павловск, Проспект Революции, 13 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "f3ac661c727f2733ca4f1308020d940f4bda20d4827ecb7f5049a45ff6eaa5bd",
+    "buildingPageSha256": "48efbd233feb2b7f882027fe2d1e79d4946a1df45e2044b31f38ac945345f083",
+    "pagesCheckedAt": "2026-12-26T10:19:05.616178+00:00"
   },
   "631811335230006": {
     "url": "https://domophoto.ru/photo/01/30/53/130532.jpg",
@@ -1137,7 +1173,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/110605/",
     "buildingTitle": "Самара, Улица Куйбышева, 65 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "8a4144b018b86fdfe99c51a70509b876c3cf87c42c6326ac8e1088c80ed158a5",
+    "buildingPageSha256": "ef3588676d2d9b4a6a9c731067d9ef21b5b41c58806414d9754d1608589d7d94",
+    "pagesCheckedAt": "2026-12-26T10:19:06.634426+00:00"
   },
   "481510349050005": {
     "url": "https://domophoto.ru/photo/02/71/72/271723.jpg",
@@ -1159,7 +1198,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/297114/",
     "buildingTitle": "Лебедянь, Советская улица, 1 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "a7622c865df26cb4835372acc6425658f5ce718da9022a5227287a8e40f2cc18",
+    "buildingPageSha256": "c0d96a25cf3a6c057ea547cf9cf3b13ae51d4b6315f0fcd8b9f5b5fdca4dd4af",
+    "pagesCheckedAt": "2026-12-26T10:19:06.719426+00:00"
   },
   "742411415830005": {
     "url": "https://domophoto.ru/photo/01/08/81/108819.jpg",
@@ -1181,7 +1223,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/157659/",
     "buildingTitle": "Касли, Улица Свердлова, 83 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1889241f9241d37480bee107b1fc4b440af040d92b9aab8beb1984373cede5d4",
+    "buildingPageSha256": "27caa572250638b2d989732a221c7412defa35e6eaf35cc82ab0bca1bb9da587",
+    "pagesCheckedAt": "2026-12-26T10:19:07.737828+00:00"
   },
   "361410050170005": {
     "url": "https://domophoto.ru/photo/01/79/34/179346.jpg",
@@ -1203,7 +1248,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/89293/",
     "buildingTitle": "Воронеж, Свечной переулок, 1 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "53a56de5cfea7a99d68def614abb8dcbbe7d6acf4a67b175360d36cc46ae4bb9",
+    "buildingPageSha256": "c4f365a5af51a68a1f1e8042dfdd7b26406aa7e81d23dd44d5d1e66d5f8781af",
+    "pagesCheckedAt": "2026-12-26T10:19:07.885629+00:00"
   },
   "571410493450005": {
     "url": "https://domophoto.ru/photo/02/24/77/224775.jpg",
@@ -1225,7 +1273,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/269874/",
     "buildingTitle": "Ливны, Улица Ленина, 34 – Кирпичные, мелкоблочные и каменные многоквартирные жилые дома (проекты после 1957 года) — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "e17f4972676a34ad2f52bb61e915ebbf28a60eca50fd60fdd7fbfe091eccb548",
+    "buildingPageSha256": "363637fbbce5e4183920e11e8c272ec61815fae0477a7c18c1dee10808dadeab",
+    "pagesCheckedAt": "2026-12-26T10:19:08.727249+00:00"
   },
   "022111344410004": {
     "url": "https://domophoto.ru/photo/00/84/09/84096.jpg",
@@ -1248,7 +1299,10 @@
     "building": "https://domophoto.ru/building/130484/",
     "buildingTitle": "Уфа, Улица Пушкина, 77 – Проекты домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "двухэтажный оштукатуренный дом № 77 слева, рядом более высокий дом 79"
+    "depictedPart": "двухэтажный оштукатуренный дом № 77 слева, рядом более высокий дом 79",
+    "photoPageSha256": "6fabad53d35fbcf19bfdc9e9dec7a0ba09125c4290ff3b93ad13738a4eac0016",
+    "buildingPageSha256": "a3c5845fa333bded5e308d108ca6daa39660f1df1e02e0886a84bfa9ad3d2ce2",
+    "pagesCheckedAt": "2026-12-26T10:19:08.971226+00:00"
   },
   "641710801760005": {
     "url": "https://domophoto.ru/photo/03/05/20/305201.jpg?1",
@@ -1260,17 +1314,20 @@
     "terms": "https://domophoto.ru/photo/305201/",
     "checkedAt": "2026-12-20",
     "sha256": "3432adc1f16d894696a4b8d556d9c1d13d1b966d2e01fe4a547f7bf6fc33ecd1",
-    "localSha256": "c43d4796d30b79ce35a957a5d2ec8bb4f0cc1b1be42314a1748e2e275c3b0cc7",
+    "localSha256": "5f1344ceb81dfdc4e0c703a321e7cadf7386b7cfe69a2ada61058ca470778074",
     "width": 1300,
     "height": 769,
     "localWidth": 1280,
     "localHeight": 757,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Балаково, Улица Ленина, 35 – Проекты 1-этажных домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 3.8 м.",
     "rights": "На индивидуальной странице фото указан автор Александр_К и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/358224/",
     "buildingTitle": "Балаково, Улица Ленина, 35 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "cbe7f8236221f9f5ae92a616d0b1abd4824ef2c324bb06688e1de6116411a938",
+    "buildingPageSha256": "bcdc0540e81afbe84e6ff9ae9a2c9763e490c30be5ab29c3d15a51a10a9c4a5e",
+    "pagesCheckedAt": "2026-12-26T10:19:09.801350+00:00"
   },
   "262411410360005": {
     "url": "https://domophoto.ru/photo/02/59/12/259124.jpg",
@@ -1282,17 +1339,20 @@
     "terms": "https://domophoto.ru/photo/259124/",
     "checkedAt": "2026-12-20",
     "sha256": "34bc531fef5668635191f9e52bd68ee2aa7a65fa44e3b52a9f67a043f358e15f",
-    "localSha256": "17ea99126092f97a9db0807ccca7971eb5ae423402dc538ac52435132beb8022",
+    "localSha256": "c484be555a956da8d15bddbf8ea3ecd7cca0adcf4b91f6e995de13ad585329fe",
     "width": 1300,
     "height": 820,
     "localWidth": 1280,
     "localHeight": 807,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Пятигорск, Улица Карла Маркса, 12 – Проекты 3-этажных домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 4.3 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/245625/",
     "buildingTitle": "Пятигорск, Улица Карла Маркса, 12 – Проекты 3-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "3a5e0cc5c083f86b6696f03f2685e6308d88bfe6b6f109e64a130d8fdf74f2c9",
+    "buildingPageSha256": "1c57754a608382b69595335950cf61f71ee5afc3c281cb6178a7cf9d4eea49b9",
+    "pagesCheckedAt": "2026-12-26T10:19:09.975072+00:00"
   },
   "661710791320005": {
     "url": "https://domophoto.ru/photo/00/21/96/21963.jpg",
@@ -1314,7 +1374,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/44121/",
     "buildingTitle": "Ирбит, Советская улица, 16 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "6aca9e529c932f49e1f879b1fc8112e019d274f8394bf844d73366b3d6106422",
+    "buildingPageSha256": "4c143ba5deb1c5697a76b7ac2f83b9ec0221af34a23f1b574780c014572aa452",
+    "pagesCheckedAt": "2026-12-26T10:19:10.879652+00:00"
   },
   "021811327390005": {
     "url": "https://domophoto.ru/photo/00/85/62/85622.jpg",
@@ -1337,7 +1400,10 @@
     "building": "https://domophoto.ru/building/131604/",
     "buildingTitle": "Уфа, Улица Октябрьской Революции, 16 – Проекты 1-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "деревянный фасад дома Петровских, в подписи два объекта по одному адресу"
+    "depictedPart": "деревянный фасад дома Петровских, в подписи два объекта по одному адресу",
+    "photoPageSha256": "ff44950b051448e9c5bd01ba9ee2cb92a6edc84a489627bce70564fb8e59adb9",
+    "buildingPageSha256": "a95e22e3f843c45ce5d0b5c1ca30d191dcf62e170790f49e7479e1523178b952",
+    "pagesCheckedAt": "2026-12-26T10:19:10.961935+00:00"
   },
   "021911326180005": {
     "url": "https://domophoto.ru/photo/01/81/52/181524.jpg",
@@ -1359,7 +1425,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/154712/",
     "buildingTitle": "Уфа, Улица Октябрьской Революции, 63 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "d45d68f0302c6d3bb6edbf0ec1b9d351f87d6d7ded2b479c14423a93bd9ab5da",
+    "buildingPageSha256": "0ba0187d3871891d13a6c70dd604281dd61f00b9a0d5fa3e5a5db6c89a8f5751",
+    "pagesCheckedAt": "2026-12-26T10:19:11.847230+00:00"
   },
   "021610470640055": {
     "url": "https://domophoto.ru/photo/01/38/71/138710.jpg",
@@ -1381,7 +1450,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/193866/",
     "buildingTitle": "Уфа, Улица Карла Маркса, 55/1 – Казармы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "330d8c4267c506a3e0683639b2d34f9f431140a69d422e5a407d6f02db25d95b",
+    "buildingPageSha256": "1063e12c7fb662fa6081041a074329e535f4888f87560c29cd3473ee47c2a6ca",
+    "pagesCheckedAt": "2026-12-26T10:19:11.931862+00:00"
   },
   "742011364990004": {
     "url": "https://domophoto.ru/photo/01/09/12/109122.jpg",
@@ -1403,7 +1475,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/157862/",
     "buildingTitle": "Касли, Улица Свердлова, 79 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "2d8217b69b4d54930e66c6ff4b8bc52f9d41a4503222b7d03de45e136a7919e2",
+    "buildingPageSha256": "8e973b25b845ea76ad95b825cef4324ccc90554ee91d99851bb7dfd6a5b93cb4",
+    "pagesCheckedAt": "2026-12-26T10:19:12.898322+00:00"
   },
   "482411428420015": {
     "url": "https://domophoto.ru/photo/02/71/73/271735.jpg",
@@ -1425,7 +1500,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/297112/",
     "buildingTitle": "Лебедянь, Советская улица, 10 – Проекты 3-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "86db102822663f77ead906a18d2487c40bed1d2e069855ecf6250336cca915fa",
+    "buildingPageSha256": "adf7aaf7e1adadb304d831fe1211f2e6705b3ad5c79383cb3da2a597f8e1170f",
+    "pagesCheckedAt": "2026-12-26T10:19:13.181604+00:00"
   },
   "591410045270025": {
     "url": "https://domophoto.ru/photo/02/78/66/278665.jpg",
@@ -1447,7 +1525,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/324690/",
     "buildingTitle": "Чердынь, Юргановская улица, 53 – Усадьбы, мызы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "ebdbeee1d8a075f76b3bded6bd888881be860ef6033c010cd9f18e3678378f47",
+    "buildingPageSha256": "b3a851d263bcdcfd2fa85bb7c7b02780b92109eaa699fa560b622c6a96d4a0f0",
+    "pagesCheckedAt": "2026-12-26T10:19:13.935039+00:00"
   },
   "631410221010005": {
     "url": "https://domophoto.ru/photo/01/22/34/122347.jpg",
@@ -1469,7 +1550,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/165289/",
     "buildingTitle": "Самара, Улица Водников, 40 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "be8a95bb74214cf0f881393ff35cb8d5e7fb4479bdc389600d27fc381cf57314",
+    "buildingPageSha256": "be983c3a9825813ef17e12fd8f3730529fdafd05317e9c971d7157f499775dcb",
+    "pagesCheckedAt": "2026-12-26T10:19:14.238449+00:00"
   },
   "241410058310005": {
     "url": "https://domophoto.ru/photo/02/75/02/275028.jpg",
@@ -1481,17 +1565,20 @@
     "terms": "https://domophoto.ru/photo/275028/",
     "checkedAt": "2026-12-20",
     "sha256": "a4f1010bbc5712df21605a4d68a19403b6437cc1e35d6cd9974f449b5ab4627d",
-    "localSha256": "7e458f822c391291636cfb5b914332da9947f1bfe31ff4492ff2d58c5cc74eb8",
+    "localSha256": "01e1ef34eb7e3df331438086f908f9d7aa2f12ae237d726efbfa7451a5360799",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Минусинск, Набережная улица, 26 – Проекты домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 6.7 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/321212/",
     "buildingTitle": "Минусинск, Набережная улица, 26 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "9f4d8d0f9f79ec7dc798bafc49bea2c3390be47d8620a63b368750f09db2cd05",
+    "buildingPageSha256": "b7e44bcee05d186f445e367bbce94a2d1d3fc622e851be08d368c59e7d6f1da8",
+    "pagesCheckedAt": "2026-12-26T10:19:15.067165+00:00"
   },
   "241410069610005": {
     "url": "https://domophoto.ru/photo/02/75/03/275037.jpg",
@@ -1503,17 +1590,20 @@
     "terms": "https://domophoto.ru/photo/275037/",
     "checkedAt": "2026-12-20",
     "sha256": "20243eca29f447ce129d609c7a1a11d16aaf2e90566e1912aa2483962ea66507",
-    "localSha256": "6a8caed6d2d17a53add7bcdbae695e0022e2dc2ce33da89563125d4bfc7491a8",
+    "localSha256": "45473221dc45d556be09305867cb6c5b44d3d1e82cb26f151091104cc56529f0",
     "width": 1500,
     "height": 966,
     "localWidth": 1280,
     "localHeight": 824,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Минусинск, Октябрьская улица, 93 – Деревянные жилые дома (многоквартирные, проекты после 1957 года) — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 7.5 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/321193/",
     "buildingTitle": "Минусинск, Октябрьская улица, 93 – Деревянные жилые дома (многоквартирные, проекты после 1957 года) — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "b1484a8317fcaaaf1113c78f1f52400ce4c97a95e42c8a25a940a91a44aa6108",
+    "buildingPageSha256": "7a9007c487460547ca700ef644a76aa4ba0e52db1290a0f7100265cd7b07b2f9",
+    "pagesCheckedAt": "2026-12-26T10:19:15.247957+00:00"
   },
   "241410126740005": {
     "url": "https://domophoto.ru/photo/01/57/33/157330.jpg",
@@ -1535,7 +1625,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/210934/",
     "buildingTitle": "Минусинск, Набережная улица, 84 – Предприятия торговли — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "f0cfc08e3f6649ec05fb01ffdae2652d789055946d9f580f3054b07ad71c493f",
+    "buildingPageSha256": "1b541b8e82881ddc16ceeab10e0a2409a022c26fc0697d85114b963ae32d8e60",
+    "pagesCheckedAt": "2026-12-26T10:19:16.117415+00:00"
   },
   "022011331540005": {
     "url": "https://domophoto.ru/photo/02/28/84/228840.jpg",
@@ -1547,17 +1640,20 @@
     "terms": "https://domophoto.ru/photo/228840/",
     "checkedAt": "2026-12-20",
     "sha256": "6bf7ac38996665dd60f8357f211122735fc96e9c543f0e0906f8643c52c93e3a",
-    "localSha256": "c98d88bd029c5e25e8ea9bdc4b2ac3b9c6ae2f3c96303e7ebf6712b3bf234fb3",
+    "localSha256": "3e2513f8a73ed22c81f0ba3c319800510a228010c31da3c4dce0d7987a6eb45b",
     "width": 1482,
     "height": 1005,
     "localWidth": 1280,
     "localHeight": 868,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Уфа, Улица Заки Валиди, 67 – Проекты домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Координаты в исходной карточке отсутствуют; подтверждены населённый пункт и точный адрес.",
     "rights": "На индивидуальной странице фото указан автор Андрей Раздорских и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/132316/",
     "buildingTitle": "Уфа, Улица Заки Валиди, 67 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "17e477a89e74c0908e01e0e0b2702c9dd6cf55db152b662de42c2ee50ea77d57",
+    "buildingPageSha256": "7692085e73742f40a3f8aa755cb1d4c36eb563dfdccc8e8d65b66dcca787845a",
+    "pagesCheckedAt": "2026-12-26T10:19:16.314484+00:00"
   },
   "022211346300005": {
     "url": "https://domophoto.ru/photo/01/66/95/166951.jpg",
@@ -1569,17 +1665,20 @@
     "terms": "https://domophoto.ru/photo/166951/",
     "checkedAt": "2026-12-20",
     "sha256": "ca8f971fa572359dc22eb95ee65622fde667edfb6707f2ab3d7f1955b3d4ac30",
-    "localSha256": "b6586e591fd0d1073c151fbc37c10a9aada1cefeaf3a32f6c239a4fd1eed96e9",
+    "localSha256": "c34cfe18700eafb1c9f660c368499f5fe7f5110628f4ec9e48824a3ae098e938",
     "width": 1515,
     "height": 981,
     "localWidth": 1280,
     "localHeight": 829,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Уфа, Улица Карла Маркса, 5/7 – Проекты домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Координаты в исходной карточке отсутствуют; подтверждены населённый пункт и точный адрес.",
     "rights": "На индивидуальной странице фото указан автор Андрей Раздорских и лицензия CC BY-SA 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/130488/",
     "buildingTitle": "Уфа, Улица Карла Маркса, 5/7 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "d0627fecde7cbfc3b3fc2760c97239ceed3464d67fcebec3b649ea5278d01288",
+    "buildingPageSha256": "97efa4cde88ef5a343ab654454fddf3d409fecbbf589c882630505ed9459379d",
+    "pagesCheckedAt": "2026-12-26T10:19:17.307097+00:00"
   },
   "631711291760005": {
     "url": "https://domophoto.ru/photo/02/59/55/259550.jpg",
@@ -1601,7 +1700,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/238408/",
     "buildingTitle": "Самара, Самарская улица, 207 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1d50012399dca8671e89948b712a154b403209e6fd2084728ad9fc1740d2dfde",
+    "buildingPageSha256": "23e0afde8077e67732315c5e3414f18e80d8faaec19245d654802dc959b84b14",
+    "pagesCheckedAt": "2026-12-26T10:19:17.348912+00:00"
   },
   "022411415440005": {
     "url": "https://domophoto.ru/photo/02/12/74/212745.jpg",
@@ -1613,17 +1715,20 @@
     "terms": "https://domophoto.ru/photo/212745/",
     "checkedAt": "2026-12-20",
     "sha256": "89a909e51480a4284f7a607131f0acc86b3388d91351ab55b4b1d4f2a33a39c5",
-    "localSha256": "84e941f9ad02f5d57fd4d67a87bc19c5f246ad0456c25edf98c3d64008fb8bc2",
+    "localSha256": "c3c020ab468013fe8e160e1428ae60d0a1f91323073b30360457966ed4958661",
     "width": 1519,
     "height": 977,
     "localWidth": 1280,
     "localHeight": 823,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Уфа, Улица Карла Маркса, 41 – Проекты 1-этажных домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Координаты в исходной карточке отсутствуют; подтверждены населённый пункт и точный адрес.",
     "rights": "На индивидуальной странице фото указан автор Андрей Раздорских и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/131492/",
     "buildingTitle": "Уфа, Улица Карла Маркса, 41 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "057db4cddfad1083a36f62e5395157ae2f4f1609c9a0e62ef9f986aedf397322",
+    "buildingPageSha256": "9b340e4d5011c36cae629637f909658162b595775a0b7178bf85879ff74c73b1",
+    "pagesCheckedAt": "2026-12-26T10:19:18.348128+00:00"
   },
   "631811362160005": {
     "url": "https://domophoto.ru/photo/01/53/92/153928.jpg",
@@ -1645,7 +1750,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/109577/",
     "buildingTitle": "Самара, Улица Фрунзе, 56 – Проекты 3-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "adc5b67349fa968a55ae92b12b806b91a457b822f36dc66c7a4ae94aab063fca",
+    "buildingPageSha256": "bc8e2ea27fe94c480e40211bf2e5b78c08011ac9e42b862de8e3fe0f68395b96",
+    "pagesCheckedAt": "2026-12-26T10:19:18.458343+00:00"
   },
   "631811316740006": {
     "url": "https://domophoto.ru/photo/01/95/95/195950.jpg",
@@ -1667,7 +1775,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/241576/",
     "buildingTitle": "Самара, Улица Куйбышева, 127 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "73bee5b930585b10fd96db0b6705869945954a28a4d7dd863c70f1ccfdb2a3fa",
+    "buildingPageSha256": "a96a70366ca59f2962a530b74aed98c959c4c9717fb065f767842e7824b41fc1",
+    "pagesCheckedAt": "2026-12-26T10:19:19.426845+00:00"
   },
   "661710943850035": {
     "url": "https://domophoto.ru/photo/03/27/44/327444.jpg",
@@ -1690,7 +1801,10 @@
     "building": "https://domophoto.ru/building/387158/",
     "buildingTitle": "Екатеринбург, Улица Горького, 43 – Электростанции — ДомоФото",
     "registryIds": [],
-    "depictedPart": "восьмигранная дымовая труба, возвышающаяся над промышленными корпусами"
+    "depictedPart": "восьмигранная дымовая труба, возвышающаяся над промышленными корпусами",
+    "photoPageSha256": "6314ca03960f050e425da7b19d2c558702369f7d2389f4dfe0b6217962177486",
+    "buildingPageSha256": "be375f724f66c5c9772f88faaf808c2b765d7ce4a746e9c0fb020a63ccd9d7f4",
+    "pagesCheckedAt": "2026-12-26T10:19:19.608360+00:00"
   },
   "771911325920085": {
     "url": "https://domophoto.ru/photo/02/30/11/230118.jpg",
@@ -1712,7 +1826,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/275883/",
     "buildingTitle": "Москва, Витебская улица, 9 стр. 28 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "77ec55f53ea66c36418895b63d06a8a71ccc15ce6ce664cfdf0f5a1b8e36ae5e",
+    "buildingPageSha256": "996be4609720a275e5289d3ab947e5ac12fdc02ff8b0ac977a54530d58500925",
+    "pagesCheckedAt": "2026-12-26T10:19:20.538861+00:00"
   },
   "631711292150005": {
     "url": "https://domophoto.ru/photo/01/53/92/153927.jpg",
@@ -1735,7 +1852,10 @@
     "building": "https://domophoto.ru/building/151498/",
     "buildingTitle": "Самара, Улица Куйбышева, 103 – Проекты 3-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "часть уличного фасада кинотеатра"
+    "depictedPart": "часть уличного фасада кинотеатра",
+    "photoPageSha256": "0397b1c1a98e8921c28464b1d3de0eb126eb73b9f0050c7eb6cafb029326911d",
+    "buildingPageSha256": "06ea0bdff4a94e080c9f1091f0c61dc8d4d9020e53b534c400bf1fc029b4287b",
+    "pagesCheckedAt": "2026-12-26T10:19:20.704051+00:00"
   },
   "241510318630005": {
     "url": "https://domophoto.ru/photo/02/77/66/277667.jpg",
@@ -1747,17 +1867,20 @@
     "terms": "https://domophoto.ru/photo/277667/",
     "checkedAt": "2026-12-20",
     "sha256": "ac6ad559b450137b28c8b1d591c61a3b85148f440f7edd0d9f20d1bcf5b61f7a",
-    "localSha256": "96dd9ee12f27f55c4a2ecff2d60e3c9c2f18c850e2502753fee0722a8e5600e7",
+    "localSha256": "d804db1fba7f36204fa55d827d8f38814b7dab7bd0e977a83416b2ce3f35fb07",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Ачинск, Партизанская улица, 26 – Проекты домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 9.6 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/324026/",
     "buildingTitle": "Ачинск, Партизанская улица, 26 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "a2e8ab3a1e4a979a37061e1894b5580f6f99c3a7f24100879792e24c77ef1b64",
+    "buildingPageSha256": "19ef84aa05692c8e5bf8d1e022a0aa5d4c058d926dc65086081b086cf8864851",
+    "pagesCheckedAt": "2026-12-26T10:19:21.537926+00:00"
   },
   "361610521950005": {
     "url": "https://domophoto.ru/photo/02/44/26/244265.jpg",
@@ -1779,7 +1902,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/289408/",
     "buildingTitle": "Павловск, Улица Карла Маркса, 25 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1bfd40f0343faa53fe88a1d9bacff5612868fc31e69baae3b65bd7ccb3808aa1",
+    "buildingPageSha256": "708b1111df5d1aa55af48eb546e9d6010f9148c9efbaac5eb47cf23314559161",
+    "pagesCheckedAt": "2026-12-26T10:19:21.728984+00:00"
   },
   "022011329390005": {
     "url": "https://domophoto.ru/photo/01/79/05/179057.jpg",
@@ -1801,7 +1927,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/133043/",
     "buildingTitle": "Уфа, Улица Октябрьской Революции, 42 / Новомостовая улица, 24 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "5073e3738ac9c73c0a8ed4a2e5a3e007fb9de0aa1219164b63860f935050a984",
+    "buildingPageSha256": "4e92df9c98833237e25060d04bd9e3aa527fd7a4e8cd33d29bb796489172597f",
+    "pagesCheckedAt": "2026-12-26T10:19:22.615556+00:00"
   },
   "022211352470005": {
     "url": "https://domophoto.ru/photo/01/55/25/155258.jpg",
@@ -1823,7 +1952,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/102382/",
     "buildingTitle": "Уфа, Улица Ленина, 124 / Бульвар Ибрагимова, 40 – Больницы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "5d59c6db85bedd15d800cd1186b7e90eeff1c79c71b081f57cf9c8633c8fa7c6",
+    "buildingPageSha256": "8762f83a775f4fc70352511d728268d46314fdf5ca4e540b4711fdeaf074336d",
+    "pagesCheckedAt": "2026-12-26T10:19:22.934860+00:00"
   },
   "241410144460065": {
     "url": "https://domophoto.ru/photo/02/77/66/277668.jpg",
@@ -1835,17 +1967,20 @@
     "terms": "https://domophoto.ru/photo/277668/",
     "checkedAt": "2026-12-20",
     "sha256": "2b606531192defd46bc907cc250f99f855418de7fc6481062ecf81dd9ccf5779",
-    "localSha256": "7cfc6e6a500c0ab1788b20447e2bcabd03075e647d182469417237837cef3591",
+    "localSha256": "e558c8e26dee7387bd991b2ebad9d154d719f052024eca6ad52b8515513b4bf7",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Ачинск, Улица Ленина, 24 – Проекты домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 11.2 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/324027/",
     "buildingTitle": "Ачинск, Улица Ленина, 24 – Проекты домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "151233c0f48086679a43b2823dd74b3dbb1f08d62bb4db511fb8c3ec685dd6bf",
+    "buildingPageSha256": "87ea1db94097dd2746ec518802bee1e1bd5abc0a215c7a7c6ad48f7359684a30",
+    "pagesCheckedAt": "2026-12-26T10:19:23.669208+00:00"
   },
   "281410040330005": {
     "url": "https://domophoto.ru/photo/02/67/26/267265.jpg",
@@ -1867,7 +2002,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/315810/",
     "buildingTitle": "Чердынь, Улица Яборова, 8 – Учебные заведения — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "9888c498ebb460c2b2a524c53d3e2091cd2f2734a5048da928d42f1b71a0356f",
+    "buildingPageSha256": "a678da0e417c5f4e1c017fe1fb15964acfb06dbd9a3f21cdacfd304aa45fea0f",
+    "pagesCheckedAt": "2026-12-26T10:19:23.950458+00:00"
   },
   "681410134150005": {
     "url": "https://domophoto.ru/photo/03/51/20/351204.jpg",
@@ -1889,7 +2027,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/254618/",
     "buildingTitle": "Тамбов, Советская улица, 118 – Городские администрации, магистраты — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "b0e5adfdbd143ff0c46bb0547a6b8b7851565e890cd716ecd94fe56e54959883",
+    "buildingPageSha256": "391975a3ce0adf3345a988aa89ebc90f919b1f42224f611b310003d85606c33c",
+    "pagesCheckedAt": "2026-12-26T10:19:24.842893+00:00"
   },
   "341410034190006": {
     "url": "https://domophoto.ru/photo/02/91/68/291685.jpg",
@@ -1901,17 +2042,20 @@
     "terms": "https://domophoto.ru/photo/291685/",
     "checkedAt": "2026-12-20",
     "sha256": "4272240a79d8a33047194d86d299822fafc34c8227fff8783b6e681c6764af53",
-    "localSha256": "858c04a9c9557988c1863c2e9ed5eb32ea8963cf0f740dc7c182480a503d640f",
+    "localSha256": "3d37e6f2e4d635aa65e146545ddb263d096ae2f0f7b1aee7c0bc334351a82098",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Астрахань, Никольская улица, 3 / Улица Урицкого, 12-14 – Здания кредитно-финансовых учреждений (банки) — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 14.5 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/346844/",
     "buildingTitle": "Астрахань, Никольская улица, 3 / Улица Урицкого, 12-14 – Здания кредитно-финансовых учреждений (банки) — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "bb96c2643cc55e461bcc879d5940f0941e7ac350704eed72a1b6d6836cc72621",
+    "buildingPageSha256": "ca0ad4ceea6b76200514c7bb4e353a7246ae4dd38e63ed971bf183c157c96686",
+    "pagesCheckedAt": "2026-12-26T10:19:25.060930+00:00"
   },
   "681410427480005": {
     "url": "https://domophoto.ru/photo/02/09/31/209318.jpg",
@@ -1933,7 +2077,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/93229/",
     "buildingTitle": "Тамбов, Советская улица, 106 / Улица Максима Горького, 5 – Областные, губернские администрации — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "ed8f6e402d353d93238bcf867585781a416a13bf71eca112842fb9407287c957",
+    "buildingPageSha256": "dfc1be4b0c7b15110fcbcd9974d3b4ea2c81e08c85cba3c91dbd4583459301d7",
+    "pagesCheckedAt": "2026-12-26T10:19:25.864064+00:00"
   },
   "361710797380005": {
     "url": "https://domophoto.ru/photo/02/37/65/237658.jpg",
@@ -1955,7 +2102,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/283166/",
     "buildingTitle": "Борисоглебск, Бланская улица, 156 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "a10eac54e2a5fb1f2e41ec9e0226923feaa6c85475be80a611ac7db43973bd19",
+    "buildingPageSha256": "0d46e6694260b3b5da41a08cad4ff01377a23753f9d303171d58fc747df1723a",
+    "pagesCheckedAt": "2026-12-26T10:19:26.067895+00:00"
   },
   "221310007820005": {
     "url": "https://domophoto.ru/photo/02/87/31/287315.jpg",
@@ -1967,17 +2117,20 @@
     "terms": "https://domophoto.ru/photo/287315/",
     "checkedAt": "2026-12-20",
     "sha256": "2015a9ab8b36ffbae699b78dd854c5aa924b40dae1b4292b57a38a7cbd980aa6",
-    "localSha256": "ca4b67e7c0971b68d51df69f18965e5a4d96f24bfc1f7e4ee7e5f947824d6fce",
+    "localSha256": "618f7cd065011780219f2b39da9b6ea57aec7bd7555f24d133f12b50695424bf",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Барнаул, Гвардейская улица, 34 – Деревянные жилые дома (многоквартирные, проекты после 1957 года) — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 24.3 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/340980/",
     "buildingTitle": "Барнаул, Гвардейская улица, 34 – Деревянные жилые дома (многоквартирные, проекты после 1957 года) — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "95dd2e2e278da32e60f373f8ededf68c6e17661dc3c43ad6774bb4196de607ea",
+    "buildingPageSha256": "6231ab0e1c6d6e54798052d4e79503c6f4033aabed0261dc1ea322a6db87d5ae",
+    "pagesCheckedAt": "2026-12-26T10:19:26.857309+00:00"
   },
   "291410182940005": {
     "url": "https://domophoto.ru/photo/03/20/60/320607.jpg",
@@ -1999,7 +2152,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/32500/",
     "buildingTitle": "Холмогорский район, прочие н.п., С. Емецк, Улица Горончаровского, 31 – Учебные заведения — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1e0c71170c697ab2e1a24c01eea51469f81e7ef449fae380d1ffbf571673c122",
+    "buildingPageSha256": "baa459e70039d491e9db1c977623554910e62db855e0214bfa9951814605ceb8",
+    "pagesCheckedAt": "2026-12-26T10:19:27.088138+00:00"
   },
   "661711004940015": {
     "url": "https://domophoto.ru/photo/00/89/32/89329.jpg",
@@ -2022,7 +2178,10 @@
     "building": "https://domophoto.ru/building/135920/",
     "buildingTitle": "Екатеринбург, Улица Малышева, 64 / Улица Гоголя, 1 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "исторический двухэтажный угловой дом на переднем плане, позади современная многоэтажная постройка"
+    "depictedPart": "исторический двухэтажный угловой дом на переднем плане, позади современная многоэтажная постройка",
+    "photoPageSha256": "25d34b007574c5191a72967bc41e8862a84b1aa4da6ca3f1048f105fd170dfdf",
+    "buildingPageSha256": "a326ff4901632daaeb4a33f00a3a486ffbc88dfd8b33f2e7ad98888ae17b2cdd",
+    "pagesCheckedAt": "2026-12-26T10:19:27.935251+00:00"
   },
   "781721201990005": {
     "url": "https://domophoto.ru/photo/02/63/91/263918.jpg",
@@ -2044,7 +2203,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/223114/",
     "buildingTitle": "Кронштадт, Улица Мартынова, 1 – Проекты 3-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "4552130f25a09510189a78e260c761f1795630443ba034de219da0d36b8a3c16",
+    "buildingPageSha256": "22b8e2cfef1bba0f1c85a04f088e6b8b8c627877412f8627a36c06f1182e22e1",
+    "pagesCheckedAt": "2026-12-26T10:19:28.269236+00:00"
   },
   "921711308550005": {
     "url": "https://domophoto.ru/photo/02/10/83/210833.jpg",
@@ -2056,17 +2218,20 @@
     "terms": "https://domophoto.ru/photo/210833/",
     "checkedAt": "2026-12-20",
     "sha256": "5c03a14dcf478d10c45e773b163bf85a894c43e325f4d4f8b19f84351026256c",
-    "localSha256": "0527a3cbf90716ff01556f61c9875ede3b7d1343a3bdec45c702f9fe5eccd9e1",
+    "localSha256": "ecff4ecd325cb438533b4c1e3b4d4e2e498c04cceeecdc0d49df5e8eb28b8233",
     "width": 1500,
     "height": 996,
     "localWidth": 1280,
     "localHeight": 850,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Севастополь, Проспект Нахимова, 2 – НИИ — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. В исходной карте и фотобазе позиции различаются; фото связано по совпадающему населённому пункту и адресу.",
     "rights": "На индивидуальной странице фото указан автор Владимир Исаев и лицензия CC BY-SA 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/127820/",
     "buildingTitle": "Севастополь, Проспект Нахимова, 2 – НИИ — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "06e7f8ad82820652a6d469d05eb9226dfb2a6ccfd59688948f47d1045b44a805",
+    "buildingPageSha256": "bb54d6ac22d9479160b554bb304d3118a99024142cf9e415f7f6f0701d83add7",
+    "pagesCheckedAt": "2026-12-26T10:19:28.961300+00:00"
   },
   "021410140860005": {
     "url": "https://domophoto.ru/photo/02/22/78/222789.jpg",
@@ -2088,7 +2253,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/131001/",
     "buildingTitle": "Уфа, Улица Нехаева, 94 – Высшие учебные заведения — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "4806758c113deb87c93bc88c63c3a5bc14c75fda6d29dc2d1d4f06afc3d65152",
+    "buildingPageSha256": "ce1c8e3906f3a7bf3f2ca934c81eda41641c6e12e7567a13980a411e6b28ce70",
+    "pagesCheckedAt": "2026-12-26T10:19:29.319838+00:00"
   },
   "621610704280005": {
     "url": "https://domophoto.ru/photo/03/59/25/359259.jpg",
@@ -2110,7 +2278,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/339564/",
     "buildingTitle": "Рязань, Соборная площадь, 18 – Электростанции — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "7c782272af450ec9edd25c23ad6165fb3406386e0cc6c7c40f8fc39c9297f73a",
+    "buildingPageSha256": "6cc51bc621f2e6a22d9f87465f28d2ae4d1dcddc7b0ae9609773471140ce0fd3",
+    "pagesCheckedAt": "2026-12-26T10:19:29.948941+00:00"
   },
   "522211355750005": {
     "url": "https://domophoto.ru/photo/03/65/62/365625.jpg",
@@ -2132,7 +2303,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/476498/",
     "buildingTitle": "Нижний Новгород, Плотничный переулок, 14 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "6d8d4e27644f0278c67bad2c4d63e6ee8972f587ea2126acd17aad712a1651c7",
+    "buildingPageSha256": "4cefac8a90767f63ba78d406a9c5833b99727e78d5a75462758c6d93cf225033",
+    "pagesCheckedAt": "2026-12-26T10:19:30.350231+00:00"
   },
   "481510384140005": {
     "url": "https://domophoto.ru/photo/03/21/02/321022.jpg",
@@ -2144,17 +2318,20 @@
     "terms": "https://domophoto.ru/photo/321022/",
     "checkedAt": "2026-12-20",
     "sha256": "666a145b5b0047a9f3da000ab3ba6ce06706c0591b94bffb888195e3808bb1a4",
-    "localSha256": "ec4de7b99eba24bbee08845339c33bc24927c143360a485f090b500e6a9cd2ee",
+    "localSha256": "c0ae2749c81438982dfa883028d055543fb90ea4cc497aa0dee6eb091a23be0c",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Добровский район, прочие н.п., С. Гудово, Центральная улица, 44* – Православные храмы — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 2.9 м.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/258360/",
     "buildingTitle": "Добровский район, прочие н.п., С. Гудово, Центральная улица, 44* – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "93a20b4646888745645223f10c622e0c125cd7e15bcf6ad73db638f8019cb070",
+    "buildingPageSha256": "3202b612e52b923703206bccea5f3a88332544a672b657d6242b936dae8e1d8b",
+    "pagesCheckedAt": "2026-12-26T10:19:30.986924+00:00"
   },
   "481610436520005": {
     "url": "https://domophoto.ru/photo/01/74/98/174987.jpg",
@@ -2176,7 +2353,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/224524/",
     "buildingTitle": "Добровский район, прочие н.п., с. Трубетчино, Садовая улица, 15 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "6a95c7bf943ea1bea72f0011f77835631339ba83b2da1bce392d0fc28fee2365",
+    "buildingPageSha256": "b00d41c67c2b7fe632b0a6294edcfd929cf8093a3952b1dd99fdb4ccdb575091",
+    "pagesCheckedAt": "2026-12-26T10:19:31.373829+00:00"
   },
   "481510376920005": {
     "url": "https://domophoto.ru/photo/01/71/61/171611.jpg",
@@ -2198,7 +2378,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/219032/",
     "buildingTitle": "Добровский район, прочие н.п., с. Большой Хомутец, Советская улица, 43 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "f80b6aa123509892838580683c5ead1d0972153c9e1d7e79bd18220e52a58ad0",
+    "buildingPageSha256": "9a2fd2d2d55c35c6c9513eca7e3834e584415830486d286b789d3e1104c8cb21",
+    "pagesCheckedAt": "2026-12-26T10:19:31.965287+00:00"
   },
   "631510269170005": {
     "url": "https://domophoto.ru/photo/01/17/16/117167.jpg",
@@ -2220,7 +2403,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/165503/",
     "buildingTitle": "Самара, Галактионовская улица, 23 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "022e01d1b0393bcddb52aeb66f9dd8d99ef2faed7754034f02d3e2a95d6ba087",
+    "buildingPageSha256": "15ec49e0348595a8ea4f667c4e1215195db9e6e9655c7d51af5cc83a09252203",
+    "pagesCheckedAt": "2026-12-26T10:19:32.418969+00:00"
   },
   "631611022340005": {
     "url": "https://domophoto.ru/photo/01/30/81/130816.jpg",
@@ -2232,18 +2418,21 @@
     "terms": "https://domophoto.ru/photo/130816/",
     "checkedAt": "2026-12-20",
     "sha256": "bb68af3ce979fde2d9bc969f8b52daef8ca70c997ef9557f0075bc5e7aed57c6",
-    "localSha256": "bb68af3ce979fde2d9bc969f8b52daef8ca70c997ef9557f0075bc5e7aed57c6",
+    "localSha256": "b238b2dc59c31c7e5ba956b498360e3040f24ed10f785a4a79a948fef4b28b2f",
     "width": 1120,
     "height": 1024,
     "localWidth": 1120,
     "localHeight": 1024,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Самара, Улица Водников, 36 – Проекты 3-этажных домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 1.3 м. Сопоставлены сокращённое и полное написание названия улицы и основной номер здания; на ДомоФото литера А может быть опущена. На фотографии — трёхэтажный дом № 36 слева, рядом двухэтажный дом № 38.",
     "rights": "На индивидуальной странице фото указан автор Александр_К и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Оригинальное изображение без изменений.",
+    "changes": "Удалены GPS-координаты из EXIF без перекодирования изображения.",
     "building": "https://domophoto.ru/building/176399/",
     "buildingTitle": "Самара, Улица Водников, 36 – Проекты 3-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "трёхэтажный дом № 36 слева, рядом двухэтажный дом № 38"
+    "depictedPart": "трёхэтажный дом № 36 слева, рядом двухэтажный дом № 38",
+    "photoPageSha256": "2ad7a96a90ac2cc82b542a0689750fe8981c1cd3804afcf5597b89c87d9904a5",
+    "buildingPageSha256": "93bab7f04e399fb46fcde73bb0f5b7ca557a8a4aa98880b2c053816d8b38c31a",
+    "pagesCheckedAt": "2026-12-26T10:19:32.968339+00:00"
   },
   "632211362060005": {
     "url": "https://domophoto.ru/photo/01/30/98/130985.jpg",
@@ -2265,7 +2454,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/182921/",
     "buildingTitle": "Самара, Самарская улица, 92 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "2f571379d01c81d574fae983d6b596400a240b7d78d13996028a5275a9a85a01",
+    "buildingPageSha256": "6de45f89646d5f18fcc09603ec8614da6af0c122a33ab8437b190f72c837c7f9",
+    "pagesCheckedAt": "2026-12-26T10:19:33.432086+00:00"
   },
   "631610638480005": {
     "url": "https://domophoto.ru/photo/01/66/93/166937.jpg",
@@ -2288,7 +2480,10 @@
     "building": "https://domophoto.ru/building/207074/",
     "buildingTitle": "Самара, Улица Фрунзе, 30 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "дома по улице Фрунзе, 26–28 и угол Комсомольской, 48; дом Фрунзе, 30 в этом ракурсе не показан"
+    "depictedPart": "дома по улице Фрунзе, 26–28 и угол Комсомольской, 48; дом Фрунзе, 30 в этом ракурсе не показан",
+    "photoPageSha256": "e61fce4315d09b8765c1290a521372ebbd9d1339f6041145f4b658c365264e10",
+    "buildingPageSha256": "5eeca5c8b856ac352e679a3897f9e4b16c7370a8ce22b020ae94212bd95d4d29",
+    "pagesCheckedAt": "2026-12-26T10:19:33.924581+00:00"
   },
   "631710883840005": {
     "url": "https://domophoto.ru/photo/01/73/16/173162.jpg",
@@ -2311,7 +2506,10 @@
     "building": "https://domophoto.ru/building/182220/",
     "buildingTitle": "Самара, Улица Льва Толстого, 69 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "голубой фасад дома № 69 справа, также виден соседний дом № 71"
+    "depictedPart": "голубой фасад дома № 69 справа, также виден соседний дом № 71",
+    "photoPageSha256": "4f362befb1d1c726958ffeac4e661ac7906cadfa62317add18fc209494c3cd56",
+    "buildingPageSha256": "9a5b7dd70e84063c6f7482b68d1aedc2e2fbaa4c0a3ff14ccbe65a2a3bba7872",
+    "pagesCheckedAt": "2026-12-26T10:19:34.439551+00:00"
   },
   "631610638150005": {
     "url": "https://domophoto.ru/photo/01/70/43/170439.jpg",
@@ -2334,7 +2532,10 @@
     "building": "https://domophoto.ru/building/175034/",
     "buildingTitle": "Самара, Улица Куйбышева, 106 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "фасад дома № 106, рядом часть соседней постройки 106Б"
+    "depictedPart": "фасад дома № 106, рядом часть соседней постройки 106Б",
+    "photoPageSha256": "6563eca736373391541d1df2c9769fe55ec6577ecf8683e7d3ebcb682a5aecf7",
+    "buildingPageSha256": "9e8782312f17e29e3bbe5e301c201fdcb09ca1101c7a354e7ee35b7d139f51d8",
+    "pagesCheckedAt": "2026-12-26T10:19:34.931912+00:00"
   },
   "631811334990005": {
     "url": "https://domophoto.ru/photo/01/29/81/129814.jpg",
@@ -2356,7 +2557,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/181761/",
     "buildingTitle": "Самара, Садовая улица, 78 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "5b43c7f8687a2b682abafcec17e1676ebdb3d0b264f18633106a267d5048e23c",
+    "buildingPageSha256": "26fc264b6947a8abadd0bf310d146584bb03e8079a919d5398e0c6ce65fb6725",
+    "pagesCheckedAt": "2026-12-26T10:19:35.487052+00:00"
   },
   "631811378830005": {
     "url": "https://domophoto.ru/photo/01/39/27/139276.jpg",
@@ -2368,17 +2572,20 @@
     "terms": "https://domophoto.ru/photo/139276/",
     "checkedAt": "2026-12-20",
     "sha256": "31327377421367d600ea49d36e09ae51070b7f774f987a8c66e19370d4eed33d",
-    "localSha256": "e4d7cf85ebf6da14d59689c66d2bccae80a34abcd805973fdc2d2c1a53f1fdbc",
+    "localSha256": "f92faaee345defa5f0b1270b1561fcda71f2a3f934d83f2b5980c962523a76df",
     "width": 1500,
     "height": 1000,
     "localWidth": 1280,
     "localHeight": 853,
     "match": "Точное совпадение адреса с карточкой здания на ДомоФото. Самара, Молодогвардейская улица, 26 – Проекты 2-этажных домов до 1920 года — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке. Расстояние между точками каталогов 4.3 м. Сопоставлены сокращённое и полное написание названия улицы и основной номер здания; на ДомоФото литера А может быть опущена.",
     "rights": "На индивидуальной странице фото указан автор Константин Байгузин и лицензия CC BY-SA 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/195387/",
     "buildingTitle": "Самара, Молодогвардейская улица, 26 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "798f4948d77f155bf9ba9e1903b7264b09964316e28cbc8a34545ff3b1757611",
+    "buildingPageSha256": "187c3bc3fdd9ecd5f12ba052a4c3c2e5db897811b83f31db8f0363c67491ba17",
+    "pagesCheckedAt": "2026-12-26T10:19:36.241420+00:00"
   },
   "631711292120005": {
     "url": "https://domophoto.ru/photo/01/37/03/137031.jpg",
@@ -2400,7 +2607,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/159904/",
     "buildingTitle": "Самара, Улица Братьев Коростелёвых, 144 – Общественные здания и сооружения — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "6c320af435e741f16179a5f72bd643399ff31bfc4b61000a9fc52eb67046d1ae",
+    "buildingPageSha256": "5faa71daf650f08c93d52571acc66f3b8ff8ed831150c3c47b88a2dba70ee09a",
+    "pagesCheckedAt": "2026-12-26T10:19:36.627327+00:00"
   },
   "632211357780005": {
     "url": "https://domophoto.ru/photo/01/17/47/117475.jpg",
@@ -2422,7 +2632,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/165766/",
     "buildingTitle": "Самара, Комсомольская улица, 14 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "32b169e602cc20a8ffe8a729af8bacc263057f92ec53ebb0df4f33e815e611dc",
+    "buildingPageSha256": "34c841341c95cc7e41bcdfbc4fa22f94ea645484e53fc6d32ad9aeff61bd3a20",
+    "pagesCheckedAt": "2026-12-26T10:19:37.244890+00:00"
   },
   "632511443150005": {
     "url": "https://domophoto.ru/photo/00/72/99/72996.jpg",
@@ -2444,7 +2657,10 @@
     "changes": "Оригинальное изображение без изменений.",
     "building": "https://domophoto.ru/building/113164/",
     "buildingTitle": "Самара, Ульяновская улица, 28 / Ленинская улица, 214 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "af6ef57a544b848db5510f022b3742f7726165ed92368dc4b46cae2b7696b555",
+    "buildingPageSha256": "ac40fe99b4f6111e14a4581e054854a7f16735c7b000721234ce8608229bb626",
+    "pagesCheckedAt": "2026-12-26T10:19:37.641439+00:00"
   },
   "632011334880005": {
     "url": "https://domophoto.ru/photo/01/16/86/116866.jpg",
@@ -2466,7 +2682,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/165168/",
     "buildingTitle": "Самара, Комсомольская улица, 15 / Улица Водников, 39 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "cd53d2ef12bc2a830974a87337ee89fbbf0a2fd8bc86f13161344a7e8de9f290",
+    "buildingPageSha256": "ebe3de784624630804e399b42778533c6f9f0b7dcfbc2222bc913d4174eda550",
+    "pagesCheckedAt": "2026-12-26T10:19:38.269989+00:00"
   },
   "632211358160005": {
     "url": "https://domophoto.ru/photo/01/17/46/117469.jpg",
@@ -2488,7 +2707,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/165167/",
     "buildingTitle": "Самара, Улица Водников, 43 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "8ab2aad925467a261040effb92222898b9cb42568e7aff51a578eed2f9ec1bc0",
+    "buildingPageSha256": "2ed8ed0b1dac8f5ed07ef2ad9e3c4cd993f0f4382aeed295026c48fa6ce11228",
+    "pagesCheckedAt": "2026-12-26T10:19:38.659217+00:00"
   },
   "631811316890005": {
     "url": "https://domophoto.ru/photo/01/53/75/153752.jpg",
@@ -2511,7 +2733,10 @@
     "building": "https://domophoto.ru/building/190475/",
     "buildingTitle": "Самара, Улица Братьев Коростелёвых, 62 – Проекты 2-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "кирпичный двухэтажный дом № 62 слева, рядом одноэтажный дом № 64"
+    "depictedPart": "кирпичный двухэтажный дом № 62 слева, рядом одноэтажный дом № 64",
+    "photoPageSha256": "3997aca390bad6170a7381aa18d00fe576487395cf05e66d94a71c2938de19cf",
+    "buildingPageSha256": "14e0a3f22d86204f390d047b5b79a2f29b49bc5c0b5f17a46c27af0a6f21f482",
+    "pagesCheckedAt": "2026-12-26T10:19:39.249875+00:00"
   },
   "711510242290005": {
     "url": "https://domophoto.ru/photo/03/36/67/336670.jpg",
@@ -2534,7 +2759,10 @@
     "building": "https://domophoto.ru/building/409065/",
     "buildingTitle": "Тула, Улица Фридриха Энгельса, 32А – Проекты 1-этажных домов до 1920 года — ДомоФото",
     "registryIds": [],
-    "depictedPart": "одноэтажный дом № 32А на переднем плане слева, рядом дом № 30"
+    "depictedPart": "одноэтажный дом № 32А на переднем плане слева, рядом дом № 30",
+    "photoPageSha256": "7f0c6b998192c8ce6c550366cc1bac83a6c0a9a1f95ed63bbbe23b4ae6fd8aaf",
+    "buildingPageSha256": "a87de6a174700b2a2ba245a8c128dec1bd4479f6b7cc5ab53ae6d1b9120fc274",
+    "pagesCheckedAt": "2026-12-26T10:19:39.639907+00:00"
   },
   "632211358980005": {
     "url": "https://domophoto.ru/photo/01/53/36/153362.jpg",
@@ -2556,7 +2784,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/208219/",
     "buildingTitle": "Самара, Ленинградская улица, 92 / Садовая улица, 61 – Проекты 2-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "316d16c93e3209d2fc19aa9cfe2efbcf113fa75e5b58f468a0b0d3ff6206733d",
+    "buildingPageSha256": "753c52b4d6c40a7b1aad04f915e03aa2ed01e6269daec643a7312b10d33302b9",
+    "pagesCheckedAt": "2026-12-26T10:19:40.267060+00:00"
   },
   "361410180270005": {
     "url": "https://domophoto.ru/photo/01/86/62/186622.jpg",
@@ -2578,7 +2809,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/102687/",
     "buildingTitle": "Верхнехавский район, прочие н.п., с. Правая Хава, Улица Мичурина, 25 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "c9a767e94a63e08f2fc13cd170636029426fe8b248d260dfdf60607a158d3198",
+    "buildingPageSha256": "a591b51c0bbbea5b0157831c4a264260d492a5a97da94b911314d36ecc3eb59c",
+    "pagesCheckedAt": "2026-12-26T10:19:40.646021+00:00"
   },
   "481610436470005": {
     "url": "https://domophoto.ru/photo/02/43/72/243721.jpg",
@@ -2600,7 +2834,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/290165/",
     "buildingTitle": "Становлянский район, прочие н.п., с. Соловьёво, Садовая улица, * – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "cdee1f7ea276057b7c032f3f6f561ca345b87c08831df6af3526e46d6d7e3c4d",
+    "buildingPageSha256": "d6251c6b32631b019ac2a144481341277987fa0f2d0171f6a4a2e182a9613693",
+    "pagesCheckedAt": "2026-12-26T10:19:41.288739+00:00"
   },
   "481510343050005": {
     "url": "https://domophoto.ru/photo/01/71/62/171629.jpg",
@@ -2622,7 +2859,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/220903/",
     "buildingTitle": "Грязинский район, прочие н.п., с. Бутырки, Ленинская улица, 2 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "01eb143eb82190eb5877aeed3a6aebc363ea42cbcb82123e7e59c22a0a6c516c",
+    "buildingPageSha256": "79dc1b56e9244f8799449273ddd13a890d674303068a64684e894a6633b3573f",
+    "pagesCheckedAt": "2026-12-26T10:19:41.696196+00:00"
   },
   "481510347650005": {
     "url": "https://domophoto.ru/photo/02/15/98/215984.jpg",
@@ -2644,7 +2884,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/259186/",
     "buildingTitle": "Данковский район, прочие н.п., с. Орловка – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "2266d2ecabbdba49323114e87074866467d65ca7d610b428326a8471069e0368",
+    "buildingPageSha256": "ec8c9c33792bf72ed9813feb6c41acecf561f7148bc42462a5818e213c2ec05c",
+    "pagesCheckedAt": "2026-12-26T10:19:42.364249+00:00"
   },
   "361410178870005": {
     "url": "https://domophoto.ru/photo/02/24/97/224974.jpg",
@@ -2666,7 +2909,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/270620/",
     "buildingTitle": "Верхнемамонский район, прочие н.п., с. Мамоновка, Советская улица, ? – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "54f52e8c4f8f939946cc72035f577efe23c2a864b447bbffef311dc24cdd5b7a",
+    "buildingPageSha256": "e81fac14f7855aa1c24973b9b8cce7b5d8629295d1dc1276a1449f3ae94a3b0a",
+    "pagesCheckedAt": "2026-12-26T10:19:42.756351+00:00"
   },
   "682111357910045": {
     "url": "https://domophoto.ru/photo/02/83/86/283865.jpg",
@@ -2688,7 +2934,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/336817/",
     "buildingTitle": "Знаменский район, прочие н.п., с. Сухотинка, улица Сурёнка, * – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "6257fa143aa90e734c786ca386fa6228d6f713ae9b846e00af7f1caadef4cf00",
+    "buildingPageSha256": "74e87bfd17d7ee9f3373f2feccaa80181acd25f51b9aea4e3a84e77aac101d60",
+    "pagesCheckedAt": "2026-12-26T10:19:43.423395+00:00"
   },
   "361510344180005": {
     "url": "https://domophoto.ru/photo/02/83/87/283871.jpg",
@@ -2710,7 +2959,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/168965/",
     "buildingTitle": "Семилукский район, прочие н.п., С. Богоявленка, Прудная улица, 65 – Православные храмы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "1fabb4843567229a153685b73e70a3cf79e53baf0fefc6a9b5f5505d95c78085",
+    "buildingPageSha256": "0df69e588ff6ed5f53ebab74a6717904e6d56344f3e964d289331ea832a1eb25",
+    "pagesCheckedAt": "2026-12-26T10:19:43.814185+00:00"
   },
   "632511431890005": {
     "url": "https://domophoto.ru/photo/01/71/57/171570.jpg",
@@ -2732,7 +2984,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/75465/",
     "buildingTitle": "Самара, Коммунистическая улица, 5 – Проекты 1-этажных домов до 1920 года — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "dd1c151d24c37d30529f814cb9c4d399df5ea528a16116c9bcb66569acf2110d",
+    "buildingPageSha256": "cb95356e5adadcf73ad7ac2218ff2fc1f9a41cbe748b90ce21c8ab57a5bd75f6",
+    "pagesCheckedAt": "2026-12-26T10:19:44.480905+00:00"
   },
   "631611022310005": {
     "url": "https://domophoto.ru/photo/01/56/50/156503.jpg",
@@ -2754,7 +3009,10 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/177170/",
     "buildingTitle": "Самара, Красноармейская улица, 91 / Улица Братьев Коростелевых, 104 – Дома-интернаты для престарелых и инвалидов — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "2fbcfc58ad2c6d76286dcabdc448657b0e7dfde21820ae3f09fd6a603da32057",
+    "buildingPageSha256": "e63bea058dc10371269a44f4725fd4e12f429c68773560f05cb730268541b5bb",
+    "pagesCheckedAt": "2026-12-26T10:19:44.873034+00:00"
   },
   "631721291240005": {
     "url": "https://domophoto.ru/photo/01/33/46/133465.jpg",
@@ -2779,7 +3037,10 @@
     "registryIds": [
       "631721291240005"
     ],
-    "depictedPart": "Корпус усадьбы по углу улиц Льва Толстого и Садовой."
+    "depictedPart": "Корпус усадьбы по углу улиц Льва Толстого и Садовой.",
+    "photoPageSha256": "9a092014312b5dfba85a1792d779257f4004670125e750b20058a06f288c334e",
+    "buildingPageSha256": "524b81b8b22d3b4be055fa7fd6ce5e4cf73dabea427fc3cb3ea662f3ddeecbb0",
+    "pagesCheckedAt": "2026-12-26T10:19:45.515451+00:00"
   },
   "391811317700075": {
     "url": "https://domophoto.ru/photo/02/62/59/262590.jpg",
@@ -2791,19 +3052,22 @@
     "terms": "https://domophoto.ru/photo/262590/",
     "checkedAt": "2026-12-20",
     "sha256": "33805dbc6454b50559dd169d8cc44f024a1fcb2c814c8ec5a0e3bcc230937225",
-    "localSha256": "4e2e5644fe7f93267e8b1a0d513aebfb8392a8a469981730df16e8b334791a5b",
+    "localSha256": "9ecd1948fc985fa1836d273ae221206c6abb7d66f891204254fc46e9b4a78418",
     "width": 1500,
     "height": 950,
     "localWidth": 1280,
     "localHeight": 811,
     "match": "Номер ЕГРОКН 391811317700075 указан на странице здания ДомоФото. Балтийск, Проспект Ленина, 1А – Казармы — ДомоФото. На странице фотографии прямо указано это здание; внешний вид проверен на снимке.",
     "rights": "На индивидуальной странице фото указан автор Сергей Nemtsev и лицензия CC BY 4.0. В правилах ДомоФото (https://domophoto.ru/rules/) п. 6.3.1 автор подтверждает наличие прав.",
-    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
+    "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования. Сохранены исходные поля авторства и прав.",
     "building": "https://domophoto.ru/building/279618/",
     "buildingTitle": "Балтийск, Проспект Ленина, 1А – Казармы — ДомоФото",
     "registryIds": [
       "391811317700075"
-    ]
+    ],
+    "photoPageSha256": "cd8c410288bb27addd0f764c6d0417d20a03ca6bd16ef4a99697dbd688709502",
+    "buildingPageSha256": "7c0b1c558aea7fd12fc65f40fe6b4792edebea8f04a97647fcab327eed8eb40b",
+    "pagesCheckedAt": "2026-12-26T10:19:45.850075+00:00"
   },
   "682511451580005": {
     "url": "https://domophoto.ru/photo/00/56/17/56170.jpg",
@@ -2825,6 +3089,9 @@
     "changes": "Уменьшено до 1280 пикселей по длинной стороне, повторное сохранение JPEG без кадрирования.",
     "building": "https://domophoto.ru/building/93220/",
     "buildingTitle": "Тамбов, Московская улица, 29 лит. З – Больницы — ДомоФото",
-    "registryIds": []
+    "registryIds": [],
+    "photoPageSha256": "c7a30e213904ad6d28e873c8aa32979e60ec65b3e4ee0d21450677bf4bcb3bdd",
+    "buildingPageSha256": "3448b934f7b8dd4357890fdf5fe30028e2fe933b120e85a8a314ac2d45a513f7",
+    "pagesCheckedAt": "2026-12-26T10:19:46.470689+00:00"
   }
 }

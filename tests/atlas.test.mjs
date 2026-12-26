@@ -5,20 +5,59 @@ import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import { transformSync } from 'esbuild';
 import * as fflate from 'fflate';
+import { inventory } from '../media-inventory.mjs';
 
 test('Ссылки, фотографии и записи согласованы', () => {
   const data = (k) => JSON.parse(readFileSync(new URL('../data/' + k + '.json', import.meta.url)));
   const all = [...data('history').catalog, ...data('region').catalog],
     images = data('image-index'),
     descriptions = data('descriptions');
-  assert.equal(all.length, 4218);
+  assert.equal(all.length, 4332);
   assert.equal(new Set(all.map((x) => x.id)).size, all.length);
-  assert.equal(all.filter((x) => x.lat && x.lon).length, 1808);
+  const { coordinates } = data('research');
+  const located = (x) => Number.isFinite(x?.lat) && Number.isFinite(x?.lon);
+  assert.equal(all.filter(located).length, 1916);
+  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2027);
   assert.equal(all.filter((x) => images[x.image]).length, 860);
   assert.equal(Object.keys(images).length, 853);
   assert.ok(all.every((x) => descriptions[x.id]?.startsWith(x.title + ' — ')));
 });
+test('Адреса из перечня привязаны к регистрационному номеру, дома 48 и 48а разделены', () => {
+  const data = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
+  const research = data('research');
+  const places = new Map([...data('history').catalog, ...data('region').catalog].map((o) => [o.id, o]));
+  assert.equal(new URL(research.governmentSource).hostname, 'www.govvrn.ru');
+  for (const [id, source] of Object.entries(research.governmentAddresses)) {
+    assert.match(source.reg, /^\d{15}$/);
+    assert.equal(source.reg, places.get(id).reg, id);
+    assert.ok(source.address && source.page > 0 && source.position > 0);
+    assert.ok(!places.get(id).address && !research.addresses[source.reg], id);
+  }
+  const house = places.get('3630034001');
+  const annex = research.coordinates['3630034002'];
+  assert.ok(house.lat < annex.lat && house.lon > annex.lon);
+  assert.ok(!research.landmarks['3630034002']);
+  assert.equal(annex.precise, 'no');
+  assert.equal(house.locationSource.lat, house.lat);
+  assert.equal(house.locationSource.lon, house.lon);
+});
 test('Автономный атлас в браузере', async (t) => {
+  const load = (k) => JSON.parse(readFileSync(new URL('../' + k + '.json', import.meta.url)));
+  const { local, catalog, commons } = inventory(load);
+  const linked = Object.entries(load('data/imperial-photos')).filter(([, links]) => links.length);
+  const withPastVu = new Set(Object.keys(load('data/past-matches')));
+  for (const [id, links] of linked) {
+    if (links.some(({ url }) => url.startsWith('https://pastvu.com/p/'))) withPastVu.add(id);
+  }
+  const near = Object.values(load('data/nearby').nearby).filter((shots) => shots.length > 0);
+  assert.ok(!local.has('3630139000') && !commons.has('3630139000'));
+  assert.ok(commons.has('3600080000'));
+  assert.ok(!commons.has('3600037000')); // Context image of the works, not the workshops.
+  const points = load('data/research').coordinates;
+  const withoutPoint = [...local].filter((id) => !Number.isFinite(catalog.get(id).lat) && !points[id]);
+  const city = load('data/history').catalog;
+  const illustratedCity = city.filter((x) => local.has(x.id)).length;
+  const mappedCity = city.filter((x) => Number.isFinite(x.lat) || points[x.id]).length;
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
   );
@@ -57,7 +96,7 @@ test('Автономный атлас в браузере', async (t) => {
     await page.click('#openVoronezh');
   };
   await start();
-  assert.equal(await n(), 4218);
+  assert.equal(await n(), 4332);
   await click('#info');
   assert.equal(await page.evaluate(() => location.hash), '#about');
   await page.reload();
@@ -91,21 +130,21 @@ test('Автономный атлас в браузере', async (t) => {
   await page.locator('#rgRows').evaluate((el) => (el.scrollTop = el.scrollHeight));
   await page.locator('.placeRow').nth(40).waitFor({ state: 'attached' });
   await click('#listTop');
-  assert.equal(await n(), 4218);
+  assert.equal(await n(), 4332);
   await click('#cityOnly');
-  assert.equal(await n(), 688);
+  assert.equal(await n(), 802);
   assert.equal(await page.locator('#rgState').isVisible(), false);
   await click('#atlasOptions');
   await click('#mapped');
-  assert.equal(await n(), 657);
+  assert.equal(await n(), mappedCity);
   await click('#unmapped');
-  assert.equal(await n(), 31);
+  assert.equal(await n(), city.length - mappedCity);
   await click('#rgClear');
   await click('#listMode');
   await click('#pageNext');
   const before = await page.locator('.placePin').first().getAttribute('data-showpoint');
   await click('.placePin');
-  assert.equal(await n(), 4218);
+  assert.equal(await n(), 4332);
   assert.equal(
     await page.locator('.placePin[aria-pressed=true]').getAttribute('data-showpoint'),
     before
@@ -254,13 +293,13 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.tile').count(), 25);
   await click('#wikiTab');
   await click('#paired');
-  assert.match(await page.innerText('#matchCount'), /14 из 875/);
+  assert.match(await page.innerText('#matchCount'), new RegExp('17 из ' + local.size + '$'));
   await click('#paired');
   await click('#wikiNext');
   await click('#wikiRows button');
   await close();
   await page.selectOption('#wikiArea', 'city');
-  assert.match(await page.innerText('#matchCount'), /464/);
+  assert.match(await page.innerText('#matchCount'), new RegExp('\\b' + illustratedCity + '\\b'));
   await start();
   assert.equal(await page.locator('[data-nav=saved], [data-save]').count(), 0);
   await page.setViewportSize({ width: 360, height: 740 });
@@ -280,7 +319,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(sat.searchParams.get('x'), osm.searchParams.get('mlon'));
   await click('dialog [data-showpoint]');
   assert.equal(await page.inputValue('#rgQuery'), '');
-  assert.equal(await n(), 4218);
+  assert.equal(await n(), 4332);
   await click('.selectedTitle');
   await close();
   await page.keyboard.press('Escape');
@@ -291,12 +330,12 @@ test('Автономный атлас в браузере', async (t) => {
     ['Археология', 895],
     ['Древность', 2],
     ['Средневековье', 16],
-    ['Царство', 14],
-    ['Имперский', 1441],
+    ['Царство', 16],
+    ['Имперский', 1534],
     ['Революция', 113],
-    ['Советский', 380],
-    ['Современный', 13],
-    ['', 4218],
+    ['Советский', 382],
+    ['Современный', 16],
+    ['', 4332],
   ]) {
     await page.selectOption('.epochPicker select', value);
     assert.equal(await n(), total);
@@ -332,14 +371,14 @@ test('Автономный атлас в браузере', async (t) => {
     if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
   for (const [value, total] of [
-    ['uncertain', 753],
-    ['undated', 620],
+    ['uncertain', 759],
+    ['undated', 631],
   ]) {
     await page.selectOption('.epochPicker select', value);
     assert.equal(await n(), total);
   }
   await click('.epochPicker button');
-  assert.equal(await n(), 4218);
+  assert.equal(await n(), 4332);
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 7);
   await click('#mapKey');
@@ -366,12 +405,12 @@ test('Автономный атлас в браузере', async (t) => {
   for (const [label, total] of [
     ['Ссылка на областной каталог', 908],
     ['Галереи храмов', 52],
-    ['С описанием Викигида', 351],
-    ['С фото на Викискладе', 847],
-    ['Архивные фото на PastVu', 226],
-    ['Снимки в радиусе 100 м', 803],
-    ['Архивные фото по ссылке', 7],
-    ['До 1990 и после 1999', 14],
+    ['С описанием Викигида', Object.keys(load('data/supplement').notes).length],
+    ['С фото на Викискладе', commons.size],
+    ['Архивные фото на PastVu', withPastVu.size],
+    ['Снимки в радиусе 100 м', near.length],
+    ['Архивные фото по ссылке', linked.length],
+    ['До 1990 и после 1999', 17],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
@@ -413,9 +452,9 @@ test('Автономный атлас в браузере', async (t) => {
     .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await close();
   await page.selectOption('#rgState', 'С фото');
-  assert.equal(await n(), 875);
+  assert.equal(await n(), local.size);
   await click('#unmapped');
-  assert.equal(await n(), 84);
+  assert.equal(await n(), withoutPoint.length);
   await click('.placeDetails');
   await close();
   await click('#rgClear');

@@ -10,6 +10,24 @@ import localAudit from '../data/source-audit.json' with { type: 'json' };
 import blocked from '../data/links-only.json' with { type: 'json' };
 import { regionalMedia } from '../regional-media.mjs';
 import { inspectCommons, verifyJournal } from '../audit-commons-rights.mjs';
+import { confirmOrigin, originalFor } from '../towiki-review.mjs';
+
+test('Подтверждение Товики действует только для проверенного автора, версии и объекта', () => {
+  const id = '701410195050005';
+  const journal = JSON.parse(gunzipSync(readFileSync(new URL('../data/empire/commons-review.json.gz', import.meta.url))));
+  const row = journal.records[id];
+  assert.equal(row.basis, 'towiki');
+  const held = { ...row, status: 'link-only', basis: 'unconfirmed', reasons: ['unconfirmed-source'] };
+  assert.deepEqual(confirmOrigin(id, held), row);
+  for (const change of [
+    { originalSha1: '0'.repeat(40) }, { credit: 'other' }, { revision: row.revision + '1' },
+    { subjectReview: true }, { reasons: ['unconfirmed-source', 'source-warning'] },
+    { terms: '' }, { file: 'another.jpg' }
+  ]) assert.equal(confirmOrigin(id, { ...held, ...change }).status, 'link-only');
+  assert.equal(originalFor('701410164970005', row), null);
+  for (const disputed of ['701410164970005', '701410062290005', '701410351660006'])
+    assert.equal(journal.records[disputed].status, 'link-only');
+});
 
 const item = {
   id: '000000000000001',

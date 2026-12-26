@@ -3,7 +3,8 @@
     "before": "Большая Дворянская",
     "after": "проспект Революции",
     "note": "Сначала улица доходила до нынешней площади Никитина. В 1789–1790 годах её продлили к Плехановской.",
-    "url": "https://vrnplus.ru/street88"
+    "url": "https://vrnplus.ru/street88",
+    "archiveId": 160884
   },
   {
     "before": "Малая Дворянская",
@@ -19,33 +20,38 @@
     "url": "https://vrnplus.ru/street202",
     "aliases": [
       "Старо-Московская"
-    ]
+    ],
+    "archiveId": 171371
   },
   {
     "before": "Большая Садовая",
     "after": "улица Карла Маркса",
     "minLat": 51.66496,
     "note": "От нынешней площади Никитина в сторону Кольцовской. Здесь перед домами разбивали палисадники.",
-    "url": "https://vrnplus.ru/street202"
+    "url": "https://vrnplus.ru/street202",
+    "archiveId": 1435687
   },
   {
     "before": "Большая Московская",
     "after": "Плехановская улица",
     "note": "Название связано с выездом из Воронежа на дорогу в Москву.",
-    "url": "https://vestivrn.ru/news/2025/11/19/v-voronezhe-vybrali-14-ulic-dlya-ustanovki-tablichek-s-istoricheskimi-nazvaniyami/"
+    "url": "https://vestivrn.ru/news/2025/11/19/v-voronezhe-vybrali-14-ulic-dlya-ustanovki-tablichek-s-istoricheskimi-nazvaniyami/",
+    "archiveId": 1080824
   },
   {
     "before": "Большая Девицкая",
     "after": "улица Платонова",
     "note": "Начало улицы от Университетской площади до Кирова. В 1990 году этот участок выделили из улицы 9 Января.",
-    "url": "https://vrnplus.ru/street212"
+    "url": "https://vrnplus.ru/street212",
+    "archiveId": 172075
   },
   {
     "before": "Большая Девицкая",
     "after": "улица 9 Января",
     "maxLat": 51.6661,
     "note": "От улицы Кирова в сторону железной дороги. Начало Большой Девицкой сегодня относится к улице Платонова.",
-    "url": "https://vrnplus.ru/street212"
+    "url": "https://vrnplus.ru/street212",
+    "archiveId": 182504
   },
   {
     "before": "Мещанская",
@@ -59,13 +65,15 @@
     "after": "Театральная улица",
     "note": "Сначала Мясницкую переименовали в улицу 11 Мая в память о роспуске городской думы и управы.",
     "url": "https://chr.aif.ru/society/history/iz_myasnickoy_v_teatralnuyu_kogda_i_zachem_v_voronezhe_pereimenovyvali_ulicy",
-    "maxLat": 51.66787
+    "maxLat": 51.66787,
+    "archiveId": 160720
   },
   {
     "before": "Неёловская",
     "after": "улица Пятницкого",
     "note": "Улица спускалась от Большой Дворянской к реке. На углу стояла пожарная часть.",
-    "url": "https://memuarist.com/ru/events/226325.htm"
+    "url": "https://memuarist.com/ru/events/226325.htm",
+    "archiveId": 168263
   },
   {
     "before": "Поднабережная",
@@ -403,9 +411,12 @@
   {
     "before": "Малышевская",
     "after": "улица Краснознамённая",
-    "note": "Старое название относится к участку у Чижовки. Южное продолжение на карте оставлено без исторической подписи.",
-    "url": "https://novostivoronezha.ru/2018/12/19/130462",
-    "minLat": 51.641
+    "note": "В документах о строительстве кавалерийских казарм на Чижовке улица названа Большой Малышевской. Подпись ограничена участком до военного городка.",
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=10847",
+    "minLat": 51.6378,
+    "aliases": [
+      "Большая Малышевская"
+    ]
   },
   {
     "before": "Старогуменная",
@@ -527,7 +538,8 @@
     "after": "улица Свободы",
     "note": "Историческая часть в центре. Продолжение к Пирогова оставлено без старой подписи.",
     "url": "https://novostivoronezha.ru/2018/12/19/130462",
-    "minLon": 39.187
+    "minLon": 39.187,
+    "archiveId": 476621
   },
   {
     "before": "Никольская",
@@ -549,7 +561,8 @@
     "maxLon": 39.21563,
     "aliases": [
       "Петровский спуск"
-    ]
+    ],
+    "archiveId": 171000
   },
   {
     "before": "Попово-Рыночная",
@@ -1126,5 +1139,24 @@
     "note": "Часть Республиканской к западу от нынешней Транспортной. За перекрёстком начиналась Варваринская улица.",
     "url": "https://prawdom.ru/nsk.php?nse=respublikanskaya-60082977",
     "maxLon": 39.212
+  },
+  {
+    "before": "Большая",
+    "after": "улица Димитрова",
+    "minLon": 39.246,
+    "maxLon": 39.26,
+    "note": "Участок главной улицы бывшей слободы Придача на левом берегу.",
+    "url": "https://prawdom.ru/nsk.php?nse=old+bolsheviks"
+  },
+  {
+    "before": "1-я Острогожская",
+    "after": "улица Старых Большевиков",
+    "minLat": 51.672,
+    "maxLat": 51.677,
+    "aliases": [
+      "Первая Острогожская"
+    ],
+    "note": "Участок в бывшей слободе Придача. На правом берегу была своя Острогожская улица.",
+    "url": "https://prawdom.ru/nsk.php?nse=old+bolsheviks"
   }
 ]

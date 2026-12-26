@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
+import { confirmOrigin, originalFor } from './towiki-review.mjs';
 const file = (k) => new URL('./data/empire/' + k, import.meta.url);
 const json = (k) => JSON.parse(read(file(k + '.json')));
 const archive = JSON.parse(gunzipSync(read(file('commons.json.gz'))));
@@ -290,7 +291,7 @@ export function inspectCommons(item, page, checked, needsSubjectReview = false) 
     /(?:\b(?:statue|sculpture|bust)s? of |(?:памятник |скульптур[аы] |бюст |надгробие ))/i.test(
       name.replaceAll('_', ' ')
     );
-  return {
+  return confirmOrigin(id, {
     file: name,
     source,
     author,
@@ -305,7 +306,7 @@ export function inspectCommons(item, page, checked, needsSubjectReview = false) 
     checked,
     responseSha256: sha(JSON.stringify(page ?? null)),
     ...(subjectReview ? { subjectReview: true } : {}),
-  };
+  });
 }
 
 const sum = (values, test) => values.filter(test).length;
@@ -370,7 +371,8 @@ export function verifyJournal(journal) {
     assert.equal(r.originalSha1, original, id);
     assert.match(r.originalSha1, /^[a-f0-9]{40}$/);
     assert.ok(r.credit.trim() && r.credit.length <= 100 && !/[<>\x00-\x1f]/.test(r.credit), id);
-    assert.ok(['self', 'review', 'kurgan', 'kanoner', 'VRT', 'declaration'].includes(r.basis), id);
+    if (r.basis === 'towiki') assert.ok(originalFor(id, r), id);
+    else assert.ok(['self', 'review', 'kurgan', 'kanoner', 'VRT', 'declaration'].includes(r.basis), id);
   }
   assert.deepEqual(summary, stats(records));
   return summary;

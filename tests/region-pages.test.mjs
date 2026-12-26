@@ -9,6 +9,30 @@ import walks from '../data/city-walks.json' with { type: 'json' };
 import pairs from '../data/city-pairs.json' with { type: 'json' };
 import { mapLink, readRoute, regionName } from '../src/mapRoute.mjs';
 import { readingPages } from '../pages.mjs';
+import { normalizeRegionalRoute } from '../src/edition.mjs';
+
+test('Воронежская сборка сохраняет местные страницы и не публикует другие регионы', () => {
+  const pages = readingPages({ history, region }, { voronezhOnly: true });
+  assert.ok(pages.has('places/kamenny-most/index.html'));
+  assert.ok(pages.has('streets/bolshaya-dvoryanskaya/index.html'));
+  for (const [path, content] of pages) {
+    assert.ok(!path.startsWith('regions/'));
+    assert.doesNotMatch(content, /#region=|\/regions\/|Исторический атлас России/);
+    if (path.endsWith('.html')) assert.match(content, /Воронеж и область · Исторический атлас/);
+  }
+});
+
+test('Корень и старые ссылки России ведут на постоянный адрес Воронежа без лишнего шага назад', () => {
+  for (const suffix of ['', '?source=qr', '#region=all', '#region=77&view=photos', '#region=36']) {
+    const url = new URL('https://example.org/history/' + suffix);
+    const before = url.pathname + url.search;
+    normalizeRegionalRoute(url, { replaceState: (_, __, hash) => { url.hash = hash; } });
+    assert.equal(url.pathname + url.search + url.hash, before + '#voronezh');
+  }
+  for (const suffix of ['#voronezh', '#place=3600047000', '#old-voronezh', '#about', '#rights', '?plans=all', '?plans=1871']) {
+    normalizeRegionalRoute(new URL('https://example.org/history/' + suffix), { replaceState: assert.fail });
+  }
+});
 
 test('Оглавление ведёт ко всем прогулкам и сравнениям, шапка общая для всех страниц', () => {
   const pages = readingPages({ history, region });

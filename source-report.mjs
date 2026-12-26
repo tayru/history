@@ -38,6 +38,18 @@ const evidence = rows.map((line) => {
       ? Array.from(text.matchAll(/\{\{\s*(PD[^\n}|]{0,55})/gi), (m) => m[1])
       : [];
   const prior = previous.get(file);
+  // A bulk review may be newer than the per-file response in dist.
+  // Keep the entire verified entry together, including its response hash.
+  if (prior && Date.parse(prior.checked) > Date.parse(data.checked)) {
+    if (prior.originalSha1 !== info.sha1 || prior.license !== license ||
+        prior.artist !== artist || data.url !== url ||
+        (prior.conversion && prior.conversion.copySha256 !== hash))
+      throw Error('Устаревший ответ не совпадает с проверенным источником · ' + file);
+    return prior;
+  }
+  const sourceTitle = info.extmetadata.ObjectName?.value?.trim();
+  if (!sourceTitle || (prior?.conversion && prior.conversion.copySha256 !== hash))
+    throw Error('Проверить название или обработку снимка · ' + file);
   const warning =
     /\{\{\s*(?:no[ _-]?fop|non[ _-]?free[ _-]?content|fair[ _-]?use|no[ _-]?licen[cs]e)/i.test(text);
   if (
@@ -68,6 +80,8 @@ const evidence = rows.map((line) => {
     checked: data.checked,
     revision: 'https://' + new URL(url).hostname + '/w/index.php?oldid=' + rev.revid,
     originalSha1: info.sha1,
+    sourceTitle,
+    ...(prior?.conversion && { conversion: prior.conversion }),
     license: label,
     artist,
     note,

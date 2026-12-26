@@ -1,0 +1,66 @@
+[
+  {
+    "src": "1",
+    "page": 10095,
+    "title": "Центральный район (центр)",
+    "revision": 762283,
+    "count": 274,
+    "idsSha256": "82657f37a461897f8d752ac0bbf7d4a06a03048229b0a87807b0ccfed8fac7cb"
+  },
+  {
+    "src": "7",
+    "page": 11798,
+    "title": "Центральный район (Акатово)",
+    "revision": 759169,
+    "count": 114,
+    "idsSha256": "9d1512c1d217938d8dbc0efd484e415dae12c0563d181267a280455ff708a39e"
+  },
+  {
+    "src": "2",
+    "page": 14705,
+    "title": "Железнодорожный район",
+    "revision": 759170,
+    "count": 74,
+    "idsSha256": "bef0ea033476232f9695817281f8636072cc61857d532098a7a94c42696ad271"
+  },
+  {
+    "src": "4",
+    "page": 14707,
+    "title": "Левобережный район",
+    "revision": 759250,
+    "count": 49,
+    "idsSha256": "b303dd6c196b717412a8a2defcb3e396ccb78fcc09a91201805b96b9659f5168"
+  },
+  {
+    "src": "6",
+    "page": 14708,
+    "title": "Советский район",
+    "revision": 759172,
+    "count": 39,
+    "idsSha256": "3a75e1deb0156e32c5f3f823cfaf0a60e855260be54990c228b737475a46e38a"
+  },
+  {
+    "src": "3",
+    "page": 14709,
+    "title": "Коминтерновский район",
+    "revision": 759251,
+    "count": 31,
+    "idsSha256": "282bc02c8d5d1581cc7257fbf55a844452b343994431d90bbaeefc3dcc4fba6c"
+  },
+  {
+    "src": "5",
+    "page": 14711,
+    "title": "Ленинский район",
+    "revision": 759252,
+    "count": 142,
+    "idsSha256": "efb108f3cb899f9b6aedbac11fa98112d24e7b715563abd76c3b2d62bb612adc"
+  },
+  {
+    "src": "8",
+    "page": 14713,
+    "title": "Центральный район (север)",
+    "revision": 759253,
+    "count": 78,
+    "idsSha256": "2f147d38176026fcc114e70740c72ff26c5086949936b9f01eb7f85c2538bf26"
+  }
+]

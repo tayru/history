@@ -15,7 +15,7 @@ import {
   regionData,
   cat,
   library,
-  supplement,
+  extraFrames,
   dataIndex,
   addressMatches,
   photoObjects,
@@ -49,7 +49,7 @@ for (const p of places)
     ].join(' '),
     photoObjects.get(p.id)?.streetAliases || ''
   );
-for (const f of supplement.extra) add('photos', f, f[3], f[2], [f[4], f[6], material(f)].join(' '));
+for (const { f } of extraFrames) add('photos', f, f[3], f[2], [f[4], f[6], material(f)].join(' '));
 for (const x of renames)
   add(
     'renames',

@@ -50,7 +50,7 @@ function by(list, get) {
   }
   return Object.fromEntries([...counts].sort((a, b) => b[1] - a[1]));
 }
-const { catalog, photos, local, linked } = inventory(json);
+const { catalog, photos, local, linked, pilotPhotos } = inventory(json);
 const album = { photos: data('photos'), collection: data('collection') };
 const index = data('image-index'),
   past = data('past-matches'),
@@ -60,7 +60,7 @@ const cityIds = new Set(data('history').catalog.map((x) => x.id));
 const parts = data('research').ensembles;
 const all = [...catalog.values()],
   errors = [],
-  directCounts = new Map(),
+  directCounts = new Map([...pilotPhotos].map(([id, items]) => [id, items.length])),
   blockedCounts = new Map();
 const contexts = new Set();
 for (const o of all)
@@ -153,10 +153,17 @@ function pilotStats(rows) {
     manyImages: count(rows, (x) => x.images >= 10),
   };
 }
-const { main, extra, links, withheld } = regionalMedia(index, linked);
+const { main, extra, links, withheld, municipal } = regionalMedia(index, linked);
 const details = readDetails(),
   bridge = new Set(
-    all.filter((o) => o.reg && album.collection[o.id]?.some((i) => !i.context)).map((o) => o.reg)
+    all
+      .filter(
+        (o) =>
+          o.reg &&
+          (album.collection[o.id]?.some((i) => !i.context) ||
+            pilotPhotos.get(o.id)?.some(({ p }) => p.national?.reg === o.reg))
+      )
+      .map((o) => o.reg)
   );
 const known = new Set(),
   sample = [],
@@ -194,7 +201,11 @@ for (const [region, name, expected] of data('empire/index')) {
                 : '@',
         });
     }
-    if (media?.image && !index[media.image] && index[media.image] !== 0)
+    if (
+      municipal.has(id)
+        ? media?.image !== municipal.get(id)
+        : media?.image && !Object.hasOwn(index, media.image)
+    )
       errors.push({ id, issue: 'local reference' });
     return {
       id,
@@ -231,6 +242,7 @@ for (const [region, name, expected] of data('empire/index')) {
 for (const id of Object.keys(links))
   if (!main[id] || !known.has(id))
     errors.push({ id, issue: main[id] ? 'orphan link' : 'rejected link' });
+for (const id of municipal.keys()) if (!known.has(id)) errors.push({ id, issue: 'orphan municipal' });
 for (const id of extra.keys()) if (!known.has(id)) errors.push({ id, issue: 'orphan Commons' });
 for (const id of heldRecords) if (!known.has(id)) errors.push({ id, issue: 'orphan hold' });
 const empty = national.filter((x) => x.type === 'missing');
@@ -264,6 +276,9 @@ const report = {
   checks: {
     files: photos.size,
     publicFiles: creditEntries.size,
+    municipalFiles: municipal.size,
+    pilotDomoFiles: [...pilotPhotos.values()].flat().filter((item) => item.file.startsWith('domophoto/')).length,
+    pilotSharedFiles: [...pilotPhotos.values()].flat().filter((item) => item.file.startsWith('municipal/')).length,
     withheld: Object.keys(linked).length,
     withheldRemote: withheld.size,
     csvMatches,

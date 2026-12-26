@@ -191,6 +191,8 @@ test('У исключённого снимка остаётся источник
   assert.equal(await p.locator('.recordCover').count(), 0);
   await go('#region=36&view=compare&pair=vrn-4');
   await p.waitForSelector('.tlCredits');
+  assert.match(await p.locator('.tlCredit').first().getByText('Версия описания').getAttribute('href'),
+    /^https:\/\/commons\.wikimedia\.org\/w\/index\.php\?oldid=\d+$/);
   for (const image of await p.locator('.tlStage img').all()) await image.evaluate((el) => el.decode());
   assert.equal(await p.locator('.tlStage img').count(), 2);
   assert.equal(await p.locator('.tlCredit').count(), 2);

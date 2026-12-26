@@ -15,7 +15,7 @@ try {
       .locator('option')
       .evaluateAll((a) => a.map((x) => [x.value, x.textContent, x.disabled]));
     console.log(width, options.length);
-    assert.equal((await p.innerText('#placeCount')).replace(/\s/g, ''), '4218');
+    assert.equal((await p.innerText('#placeCount')).replace(/\s/g, ''), '4332');
     for (const [key, , disabled] of options.slice(1, 9)) {
       assert.ok(!disabled, key);
       await era.selectOption(key);

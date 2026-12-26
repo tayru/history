@@ -19,6 +19,9 @@ for (const [reg, meta] of Object.entries(empireMedia || {})) {
     terms,
     checked: meta.checked,
     publisher: meta.publisher,
+    title: meta.caption,
+    siteNote: meta.siteNote,
+    siteSource: meta.siteSource,
     src: meta.remote || catalogueImages[meta.image],
     thumb: meta.thumb,
     remote: !!meta.remote,
@@ -52,6 +55,7 @@ export function picturesFor(reg) {
       terms,
       verified,
       source,
+      original: meta[8],
       remote: true,
       url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file),
       src: remote,
@@ -89,7 +93,7 @@ export function Preview({ p }) {
       referrerPolicy="no-referrer"
       data-loading="true"
       onLoad={(e) => e.currentTarget.removeAttribute('data-loading')}
-      title={p.author + ' · ' + p.license + ' · Миниатюра кадрирована'}
+      title={p.author + ' · ' + p.license + ' · В списке может быть видна часть кадра'}
       src={p.thumb || p.src}
       alt=""
       onError={(e) => {
@@ -105,10 +109,22 @@ export function recordPhotos(o) {
     warning: caution(o, p),
     provenance: (p.verified || p.checked) && (
       <small style={{ display: 'block' }}>
+        {p.siteNote && (
+          <span style={{ display: 'block' }}>
+            {p.siteNote} <Link url={p.siteSource}>Проверка прокуратуры</Link>
+          </span>
+        )}
         {p.verified && o.facts?.depictedPart && (
           <span style={{ display: 'block' }}>На снимке — {o.facts.depictedPart}</span>
         )}
         <Link url={p.url}>{p.publisher || 'Метаданные Викисклада'}</Link> · {(p.verified || p.checked).split('-').reverse().join('.')}
+        {p.original && (
+          <span style={{ display: 'block' }}>
+            <Link url={p.original[0]}>Товики · {p.original[1]}</Link>
+            {p.author === 'Maximaximax' && ' · Максим Вотяков'}
+            {' · '}{p.original[2].split('-').reverse().join('.')}
+          </span>
+        )}
         {p.source && (
           <>
             {' '}
