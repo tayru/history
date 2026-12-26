@@ -193,15 +193,9 @@ test('Возврат из областного каталога сохраняе
   assert.deepEqual(await persist(), before);
   assert.equal(await offset(), scroll);
 
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, 'geolocation', {
-      value: {
-        getCurrentPosition: (ok) => ok({ coords: { latitude: 51.6661, longitude: 39.201 } }),
-      },
-    });
-  });
   await page.click('.layerMenu summary');
-  await page.click('#locateUser');
+  assert.equal(await page.locator('#locateUser').count(), 0);
+  await page.keyboard.press('Escape');
   await page.waitForSelector('.layerMenu[open]', { state: 'detached' });
   assert.deepEqual(await persist(), before);
   await page.locator('.placePin').first().click();

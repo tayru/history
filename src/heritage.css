@@ -133,8 +133,13 @@ header button:focus-visible {
   flex-wrap: wrap;
   gap: 0 12px;
 }
-#mappedStats {
-  flex: 1 0 100%;
+.atlas .searchFullCatalog {
+  display: block;
+  margin: 6px auto;
+  padding: 8px;
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
 }
 #rgClear,
 #clearCompact {
@@ -191,6 +196,11 @@ header button:focus-visible {
   line-height: 1.35;
   flex: 1;
   padding-block: 5px;
+}
+#rgTools .epochPicker strong small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
 }
 #rgTools .epochPicker label::after {
   content: '';
@@ -1549,9 +1559,10 @@ span.viewerMessage {
   accent-color: var(--claret);
 }
 .layerOptions .streetNames small {
-  padding: 2px 0 0;
+  display: block;
+  padding-top: 2px;
   color: #665c50;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
 }
 .atlas .layerOptions button,
@@ -1567,9 +1578,8 @@ span.viewerMessage {
   box-shadow: none;
   background: transparent;
 }
-.layerOptions small {
-  display: block;
-  padding: 6px 10px;
+.layerOptions .streetNames:is(:hover, :focus-within) {
+  background: var(--atlas-tint);
 }
 .atlas .layerMenu svg {
   display: block;

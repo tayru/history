@@ -5,11 +5,12 @@ import { streetAnchors, anchoredStreets } from './streetAnchors';
 import { paintTiles, watchTiles, retryTiles } from './geometry';
 export function mountCity(
   root,
-  { current, list, walking, hidden, plan, alpha, split, ink, tram, view, fitAll }
+  { current, list, walking, hidden, plan, right, alpha, split, ink, tram, view, fitAll }
 ) {
   const $ = (id) => root.ownerDocument.getElementById(id);
   const vector = plan === 1989 && tram !== 'scan';
   const sheet = vector ? tramSheet : planSheets[plan];
+  const second = right ? planSheets[right] : null;
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
     filtered = () => list;
@@ -169,9 +170,9 @@ export function mountCity(
         },
         status
       ) || [];
-    const failed = plan && sheet.failed;
+    const failed = (plan && sheet.failed) || second?.failed;
     const busy = $('cityBusy');
-    if (failed || status.failed || !(status.loading || (plan && !sheet.im?.naturalWidth))) {
+    if (failed || status.failed || !(status.loading || (plan && !sheet.im?.naturalWidth) || (second && !second.im?.naturalWidth))) {
       clearTimeout(busyTimer);
       busyTimer = null;
       busy.hidden = true;
@@ -182,7 +183,7 @@ export function mountCity(
     $('cityRetry').hidden = !(failed || status.failed);
     if (!$('cityRetry').hidden)
       $('cityRetry').textContent = failed
-        ? 'План не загрузился · Повторить'
+        ? (second?.failed ? 'План справа не загрузился · Повторить' : 'План не загрузился · Повторить')
         : 'Карта загружена частично · Повторить';
     ctx.fillStyle = grain;
     ctx.fillRect(0, 0, W, H);
@@ -249,7 +250,8 @@ export function mountCity(
       );
       if (used.has(r.name)) modern.set(r.name, r);
     }
-    paintSheet();
+    paintSheet(sheet, plan, vector);
+    if (second) paintSheet(second, right, false, true);
     if (hidden) return;
     paintWalk();
     const toolbarRect = toolbar.getBoundingClientRect(),
@@ -428,7 +430,7 @@ export function mountCity(
     if (e.key === '-') zoom(1 / 1.38);
   };
   const unsubscribe = watchTiles(draw);
-  function loadSheet() {
+  function loadSheet(sheet, plan) {
     if (!sheet || sheet.im?.naturalWidth) return;
     const im = sheet.failed || !sheet.im ? new Image() : sheet.im;
     sheet.failed = false;
@@ -440,18 +442,21 @@ export function mountCity(
     };
     if (!im.src) im.src = photos[plan].url;
   }
-  loadSheet();
+  loadSheet(sheet, plan);
+  if (second) loadSheet(second, right);
   $('cityRetry').onclick = () => {
-    if (sheet?.failed) loadSheet();
+    if (sheet?.failed) loadSheet(sheet, plan);
+    if (second?.failed) loadSheet(second, right);
     retryTiles();
   };
-  function paintSheet() {
+  function paintSheet(sheet, plan, vector, onRight = false) {
     if (!sheet?.im?.naturalWidth) return;
     const [a, b, c, d, e, f] = sheet.m;
     ctx.save();
     if (split != null) {
       ctx.beginPath();
-      ctx.rect(0, 0, W * split, H);
+      if (onRight) ctx.rect(W * split, 0, W * (1 - split), H);
+      else ctx.rect(0, 0, W * split, H);
       ctx.clip();
     }
     if (vector) {
@@ -541,9 +546,10 @@ export function mountCity(
           null;
     }
     cancelAnimationFrame(frame);
-    if (!vector && sheet?.im) {
-      sheet.im.onload = sheet.im.onerror = null;
-      if (!sheet.im.naturalWidth) sheet.im = null;
+    for (const layer of [vector ? null : sheet, second]) {
+      if (!layer?.im) continue;
+      layer.im.onload = layer.im.onerror = null;
+      if (!layer.im.naturalWidth) layer.im = null;
     }
     $('cityRetry').onclick = null;
     cv.onkeydown = cv.ondblclick = null;

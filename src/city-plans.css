@@ -55,6 +55,20 @@
 #timebar.planBar .restorePlan {
   width: 100%;
 }
+#timebar.planBar select.secondPlan {
+  border: 1px solid #ccbba6;
+  cursor: pointer;
+  width: 94px;
+  min-width: 0;
+  font-size: 13px;
+}
+@media (max-width: 390px) {
+  #timebar.planBar select.secondPlan {
+    width: 78px;
+    padding: 0;
+    font-size: 12px;
+  }
+}
 @media (max-width: 880px) {
   #timebar.planBar[role='group'] {
     display: grid;

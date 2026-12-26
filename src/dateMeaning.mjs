@@ -83,5 +83,7 @@ export function dateMeaning(id, title, year) {
   };
 }
 export function dateLabel(o) {
+  // The record already renders this source and its specific explanation below the date.
+  if (!o.facts && o.yearUrl && o.yearNote) return;
   return o.facts?.dateInfo || (!o.dating && dateMeaning(o.reg, o.title, o.year));
 }

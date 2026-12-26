@@ -1,7 +1,6 @@
 .streetLink,
 .streetSteps,
-.streetTools,
-.choosePoint {
+.streetTools {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -35,6 +34,21 @@
 }
 .streetLink:hover {
   background: #efe0c8;
+}
+.streetLink.streetResults {
+  width: 100%;
+  border: none;
+  text-align: left;
+}
+.streetViews {
+  margin: 16px 0;
+  padding: 12px 0;
+  border-block: 1px solid #e3d8c8;
+}
+.streetViews summary {
+  color: var(--claret);
+  font-weight: 700;
+  cursor: pointer;
 }
 .streetSteps {
   flex-wrap: wrap;
@@ -142,46 +156,6 @@
 .contextImages {
   border-top: 1px solid var(--line);
   margin-top: 16px;
-}
-#rgCanvas[data-choosing='true'] {
-  cursor: crosshair !important;
-}
-#rgScene:has(#rgCanvas[data-choosing='true'])::after {
-  content: '+';
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--claret);
-  text-shadow:
-    0 0 3px #fff,
-    0 0 4px #fff;
-  font: bold 24px/1 sans-serif;
-}
-.choosePoint {
-  position: absolute;
-  bottom: 54px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 6;
-  background: var(--paper);
-  border-radius: 6px;
-  box-shadow: 0 2px 12px #24190c33;
-  padding: 0 4px 0 13px;
-  width: max-content;
-  max-width: calc(100% - 20px);
-  font-size: 13px;
-  font-weight: 650;
-}
-.choosePoint button {
-  min-width: 40px;
-  min-height: 44px;
-  flex: none;
-  color: var(--claret);
-}
-.choosePoint svg {
-  width: 17px;
 }
 @media (max-width: 600px) {
   dialog.placeListDialog {
@@ -470,6 +444,39 @@
   border-top: 1px solid var(--line);
   padding: 16px 0 9px;
 }
+.openHistoricStreet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  text-align: left;
+  color: var(--claret);
+}
+.openHistoricStreet svg {
+  width: 18px;
+  flex: none;
+}
+.openHistoricStreet:hover strong {
+  text-decoration: underline;
+}
+.historicStreet .modernStreet {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.historicStreet .streetTools {
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  margin: 14px 0;
+}
+.historicStreet h3 {
+  margin-top: 16px;
+}
+.formerNames .historicFilter {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
 .historicDirectory article strong {
   font: 700 21px/1.2 var(--serif);
   display: block;
@@ -489,27 +496,9 @@
   }
 }
 @media (max-width: 850px) and (min-height: 501px) {
-  .atlas:not(.mapWide) .layerOptions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(360px, calc(100vw - 20px));
-    max-height: min(232px, calc(100dvh - 200px));
-  }
-  .atlas:not(.mapWide) .layerOptions button {
-    gap: 6px;
+  .atlas .layerOptions button,
+  .atlas .layerOptions #mapKey {
     min-height: 44px;
-    height: auto;
-    padding: 6px;
-    font-size: 13px;
-    line-height: 1.3;
-    text-align: left;
-    white-space: normal;
-  }
-  .atlas .layerOptions svg {
-    flex: none;
-  }
-  .atlas:not(.mapWide) .layerOptions small {
-    grid-column: 1/-1;
   }
 }
 .atlas .mapReturn .oldListButton {

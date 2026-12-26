@@ -18,6 +18,7 @@ export function period(value = '') {
   // The first listed dating describes the object or event. Never use image metadata.
   const first = (value || '').split(/[,;]/)[0].trim().replace(/[–—−]/g, '-').replace(/Х/g, 'X');
   if (!first || /многослой|не определ|не ясна|под вопросом|\?/i.test(first)) return '';
+  if (/^скифское время$/i.test((value || '').trim())) return 'Древность';
   const bc = /до\s*н\.?\s*э\.?/i;
   if (bc.test(first)) {
     if (
@@ -27,10 +28,10 @@ export function period(value = '') {
       /\d{4}/.test(first)
     )
       return '';
-    return 'Археология';
+    return 'Древность';
   }
   if (/палеолит|мезолит|неолит|бронз/i.test(first)) {
-    return /средневек|железн|н\.\s*э|\d{4}/i.test(first) ? '' : 'Археология';
+    return /средневек|железн|н\.\s*э|\d{4}/i.test(first) ? '' : 'Древность';
   }
   if (/тыс|археол|железн/i.test(first)) return '';
   if (/средневек/i.test(first))
@@ -53,16 +54,37 @@ export function period(value = '') {
   return band((Math.min(...nums) - 1) * 100 + 1, Math.max(...nums) * 100);
 }
 export function epochKey(o) {
-  return o.era || (o.year ? 'uncertain' : 'undated');
+  return o.era || (String(o.year ?? '').trim() ? 'uncertain' : 'undated');
 }
 
 // A range crossing a boundary stays ambiguous. Split independently listed catalogue years only.
 export function recordDates(year, verified) {
   const parts = (year || '').split(/[,;]/).map((part) => part.trim());
-  const simple = parts.length > 1 && parts.every((part) => /^\d{4}\s*гг?\.?$/.test(part));
+  const simple = parts.length > 1 && parts.every((part) =>
+    /^(?:\d{4}(?:\s*[-–—]\s*\d{4})?\s*гг?\.?|[IVXХ]+(?:\s*[-–—]\s*[IVXХ]+)?\s*вв?\.?)$/u.test(part)
+  );
   const dates = verified?.dates || (simple ? parts : [year]);
   return dates.map((date) => ({ date, era: period(date) }));
 }
+// A shared burial keeps both dates in chronological order. This only selects the default map symbol.
+export function primaryPeriod(o) {
+  if (
+    o.epochs?.includes('Революция') &&
+    /братск\S*\s+(?:могил|захорон)|могила л[её]тчиков/iu.test(o.title) &&
+    o.dates?.some(({ date, era }) => era === 'Советский' && /\b194[1-5]\b/.test(date))
+  ) return 'Советский';
+  return o.epochs?.[0] || period(o.year);
+}
 export function epochKeys(o) {
   return o.epochs?.length ? o.epochs : [epochKey(o)];
+}
+
+// Keep a selected empty period visible after another filter or a shared URL narrows the list.
+export function epochOptions(eras, counts, current) {
+  return [
+    ['', 'Все эпохи'],
+    ...Object.entries(eras).map(([key, era]) => [key, era.name]),
+    ['uncertain', 'Датировка есть, эпоха неясна'],
+    ['undated', 'Без датировки'],
+  ].filter(([key]) => !key || key === current || counts[key] > 0);
 }

@@ -8,6 +8,7 @@ import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
 import { ShareLink } from './ShareLink';
+import { ComparisonSlider } from './ComparisonSlider';
 import './city-plans.css';
 
 import { mapArchive, planChoices, yearLabel, planNote } from './mapArchive';
@@ -19,9 +20,11 @@ function planSettings(year) {
   const mode = search.get('blend');
   const comparison = mode === 'ink' || mode === 'split' ? mode : 'fade';
   const raw = search.get('amount');
+  const other = Number(search.get('right'));
   const amount = /^\d{1,3}$/.test(raw) && Number(raw) <= 100 ? Number(raw) : null;
   return {
     comparison,
+    right: comparison === 'split' && other !== year && other !== 1989 && planChoices.includes(other) ? other : 0,
     alpha: comparison !== 'split' && amount !== null ? amount : defaultAlpha,
     edge: comparison === 'split' && amount !== null ? amount : defaultEdge,
   };
@@ -130,6 +133,8 @@ function PlanBar({
   lastPlan,
   edge,
   setEdge,
+  right,
+  setRight,
 }) {
   const { show } = useApp();
   const wipe = comparison === 'split';
@@ -164,7 +169,19 @@ function PlanBar({
           ›
         </button>
       </div>
-      {!!plan && (
+      {!!plan && plan !== 1989 && wipe ? (
+        <select
+          className="todaySwitch secondPlan"
+          aria-label="План справа"
+          value={right}
+          onChange={(e) => setRight(Number(e.target.value))}
+        >
+          <option value="0">Сегодня</option>
+          {planChoices.filter((y) => y && y !== plan && y !== 1989).map((y) => (
+            <option key={y} value={y}>{yearLabel(y)}</option>
+          ))}
+        </select>
+      ) : !!plan && (
         <button className="todaySwitch" onClick={() => setPlan(0)}>
           Сегодня
         </button>
@@ -240,6 +257,7 @@ export function City() {
     [alpha, setAlpha] = useState(settings.alpha),
     [tram, setTram] = useState('both'),
     [comparison, setComparison] = useState(settings.comparison),
+    [otherPlan, setRight] = useState(settings.right),
     [lastPlan, setLastPlan] = useState(location.initialYear || 1871),
     [edge, setEdge] = useState(settings.edge),
     [hidden, setHidden] = useState(startPlans),
@@ -247,6 +265,7 @@ export function City() {
   const walking = location.walking;
   const ink = comparison === 'ink';
   const split = hidden && plan && comparison === 'split' ? edge / 100 : null;
+  const right = split != null && plan !== 1989 && otherPlan !== plan ? otherPlan : 0;
   const filtered = walking
     ? routeStops
     : places.filter((p) => !period || p.frames.some((f) => f[1] === period));
@@ -269,6 +288,7 @@ export function City() {
   const f = p.frames[i];
   function setPlan(year) {
     setPanel(false);
+    if (year && year === right) setRight(plan === 1989 ? 0 : plan);
     if (year && !alpha) setAlpha(defaultAlpha);
     if (year && (edge === 0 || edge === 100)) setEdge(defaultEdge);
     if (year) setLastPlan(year);
@@ -306,6 +326,7 @@ export function City() {
       plan,
       alpha: alpha / 100,
       split,
+      right,
       ink,
       tram,
       view: changed ? null : camera,
@@ -316,7 +337,7 @@ export function City() {
       engine.current = null;
       view.current = dispose();
     };
-  }, [p, i, period, walking, plan, folded, hidden, tram]);
+  }, [p, i, period, walking, plan, folded, hidden, tram, right]);
   useLayoutEffect(() => {
     engine.current?.setAlpha(alpha / 100, split, ink);
   }, [alpha, split, ink]);
@@ -365,27 +386,7 @@ export function City() {
           aria-label="Карта Воронежа. Стрелки перемещают карту, плюс и минус меняют масштаб."
         />
         {split != null && (
-          <div className="curtain" aria-hidden="true" style={{ left: edge + '%' }}>
-            <span
-              style={{
-                left: 'clamp(calc(24px - ' + edge + 'vw), 0px, calc(' + (100 - edge) + 'vw - 24px))',
-              }}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }}
-              onPointerMove={(e) => {
-                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                  const rect = root.current.getBoundingClientRect();
-                  setEdge(
-                    Math.round(Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * 100)
-                  );
-                }
-              }}
-            >
-              ‹ ›
-            </span>
-          </div>
+          <ComparisonSlider map value={edge} onChange={setEdge} left={yearLabel(plan)} right={yearLabel(right)} />
         )}
         <div id="pins" hidden={hidden}>
           {list.map((x, j) => (
@@ -428,7 +429,7 @@ export function City() {
             {hidden && !!plan && (
               <ShareLink
                 compact
-                href={`?plans=${plan}&blend=${comparison}&amount=${split == null ? alpha : edge}`}
+                href={`?plans=${plan}&blend=${comparison}&amount=${split == null ? alpha : edge}${right ? '&right=' + right : ''}`}
               />
             )}
             <button
@@ -527,7 +528,11 @@ export function City() {
         <button id="reopen" hidden={hidden || !folded} onClick={() => setFolded(false)}>
           <Icon name="book-open" />О месте
         </button>
-        {plan > 0 && plan <= 1774 && <span className="transportBy earlyPlan">{planNote(plan)}</span>}
+        {(plan > 0 && plan <= 1774 || right > 0 && right <= 1774) && (
+          <span className="transportBy earlyPlan">
+            {plan > 0 && plan <= 1774 ? planNote(plan) : 'Справа · ' + planNote(right)}
+          </span>
+        )}
         {plan === 1989 && (
           <span className="transportBy tramBy">
             <span className="tramSwitch" role="group" aria-label="Сеть 1989 года">
@@ -599,6 +604,8 @@ export function City() {
             lastPlan,
             edge,
             setEdge,
+            right,
+            setRight,
           }}
           exit={exitPlan}
         />

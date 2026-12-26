@@ -3,7 +3,7 @@ import { overlayYears } from './mapArchive';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Fragment, useEffect, useState, useRef } from 'react';
-import { idMap, places, routeStops, loadPilot, pilotReady } from './data';
+import { idMap, places, routeStops, loadPilot, pilotReady, historicStreets } from './data';
 import { AppContext, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
@@ -14,7 +14,7 @@ import { ShareLink } from './ShareLink';
 import { mapLink, readRoute, regionName } from './mapRoute.mjs';
 import { City } from './City';
 import { Overlay } from './Overlay';
-import { streetHash } from './street.mjs';
+import { oldStreetId, streetHash } from './street.mjs';
 import './fonts.css';
 import './style.css';
 import './chronicle.css';
@@ -35,23 +35,25 @@ const separateVoronezh =
 const tabs = {
   atlas: 'Карта',
   region: 'Каталог',
-  history: 'История',
   photos: 'Фото',
-  walks: 'Прогулки',
 };
 const tabIcons = {
   atlas: 'map',
   region: 'book-open',
-  history: 'calendar-days',
   photos: 'images',
-  walks: 'footprints',
 };
 function linkedOverlay() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  if (params.has('old-street')) {
+    const id = params.get('old-street');
+    const row = historicStreets?.find((r) => oldStreetId(r) === id);
+    return row ? [{ type: 'oldStreet', id, row, title: row.before }] : [{ type: 'oldCity' }];
+  }
   if (window.location.hash === '#old-voronezh') return [{ type: 'oldCity' }];
   if (window.location.hash === streetHash) return [{ type: 'street' }];
   if (window.location.hash === '#rights') return [{ type: 'rights', title: 'Источники и права' }];
   if (window.location.hash === '#about') return [{ type: 'info' }];
-  const id = new URLSearchParams(window.location.hash.slice(1)).get('place');
+  const id = params.get('place');
   if (!idMap?.has(id)) return [];
   const result = [{ type: 'record', id }];
   const story = idMap.get(id).photo;
@@ -63,6 +65,7 @@ function pilotAddress() {
   if (voronezhOnly) return true;
   const hash = window.location.hash;
   if (!hash) return new URLSearchParams(location.search).has('plans');
+  if (hash.startsWith('#old-street=') || hash.startsWith('#vrn=')) return true;
   return (
     ['#voronezh', '#old-voronezh', streetHash].includes(hash) ||
     new URLSearchParams(hash.slice(1)).has('place')
@@ -119,6 +122,10 @@ function App() {
   );
   const initialYear = overlayYears.find((year) => String(year) === requestedPlan);
   const startPlans = requestedPlan === 'all' || !!initialYear;
+  const shareMap = useRef(null);
+  const [sharedMap, setSharedMap] = useState(() =>
+    window.location.hash.startsWith('#vrn=') ? window.location.hash : ''
+  );
   const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
@@ -136,7 +143,7 @@ function App() {
   function clearOverlays() {
     if (
       ['#about', '#rights'].includes(window.location.hash) ||
-      overlays.current.some((x) => ['record', 'street', 'oldCity'].includes(x.type))
+      overlays.current.some((x) => ['record', 'street', 'oldCity', 'oldStreet'].includes(x.type))
     )
       history.replaceState(null, '', locationWithoutHash());
     setStack([]);
@@ -161,12 +168,20 @@ function App() {
       )
         return;
       const hash = window.location.hash;
-      if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
+      if (hash.startsWith('#vrn=')) {
+        preferredMap.current = false;
+        setEmpire(false);
+        setMode('atlas');
+        setDirectory('atlas');
+        setSharedMap(hash);
+        send(null);
+      } else if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
         const national = !voronezhOnly && (!hash || hash.startsWith('#region='));
         preferredMap.current = national;
         setEmpire(national);
         if (national) setRoute(readRoute(hash));
         if (national || wasNational.current) {
+          setSharedMap('');
           setMode('atlas');
           setDirectory('atlas');
           send(null);
@@ -175,7 +190,7 @@ function App() {
       const index = current.findLastIndex((x) => x.type === linked[0]?.type && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
       else if (linked.length) setStack(linked);
-      else setStack(current.filter((x) => x.type === 'search' || x.type === 'nearby'));
+      else setStack(current.filter((x) => ['search', 'nearby', 'discover'].includes(x.type)));
     }
     window.addEventListener('popstate', navigate);
     return () => window.removeEventListener('popstate', navigate);
@@ -193,6 +208,7 @@ function App() {
     () =>
       !voronezhOnly &&
       !startPlans &&
+      !sharedMap &&
       window.location.hash !== '#voronezh' &&
       (!stack.length ||
         stack[0].type === 'rights' ||
@@ -234,6 +250,7 @@ function App() {
     }
     if (code === 'voronezh' && !pilotReady) return openPilot(() => chooseRegion(code));
     const national = code !== 'voronezh';
+    setSharedMap('');
     preferredMap.current = national;
     setEmpire(national);
     setStack([]);
@@ -282,9 +299,9 @@ function App() {
     const s = overlays.current;
     const parent = s.at(-1);
     const keep =
-      type === 'full' || ['search', 'record', 'street', 'nearby', 'oldCity'].includes(parent?.type);
+      type === 'full' || ['search', 'record', 'street', 'nearby', 'oldCity', 'oldStreet', 'discover'].includes(parent?.type);
     const base = keep ? [...s] : s.filter((x) => x.type === 'search');
-    if (['street', 'nearby', 'oldCity'].includes(parent?.type)) {
+    if (['street', 'nearby', 'oldCity', 'oldStreet'].includes(parent?.type)) {
       const el = document.getElementById('dialog');
       if (el)
         base[base.length - 1] = {
@@ -324,6 +341,12 @@ function App() {
         '',
         '#about'
       );
+    if (type === 'oldStreet') {
+      const { row } = options;
+      const id = oldStreetId(row);
+      options = { ...options, id, title: row.before };
+      history.pushState({ atlasOldStreet: true }, '', '#old-street=' + encodeURIComponent(id));
+    }
     if (type === 'oldCity' && window.location.hash !== '#old-voronezh')
       history.pushState({ atlasOld: true }, '', '#old-voronezh');
     if (type === 'street' && window.location.hash !== streetHash)
@@ -341,6 +364,10 @@ function App() {
     }
     if (overlays.current.at(-1)?.type === 'rights' && window.location.hash === '#rights')
       history.replaceState(null, '', locationWithoutHash());
+    if (overlays.current.at(-1)?.type === 'oldStreet') {
+      if (history.state?.atlasOldStreet) return history.back();
+      history.replaceState(null, '', locationWithoutHash());
+    }
     if (overlays.current.at(-1)?.type === 'oldCity') {
       if (history.state?.atlasOld) return history.back();
       history.replaceState(null, '', locationWithoutHash());
@@ -471,13 +498,6 @@ function App() {
                 <Icon name="images" />
                 Фото
               </button>
-              <button
-                data-nav="walks"
-                aria-pressed={route.view === 'walks'}
-                onClick={() => changeRoute(readRoute(mapLink({ id: route.id, view: 'walks' })))}
-              >
-                <Icon name="footprints" /> Прогулки
-              </button>
             </>
           ) : (
             <>
@@ -485,12 +505,8 @@ function App() {
                 <Fragment key={m}>
                   <button
                     data-nav={m}
-                    aria-pressed={(mode === 'map' ? 'atlas' : mode) === m}
-                    onClick={() => {
-                      if (m !== 'walks') return go(m);
-                      if (voronezhOnly) return openMap('walk');
-                      chooseRegion('36', 'walks');
-                    }}
+                    aria-pressed={(mode === 'map' ? 'atlas' : mode === 'history' ? 'region' : mode) === m}
+                    onClick={() => go(m)}
                   >
                     <Icon name={tabIcons[m]} />
                     {title}
@@ -511,7 +527,7 @@ function App() {
           <Icon name="search" />
           <span>Поиск</span>
         </button>
-        {(empire || mode === 'atlas') && <ShareLink />}
+        {(empire || mode === 'atlas') && <ShareLink mapRef={empire ? null : shareMap} />}
         <button id="info" aria-label="О проекте" onClick={() => show('info')}>
           <Icon name="info" />
           <span>О проекте</span>
@@ -527,7 +543,14 @@ function App() {
               back={() => chooseRegion('voronezh')}
             />
           ) : (
-            <Directory mode={directory} request={request} onEmpire={voronezhOnly ? undefined : () => chooseRegion('all')} />
+            <Directory
+              key={sharedMap}
+              sharedMap={sharedMap}
+              shareMap={shareMap}
+              mode={directory}
+              request={request}
+              onEmpire={voronezhOnly ? undefined : () => chooseRegion('all')}
+            />
           )}
         </div>
         {mode === 'map' && <City />}

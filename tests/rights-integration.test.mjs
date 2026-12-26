@@ -135,7 +135,8 @@ test('Проверка общественного достояния привя�
 });
 
 test('Уточнения дат постройки привязаны к исходной записи и странице инспекции', () => {
-  const places = new Map(json('data/history.json').catalog.map((o) => [o.id, o]));
+  const places = new Map([...json('data/history.json').catalog, ...json('data/region.json').catalog]
+    .map((o) => [o.id, o]));
   const stories = json('data/stories.json');
   for (const [id, { construction, text, url }] of Object.entries(stories)) {
     if (!construction) continue;
@@ -146,6 +147,7 @@ test('Уточнения дат постройки привязаны к исх�
   }
   assert.equal(stories['3630067000'].construction.year, '1907–1908 гг.');
   assert.equal(stories['3632735000'].construction.year, '1883–1884 гг.');
+  assert.equal(stories['3631447000'].construction.year, '1886 г.');
 });
 
 test('Репное и Таврово — фасады относятся только к проверенным зданиям', () => {

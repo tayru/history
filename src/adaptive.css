@@ -51,7 +51,7 @@
     width: 340px;
     max-height: min(205px, calc(100dvh - var(--head) - 120px));
   }
-  .layerOptions small {
+  .layerOptions .streetNames {
     grid-column: 1 / -1;
   }
   .atlas .rgBtns {
@@ -79,6 +79,10 @@
     width: min(460px, calc(100vw - 24px));
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-height: max(98px, calc(100dvh - 218px));
+  }
+  .atlas:not(.mapWide) .layerOptions .streetNames {
+    grid-column: auto;
+    border-bottom: 0;
   }
   .atlas:not(.mapWide) .layerOptions button,
   .atlas:not(.mapWide) .layerOptions #mapKey {

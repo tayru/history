@@ -35,7 +35,7 @@ test('Воронеж и область открываются целиком, ф
   assert(illustrated.length > 0 && illustrated.length < cat.length);
   assert(illustrated.every((o) => o.hasPicture || o.article?.permissions?.length));
   assert.equal(cat.length, fullCatalog.length);
-  assert(cat.some((o) => o.area === 'Воронеж' && o.epochs.includes('Археология')));
+  assert(cat.some((o) => o.area === 'Воронеж' && o.epochs.includes('Древность')));
   console.log({ illustrated: illustrated.length, city: cat.filter((o) => o.area === 'Воронеж').length });
   for (const row of cat) for (const key of related[row.id] || []) assert(idMap.has(key));
   console.log({

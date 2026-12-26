@@ -55,7 +55,7 @@ for (const x of renames)
     'renames',
     x,
     x.before + (x.after ? ' → ' + x.after : ''),
-    [x.date, x.kind, x.place || areaLabel(x.area)].join(' · ')
+    [x.date, x.kind, x.scope === 'locality' ? areaLabel(x.area) : x.place || areaLabel(x.area)].filter(Boolean).join(' · ')
   );
 for (const x of districts)
   add('districts', x, areaLabel(x.name), x.center === x.name ? x.title : x.center + ' · ' + x.title);
@@ -66,6 +66,7 @@ for (const x of local)
     x[1],
     [
       x[2],
+      x.names?.map((row) => row.before).join(', '),
       x[0] === x[1] ? '' : areaLabel(x[0]),
       clarify(x[3]),
       regionData.localNotes[x[3]] ? 'Упразднение в 2026 г.' : '',

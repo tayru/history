@@ -1,4 +1,4 @@
-import { period } from './period.mjs';
+import { primaryPeriod } from './period.mjs';
 import { archiveCredit } from './photoCredits.mjs';
 
 function frameYear({ date }) {
@@ -20,7 +20,7 @@ export function indexEvidence(
   other = [],
   { catalogueImages, catalogueSource, personal, past, photos, credits, dates, additions }
 ) {
-  o.era = o.epochs?.[0] || period(o.year);
+  o.era = primaryPeriod(o);
   o.shot = dates[o.image];
   o.views = [...(additions[o.id] || []), ...other, ...(o.inspection || [])].sort(
     (a, b) => frameYear(a) - frameYear(b)

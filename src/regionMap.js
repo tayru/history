@@ -231,7 +231,7 @@ export function mountRegion(
         ? 'Нет совпадений'
         : !nodes.length
           ? 'Нет координат'
-          : 'С координатами ' + fmt(nodes.length) + ' из ' + fmt(filtered.length)
+          : 'На карте · ' + fmt(nodes.length)
       : catMode
         ? 'На схеме ' +
           nodes.length +
@@ -1436,44 +1436,48 @@ export function mountRegion(
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.5;
     const named = new Set(centers.map((c) => c.center));
-    const query =
-      national && q.value
-        ? lite(q.value)
-            .split(' ')
-            .filter((w) => w.length >= 4)
-        : [];
+    const query = q.value
+      ? lite(q.value).split(' ').filter((w) => w.length >= 4 && !['улица', 'площадь', 'проспект'].includes(w))
+      : [];
     const requested = (name) =>
       name &&
       query.length &&
       lite(name)
         .split(' ')
         .some((word) => query.includes(word));
+    const matchName = (row) => query.length && [row.before, ...(row.aliases || [])].find(requested);
     for (const b of bubbles) {
       const o = b.items[0];
       if (b.featured) continue;
+      const historical = national || (o.town && streetNames?.current);
       const commonStreet =
-        national &&
+        historical &&
         o.former?.find(
           (street) =>
-            ((S >= 1.3 && o.former.length === 1) || requested(street.before)) &&
+            ((S >= 1.3 && o.former.length === 1) || matchName(street)) &&
             b.items.every((item) => item.former?.includes(street))
         );
-      const streetPair = commonStreet ? { former: commonStreet.before, city: commonStreet.after } : null;
+      const streetPair = commonStreet
+        ? { former: matchName(commonStreet) || commonStreet.before, city: commonStreet.after }
+        : null;
+      const requestedTown = historical && !national && query.length &&
+        o.historicalCity?.names.map(matchName).find(Boolean);
       const pair =
         streetPair ||
-        (national &&
+        (historical &&
         S >= 0.012 &&
-        (S < 1.3 || requested(o.historicalCity?.former)) &&
+        (S < 1.3 || requestedTown || requested(o.historicalCity?.former)) &&
         o.historicalCity &&
+        (national || (requestedTown || o.historicalCity.former).length <= 27) &&
         b.items.every((item) => item.historicalCity === o.historicalCity)
-          ? o.historicalCity
+          ? requestedTown ? { former: requestedTown, city: o.town } : o.historicalCity
           : null);
       if (national && !streetPair && b.items.length > 1 && S >= 4 && nodes.length > 30 && S < 12)
         continue;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label =
         pair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
-      const dedup = commonStreet || pair || label;
+      const dedup = commonStreet || (pair && o.historicalCity) || label;
       if (!label || named.has(dedup)) continue;
       let t = label;
       if (!pair) while (t.length > 6 && ctx.measureText(t).width > 162) t = t.slice(0, -1);
@@ -1609,6 +1613,15 @@ export function mountRegion(
     centre,
     fit,
     position,
+    sharePosition() {
+      // Copy the zoom target, not a transient frame if a button animation is still running.
+      if (motion && S) {
+        const { target, x, y } = motion;
+        motion = null;
+        zoom(target / S, x, y);
+      }
+      return position();
+    },
     destroy() {
       eagle.removeEventListener('load', redraw);
       unwatch();

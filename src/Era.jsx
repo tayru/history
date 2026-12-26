@@ -1,4 +1,5 @@
 import { dateLabel } from './dateMeaning.mjs';
+import { epochOptions } from './period.mjs';
 import { eras, arms } from './eras';
 import { symbols } from './eraSymbols';
 
@@ -58,7 +59,14 @@ export function EraBadge({ value }) {
   );
 }
 export function RecordDates({ o }) {
-  const items = new Set(o.dates.map((x) => x.era)).size > 1 ? o.dates : [{ date: o.year, era: o.era }];
+  const items = [];
+  if (new Set(o.dates.map((x) => x.era)).size > 1) {
+    for (const { date, era } of o.dates) {
+      const last = items[items.length - 1];
+      if (last && last.era === era) last.date += ', ' + date;
+      else items.push({ date, era });
+    }
+  } else items.push({ date: o.year, era: o.era });
   const info = items.length === 1 && dateLabel(o);
   return items.map(({ date, era }, i) => (
     <span className="datedEra" key={i}>
@@ -71,12 +79,13 @@ export function RecordDates({ o }) {
   ));
 }
 export function EraSwitch({ value, change, counts }) {
-  const choices = {
-    '': 'Все эпохи',
-    ...Object.fromEntries(Object.entries(eras).map(([k, v]) => [k, v.name])),
-    uncertain: 'Эпоха не определена',
-    undated: 'Без датировки',
-  };
+  const choices = epochOptions(eras, counts, value);
+  const hint =
+    value === 'uncertain'
+      ? 'Датировка слишком общая или охватывает несколько эпох.'
+      : value === 'undated'
+        ? 'В каталоге нет датировки объекта.'
+        : 'Место с несколькими датами может входить в разные эпохи. В общем списке оно учитывается один раз.';
   return (
     <div className="epochPicker">
       <label>
@@ -98,11 +107,18 @@ export function EraSwitch({ value, change, counts }) {
           )}
         </span>
         <strong aria-hidden="true">
-          {choices[value]} · {(counts[value] || 0).toLocaleString('ru-RU')}
+          {choices.find(([key]) => key === value)?.[1]} · {(counts[value] || 0).toLocaleString('ru-RU')}
+          {value === 'uncertain' && <small>{hint}</small>}
         </strong>
-        <select aria-label="Эпоха объекта" value={value} onChange={(e) => change(e.target.value)}>
-          {Object.entries(choices).map(([k, label]) => (
-            <option key={k} value={k} disabled={!!k && !counts[k]}>
+        <select
+          aria-label="Эпоха объекта"
+          aria-description={hint}
+          title={hint}
+          value={value}
+          onChange={(e) => change(e.target.value)}
+        >
+          {choices.map(([k, label]) => (
+            <option key={k} value={k}>
               {label} · {(counts[k] || 0).toLocaleString('ru-RU')}
             </option>
           ))}

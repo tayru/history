@@ -299,7 +299,11 @@ def export(evidence):
                    'center-14', 'industrial-14', 'check-14', 'vrn-14',
                    'center-15', 'industrial-15', 'check-15', 'vrn-15',
                    'center-16', 'industrial-16', 'check-16', 'vrn-16',
-                   'center-17', 'industrial-17', 'check-17', 'vrn-17'):
+                   'center-17', 'industrial-17', 'check-17', 'vrn-17',
+                   'check-19', 'vrn-19', 'streets-19', 'coords-19', 'dates-19', 'vrn-20',
+                   'vrn-21', 'city-21', 'archive-21', 'oblast-21',
+                   'vrn-22', 'city-22', 'archive-22', 'stories-22',
+                   'vrn-23', 'names-23', 'city-23', 'archive-23', 'oblast-23', 'grave-23'):
         for path in sorted((evidence / folder).glob('*')):
             if not path.is_file() or path.suffix not in ('.html', '.json', '.jsonl', '.csv', '.md', '.osm'):
                 continue

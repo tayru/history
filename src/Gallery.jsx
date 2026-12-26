@@ -217,7 +217,7 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
   );
 }
 export function Gallery() {
-  const { period, setPeriod, show, gallery, setGallery } = useApp();
+  const { period, setPeriod, show, gallery, setGallery, openMap } = useApp();
   const { tab = 'frames', pairsOnly = false, sort = 'asc', area = '', kind = '' } = gallery;
   const q = gallery.query || '';
   const isWiki = tab === 'wiki',
@@ -277,6 +277,7 @@ export function Gallery() {
         <div className="wrap">
           <div className="heading">
             <h2 id="heading">Фотоархив</h2>
+            <button id="storyMap" onClick={() => openMap()}>Фото на карте</button>
             <SearchBox
               id="query"
               label={isWiki ? 'Место, адрес или номер' : 'Место, год или автор'}

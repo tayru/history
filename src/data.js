@@ -2,7 +2,7 @@ import { gunzipSync, strFromU8 } from 'fflate';
 import { recordDates } from './period.mjs';
 import { bridgePhotos, recordPhotos } from './sharedHouses.mjs';
 import { indexEvidence } from './evidence';
-import { addressIndex, oldNamesIndex, modernSpelling } from './address.mjs';
+import { addressIndex, localityIndex, oldNamesIndex, modernSpelling } from './address.mjs';
 import { eras } from './eras';
 import oldStreets from '../data/old-streets.json';
 import { streetRecords, streetName } from './street.mjs';
@@ -328,6 +328,7 @@ function indexPilot(input) {
     return site + encodeURIComponent(o.image.replaceAll(' ', '_'));
   }
   const { districts, local, library, renames } = regionData;
+  const historicalPlace = localityIndex(local, renames);
   const byName = new Map(districts.map((d) => [d.name, d]));
   const events = regionData.events
     .concat(
@@ -380,6 +381,7 @@ function indexPilot(input) {
   for (const o of fullCatalog) {
     const a = areaOf(o);
     o.area = a;
+    if (o.town) o.historicalCity = historicalPlace(a, o.town);
     o.story = stories[o.id];
     o.registry = registry[o.reg];
     if (o.registry) {
@@ -414,8 +416,10 @@ function indexPilot(input) {
       });
     }
     const source = heritage[o.id];
-    const date = research.years[o.id];
-    if (!o.year && date) [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
+    const date = o.year ? research.reviewedYears?.[o.id] : research.years[o.id];
+    if (date && (!o.year || date.catalogYear === o.year)) {
+      [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
+    }
     // Keep the original catalogue period and apply the narrower date only to the reviewed record.
     const construction = o.story?.construction;
     if (construction && construction.catalogYear === o.catalogYear) {
@@ -433,6 +437,7 @@ function indexPilot(input) {
     o.landmark = research.landmarks[o.id];
     if (source) {
       o.regionUrl = heritageLink(source.id);
+      o.regionArchive = !!source.archivePhoto;
       if (source.permissions?.length)
         o.article = { id: source.id, url: o.regionUrl, title: o.title, permissions: source.permissions };
       o.inspection =
@@ -502,6 +507,7 @@ function indexPilot(input) {
           o.title,
           o.address,
           o.town,
+          o.historicalCity?.search,
           a,
           o.district,
           o.kind,
@@ -547,14 +553,15 @@ function indexPilot(input) {
     dataIndex.set(
       x,
       lite(
-        x.slice(0, 3).join(' ') + ' ' + clarify(x[3]) + ' ' + (regionData.localNotes[x[3]]?.[0] || '')
+        [x.slice(0, 3).join(' '), clarify(x[3]), regionData.localNotes[x[3]]?.[0],
+          ...x.names.flatMap((r) => [r.before, ...(r.aliases || [])])].join(' ')
       )
     );
   for (const x of renames)
     dataIndex.set(
       x,
       lite(
-        [x.before, x.after, x.area, x.place, x.date, x.note, x.kind, ...x.sources.map((s) => s[0])].join(
+        [x.before, ...(x.aliases || []), x.after, x.area, x.place, x.date, x.note, x.kind, ...x.sources.map((s) => s[0])].join(
           ' '
         )
       )

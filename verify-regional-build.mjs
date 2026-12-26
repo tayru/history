@@ -37,7 +37,9 @@ try {
   await page.waitForFunction(
     () => document.querySelector('.shareLink [role=status]').innerText.length > 0
   );
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), voronezhRoot);
+  const shared = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  assert.equal(shared.origin + shared.pathname, voronezhRoot);
+  assert.match(shared.hash, /^#vrn=51\.\d+,39\.\d+,\d+(?:\.\d+)?(?:&|$)/);
   await page.goBack();
   await page.waitForSelector('#region.national');
   assert.equal(page.url(), atlasRoot);
@@ -46,6 +48,8 @@ try {
     '#voronezh',
     '#place=3640042000',
     '#old-voronezh',
+    '#old-street=' + encodeURIComponent('малая-дворянская--улица-фридриха-энгельса'),
+    shared.hash,
     '#street=prospekt-revolyutsii',
     '?plans=all',
   ]) {
@@ -55,6 +59,12 @@ try {
     });
     await page.waitForSelector('#cityOnly', { state: 'attached' });
     console.log(suffix, page.url());
+    if (suffix.startsWith('#old-street=')) await page.waitForSelector('.historicStreet [data-rid]');
+    if (suffix.startsWith('#vrn=')) {
+      await page.click('header .shareLink');
+      await page.waitForFunction(() => document.querySelector('header .shareLink [role=status]').innerText);
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), shared.href);
+    }
     if (suffix.startsWith('#place=')) {
       await page.waitForSelector('dialog[open] .recordSheet');
       await page.keyboard.press('Escape');

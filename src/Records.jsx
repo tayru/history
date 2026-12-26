@@ -1,5 +1,5 @@
-import { ShareLink } from './ShareLink';
 import { hasPhotoSource } from './photoSources.mjs';
+import { PhotoComparison } from './ComparisonSlider';
 import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
 import { isOverview } from './sharedHouses.mjs';
@@ -71,6 +71,23 @@ export function Event({ x }) {
     </article>
   );
 }
+function LocalNames({ rows }) {
+  if (!rows?.length) return null;
+  return (
+    <details className="formerNames">
+      <summary>Прежде · {rows.map((r) => r.before).join(' · ')}</summary>
+      {rows.map((row) => (
+        <p key={row.before}>
+          <strong>{[row.before, ...(row.aliases || [])].join(' · ')}</strong>
+          {row.date && ' · ' + row.date}
+          <br />
+          {row.note} <Link url={row.sources[0][1]}>Источник</Link>
+        </p>
+      ))}
+    </details>
+  );
+}
+
 export function Row({
   x,
   section,
@@ -118,12 +135,12 @@ export function Row({
               </strong>
 
               {showEpisode && x.episode && <span className="pastLine">{x.episode.text}</span>}
-              {(oldCity || x.facts) && x.former?.length > 0 && (
+              {(oldCity || x.facts || x.town) && x.former?.length > 0 && (
                 <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
               )}
               {x.historicalCity && (
                 <span className="oldAddress">
-                  {x.historicalCity.former} · {x.historicalCity.city}
+                  {x.historicalCity.former}{!x.historicalCity.names && ' · ' + x.historicalCity.city}
                 </span>
               )}
               <span className="rowAddress">
@@ -215,6 +232,7 @@ export function Row({
           {n} <span>{t}</span>
         </h3>
         <small>{[areaLabel(a), clarify(slug)].filter(Boolean).join(' · ')}</small>
+        <LocalNames rows={x.names} />
         {info && (
           <div className="hFlag">
             {info[0]} <Link url={info[1]}>Закон</Link>
@@ -255,11 +273,20 @@ export function Row({
   return (
     <article className="rgEntry renameEntry">
       <small>
-        {[x.date, x.kind, areaLabel(x.area), x.place !== x.area && x.place].filter(Boolean).join(' · ')}
+        {[x.date, x.localType || x.kind, areaLabel(x.area), x.scope !== 'locality' && x.place !== x.area && x.place].filter(Boolean).join(' · ')}
       </small>
       <h3>{[x.before, x.after].filter(Boolean).join(' → ')}</h3>
-      <p>{x.note}</p>
-      {x.place === city &&
+      {x.aliases?.length > 0 && <p>Другие названия · {x.aliases.join(' · ')}</p>}
+      {x.note && <p>{x.note}</p>}
+      {x.scope && cat.some((o) => o.former?.includes(x) || o.historicalCity?.names?.includes(x)) && (
+        <div className="rgActions">
+          <button onClick={() => go('atlas', { section: 'catalog', a: x.area, town: x.place,
+            q: x.scope === 'locality' ? '' : x.before })}>
+            Показать объекты →
+          </button>
+        </div>
+      )}
+      {!x.scope && x.place === city &&
         x.after &&
         cat.some((o) => o.area === city && lite(o.address).includes(lite(x.after))) && (
           <div className="rgActions">
@@ -558,10 +585,11 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
     </section>
   );
 }
-function Comparison({ items, open }) {
+function Comparison({ record, items, open }) {
   return (
     <section className="thenNow" aria-label="Снимки разных лет">
       <h3>В разные годы</h3>
+      <PhotoComparison record={record} items={items} />
       <div>
         {items.map((v, i) => (
           <figure key={v.src}>
@@ -639,7 +667,7 @@ export function RecordArms() {
   );
 }
 export function Record({ id, snapshot, sequence, activeEra, national, onLocate }) {
-  const { locate, replace } = useApp(),
+  const { locate, replace, show, parentType } = useApp(),
     o = national || idMap.get(id);
   const streetIndex = national ? -1 : avenue.indexOf(o);
   const badge = o.epochs.includes(activeEra) ? activeEra : o.era;
@@ -795,6 +823,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
         </p>
       )}
       {o.regionUrl &&
+        !o.regionArchive &&
         !o.article &&
         !o.inspection.length &&
         !(o.regionUrl === o.story?.url && !hasMedia) && (
@@ -815,7 +844,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
         .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
           o.former || o.address?.includes('Карла Маркса') ? '' : m
         );
-  const summary = (catalogDate ? description.replace(catalogDate, '') : description)
+  // Some generated descriptions spell out the catalogue's abbreviated century.
+  const summary = (catalogDate
+    ? description.replace(catalogDate, '').replace(catalogDate.replace('— кон. ', '— конец '), '')
+    : description)
     .replace(/Датировка в перечне не указана\./g, (text) => (o.year ? '' : text))
     .replace(
       'Стиль — конструктивизм. Построено в стиле конструктивизма',
@@ -888,7 +920,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
             {badge === 'Имперский' && <RecordArms />}
-            {typeof window !== 'undefined' && <ShareLink compact />}
             <div className="etop">
               {o.kind && (!national || !intro.startsWith(o.kind)) && o.kind + ' · '}
               {national ? o.area : areaLabel(o.district)}
@@ -913,7 +944,11 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                     {o.dating.url !== o.story?.url && <Link url={o.dating.url}>Источник датировки</Link>}
                   </small>
                 ) : o.yearUrl ? (
-                  <Link url={o.yearUrl}>{o.yearNote}</Link>
+                  o.yearUrl === o.story?.url && !o.story.citationOnly ? (
+                    <small>{o.yearNote}</small>
+                  ) : (
+                    <Link url={o.yearUrl}>{o.yearNote}</Link>
+                  )
                 ) : (
                   o.era &&
                   o.kind !== 'Архитектура' && (
@@ -954,7 +989,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
               </p>
             )}
             {o.address && !o.governmentAddress && !intro.includes(o.address) && <p className="recordAddress">{o.address}</p>}
-            {o.historicalCity && (
+            <LocalNames rows={o.historicalCity?.names} />
+            {o.historicalCity && !o.historicalCity.names && (
               <div className="cityHistory">
                 <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
                 <br />
@@ -969,7 +1005,14 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 <summary>Прежде · {o.former.map((v) => v.before).join(' · ')}</summary>
                 {o.former.map((row) => (
                   <p key={row.before + row.after}>
-                    {row.note} <Link url={row.url}>Источник</Link>
+                    {row.scope && <><strong>{row.before} → {row.after}</strong><br /></>}
+                    {row.scope && row.aliases?.length > 0 && <>Другие названия · {row.aliases.join(' · ')}<br /></>}
+                    {row.note} <Link url={row.scope ? row.sources[0][1] : row.url}>Источник</Link>
+                    {!national && !row.scope && parentType !== 'oldStreet' && (
+                      <button className="historicFilter" onClick={() => show('oldStreet', { row })}>
+                        {row.before} · об улице <Icon name="chevron-right" />
+                      </button>
+                    )}
                   </p>
                 ))}
                 <p>В атласе указаны современные номера домов. Раньше они могли отличаться.</p>
@@ -983,9 +1026,11 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                   {o.story.citationOnly ? o.story.source : <Link url={o.story.url}>
                     {storyGallery
                       ? 'Источник и фотографии на Соборы.ру'
-                      : o.story.url === o.regionUrl && !hasMedia
-                        ? 'Источник и фотографии в областном каталоге'
-                        : o.story.source}
+                      : o.regionArchive && o.story.url === o.regionUrl
+                        ? 'Источник и архивные фото в областном каталоге'
+                        : o.story.url === o.regionUrl && !hasMedia
+                          ? 'Источник и фотографии в областном каталоге'
+                          : o.story.source}
                   </Link>}
                   {o.story.photoReport && (
                     <> · <Link url={o.story.photoReport.url}>{o.story.photoReport.label}</Link></>
@@ -993,10 +1038,15 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 </p>
               </div>
             )}
+            {o.regionArchive && o.regionUrl !== o.story?.url && (
+              <p className="regionalLink">
+                <Link url={o.regionUrl}>Архивные фото в областном каталоге</Link>
+              </p>
+            )}
             {!hasMedia && references}
             {!!o.imperialPhotos?.length && (
               <div className="templeLinks imperialLinks">
-                <strong>Дореволюционные виды в архивах</strong>
+                <strong>Архивные фотографии</strong>
                 {o.imperialPhotos.slice(0, 3).map(({ title, url }) => (
                   <Link key={url} url={url}>
                     {title}
@@ -1074,7 +1124,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
           {hasMedia && mediaOpened && (
             <div id="recordMedia" tabIndex={-1} hidden={section !== 'photos'}>
               <h2>{o.title}</h2>
-              {o.comparison && <Comparison open={open} items={o.comparison} />}
+              {o.comparison && <Comparison record={o.id} open={open} items={o.comparison} />}
               {storyFrames.length > 0 && (
                 <div className="timeViews">
                   {storyFrames.map((f, i) => (

@@ -1,5 +1,6 @@
 import { totalPlaces, regionCount } from './mapRoute.mjs';
 import { voronezhOnly } from './edition.mjs';
+import { PhotoComparison } from './ComparisonSlider';
 import { mapArchive, planNote } from './mapArchive';
 import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
@@ -9,7 +10,10 @@ import { eras, arms } from './eras';
 import { EraBadge, RecordDates } from './Era';
 import { search, labels } from './search';
 import { StreetLink } from './StreetLink';
-import { streetQuery, streetName } from './street.mjs';
+import { streetPlaces, streetQuery, streetName } from './street.mjs';
+import { Discover } from './Discover';
+import { Postcard } from './Postcard';
+import { ShareLink } from './ShareLink';
 import { placesNear } from './nearby.mjs';
 import { oldViews } from './oldViews.mjs';
 import {
@@ -93,7 +97,7 @@ function Finder() {
   const oldMatch =
     streetMatch ||
     (!group &&
-      /^(?:старый воронеж|воронеж до 1917(?: года)?|дореволюционный воронеж|старые улицы|дореволюционные названия)$/.test(
+      /^(?:старый воронеж|воронеж до 1917(?: года)?|дореволюционный воронеж|старые улицы|исторические улицы|дореволюционные названия)$/.test(
         lite(q)
       ));
   const total = rows.length + Number(oldMatch) + Number(avenueMatch);
@@ -342,6 +346,12 @@ function Comparison({ p, i, selection }) {
       <div className="pairTitle">
         <h2>{p.title}</h2>
       </div>
+      <PhotoComparison
+        items={indices.map((j) => {
+          const [pic, , date, title] = p.frames[j];
+          return { pic, date, title, src: photos[pic].url };
+        })}
+      />
       <div className="pairGrid">
         {indices.map((j, k) => (
           <figure key={k}>
@@ -1002,6 +1012,72 @@ function OldViewReader({ views, start }) {
   );
 }
 
+function openHistoricMap(go, street, count) {
+  go('atlas', {
+    section: 'catalog',
+    oldCity: true,
+    a: city,
+    street,
+    q: count ? street.before : '',
+  });
+}
+
+function OldStreet({ row, scroll, focusId }) {
+  const { go, show, close, parentType } = useApp();
+  const results = useMemo(() => streetPlaces(row, oldVoronezh), [row]);
+  const views = new Map(results.flatMap((o) => o.imperialPhotos || []).map((p) => [p.url, p.title]));
+  if (row.archiveId) views.delete('https://pastvu.com/p/' + row.archiveId);
+  const mapped = results.filter((o) => o.pos).length;
+  const body = useRef();
+  useLayoutEffect(() => {
+    const root = body.current;
+    const frame = requestAnimationFrame(() => {
+      root.closest('dialog').scrollTop = scroll || 0;
+      if (focusId) root.querySelector('[data-rid="' + focusId + '"]')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [scroll, focusId]);
+  return (
+    <section className="placeList historicStreet" ref={body}>
+      <button className="historicFilter" onClick={() => parentType === 'oldCity' ? close() : show('oldCity')}>
+        <Icon name="chevron-left" /> {parentType === 'oldCity' ? 'К списку улиц' : 'Все улицы'}
+      </button>
+      <h2>{row.before}</h2>
+      <p className="modernStreet">{row.after}</p>
+      {!!row.aliases?.length && <small className="streetAliases">Другие названия · {row.aliases.join(', ')}</small>}
+      <p>{row.note} <Link url={row.url}>Источник</Link>
+        {row.archiveId && <> · <StreetPhoto id={row.archiveId} /></>}
+      </p>
+      <div className="streetTools">
+        {row.paths.length > 0 ? (
+          <button onClick={() => openHistoricMap(go, row, mapped)}>
+            <Icon name="map-pin" /> На карте{mapped > 0 && ' · ' + mapped}
+          </button>
+        ) : <small>Границы на карте не уточнены</small>}
+        <ShareLink compact label="Ссылка на улицу" />
+      </div>
+      {row.after === streetName && <StreetLink />}
+      {views.size > 0 && (
+        <details className="streetViews">
+          <summary>Архивные виды домов на улице · {views.size}</summary>
+          {Array.from(views, ([url, title]) => <p key={url}><Link url={url}>{title}</Link></p>)}
+        </details>
+      )}
+      {results.length > 0 && (
+        <>
+          <h3>Места до 1917 года · {results.length}</h3>
+          <p>Номера домов современные. Границы исторических участков приблизительны.</p>
+          {results.map((o) => (
+            <div className="streetRow" key={o.id}>
+              <Row x={o} section="catalog" atlas sequence={results} />
+            </div>
+          ))}
+        </>
+      )}
+    </section>
+  );
+}
+
 function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
   const earlyViews = useMemo(() => oldViews([...allFrames, ...extraFrames], photos, collection), []);
   const imperialHistory = archiveData.events
@@ -1030,14 +1106,7 @@ function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
   const streets = historicStreets
     .filter((row) => words.every((word) => row.lookup.includes(word)))
     .sort((a, b) => a.before.localeCompare(b.before, 'ru', { numeric: true }));
-  const onMap = (street) =>
-    go('atlas', {
-      section: 'catalog',
-      oldCity: true,
-      a: city,
-      street,
-      q: counts.has(street) ? street.before : '',
-    });
+  const onMap = (street) => openHistoricMap(go, street, counts.get(street));
   return (
     <section className="placeList historicDirectory">
       <div className="oldMast">
@@ -1118,7 +1187,10 @@ function OldCity({ query = '', tab = 'streets', scroll = 0 }) {
           {!streets.length && <p>Совпадений нет. Попробуйте часть названия.</p>}
           {streets.map((row) => (
             <article key={row.after + row.before}>
-              <strong>{row.before}</strong>
+              <button className="openHistoricStreet" onClick={() => show('oldStreet', { row })}>
+                <strong>{row.before}</strong>
+                <Icon name="chevron-right" />
+              </button>
               <span>{row.after}</span>
               {!!row.aliases?.length && (
                 <small className="streetAliases">Другие названия · {row.aliases.join(', ')}</small>
@@ -1157,6 +1229,9 @@ export function Overlay({ item }) {
     : 'Исторический атлас России';
   const css = {
     oldCity: 'placeListDialog',
+    oldStreet: 'placeListDialog',
+    discover: 'placeListDialog',
+    postcard: 'placeListDialog',
     street: 'placeListDialog',
     nearby: 'placeListDialog',
     empire: 'recordDialog',
@@ -1189,6 +1264,9 @@ export function Overlay({ item }) {
     >
       {type === 'empire' && item.content}
       {type === 'oldCity' && <OldCity {...item} />}
+      {type === 'discover' && <Discover {...item} />}
+      {type === 'postcard' && <Postcard object={idMap.get(id)} />}
+      {type === 'oldStreet' && <OldStreet {...item} />}
       {type === 'record' && (
         <Record
           key={id}

@@ -16,6 +16,8 @@ import {
   avenue,
   oldVoronezh,
   historicStreets,
+  toPoint,
+  idMap,
   uniq,
   archiveData,
   supplement,
@@ -28,15 +30,18 @@ import { streetView } from './streetLines.mjs';
 import { StreetLink } from './StreetLink';
 import { EraSwitch } from './Era';
 
-import { featured } from './eras';
+import { featured, eras as mapEras } from './eras';
+import { readView, viewHash } from './voronezhView.mjs';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
 import { mountRegion } from './regionMap';
 import { hasPhotoSource } from './photoSources.mjs';
+import { byCollection, pickPlace } from './discoveries.mjs';
 import './pilot.css';
 
 const photoFilter = 'С фото';
-const pairFilter = 'До 1990 и после 1999';
+const archiveFilter = 'Архивные фото';
+const pairFilter = 'Фото до 1990 года и с 2000 года';
 
 function CompareButton({ focus, items }) {
   const { show } = useApp();
@@ -57,10 +62,12 @@ function CompareButton({ focus, items }) {
   );
 }
 
-function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
+function LayerMenu({ openMap, show, engine, streetNames }) {
   const menu = useRef(null);
-  const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState(false);
+  function closeMenu() {
+    menu.current.open = false;
+    menu.current.querySelector('summary').focus({ preventScroll: true });
+  }
   useLayoutEffect(() => {
     function outside(e) {
       if (menu.current && !menu.current.contains(e.target)) menu.current.open = false;
@@ -68,8 +75,7 @@ function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
     function escape(e) {
       if (e.key === 'Escape' && menu.current?.open) {
         e.preventDefault();
-        menu.current.open = false;
-        menu.current.querySelector('summary').focus();
+        closeMenu();
       }
     }
     document.addEventListener('pointerdown', outside);
@@ -81,38 +87,6 @@ function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
       document.removeEventListener('keydown', escape);
     };
   }, []);
-  function locate() {
-    const instance = engine.current;
-    if (!navigator.geolocation) {
-      setMessage('Браузер не поддерживает геолокацию.');
-      return;
-    }
-    setBusy(true);
-    setMessage('Определяем местоположение…');
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setBusy(false);
-        if (!menu.current?.open || instance !== engine.current) {
-          setMessage('');
-          return;
-        }
-        if (!instance.locateUser(coords)) {
-          setMessage('Вы за пределами карты.');
-          return;
-        }
-        setMessage('');
-        menu.current.open = false;
-        menu.current.querySelector('summary').focus();
-      },
-      (e) => {
-        setBusy(false);
-        setMessage(
-          e.code === 1 ? 'Нет доступа к геолокации.' : 'Местоположение недоступно. Попробуйте ещё раз.'
-        );
-      },
-      { timeout: 10000, maximumAge: 60000 }
-    );
-  }
   return (
     <details className="layerMenu" ref={menu}>
       <summary>
@@ -121,9 +95,8 @@ function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
       </summary>
       <div
         className="layerOptions"
-        onClick={(e) => {
-          const button = e.target.closest('button');
-          if (button && button.id !== 'locateUser') menu.current.open = false;
+        onClickCapture={(e) => {
+          if (e.target.closest('button')) closeMenu();
         }}
       >
         {streetNames && (
@@ -138,7 +111,7 @@ function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
               }}
             />
             <span>
-              Названия улиц<small>до 1917 года</small>
+              Старые названия<small>улицы и поселения</small>
             </span>
           </label>
         )}
@@ -146,39 +119,18 @@ function LayerMenu({ openMap, show, engine, choosePoint, streetNames }) {
           <Icon name="layers" />
           Старые планы
         </button>
-        <button id="oldVoronezh" onClick={() => show('oldCity')}>
-          <Icon name="map" />
-          Воронеж до 1917 года
-        </button>
-        <button id="storyMap" data-nav="map" onClick={() => openMap()}>
-          <Icon name="images" />
-          Фотоистории
-        </button>
-        <button id="atlasWalk" onClick={() => openMap('walk')}>
-          <Icon name="footprints" />
-          Прогулка
-        </button>
-        <button id="whatHere" onClick={choosePoint}>
-          <Icon name="search" />
-          Что здесь было?
-        </button>
-        <button id="locateUser" disabled={busy} onClick={locate}>
-          <Icon name="map-pin" />
-          Где я
-        </button>
         <button id="mapKey" onClick={() => show('info')}>
           <Icon name="map" />
           Легенда
         </button>
-        {message && <small role="status">{message}</small>}
       </div>
     </details>
   );
 }
 const labels = {
-  districts: 'Территории',
+  districts: 'Районы и округа',
   local: 'Города и сёла',
-  catalog: 'Наследие',
+  catalog: 'Объекты',
   events: 'Хроника',
   renames: 'Старые названия',
   library: 'Библиотека',
@@ -189,6 +141,7 @@ const filters = {
   'Фото только по ссылке': (x) => !hasObjectPhoto(x) && hasPhotoSource(x),
   'Имперские объекты': (x) => epochKeys(x).includes('Имперский'),
   'Советские объекты': (x) => epochKeys(x).includes('Советский'),
+  [archiveFilter]: (x) => x.archive || x.regionArchive || x.imperialPhotos?.length,
   [pairFilter]: (x) => x.pair,
   'Архив до 1990 года': (x) => x.archive,
   'Снимки с 2020 года': (x) => x.recent,
@@ -203,7 +156,7 @@ const filters = {
   'С фото на Викискладе': (x) => x.hasCommonsPhoto,
   'С фотоисториями': (x) => x.photo != null,
   Утраченные: (x) => x.lost,
-  'Без датировки': (x) => !x.year,
+  'Без датировки': (x) => epochKeys(x).includes('undated'),
   'С номером ЕГРОКН': (x) => x.reg,
   'С координатами': (x) => x.pos,
   'Без координат': (x) => !x.pos,
@@ -220,6 +173,7 @@ const eras = [
 ];
 const CatalogueRow = memo(Row);
 const initial = {
+  collection: '',
   epoch: '',
   overview: false,
   oldCity: false,
@@ -227,7 +181,6 @@ const initial = {
   k: '',
   t: '',
   q: '',
-  coverage: '',
   town: '',
   subset: null,
   focus: null,
@@ -235,6 +188,7 @@ const initial = {
   limit: 24,
 };
 function fits(x, s, m, history, atlas) {
+  if (s.collection && !byCollection.get(s.collection)?.ids.includes(x.id)) return false;
   if (!atlas && s.subset && !s.subset.has(x)) return false;
   if (s.town && lite(x.town ?? city) !== lite(s.town)) return false;
   if (s.related != null && !x.places?.includes(s.related)) return false;
@@ -280,12 +234,33 @@ function savedMapView() {
   } catch {}
   return null;
 }
-export function Directory({ mode, request, onEmpire }) {
+function sharedEntry(hash) {
+  if (!hash) return null;
+  const entry = readView(hash, toPoint, {
+    area: (v) => cityDistricts.includes(v) || districts.some((d) => d.name === v),
+    collection: (id) => byCollection.has(id),
+    era: (v) => v === 'Археология' || Object.hasOwn(mapEras, v) || v === 'uncertain' || v === 'undated',
+    filter: (v) =>
+      v === 'До 1990 и после 1999' || (Object.hasOwn(filters, v) && !v.includes('координат')),
+    kind: (v) => all.catalog.some((o) => o.kind === v),
+    town: (v) => v === city || all.catalog.some((o) => o.town === v),
+    streets: historicStreets,
+    places: idMap,
+  });
+  if (entry?.state.epoch === 'Археология') entry.state.epoch = 'Древность';
+  if (entry?.state.t === 'До 1990 и после 1999') entry.state.t = pairFilter;
+  return entry;
+}
+export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const { show, go, openMap } = useApp();
   const history = mode === 'history',
     atlas = mode === 'atlas';
-  const [states, setStates] = useState({}),
-    [dir, setDir] = useState('districts'),
+  // The key changes only when a new shared URL opens. Returning from a card preserves live pans.
+  const [entry] = useState(() => sharedEntry(sharedMap));
+  const [states, setStates] = useState(() =>
+    entry ? { atlascatalog: { ...initial, ...entry.state } } : {}
+  ),
+    [dir, setDir] = useState('catalog'),
     [hist, setHist] = useState('events'),
     [expanded, setExpanded] = useState(false);
   const m = atlas ? 'catalog' : history ? hist : dir,
@@ -297,7 +272,7 @@ export function Directory({ mode, request, onEmpire }) {
     mapTrail = useRef([]),
     otherTrail = useRef([]),
     trail = atlas ? mapTrail : otherTrail,
-    restore = useRef(null);
+    restore = useRef(entry ? { view: entry.view } : null);
   useLayoutEffect(() => {
     if (mode === 'region') root.current.scrollTop = 0;
   }, [mode]);
@@ -305,20 +280,7 @@ export function Directory({ mode, request, onEmpire }) {
   const parked = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
-  const [choosing, setChoosing] = useState(false);
-  const streetNames = useRef(true);
-  const picking = useRef(false);
-  function choosePoint(active) {
-    picking.current = active;
-    setChoosing(active);
-    if (active) {
-      setStack(null);
-      root.current.querySelector('#rgCanvas').focus({ preventScroll: true });
-    }
-  }
-  useLayoutEffect(() => {
-    choosePoint(false);
-  }, [mode, request]);
+  const streetNames = useRef(entry?.names ?? true);
   const [stack, setStack] = useState(null);
   const panelScroll = useRef(0);
   function toggleMap() {
@@ -335,6 +297,7 @@ export function Directory({ mode, request, onEmpire }) {
   const pageMode = useRef(paged);
   pageMode.current = paged;
   const sentinel = useRef(null);
+  const lastRandom = useRef();
   const current = useRef(s);
   current.current = s;
   function update(patch, reset = false) {
@@ -352,6 +315,7 @@ export function Directory({ mode, request, onEmpire }) {
     const leaving = 'a' in patch || patch.oldCity === false;
     update({
       subset: null,
+      ...('a' in patch ? { collection: '' } : {}),
       ...(leaving || 'q' in patch ? { street: null } : {}),
       ...(leaving && s.street && s.q === s.street.before ? { q: '' } : {}),
       ...patch,
@@ -440,8 +404,20 @@ export function Directory({ mode, request, onEmpire }) {
       select(section, a, params);
     }
   }, [request, mode]);
-  const source = history ? (m === 'catalog' ? archiveData.catalog : archiveData.events) : all[m];
+  // Keep the map, list, epoch totals and random selection on the same set of places.
+  const source = useMemo(() => {
+    if (atlas) return all.catalog.filter((o) => o.pos);
+    if (history) return m === 'catalog' ? archiveData.catalog : archiveData.events;
+    return all[m];
+  }, [atlas, history, m]);
   const oldStreet = s.oldCity && s.q && historicStreets.find((r) => lite(r.before) === lite(s.q));
+  const streetHits = useMemo(() => {
+    const query = lite(s.q);
+    if (m !== 'catalog' || (s.a && s.a !== city) || query.length < 3 || streetQuery(query)) return [];
+    return historicStreets.filter((row) =>
+      [row.before, row.after, ...(row.aliases || [])].some((name) => lite(name) === query)
+    );
+  }, [m, s.a, s.q]);
   const matches = useMemo(() => {
     const words = lite(s.q).split(' ');
     const exact =
@@ -480,6 +456,7 @@ export function Directory({ mode, request, onEmpire }) {
     s.q,
     s.k,
     s.t,
+    s.collection,
     s.town,
     s.subset,
     s.related,
@@ -491,27 +468,34 @@ export function Directory({ mode, request, onEmpire }) {
     const counts = { '': 0 };
     if (atlas)
       for (const o of matches) {
-        if (s.coverage && !!o.pos !== (s.coverage === 'mapped')) continue;
         for (const k of epochKeys(o)) counts[k] = (counts[k] || 0) + 1;
         counts['']++;
       }
     return counts;
-  }, [matches, s.coverage, atlas]);
-  const result = useMemo(
+  }, [matches, atlas]);
+  const filtered = useMemo(
     () => (s.epoch ? matches.filter((o) => epochKeys(o).includes(s.epoch)) : matches),
     [matches, s.epoch]
-  );
-  const filtered = useMemo(
-    () => (s.coverage ? result.filter((x) => !!x.pos === (s.coverage === 'mapped')) : result),
-    [s.coverage, result]
   );
   const listItems = useMemo(() => {
     if (!atlas || (!s.subset && !(s.focus && s.fromFilter))) return filtered;
     const first = s.subset ? new Set(individualPlaces([...s.subset])) : new Set([s.focus]);
     return [...filtered.filter((x) => first.has(x)), ...filtered.filter((x) => !first.has(x))];
   }, [filtered, atlas, s.subset, s.focus, s.fromFilter]);
-  const mapped = result.filter((o) => o.pos).length,
-    n = filtered.length;
+  const n = filtered.length;
+  const group = byCollection.get(s.collection);
+  function discover() {
+    show('discover', {
+      title: 'Воронеж · Подборки',
+      count: listItems.length,
+      random: () => {
+        const o = pickPlace(listItems, lastRandom.current);
+        if (!o) return;
+        lastRandom.current = o.id;
+        show('record', { id: o.id });
+      },
+    });
+  }
   const reader = ['events', 'library', 'renames'].includes(m);
   // Capture before the map engine is destroyed when another directory replaces it.
   useLayoutEffect(() => {
@@ -543,6 +527,7 @@ export function Directory({ mode, request, onEmpire }) {
         atlas &&
         !s.epoch &&
         !s.overview &&
+        !s.collection &&
         (!s.a || s.a === city) &&
         !s.subset &&
         !s.q &&
@@ -556,29 +541,33 @@ export function Directory({ mode, request, onEmpire }) {
       selectedStreet: s.oldCity && s.street,
       streetNames: atlas && streetNames,
       openHeritage: (x) => show('record', { id: x.id, activeEra: s.epoch }),
-      picking,
-      onPoint: (point) => {
-        choosePoint(false);
-        show('nearby', { point });
-      },
       drillInto: drill,
       onStack: setStack,
       view:
         prev?.view || (atlas && !s.focus && !s.subset && !hasSavedView.current ? savedMapView() : null),
     });
     engine.current = instance;
+    if (atlas && shareMap)
+      shareMap.current = () => {
+        const view = instance.sharePosition();
+        return {
+          hash: viewHash(view, current.current, streetNames.current),
+          atUser: view.userPoint?.[0] === view.X && view.userPoint?.[1] === view.Y,
+        };
+      };
     if (atlas) hasSavedView.current = true;
     if (prev) {
       rows.current.scrollTop = prev.scroll || 0;
       root.current.scrollTop = prev.outer || 0;
     }
     return () => {
+      if (atlas && shareMap) shareMap.current = null;
       instance.destroy();
       engine.current = null;
     };
   }, [filtered, key, s.overview, s.focus, s.epoch, s.oldCity, s.street]);
   useLayoutEffect(() => {
-    if (!atlas || (!choosing && !wide && !s.focus && !s.subset)) return;
+    if (!atlas || (!wide && !s.focus && !s.subset)) return;
     const escape = (e) => {
       if (
         e.key === 'Escape' &&
@@ -587,14 +576,13 @@ export function Directory({ mode, request, onEmpire }) {
         !e.target.closest('input,select') &&
         root.current?.getClientRects().length
       ) {
-        if (choosing) choosePoint(false);
-        else if (wide) setWide(false);
+        if (wide) setWide(false);
         else back();
       }
     };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
-  }, [atlas, wide, s.focus, s.subset, choosing]);
+  }, [atlas, wide, s.focus, s.subset]);
   const shown = atlas ? Math.max(40, s.limit) : s.limit;
   function more() {
     setStates((prev) => {
@@ -652,7 +640,11 @@ export function Directory({ mode, request, onEmpire }) {
   const status =
     m === 'catalog'
       ? Object.keys(filters).filter(
-          (t) => !atlas || (!t.includes('координат') && !t.endsWith('объекты'))
+          (t) =>
+            !atlas ||
+            (!t.includes('координат') &&
+              !t.endsWith('объекты') &&
+              (t !== 'Без датировки' || t === s.t))
         )
       : m === 'events'
         ? history
@@ -662,18 +654,18 @@ export function Directory({ mode, request, onEmpire }) {
           ? uniq(source, 'accessGroup')
           : [];
   const hasFilters = !!(
+    s.collection ||
     s.epoch ||
     s.q ||
     s.k ||
     s.a ||
     s.t ||
     s.town ||
-    s.coverage ||
     s.related != null
   );
   const clear = hasFilters || !!s.subset;
-  const visibleStatus = [photoFilter, pairFilter].includes(s.t) ? '' : s.t;
-  const extraFilters = [s.k, s.a, visibleStatus, s.coverage].filter(Boolean).length;
+  const visibleStatus = [photoFilter, archiveFilter].includes(s.t) ? '' : s.t;
+  const extraFilters = [s.k, s.a, visibleStatus].filter(Boolean).length;
   function toggleFilters() {
     setExpanded(!expanded);
     if (expanded || !matchMedia('(max-width: 850px)').matches) return;
@@ -750,20 +742,13 @@ export function Directory({ mode, request, onEmpire }) {
         <span id={history ? 'hCount' : 'rgTotal'} role="status">
           {n === source.length ? 'Всего ' + fmt(n) : 'Найдено ' + fmt(n) + ' из ' + fmt(source.length)}
         </span>
-        {atlas && (
-          <div className="atlasOnly" id="mappedStats">
-            {['mapped', 'unmapped'].map((id, i) => (
-              <button
-                id={id}
-                key={id}
-                aria-pressed={s.coverage === id}
-                onClick={() => change({ coverage: s.coverage === id ? '' : id })}
-              >
-                {i ? 'Без координат ' : 'На карте '}
-                {fmt(i ? result.length - mapped : mapped)}
-              </button>
-            ))}
-          </div>
+        {!atlas && !history && m === 'events' && (
+          <button id="cityChronicle" onClick={() => go('history', { section: 'events' })}>
+            Хроника Воронежа <Icon name="arrow-right" />
+          </button>
+        )}
+        {!atlas && m === 'renames' && (
+          <button id="oldVoronezh" onClick={() => show('oldCity')}>Воронеж до 1917 года</button>
         )}
         {atlas && expanded && (
           <button id="allEvents" onClick={() => go('region', { section: 'events', a: target })}>
@@ -807,7 +792,18 @@ export function Directory({ mode, request, onEmpire }) {
             Показать ещё {Math.min(40, n - shown)}
           </button>
         )}
-        {!n && <p className="hNone">Совпадений нет. Измените запрос или сбросьте фильтры.</p>}
+        {!n && (atlas ? (
+          <div className="hNone">
+            На карте таких мест нет.
+            <button
+              className="searchFullCatalog"
+              onClick={() => go('region', { section: 'catalog', q: s.q, k: s.k, town: s.town,
+                a: cityDistricts.includes(s.a) ? city : s.a })}
+            >
+              {s.q ? 'Искать во всём каталоге' : 'Открыть полный каталог'}
+            </button>
+          </div>
+        ) : <p className="hNone">Совпадений нет. Измените запрос или сбросьте фильтры.</p>)}
       </div>
       <button
         hidden={atlas || s.limit >= n}
@@ -868,7 +864,8 @@ export function Directory({ mode, request, onEmpire }) {
       <section id="chronicle" ref={root}>
         <div className="histwrap">
           <div className="histhead">
-            <h2>История Воронежа</h2>
+            <button onClick={() => go('region', { section: 'events' })}>← К хронике области</button>
+            <h2>Хроника Воронежа</h2>
             <button id="aboutData" onClick={() => show('info')}>
               Об источниках <Icon name="info" />
             </button>
@@ -920,27 +917,35 @@ export function Directory({ mode, request, onEmpire }) {
         .join(' ')}
     >
       <div className="rgTitle">
-        <h2>Воронежская область</h2>
+        <h2>Воронеж и область</h2>
         <button id="rgHelp" onClick={() => show('info')}>
           <span>Источники</span>
           <Icon name="info" />
         </button>
       </div>
       <div className="rgTabs">
-        {Object.keys(labels).map((k) => (
-          <button
-            key={k}
-            data-rg={k}
-            aria-pressed={m === k}
-            onClick={() => {
-              if (k === m) return;
-              const next = states['region' + k];
-              if (next && (next.a === s.a || m === 'library')) setDir(k);
-              else select(k, k === 'library' ? '' : s.a);
-            }}
-          >
-            {labels[k]} <span>{fmt(all[k].length)}</span>
-          </button>
+        {[
+          ['Места', ['catalog', 'local', 'districts']],
+          ['Материалы', ['renames', 'events', 'library']],
+        ].map(([label, keys]) => (
+          <div className="directoryGroup" role="group" aria-label={label} key={label}>
+            <strong>{label}</strong>
+            {keys.map((k) => (
+              <button
+                key={k}
+                data-rg={k}
+                aria-pressed={m === k}
+                onClick={() => {
+                  if (k === m) return;
+                  const next = states['region' + k];
+                  if (next && (next.a === s.a || m === 'library')) setDir(k);
+                  else select(k, k === 'library' ? '' : s.a);
+                }}
+              >
+                {labels[k]} <span>{fmt(all[k].length)}</span>
+              </button>
+            ))}
+          </div>
         ))}
       </div>
       <div className="rgInner">
@@ -981,40 +986,32 @@ export function Directory({ mode, request, onEmpire }) {
             {atlas && !expanded && !wide && (
               <div className="pilotShortcuts">
                 <div role="group" aria-label="Фотографии в каталоге">
-                  {[photoFilter, pairFilter].map((filter) => (
+                  {[photoFilter, archiveFilter].map((filter) => (
                     <button
                       key={filter}
                       aria-pressed={s.t === filter}
-                      aria-label={
-                        filter === pairFilter ? 'С парами снимков до 1990 года и с 2000 года' : undefined
-                      }
-                      title={
-                        filter === pairFilter
-                          ? 'Снимки до 1990 года и с 2000 года'
-                          : 'Места с фотографиями'
-                      }
+                      title={filter === archiveFilter ? 'Старые снимки в атласе и по ссылкам на архивы' : 'Фото в атласе'}
                       onClick={() => change({ t: s.t === filter ? '' : filter })}
                     >
-                      {filter === pairFilter ? 'С парами' : filter}
+                      {filter}
                     </button>
                   ))}
                 </div>
-                <CompareButton focus={s.focus} items={listItems} />
+                <button id="discoverPlaces" onClick={discover} aria-haspopup="dialog">Подборки</button>
               </div>
             )}
             {atlas &&
               !s.subset &&
               clear &&
               !expanded &&
-              (s.a || s.k || visibleStatus || s.town || s.coverage || s.q) && (
+              (group || s.a || s.k || visibleStatus || s.town || s.q) && (
                 <div className="activeFilters">
                   <span>
                     {[
-                      s.oldCity ? 'До 1917 года' : s.a,
+                      group?.title || (s.oldCity ? 'До 1917 года' : s.a),
                       s.k,
                       visibleStatus,
                       s.town,
-                      s.coverage === 'mapped' ? 'На карте' : s.coverage ? 'Без координат' : '',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -1069,6 +1066,29 @@ export function Directory({ mode, request, onEmpire }) {
               {m === 'renames' && 'Прежняя нумерация домов может отличаться от современной.'}
             </div>
             {m === 'catalog' && streetQuery(lite(s.q)) && (!s.a || s.a === city) && <StreetLink />}
+            {streetHits.length > 0 && (
+              <button
+                className="streetLink streetResults"
+                onClick={() => streetHits.length === 1
+                  ? show('oldStreet', { row: streetHits[0] })
+                  : show('oldCity', { query: s.q })}
+              >
+                <span>
+                  {streetHits.length === 1 ? 'История улицы' : 'Исторические улицы · ' + streetHits.length}
+                  {streetHits.length === 1 && <small>{streetHits[0].before} → {streetHits[0].after}</small>}
+                </span>
+                <Icon name="chevron-right" />
+              </button>
+            )}
+            {atlas && group && (
+              <p className="historicalNote"><b>{group.title}.</b> {group.note}</p>
+            )}
+            {atlas && s.a === city && s.t === 'Утраченные' && (
+              <p className="historicalNote">
+                Утраченный Воронеж · В каталоге эти объекты отмечены как утраченные.
+                На карте показаны места, для которых известны координаты.
+              </p>
+            )}
             {s.oldCity && (
               <p className="historicalNote">
                 Границы улиц и номера домов на карте современные. Бордовым выделены старые названия.
@@ -1134,19 +1154,9 @@ export function Directory({ mode, request, onEmpire }) {
           </div>
           <canvas
             id="rgCanvas"
-            data-choosing={choosing}
             tabIndex={0}
             aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
-          {atlas && choosing && (
-            <div className="choosePoint" role="status">
-              <span>Укажите точку на карте</span>
-              <button onClick={() => engine.current?.pickCentre()}>В центре</button>
-              <button aria-label="Отменить выбор точки" onClick={() => choosePoint(false)}>
-                <Icon name="x" />
-              </button>
-            </div>
-          )}
           {wide && groupList}
           <div className="atlasOnly atlasBar">
             <div className="atlasScope">
@@ -1184,7 +1194,6 @@ export function Directory({ mode, request, onEmpire }) {
                 openMap={openMap}
                 show={show}
                 engine={engine}
-                choosePoint={() => choosePoint(true)}
               />
             )}
           </div>
@@ -1207,13 +1216,13 @@ export function Directory({ mode, request, onEmpire }) {
               />
             )}
           </div>
-          <div id="rgLegend" className={atlas && n && mapped && !clear ? 'quietLegend' : undefined} />
+          <div id="rgLegend" className={atlas && n > 0 && !clear ? 'quietLegend' : undefined} />
           {atlas && wide && (
             <div className="pilotMapActions">
               <button id="listReturn" onClick={toggleMap}>
                 <Icon name="list-ordered" />К списку · {fmt(n)}
               </button>
-              {!choosing && !groupList && <CompareButton focus={s.focus} items={listItems} />}
+              {!groupList && <CompareButton focus={s.focus} items={listItems} />}
             </div>
           )}
           {atlas && (clear || s.focus) && (

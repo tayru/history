@@ -3,17 +3,11 @@ import arms from './imperial-1883.png';
 export { arms };
 // The symbol and its name are shared by the canvas and the catalogue.
 export const eras = {
-  Археология: {
-    name: 'До нашей эры',
-    range: 'Включая каменный и бронзовый века',
-    color: '#815331',
-    soft: '#f6e8d6',
-  },
   Древность: {
     name: 'Древность',
-    range: 'I–VIII века',
-    color: '#ae521e',
-    soft: '#ffecdd',
+    range: 'До нашей эры и I–VIII века н. э.',
+    color: '#815331',
+    soft: '#f6e8d6',
   },
   Средневековье: {
     name: 'Средневековье',

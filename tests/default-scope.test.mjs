@@ -27,7 +27,7 @@ test('Россия открывается первой, Воронеж дост�
       'Воронеж',
       'Область',
     ]);
-    assert.equal((await page.innerText('#placeCount')).replace(/\s/g, ''), '4332');
+    assert.equal((await page.innerText('#placeCount')).replace(/\s/g, ''), '2212');
     await page.locator('.atlasScope button').first().click();
     await page.waitForSelector('#region.national #rgCanvas');
   }

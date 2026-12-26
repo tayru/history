@@ -101,3 +101,46 @@
     display: none;
   }
 }
+
+/* Keep the geographical index separate from reference material. */
+#region:not(.atlas) .rgTabs {
+  display: flex;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: stretch;
+  overflow: visible;
+}
+.directoryGroup {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-items: center;
+  column-gap: clamp(12px, 1.8vw, 32px);
+}
+.directoryGroup strong {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+#gallery .heading { flex-wrap: wrap; }
+#storyMap, #discoverPlaces { color: var(--red); font-weight: 700; font-size: 13px; }
+#storyMap { min-height: 36px; margin-right: auto; }
+#storyMap:hover, #discoverPlaces:hover { text-decoration: underline; }
+@media (max-width: 1030px) {
+  #region:not(.atlas) .rgTabs { gap: 8px; flex-direction: column; }
+  .directoryGroup { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; }
+  #region .directoryGroup button {
+    justify-content: center;
+    font-size: 13px;
+    min-height: 36px;
+    line-height: 1.2;
+    white-space: normal;
+    padding: 3px 0;
+    gap: 3px;
+  }
+}
+@media (max-width: 600px) {
+  #region .directoryGroup button span { display: none; }
+  #region .directoryGroup button { font-size: 12px; }
+  #region .directoryGroup strong { font-size: 11px; }
+  #gallery .heading label { flex-basis: 100%; }
+}

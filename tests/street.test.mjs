@@ -31,7 +31,10 @@ test('Номер дома учитывает литеры и старые наз
   assert.deepEqual(ids('просп. Революции, 18 е'), ['3610022000']);
   assert.deepEqual(ids('проспект Революции 99'), []);
   assert.deepEqual(ids('проспект Революции 42/44'), ['3600075000']);
-  assert.deepEqual(ids('проспект Революции 12').sort(), ['3600022000', '3600022002']);
+  // Павловск stores the corner as «проспект Революции, 12 / улица 1 Мая».
+  assert.deepEqual(ids('проспект Революции 12').sort(), ['3600000523', '3600022000', '3600022002']);
+  assert.deepEqual(ids('Воронеж, проспект Революции 12').sort(), ['3600022000', '3600022002']);
+  assert.deepEqual(ids('Павловск, проспект Революции 12'), ['3600000523']);
   for (const q of ['1918', 'проспект Революции 1918', '3630023000', 'Каменный мост'])
     assert.equal(search(q), null);
   assert.equal(streetRecords(catalog).length, 45);
@@ -228,10 +231,10 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.inputValue('#opacity'), '72');
   await page.selectOption('.planCompare', 'split');
   await page.fill('#opacity', '0');
-  await page.waitForFunction(() => document.querySelector('.curtain')?.style.left === '0%');
+  await page.waitForFunction(() => document.querySelector('.mapSlider')?.style.getPropertyValue('--cut') === '0%');
   const modern = await bitmap();
   await page.fill('#opacity', '100');
-  await page.waitForFunction(() => document.querySelector('.curtain')?.style.left === '100%');
+  await page.waitForFunction(() => document.querySelector('.mapSlider')?.style.getPropertyValue('--cut') === '100%');
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   assert.ok(modern !== (await bitmap()));
   await page.selectOption('.planCompare', 'fade');
@@ -264,13 +267,9 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.isChecked('#onlyPairs'), false);
   await page.click('.streetTools button');
   await page.click('.layerMenu summary');
-  await page.click('#whatHere');
-  await page.click('#rgCanvas');
-  await page.selectOption('#nearRadius', '300');
-  await page.locator('.streetRow .placeDetails').first().click();
-  await page.click('dialog .close');
-  await page.waitForSelector('#nearRadius');
-  assert.equal(await page.inputValue('#nearRadius'), '300');
+  assert.equal(await page.locator('#whatHere, #locateUser').count(), 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.layerMenu[open]').count(), 0);
   await page.goto('https://atlas.test/#place=vrn-shkolny');
   await page.waitForSelector('#recordIntro .description');
   assert.match(await page.innerText('#recordIntro .description'), /информационный стенд/);
@@ -286,12 +285,33 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(dates.length, 2);
   assert.match(dates[0], /1919/);
   assert.match(dates[1], /1943/);
+  await page.goto('https://atlas.test/#place=3630713000');
+  await page.waitForSelector('#recordIntro .recordEra');
+  assert.match(await page.innerText('#recordIntro .recordEra'), /1869.*концу XIX века/s);
+  assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
+  const bankSource = page.locator('#recordIntro a[href*="q=4088"]');
+  assert.equal(await bankSource.count(), 1);
+  assert.match(await bankSource.innerText(), /архивные фото/);
   await page.goto('https://atlas.test/#place=3631103000');
   await page.waitForSelector('.templeLinks a[href="https://sobory.ru/photo/152856"]');
   await page.waitForSelector('.templeLinks a[href$="/1291614655/gallery/"]');
   await page.goto('https://atlas.test/#old-voronezh');
   await page.waitForSelector('#showOldCity');
   assert.equal(await page.locator('.historicDirectory article').count(), data('old-streets').length);
+  await page.fill('#oldQuery', 'Малая Дворянская');
+  await page.locator('.openHistoricStreet').first().click();
+  await page.waitForSelector('.historicStreet [data-rid]');
+  const link = page.url();
+  assert.match(decodeURI(link), /#old-street=малая-дворянская--/);
+  await page.locator('.historicStreet [data-rid]').first().click();
+  await page.waitForSelector('#recordIntro h2');
+  assert.equal(await page.locator('#recordIntro .shareLink, .postcardButton').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.historicStreet');
+  assert.equal(page.url(), link);
+  await page.click('.historicStreet .historicFilter');
+  await page.waitForSelector('#oldQuery');
+  await page.fill('#oldQuery', '');
   await page.click('[data-old-tab="views"]');
   // Six old views are now source links only. The image grid must omit them.
   assert.equal(await page.locator('.oldViews figure').count(), 50);
