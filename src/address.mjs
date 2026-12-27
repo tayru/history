@@ -25,7 +25,10 @@ const withHouse = new RegExp('^(.+?) (' + number.source + ')$');
 const houseKey = (s) =>
   s.replaceAll(' ', '').replace(/[abcehkmoptxy]/g, (c) => 'авсенкмортху'['abcehkmoptxy'.indexOf(c)]);
 function streetKey(s) {
+  // In "Набережная улица", Набережная is the name, not the street type.
+  if (s === 'набережная улица') s = 'улица набережная';
   const type = s.match(types)?.[1];
+  if (type === s) return [s];
   const short = s.replace(types, '').trim();
   return type ? [type + ' ' + short, short] : [short];
 }
@@ -95,7 +98,10 @@ export function localityIndex(local, renames) {
   }
   const index = new Map();
   for (const [key, entries] of places) {
-    if (entries.length !== 1) continue;
+    if (entries.length !== 1) {
+      for (const entry of entries) entry.namesake = true;
+      continue;
+    }
     const [x] = entries;
     if (!x.names.length) continue;
     const [first] = x.names;
@@ -113,8 +119,29 @@ export function addressIndex(catalog, renames, city, older) {
   const streets = new Map();
   const oldNames = new Map();
   const regional = new Map();
+  const landmarks = new Map();
   const prefixes = new Set([clean(city)]);
+  function indexHouse(names, number, object) {
+    const key = houseKey(number);
+    for (const name of names) {
+      if (!streets.has(name)) streets.set(name, new Map());
+      const houses = streets.get(name);
+      if (!houses.has(key)) houses.set(key, new Set());
+      houses.get(key).add(object);
+    }
+  }
   for (const x of renames) {
+    // A village or station may no longer be part of the postal address.
+    // Its name belongs to these records only, never to a street + house number.
+    if (x.byObject) {
+      if (x.scope === 'section' && x.area && x.place) {
+        for (const id of x.only || []) {
+          if (!landmarks.has(id)) landmarks.set(id, []);
+          landmarks.get(id).push(x);
+        }
+      }
+      continue;
+    }
     if (x.scope === 'street' || (x.scope === 'section' && x.only?.length)) {
       const key = townKey(x.area, x.place) + '/' + streetKey(clean(x.after))[0];
       if (!regional.has(key)) regional.set(key, []);
@@ -127,6 +154,23 @@ export function addressIndex(catalog, renames, city, older) {
     oldNames.get(key).push(x.before);
   }
   for (const o of catalog) {
+    const linked = landmarks.get(o.id)?.filter((row) =>
+      row.area === (o.area || o.district) && row.place === (o.area === city ? city : o.town)
+    );
+    if (linked?.length) {
+      o.former = [...new Set([...(o.former || []), ...linked])];
+      const aliases = linked.flatMap((x) => [x.before, ...(x.aliases || [])]);
+      o.streetAliases = [o.streetAliases, ...aliases].filter(Boolean).join(' ');
+      // Only a documented full address may supply a historical house number.
+      // Never combine it with the modern street or swap in today's number.
+      for (const row of linked) {
+        const [street, number] = row.before.split(',').map(clean);
+        if (street && number && house.test(number)) {
+          prefixes.add(clean(row.place));
+          indexHouse(streetKey(street), number, o);
+        }
+      }
+    }
     if (!o.address) continue;
     let names = [];
     for (const part of o.address.split(/,|\s+\/\s+/)) {
@@ -160,13 +204,7 @@ export function addressIndex(catalog, renames, city, older) {
         }
         continue;
       }
-      for (const name of names) {
-        if (!streets.has(name)) streets.set(name, new Map());
-        const houses = streets.get(name);
-        const key = houseKey(text);
-        if (!houses.has(key)) houses.set(key, new Set());
-        houses.get(key).add(o);
-      }
+      indexHouse(names, text, o);
     }
   }
   const towns = [...prefixes].sort((a, b) => b.length - a.length);

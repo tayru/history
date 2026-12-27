@@ -65,13 +65,28 @@ export function indexEvidence(
   dated.sort((a, b) => a.year - b.year);
   const oldest = dated[0],
     newest = dated.at(-1);
-  o.hasPicture = Boolean(
-    catalogueImages[o.image] ||
-    o.views.some((v) => v.src) ||
-    o.pastIds.some((id) => personal[id]) ||
-    frames.some((f) => photos[f[0]]?.url) ||
-    extra.some((f) => photos[f[0]]?.url)
-  );
+  // The list and the gallery must link to the source of the actual preview.
+  // Some records have a picture only in a story or the supplementary archive.
+  const image = catalogueImages[o.image];
+  const pastId = o.pastIds.find((id) => personal[id]);
+  const view = o.views.find((v) => v.src);
+  const frame = [...frames, ...extra].find((f) => photos[f[0]]?.url);
+  if (image) {
+    o.preview = { src: image, url: catalogueSource(o), date: o.shot, credit: supplement.meta[o.image] };
+  } else if (pastId) {
+    o.preview = { src: personal[pastId], url: 'https://pastvu.com/p/' + pastId };
+  } else if (view) {
+    o.preview = {
+      src: view.thumb || view.src,
+      url: view.url,
+      date: view.date,
+      credit: view.author && !view.regional ? [view.author, view.license, view.terms] : null,
+    };
+  } else if (frame) {
+    const photo = photos[frame[0]];
+    o.preview = { src: photo.url, url: photo.source, date: frame[2], credit: archiveCredit(frame, credits) };
+  }
+  o.hasPicture = !!o.preview;
   o.archive = oldest?.year < 1990;
   o.recent = newest?.year >= 2020;
   o.pair = o.archive && newest.year >= 2000;
@@ -81,9 +96,8 @@ export function indexEvidence(
     o.comparison = [oldest, dated.find((v) => v.src === preferred && v.year === newest.year) || newest];
   }
   o.pictureCount =
-    Number(!!o.image) +
-    o.views.length +
-    frames.length +
-    extra.length +
-    (o.personal ? o.pastIds.length : 0);
+    Number(!!image) +
+    o.views.filter((v) => v.src).length +
+    [...frames, ...extra].filter((f) => photos[f[0]]?.url).length +
+    o.pastIds.filter((id) => personal[id]).length;
 }

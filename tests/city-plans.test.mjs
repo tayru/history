@@ -100,7 +100,7 @@ test('Шторка доступна только для проверенных �
   assert.deepEqual(await captions.allTextContents(), credits);
   await page.click('.photoWipe > button');
   assert.equal(await page.locator('.thenNow img').count(), 2);
-  await page.goto('https://atlas.test/#place=3630346000');
+  await page.goto('https://atlas.test/#place=3600252000');
   await page.click('.recordNav [data-section=photos]');
   await page.waitForSelector('.thenNow');
   assert.equal(await page.locator('.photoWipe').count(), 0);

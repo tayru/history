@@ -19,7 +19,8 @@ export function inventory(load) {
     index = data('image-index'),
     names = data('names');
   const collection = data('collection'),
-    parts = data('research').ensembles;
+    research = data('research'),
+    parts = research.ensembles;
   const photos = new Map(),
     local = new Set(),
     commons = new Set(),
@@ -151,8 +152,22 @@ export function inventory(load) {
       assert.ok(town && district, p.source);
       if (lat === null && lon === null) {
         assert.match(reg, /^36\d{13}$/, p.source);
-        assert.match(p.address, /, \d+[а-я]?$/iu, p.source);
-        assert.equal(p.title.toLowerCase(), (town + ', ' + p.address).toLowerCase(), p.source);
+        if (p.registryPoint) {
+          // A verified registry address and point can supplement an empty source card.
+          assert.equal(p.address, '', p.source);
+          const point = research.coordinates[p.place];
+          assert.deepEqual(p.registryPoint, {
+            address: research.addresses[reg], lat: point.lat, lon: point.lon,
+          }, p.source);
+          assert.ok(Number.isFinite(point.lat) && Number.isFinite(point.lon), p.source);
+          const address = p.registryPoint.address.replace(/^ул\. (.+), /, '$1 улица, ');
+          assert.match(address, /, \d+[а-я]?$/iu, p.source);
+          const expected = district + ', прочие н.п., С. ' + town + ', ' + address;
+          assert.ok(p.title === expected || p.title.startsWith(expected + '. '), p.source);
+        } else {
+          assert.match(p.address, /, \d+[а-я]?$/iu, p.source);
+          assert.equal(p.title.toLowerCase(), (town + ', ' + p.address).toLowerCase(), p.source);
+        }
       } else {
         assert.ok(Number.isFinite(lat) && Number.isFinite(lon), p.source);
       }
@@ -174,6 +189,24 @@ export function inventory(load) {
     assert.ok(!originals.has(p.sha256), p.source);
     originals.add(p.sha256);
     attach(p.place, entry, p);
+    // Both facades are in one photograph. The corner bank and the house across the
+    // gateway share a registry number, so it cannot identify either on its own.
+    // https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4092
+    if (entry.id === '216207') {
+      assert.equal(p.place, '3630714000');
+      assert.equal(p.sha256, 'ffda85564dcb00dfb73916b29556093075a4474cbfec3da67997e3e401ce9801');
+      for (const [id, title, address, caption] of [
+        ['3600000560', 'Банк коммерческий', 'Ленинская улица, 84 / Советская улица, 12',
+          'Борисоглебск. Угловой корпус коммерческого банка слева от ворот'],
+        ['3600000682', 'Жилой дом (при банке)', 'Ленинская улица, 84 (84а)',
+          'Борисоглебск. Жилой дом при банке справа от ворот, за фонарным столбом'],
+      ]) {
+        const part = catalog.get(id);
+        assert.deepEqual([part.town, part.reg, part.title, part.address],
+          ['Борисоглебск', '361410131700005', title, address]);
+        attach(id, entry, { caption, year: p.year });
+      }
+    }
     // The eastern facade identifies the main house within the Repnoye estate.
     if (entry.id === '208654') {
       const house = catalog.get('3630029001');

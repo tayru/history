@@ -12,7 +12,6 @@ import { search, labels } from './search';
 import { StreetLink } from './StreetLink';
 import { streetPlaces, streetQuery, streetName } from './street.mjs';
 import { Discover } from './Discover';
-import { Postcard } from './Postcard';
 import { ShareLink } from './ShareLink';
 import { placesNear } from './nearby.mjs';
 import { oldViews } from './oldViews.mjs';
@@ -27,6 +26,7 @@ import {
   oldVoronezh,
   avenueRename,
   cat,
+  areaLabel,
   city,
   photoObjects,
   places,
@@ -222,7 +222,7 @@ function Finder() {
                     <small>
                       {e.m === 'catalog' && e.x.epochs.length > 1 ? (
                         <>
-                          {[e.x.town || city, e.x.address].filter(Boolean).join(' · ')}{' '}
+                          {[e.x.town || areaLabel(e.x.area), e.x.address].filter(Boolean).join(' · ')}{' '}
                           <RecordDates o={e.x} />
                         </>
                       ) : (
@@ -244,7 +244,7 @@ function Finder() {
           hidden={rows.length <= limit}
           onClick={() => {
             setSearchState({ q, group, limit: limit + 20 });
-            requestAnimationFrame(() => list.current?.children[limit]?.focus());
+            requestAnimationFrame(() => list.current?.children[limit + Number(oldMatch) + Number(avenueMatch)]?.focus());
           }}
         >
           Показать ещё
@@ -314,7 +314,6 @@ function Story({ p, i }) {
             На карте
           </button>
         </div>
-        <SupportFooter />
         <p>{p.p1}</p>
         <p>{p.p2}</p>
         <div className="storyLinks">
@@ -330,6 +329,7 @@ function Story({ p, i }) {
           )}
         </div>
         <Reading items={outside.filter((r) => r[0] === p.id)} />
+        <SupportFooter />
       </div>
     </article>
   );
@@ -458,6 +458,12 @@ function ArchiveViewer({ year, onSelect, onCompare, center }) {
   const { close } = useApp();
   const [index, setIndex] = useState(() => mapArchive.findIndex((m) => m.year === year));
   const current = mapArchive[index];
+  const sketchPlaces = current.year === 1694
+    ? [
+        ['3631313000', 'Городище крепости'],
+        ['3610010000', 'Успенский храм'],
+      ].filter(([id]) => idMap?.has(id))
+    : [];
   useLayoutEffect(() => {
     onSelect?.(current.year);
   }, [current, onSelect]);
@@ -513,13 +519,12 @@ function ArchiveViewer({ year, onSelect, onCompare, center }) {
           </label>
         ) : current.year === 1694 ? (
           <div className="sketchLinks">
-            <span>Рисунок без масштаба · места в атласе</span>
-            <a target="_blank" rel="noopener noreferrer" href="#place=3631313000">
-              Городище крепости ↗
-            </a>
-            <a target="_blank" rel="noopener noreferrer" href="#place=3610010000">
-              Успенский храм ↗
-            </a>
+            <span>Рисунок без масштаба{sketchPlaces.length > 0 && ' · места в атласе'}</span>
+            {sketchPlaces.map(([id, title]) => (
+              <a key={id} target="_blank" rel="noopener noreferrer" href={'#place=' + id}>
+                {title} ↗
+              </a>
+            ))}
           </div>
         ) : (
           'Отдельный лист без наложения'
@@ -708,6 +713,43 @@ function Sheet({ year }) {
     </>
   );
 }
+function MapKey() {
+  return (
+    <>
+      <p>
+        Число в круге показывает, сколько мест рядом. Нажмите на него, чтобы рассмотреть группу.
+        Цвета ободка соответствуют эпохам.
+      </p>
+      <div className="keyLine">
+        {Object.entries(eras).filter(([value]) => pilotInfo.epochs.includes(value)).map(([value, item]) => (
+          <div key={value}>
+            <EraBadge value={value} />
+            <small>{item.range}</small>
+          </div>
+        ))}
+      </div>
+      <p>
+        На карте и в каталоге одни и те же места. Их можно искать по современным и старым названиям.
+      </p>
+      <details>
+        <summary>Как определяем эпоху</summary>
+        <p>
+          Дата может относиться к постройке, перестройке или памятному событию.
+          Год под фотографией относится к съёмке.
+        </p>
+        <p>
+          Если известны несколько отдельных дат, место можно найти в каждой из соответствующих эпох.
+          В общем списке оно учитывается один раз. При выборе эпохи метка меняется вместе с фильтром.
+        </p>
+        <p>
+          Если дата приходится на границу эпох и сведений для выбора недостаточно, карточка
+          ждёт уточнения. 1917–1922 годы выделены как переходный период.
+        </p>
+      </details>
+    </>
+  );
+}
+
 function About() {
   const [downloadState, setDownloadState] = useState('');
   async function download() {
@@ -738,10 +780,9 @@ function About() {
         </p>
       )}
       <p>
-        {voronezhOnly ? 'Исторический атлас' : 'Отдельный раздел'} Воронежа и области объединяет старые
-        планы, фотографии и сведения о{' '}
-        {pilotInfo.count.toLocaleString('ru-RU')} объектах.
-        {voronezhOnly && ' Даты и координаты могут быть приблизительными.'}
+        В атласе Воронежа и области опубликовано {pilotInfo.count.toLocaleString('ru-RU')} мест.
+        У каждого есть фотография, историческая справка с источником и датировка с указанием эпохи.
+        На карту попадают только места, координаты которых источник отмечает как точные.
       </p>
       <p>
         <a href="#rights" target="_blank" rel="noopener noreferrer">
@@ -786,33 +827,10 @@ function About() {
           </Link>
         </p>
       </details>
-      <h3>Как читать карту</h3>
-      <div className="keyLine">
-        {Object.entries(eras).map(([value, item]) => (
-          <div key={value}>
-            <EraBadge value={value} />
-            <small>{item.range}</small>
-          </div>
-        ))}
-      </div>
-      <p>
-        Цветные участки ободка показывают состав группы. Серый круг означает, что дата неизвестна или
-        относится к нескольким эпохам.
-      </p>
-      <p>
-        Для нескольких самостоятельных дат учитываем каждую эпоху. Место может попасть в несколько
-        фильтров, в общем списке оно учитывается один раз. Значок соответствует выбранной эпохе или
-        первой дате. У памятников год может относиться к событию. Границы условны. Записи за 1547, 1721 и
-        1991 годы и интервалы на стыке эпох остаются без метки. Для 1917–1922 годов выделен переходный
-        период. Даты под фотографиями относятся к съёмке.
-      </p>
-      <p>
-        Цифра на метке показывает, сколько записей рядом. Нажмите на группу, чтобы увидеть их в списке.
-        Места без координат можно найти по названию или адресу.
-      </p>
-      <p>
-        Клавиша / открывает поиск в выбранном разделе. Можно искать по современным и прежним названиям.
-      </p>
+      <details>
+        <summary>Как читать карту</summary>
+        <MapKey />
+      </details>
       <details>
         <summary>Планы и фотографии Воронежа</summary>
         <p>
@@ -1231,7 +1249,6 @@ export function Overlay({ item }) {
     oldCity: 'placeListDialog',
     oldStreet: 'placeListDialog',
     discover: 'placeListDialog',
-    postcard: 'placeListDialog',
     street: 'placeListDialog',
     nearby: 'placeListDialog',
     empire: 'recordDialog',
@@ -1265,13 +1282,13 @@ export function Overlay({ item }) {
       {type === 'empire' && item.content}
       {type === 'oldCity' && <OldCity {...item} />}
       {type === 'discover' && <Discover {...item} />}
-      {type === 'postcard' && <Postcard object={idMap.get(id)} />}
       {type === 'oldStreet' && <OldStreet {...item} />}
       {type === 'record' && (
         <Record
           key={id}
           id={id}
           snapshot={item.snapshot}
+          startPhotos={item.startPhotos}
           sequence={item.sequence}
           activeEra={item.activeEra}
         />
@@ -1281,7 +1298,7 @@ export function Overlay({ item }) {
         <section className="hdetail lookup">
           <small>{labels[item.m]}</small>
           <Row x={item.x} section={item.m} />
-          {item.m !== 'events' && <SupportFooter />}
+          <SupportFooter />
           <button className="fdBack" onClick={close}>
             ← К результатам
           </button>
@@ -1301,13 +1318,13 @@ export function Overlay({ item }) {
           <Picture f={f} />
           <div className="hdetail">
             <h2>{f[3]}</h2>
-            <SupportFooter />
             <p>
               {f[2]} · {f[4]}
             </p>
             <p className="hsource">
               <PhotoCredit credit={f.slice(6, 9)} url={photos[f[0]].source} />
             </p>
+            <SupportFooter />
             {idMap.has(f[5]) && (
               <div className="hphotos">
                 <ObjectLink id={f[5]}>Место в каталоге</ObjectLink>
@@ -1327,6 +1344,12 @@ export function Overlay({ item }) {
       )}
 
       {type === 'rights' && <Rights />}
+      {type === 'legend' && (
+        <div className="article about">
+          <h2>Как читать карту</h2>
+          <MapKey />
+        </div>
+      )}
       {type === 'info' && <About />}
     </Dialog>
   );

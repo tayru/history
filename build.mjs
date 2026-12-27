@@ -1,6 +1,7 @@
 import photoExpansion from './data/empire/photo-expansion.json' with { type: 'json' };
 import { municipalPhotos } from './municipal-photos.mjs';
 import { bridgePhotos } from './src/sharedHouses.mjs';
+import { publishedCatalogue } from './src/catalogue.mjs';
 import { readDetails } from './catalogue-details.mjs';
 import { cityName } from './src/cityNames.mjs';
 import { streetNamesFor } from './src/imperialStreets.mjs';
@@ -19,7 +20,7 @@ import { checkedSources, checkPublicDomain, checkWebTree, useExternalLinks } fro
 import { createHash } from 'node:crypto';
 import { gunzipSync, gzipSync, deflateRawSync } from 'node:zlib';
 import { build, context } from 'esbuild';
-import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync, openSync, closeSync } from 'node:fs';
+import { readFileSync as read, writeFileSync as write, mkdirSync, existsSync, openSync, closeSync, lstatSync, unlinkSync, rmdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const json = (name) => JSON.parse(read('data/' + name + '.json', 'utf8'));
@@ -223,7 +224,6 @@ data.pictures = Object.fromEntries(
 );
 // The common help and licensing dialogs must not fetch the city database.
 data.pilotInfo = {
-  count: catalog.length,
   transport: data.pictures[1989].source,
   city: data.history.license,
   area: data.region.license,
@@ -371,6 +371,10 @@ for (const o of catalog) {
     };
   });
 }
+// Wait for licensed views to be attached before counting the public catalogue.
+const visiblePlaces = publishedCatalogue(data);
+data.pilotInfo.count = visiblePlaces.length;
+data.pilotInfo.epochs = [...new Set(visiblePlaces.flatMap((o) => o.epochs))];
 for (const [id, entry] of Object.entries(json('card-provenance'))) {
   const local = localFrames[id];
   const frame = pairFrames.get(id);
@@ -552,7 +556,29 @@ if (web) {
   }
   if (read('transport-1989.geojson', 'utf8').replaceAll('\r\n', '\n') !== transportJSON)
     throw Error('Обновите геометрию командой npm run transport');
-  for (const [file, contents] of readingPages(data, { voronezhOnly })) {
+  // Static articles, street links and the sitemap must follow the same rule as the app.
+  // Keep the full input untouched for the downloadable archive and future research.
+  const visibleIds = new Set(visiblePlaces.map((o) => o.id));
+  const history = { ...data.history, catalog: visiblePlaces.filter((o) => o.town === undefined) };
+  const pages = readingPages({ history, region: data.region }, { voronezhOnly });
+  // An older build may still have articles for now-hidden IDs. Only retire unchanged
+  // generated HTML. Leave unexpected files and links to the existing checkWebTree guard.
+  const excluded = data.history.catalog.filter((o) => !visibleIds.has(o.id));
+  const placesDir = webDir + 'places';
+  if (lstatSync(placesDir, { throwIfNoEntry: false })?.isDirectory()) {
+    const previous = readingPages({
+      history: { ...data.history, catalog: excluded }, region: data.region,
+    }, { voronezhOnly, placesOnly: true });
+    for (const [file, contents] of previous) {
+      const path = webDir + file;
+      if (!pages.has(file) && lstatSync(dirname(path), { throwIfNoEntry: false })?.isDirectory() &&
+          lstatSync(path, { throwIfNoEntry: false })?.isFile() && read(path, 'utf8') === contents) {
+        unlinkSync(path);
+        rmdirSync(dirname(path));
+      }
+    }
+  }
+  for (const [file, contents] of pages) {
     expected.add(file);
     mkdirSync(dirname(webDir + file), { recursive: true });
     write(webDir + file, contents);

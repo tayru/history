@@ -109,22 +109,36 @@ test('Переходы между разделами, карточками и и
   await page.goBack();
   await title.waitFor();
   assert.equal(await title.innerText(), 'Каменный мост');
-  await page.click('.linked:last-of-type summary');
-  const related = page.locator('.linked [data-openobj]').first();
-  await related.scrollIntoViewIfNeeded();
-  const y = await page.locator('.recordScroll').evaluate((el) => el.scrollTop);
-  await related.click();
-  await page.waitForURL((u) => u.hash !== '#place=3600047000');
-  await page.click('dialog .close');
-  await page.waitForURL((u) => u.hash === '#place=3600047000');
-  await related.waitFor();
-  assert.ok(Math.abs((await page.locator('.recordScroll').evaluate((el) => el.scrollTop)) - y) < 3);
+  // The bridge's only related place is incomplete. It must not leave an empty group.
+  assert.equal(await page.locator('.linked [data-openobj]').count(), 0);
+  assert.equal(await page.getByText('Связанные объекты', { exact: false }).count(), 0);
   await page.goBack();
   await page.waitForSelector('.recordSheet', { state: 'detached' });
   await page.goForward();
   await title.waitFor();
   await page.reload();
   assert.equal(await title.innerText(), 'Каменный мост');
+
+  // The station has a mixture of public and incomplete buildings.
+  await page.goto(url + '#place=3640015000');
+  await page.click('.linked:has([data-openobj]) summary');
+  assert.deepEqual(
+    await page.locator('.linked [data-openobj]').evaluateAll((buttons) => buttons.map((b) => b.dataset.openobj)),
+    ['3630246000']
+  );
+  const related = page.locator('.linked [data-openobj]').first();
+  await related.scrollIntoViewIfNeeded();
+  const y = await page.locator('.recordScroll').evaluate((el) => el.scrollTop);
+  await related.click();
+  await page.waitForURL((u) => u.hash === '#place=3630246000');
+  await page.click('dialog .close');
+  await page.waitForURL((u) => u.hash === '#place=3640015000');
+  await related.waitFor();
+  assert.ok(Math.abs((await page.locator('.recordScroll').evaluate((el) => el.scrollTop)) - y) < 3);
+  await page.goto(url + '#place=3640015001');
+  await page.waitForSelector('.recordSheet', { state: 'detached' });
+  assert.equal(new URL(page.url()).hash, '#voronezh');
+  await page.waitForSelector('#cityOnly');
 });
 
 test('Два места в группе и доступ к общей записи', async (t) => {
@@ -133,7 +147,7 @@ test('Два места в группе и доступ к общей запис
   );
   t.after(() => browser.close());
   for (const [lon, lat, ids, joint] of [
-    [39.267389, 51.728237, ['3640015001', '3640015002'], null],
+    [40.5615925, 49.9340175, ['3630583000', '3630583001'], null],
     [39.2001924, 51.6690419, ['3630120001', '3630120002'], '3630120000'],
   ])
     for (const width of [1366, 360]) {
@@ -167,7 +181,7 @@ test('Два места в группе и доступ к общей запис
         await page.waitForSelector('dialog[open]');
         assert.equal(await page.evaluate(() => location.hash), '#place=' + joint);
         await page.click('dialog .close');
-      }
+      } else assert.equal(await page.locator('.overviewLink').count(), 0);
       for (const id of ids) {
         await page.click('[data-stack-id="' + id + '"]');
         await page.waitForSelector('dialog[open]');

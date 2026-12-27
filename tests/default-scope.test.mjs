@@ -24,10 +24,10 @@ test('Россия открывается первой, Воронеж дост�
     await page.click('#openVoronezh');
     assert.deepEqual(await page.locator('.atlasScope button').allTextContents(), [
       'Россия',
-      'Воронеж',
-      'Область',
+      'Только Воронеж',
+      'Вся область',
     ]);
-    assert.equal((await page.innerText('#placeCount')).replace(/\s/g, ''), '2212');
+    assert.equal((await page.innerText('#placeCount')).replace(/\s/g, ''), '636');
     await page.locator('.atlasScope button').first().click();
     await page.waitForSelector('#region.national #rgCanvas');
   }

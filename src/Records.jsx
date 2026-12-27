@@ -19,6 +19,7 @@ import {
   city,
   settle,
   locKey,
+  placesByName,
   clarify,
   idMap,
   photos,
@@ -66,7 +67,6 @@ export function Event({ x }) {
           ))}
         </div>
         <Refs items={x.sources} />
-        <SupportFooter compact />
       </div>
     </article>
   );
@@ -113,7 +113,7 @@ export function Row({
         : [areaLabel(x.area), x.town !== x.area && x.town].filter(Boolean).join(' · ');
     const detail = onDetail || (() => show('record', { id: x.id, sequence, activeEra }));
     const lead = featured.get(x.id);
-    const img = photos?.[lead?.photo]?.url || catalogueImages[x.image] || x.personal || x.views[0]?.src;
+    const img = photos?.[lead?.photo]?.url || x.preview?.src || x.views[0]?.src;
     const date = (
       <>
         <RecordDates o={x} />
@@ -207,16 +207,18 @@ export function Row({
         <p>{x.text}</p>
         {x.flag && <div className="hFlag">{x.flag}</div>}
         <div className="rgActions">
-          <button data-go="catalog" onClick={() => jump('catalog', x.name)}>
-            Наследие · {x.count}
-          </button>
+          {x.count > 0 && (
+            <button data-go="catalog" onClick={() => jump('catalog', x.name)}>
+              Объекты · {x.count}
+            </button>
+          )}
           <button data-go="events" onClick={() => jump('events', x.name)}>
             Хроника · {x.nd}
           </button>
           {x.name === city ? (
             <button onClick={() => go('map')}>Фотоистории</button>
           ) : (
-            <button onClick={() => jump('local', x.name)}>Места · {x.ns}</button>
+            <button onClick={() => jump('local', x.name)}>Города и сёла · {x.ns}</button>
           )}
         </div>
         <Refs items={x.sources} />
@@ -249,8 +251,8 @@ export function Row({
             Справка
           </Link>
           {count && (
-            <button data-place={n} onClick={() => jump('catalog', a, { town: n })}>
-              Наследие · {count}
+            <button data-place={n} onClick={() => jump('catalog', a, { town: n, namesake: x.namesake })}>
+              {x.namesake ? 'По названию в районе' : 'Объекты'} · {count}
             </button>
           )}
           <button onClick={() => jump('districts', a)}>О территории</button>
@@ -270,6 +272,8 @@ export function Row({
         <small>{x.access}</small>
       </article>
     );
+  // Only link verified associations. A text search also picks up namesakes.
+  const linked = placesByName.get(x);
   return (
     <article className="rgEntry renameEntry">
       <small>
@@ -278,11 +282,13 @@ export function Row({
       <h3>{[x.before, x.after].filter(Boolean).join(' → ')}</h3>
       {x.aliases?.length > 0 && <p>Другие названия · {x.aliases.join(' · ')}</p>}
       {x.note && <p>{x.note}</p>}
-      {x.scope && cat.some((o) => o.former?.includes(x) || o.historicalCity?.names?.includes(x)) && (
+      {linked?.size > 0 && (
         <div className="rgActions">
-          <button onClick={() => go('atlas', { section: 'catalog', a: x.area, town: x.place,
-            q: x.scope === 'locality' ? '' : x.before })}>
-            Показать объекты →
+          <button
+            data-former={x.before}
+            onClick={() => jump('catalog', x.area, { nameGroup: { title: x.before, places: linked } })}
+          >
+            Объекты в каталоге · {linked.size} →
           </button>
         </div>
       )}
@@ -666,7 +672,7 @@ export function RecordArms() {
     </a>
   );
 }
-export function Record({ id, snapshot, sequence, activeEra, national, onLocate }) {
+export function Record({ id, snapshot, sequence, activeEra, national, onLocate, startPhotos }) {
   const { locate, replace, show, parentType } = useApp(),
     o = national || idMap.get(id);
   const streetIndex = national ? -1 : avenue.indexOf(o);
@@ -834,9 +840,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
     </>
   );
   const dateInfo = dateLabel(o);
-  const initialDate = o.catalogYear || o.year;
-  const catalogDate =
-    initialDate && 'Датировка по каталогу — ' + initialDate + (initialDate.endsWith('.') ? '' : '.');
   const description = national
     ? national.summary
     : descriptions[id]
@@ -844,11 +847,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
         .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
           o.former || o.address?.includes('Карла Маркса') ? '' : m
         );
-  // Some generated descriptions spell out the catalogue's abbreviated century.
-  const summary = (catalogDate
-    ? description.replace(catalogDate, '').replace(catalogDate.replace('— кон. ', '— конец '), '')
-    : description)
-    .replace(/Датировка в перечне не указана\./g, (text) => (o.year ? '' : text))
+  const summary = description
     .replace(
       'Стиль — конструктивизм. Построено в стиле конструктивизма',
       'Построено в стиле конструктивизма'
@@ -857,7 +856,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
   const [intro, ...details] = national ? summary.split('\n') : [summary];
   const timeline = national ? [] : events.filter((x) => x.objectId === id);
   const hasHistory = !!(timeline.length || o.note || o.registryHistory);
-  const [section, setSection] = useState(snapshot?.section || 'intro');
+  const [section, setSection] = useState(snapshot?.section || (startPhotos && hasMedia ? 'photos' : 'intro'));
   const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
   const [failedCover, failCover] = useState(null);
   const preview = cover && failedCover !== cover.src;
@@ -964,7 +963,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 <Link url={o.episode.url}>{o.episode.source}</Link>
               </section>
             )}
-            <p className="description">{intro}</p>
+            {intro && <p className="description">{intro}</p>}
             {(o.tourLink || o.pairLink) && (
               <div className="storyCrosslinks">
                 {o.pairLink && (
@@ -981,9 +980,9 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate }
                 )}
               </div>
             )}
-            {o.pilot && (
+            {o.pilot && idMap?.has(o.pilot) && (
               <p>
-                <a className="pilotReference" href={'#place=' + o.pilot}>
+                <a className="pilotReference" href={'#place=' + encodeURIComponent(o.pilot)}>
                   Карточка в региональном архиве →
                 </a>
               </p>

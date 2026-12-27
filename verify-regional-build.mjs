@@ -46,7 +46,7 @@ try {
   // First link is a same-document navigation; the following links open a new document.
   for (const suffix of [
     '#voronezh',
-    '#place=3640042000',
+    '#place=3600047000',
     '#old-voronezh',
     '#old-street=' + encodeURIComponent('малая-дворянская--улица-фридриха-энгельса'),
     shared.hash,

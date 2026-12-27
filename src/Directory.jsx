@@ -30,7 +30,7 @@ import { streetView } from './streetLines.mjs';
 import { StreetLink } from './StreetLink';
 import { EraSwitch } from './Era';
 
-import { featured, eras as mapEras } from './eras';
+import { featured } from './eras';
 import { readView, viewHash } from './voronezhView.mjs';
 import { Row } from './Records';
 import { useApp, Select, Button, Icon, SearchBox, MapCredit } from './ui';
@@ -38,6 +38,7 @@ import { mountRegion } from './regionMap';
 import { hasPhotoSource } from './photoSources.mjs';
 import { byCollection, pickPlace } from './discoveries.mjs';
 import './pilot.css';
+import './directory.css';
 
 const photoFilter = 'С фото';
 const archiveFilter = 'Архивные фото';
@@ -45,10 +46,9 @@ const pairFilter = 'Фото до 1990 года и с 2000 года';
 
 function CompareButton({ focus, items }) {
   const { show } = useApp();
-  const curated = places.filter((place) => pairs[place.id]);
-  if (!curated.length) return null;
-  const preferred = pairs[focus?.photo] ? focus : items.find((o) => pairs[o.photo]);
-  const p = places[preferred?.photo] || curated[0];
+  const preferred = focus || items.find((o) => pairs[o.photo]);
+  if (!pairs[preferred?.photo]) return null;
+  const p = places[preferred.photo];
   return (
     <button
       id="pilotCompare"
@@ -119,7 +119,7 @@ function LayerMenu({ openMap, show, engine, streetNames }) {
           <Icon name="layers" />
           Старые планы
         </button>
-        <button id="mapKey" onClick={() => show('info')}>
+        <button id="mapKey" onClick={() => show('legend', { title: 'Как читать карту' })}>
           <Icon name="map" />
           Легенда
         </button>
@@ -136,6 +136,32 @@ const labels = {
   library: 'Библиотека',
 };
 const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
+// Sources use both singular and plural forms and distinguish sections of a street.
+// Group them for browsing, retaining the original wording in the records.
+const nameGroups = {
+  Улица: 'Улицы и переулки',
+  'Участок улицы': 'Улицы и переулки',
+  Переулок: 'Улицы и переулки',
+  Проспект: 'Улицы и переулки',
+  Площадь: 'Площади',
+  Село: 'Названия поселений',
+  Деревня: 'Названия поселений',
+  Город: 'Названия поселений',
+  'Название поселения': 'Названия поселений',
+  Переименование: 'Названия поселений',
+};
+function category(x, m) {
+  const kind = x[kinds[m]];
+  return m === 'renames' ? nameGroups[kind] ?? kind : kind;
+}
+const searches = {
+  districts: 'Район или его центр',
+  local: 'Название поселения или район',
+  catalog: 'Название, адрес или год',
+  events: 'Событие, место или год',
+  renames: 'Старое или современное название',
+  library: 'Название, организация или период',
+};
 const filters = {
   [photoFilter]: hasObjectPhoto,
   'Фото только по ссылке': (x) => !hasObjectPhoto(x) && hasPhotoSource(x),
@@ -161,6 +187,51 @@ const filters = {
   'С координатами': (x) => x.pos,
   'Без координат': (x) => !x.pos,
 };
+const filterGroups = {
+  Объекты: ['С координатами', 'Без координат', 'Утраченные', 'С номером ЕГРОКН'],
+  Фотографии: [photoFilter, 'Фото только по ссылке', archiveFilter, pairFilter,
+    'Архив до 1990 года', 'Снимки с 2020 года', 'Несколько изображений',
+    'С фотоисториями', 'Снимки в радиусе 100 м'],
+  Источники: ['Ссылка на областной каталог', 'Галереи храмов', 'Архивные фото по ссылке',
+    'Архивные фото на PastVu', 'С описанием Викигида', 'С фото на Викискладе'],
+};
+function catalogOptions(objects) {
+  const areas = new Set();
+  for (const o of objects) {
+    areas.add(o.area);
+    if (o.area === city) areas.add(o.district);
+  }
+  // Only offer filters that can narrow this catalogue without emptying it.
+  const available = new Set();
+  for (const [name, test] of Object.entries(filters)) {
+    if (objects.some(test) && !objects.every(test)) available.add(name);
+  }
+  return { areas, available };
+}
+function ObjectFilter({ available, history, value, change }) {
+  return (
+    <select
+      id={history ? 'hLast' : 'rgState'}
+      aria-label="Объекты, фотографии и источники"
+      value={value}
+      onChange={(e) => change(e.target.value)}
+    >
+      <option value="">Все записи</option>
+      {Object.entries(filterGroups).map(([label, names]) => {
+        const options = names.filter((name) => available.has(name));
+        return options.length > 0 && (
+          <optgroup key={label} label={label}>
+            {options.map((name) => <option key={name}>{name}</option>)}
+          </optgroup>
+        );
+      })}
+      {/* Keep old links readable. New searches use the epoch picker. */}
+      {['Имперские объекты', 'Советские объекты', 'Без датировки']
+        .filter((name) => (history && available.has(name)) || value === name)
+        .map((name) => <option key={name}>{name}</option>)}
+    </select>
+  );
+}
 const eras = [
   'Сначала новые',
   'До 1585',
@@ -189,6 +260,7 @@ const initial = {
 };
 function fits(x, s, m, history, atlas) {
   if (s.collection && !byCollection.get(s.collection)?.ids.includes(x.id)) return false;
+  if (s.nameGroup && !s.nameGroup.places.has(x)) return false;
   if (!atlas && s.subset && !s.subset.has(x)) return false;
   if (s.town && lite(x.town ?? city) !== lite(s.town)) return false;
   if (s.related != null && !x.places?.includes(s.related)) return false;
@@ -204,7 +276,7 @@ function fits(x, s, m, history, atlas) {
     )
       return false;
   }
-  if (s.k && x[kinds[m]] !== s.k) return false;
+  if (s.k && category(x, m) !== s.k) return false;
   if (!s.t) return true;
   if (m === 'catalog') {
     const matches = filters[s.t];
@@ -236,14 +308,15 @@ function savedMapView() {
 }
 function sharedEntry(hash) {
   if (!hash) return null;
+  const mapped = all.catalog.filter((o) => o.pos);
+  const { areas, available } = catalogOptions(mapped);
   const entry = readView(hash, toPoint, {
-    area: (v) => cityDistricts.includes(v) || districts.some((d) => d.name === v),
-    collection: (id) => byCollection.has(id),
-    era: (v) => v === 'Археология' || Object.hasOwn(mapEras, v) || v === 'uncertain' || v === 'undated',
-    filter: (v) =>
-      v === 'До 1990 и после 1999' || (Object.hasOwn(filters, v) && !v.includes('координат')),
-    kind: (v) => all.catalog.some((o) => o.kind === v),
-    town: (v) => v === city || all.catalog.some((o) => o.town === v),
+    area: (v) => areas.has(v),
+    collection: (id) => byCollection.get(id)?.ids.some((key) => idMap.get(key)?.pos),
+    era: (v) => mapped.some((o) => epochKeys(o).includes(v === 'Археология' ? 'Древность' : v)),
+    filter: (v) => available.has(v === 'До 1990 и после 1999' ? pairFilter : v),
+    kind: (v) => mapped.some((o) => o.kind === v),
+    town: (v) => mapped.some((o) => (o.town ?? city) === v),
     streets: historicStreets,
     places: idMap,
   });
@@ -262,6 +335,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   ),
     [dir, setDir] = useState('catalog'),
     [hist, setHist] = useState('events'),
+    [mapOpen, setMapOpen] = useState(false),
     [expanded, setExpanded] = useState(false);
   const m = atlas ? 'catalog' : history ? hist : dir,
     key = mode + m;
@@ -294,6 +368,12 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     }
   }, [wide, atlas]);
   const [paged, setPaged] = useState(false);
+  const [listScrolled, setListScrolled] = useState(false);
+  function trackScroll(part, offset) {
+    const current = mapScroll.current;
+    current[part] = offset;
+    setListScrolled(current.scroll + current.outer > 150);
+  }
   const pageMode = useRef(paged);
   pageMode.current = paged;
   const sentinel = useRef(null);
@@ -315,7 +395,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     const leaving = 'a' in patch || patch.oldCity === false;
     update({
       subset: null,
-      ...('a' in patch ? { collection: '' } : {}),
+      ...('a' in patch ? { collection: '', nameGroup: null } : {}),
       ...(leaving || 'q' in patch ? { street: null } : {}),
       ...(leaving && s.street && s.q === s.street.before ? { q: '' } : {}),
       ...patch,
@@ -410,6 +490,12 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     if (history) return m === 'catalog' ? archiveData.catalog : archiveData.events;
     return all[m];
   }, [atlas, history, m]);
+  const catalog = useMemo(() => m === 'catalog' ? catalogOptions(source) : null, [m, source]);
+  const categories = useMemo(() => {
+    if (!kinds[m]) return [];
+    if (m !== 'renames') return uniq(source, kinds[m]);
+    return [...new Set(source.map((x) => category(x, m)))].sort((a, b) => a.localeCompare(b, 'ru'));
+  }, [source, m]);
   const oldStreet = s.oldCity && s.q && historicStreets.find((r) => lite(r.before) === lite(s.q));
   const streetHits = useMemo(() => {
     const query = lite(s.q);
@@ -439,6 +525,21 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             ))
     );
     if (s.t === 'Сначала новые') filtered.reverse();
+    // Лиски also matches the district Лискинский. Put actual place names and
+    // their historic equivalents first without dropping district matches.
+    const query = words.join(' ');
+    if (query && (m === 'local' || m === 'renames')) {
+      const ranks = new Map();
+      for (const row of filtered) {
+        const names = m === 'local'
+          ? [row[1], ...row.names.flatMap((x) => [x.before, ...(x.aliases || [])])]
+          : [row.before, row.after, ...(row.aliases || [])];
+        const keys = names.filter(Boolean).map(lite);
+        ranks.set(row, keys.includes(query) ? 0 : keys.some((name) => name.startsWith(query)) ? 1 :
+          keys.some((name) => name.includes(query)) ? 2 : 3);
+      }
+      filtered.sort((a, b) => ranks.get(a) - ranks.get(b));
+    }
     if (atlas)
       filtered.sort(
         (a, b) =>
@@ -459,20 +560,22 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     s.collection,
     s.town,
     s.subset,
+    s.nameGroup,
     s.related,
     s.oldCity,
     oldStreet,
     s.street,
   ]);
+  const showEpoch = m === 'catalog' && !history;
   const epochCounts = useMemo(() => {
     const counts = { '': 0 };
-    if (atlas)
+    if (showEpoch)
       for (const o of matches) {
         for (const k of epochKeys(o)) counts[k] = (counts[k] || 0) + 1;
         counts['']++;
       }
     return counts;
-  }, [matches, atlas]);
+  }, [matches, showEpoch]);
   const filtered = useMemo(
     () => (s.epoch ? matches.filter((o) => epochKeys(o).includes(s.epoch)) : matches),
     [matches, s.epoch]
@@ -496,7 +599,9 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       },
     });
   }
-  const reader = ['events', 'library', 'renames'].includes(m);
+  const noMap = !atlas && m === 'catalog' &&
+    (s.t === 'Без координат' || (s.nameGroup && !filtered.some((o) => o.pos)));
+  const reader = noMap || ['events', 'library', 'renames'].includes(m);
   // Capture before the map engine is destroyed when another directory replaces it.
   useLayoutEffect(() => {
     if (!atlas) return;
@@ -634,27 +739,22 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       ? cityDistricts
       : archiveData.eras
     : [
-        ...districts.map((d) => [d.name, areaLabel(d.name)]),
-        ...(atlas ? cityDistricts.map((d) => [d, d + ' район']) : []),
+        ...districts
+          .filter((d) => !catalog || catalog.areas.has(d.name) || d.name === s.a)
+          .map((d) => [d.name, areaLabel(d.name)]),
+        ...(m === 'catalog' ? cityDistricts.map((d) => [d, d + ' район']) : []),
       ];
   const status =
-    m === 'catalog'
-      ? Object.keys(filters).filter(
-          (t) =>
-            !atlas ||
-            (!t.includes('координат') &&
-              !t.endsWith('объекты') &&
-              (t !== 'Без датировки' || t === s.t))
-        )
-      : m === 'events'
-        ? history
-          ? ['Сначала новые', 'С фотографиями', 'С пометками']
-          : eras
-        : m === 'library'
-          ? uniq(source, 'accessGroup')
-          : [];
+    m === 'events'
+      ? history
+        ? ['Сначала новые', 'С фотографиями', 'С пометками']
+        : eras
+      : m === 'library'
+        ? uniq(source, 'accessGroup')
+        : [];
   const hasFilters = !!(
     s.collection ||
+    s.nameGroup ||
     s.epoch ||
     s.q ||
     s.k ||
@@ -664,7 +764,8 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     s.related != null
   );
   const clear = hasFilters || !!s.subset;
-  const visibleStatus = [photoFilter, archiveFilter].includes(s.t) ? '' : s.t;
+  const shortcuts = [photoFilter, archiveFilter].filter((name) => catalog?.available.has(name));
+  const visibleStatus = shortcuts.includes(s.t) ? '' : s.t;
   const extraFilters = [s.k, s.a, visibleStatus].filter(Boolean).length;
   function toggleFilters() {
     setExpanded(!expanded);
@@ -703,15 +804,14 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     <>
       <SearchBox
         id={history ? 'hFind' : 'rgQuery'}
-        label="Поиск по записям"
-        placeholder={m === 'catalog' ? 'Название, адрес или год' : 'Название, место или год'}
+        label={searches[m]}
         value={s.q}
         change={(q) => change({ q })}
       />
-      {atlas && <EraSwitch counts={epochCounts} value={s.epoch} change={(epoch) => change({ epoch })} />}
+      {showEpoch && <EraSwitch counts={epochCounts} value={s.epoch} change={(epoch) => change({ epoch })} />}
       <Select
         id={history ? 'hFirst' : 'rgArea'}
-        label="Территория или эпоха"
+        label={history && m === 'events' ? 'Период' : 'Район или округ'}
         hidden={m === 'library'}
         placeholder={history ? (m === 'events' ? 'Все эпохи' : 'Все районы') : 'Вся область'}
         value={s.a}
@@ -726,18 +826,22 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         hidden={!kinds[m]}
         placeholder={m === 'events' ? 'Все темы' : 'Все виды'}
         value={s.k}
-        options={kinds[m] ? uniq(source, kinds[m]) : []}
+        options={categories}
         change={(k) => change({ k })}
       />
-      <Select
-        id={history ? 'hLast' : 'rgState'}
-        label="Отбор записей"
-        hidden={!status.length}
-        placeholder={m === 'events' ? 'Сначала старые' : 'Все записи'}
-        options={status}
-        value={s.t}
-        change={(t) => change({ t })}
-      />
+      {m === 'catalog' ? (
+        <ObjectFilter available={catalog.available} history={history} value={s.t} change={(t) => change({ t })} />
+      ) : (
+        <Select
+          id={history ? 'hLast' : 'rgState'}
+          label={m === 'library' ? 'Условия доступа' : 'Период или порядок записей'}
+          hidden={!status.length}
+          placeholder={m === 'events' ? 'Сначала старые' : 'Любой доступ'}
+          options={status}
+          value={s.t}
+          change={(t) => change({ t })}
+        />
+      )}
       <div className={history ? 'hsummary' : 'rgMeta'}>
         <span id={history ? 'hCount' : 'rgTotal'} role="status">
           {n === source.length ? 'Всего ' + fmt(n) : 'Найдено ' + fmt(n) + ' из ' + fmt(source.length)}
@@ -749,6 +853,9 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         )}
         {!atlas && m === 'renames' && (
           <button id="oldVoronezh" onClick={() => show('oldCity')}>Воронеж до 1917 года</button>
+        )}
+        {atlas && expanded && (
+          <button id="discoverPlaces" onClick={discover} aria-haspopup="dialog">Подборки</button>
         )}
         {atlas && expanded && (
           <button id="allEvents" onClick={() => go('region', { section: 'events', a: target })}>
@@ -792,13 +899,14 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             Показать ещё {Math.min(40, n - shown)}
           </button>
         )}
-        {!n && (atlas ? (
+        {!n && (atlas && source.length < all.catalog.length ? (
           <div className="hNone">
             На карте таких мест нет.
             <button
               className="searchFullCatalog"
-              onClick={() => go('region', { section: 'catalog', q: s.q, k: s.k, town: s.town,
-                a: cityDistricts.includes(s.a) ? city : s.a })}
+              onClick={() => go('region', {
+                section: 'catalog', q: s.q, k: s.k, town: s.town, a: s.a, t: s.t, epoch: s.epoch,
+              })}
             >
               {s.q ? 'Искать во всём каталоге' : 'Открыть полный каталог'}
             </button>
@@ -822,6 +930,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       >
         Показать ещё {Math.min(24, n - s.limit)}
       </button>
+      {m === 'events' && n > 0 && <SupportFooter compact />}
     </>
   );
   const { places: groupItems, overview } = splitPlaces(stack ? [...stack] : []);
@@ -866,7 +975,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           <div className="histhead">
             <button onClick={() => go('region', { section: 'events' })}>← К хронике области</button>
             <h2>Хроника Воронежа</h2>
-            <button id="aboutData" onClick={() => show('info')}>
+            <button id="aboutData" onClick={() => show('rights', { title: 'Источники и права' })}>
               Об источниках <Icon name="info" />
             </button>
           </div>
@@ -902,7 +1011,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       onScroll={
         atlas
           ? (e) => {
-              mapScroll.current.outer = e.currentTarget.scrollTop;
+              trackScroll('outer', e.currentTarget.scrollTop);
             }
           : undefined
       }
@@ -910,6 +1019,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       className={[
         atlas && 'atlas',
         atlas && wide && 'mapWide',
+        !atlas && mapOpen && 'directoryMapOpen',
         reader && 'reader',
         expanded && 'moreFilters',
       ]
@@ -918,7 +1028,18 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     >
       <div className="rgTitle">
         <h2>Воронеж и область</h2>
-        <button id="rgHelp" onClick={() => show('info')}>
+        {!atlas && !reader && (
+          <button
+            className="directoryMapToggle"
+            aria-controls="rgScene"
+            aria-expanded={mapOpen}
+            aria-label={mapOpen ? 'Скрыть схему каталога' : 'Показать схему каталога'}
+            onClick={() => setMapOpen(!mapOpen)}
+          >
+            <Icon name="map" />Схема
+          </button>
+        )}
+        <button id="rgHelp" aria-label="Источники" onClick={() => show('rights', { title: 'Источники и права' })}>
           <span>Источники</span>
           <Icon name="info" />
         </button>
@@ -938,8 +1059,14 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                 onClick={() => {
                   if (k === m) return;
                   const next = states['region' + k];
-                  if (next && (next.a === s.a || m === 'library')) setDir(k);
-                  else select(k, k === 'library' ? '' : s.a);
+                  // A city district is only valid in the object catalogue.
+                  const area = k === 'library' ? '' : target;
+                  if (next && (next.a === area || m === 'library' ||
+                    (k === 'catalog' && area === city && cityDistricts.includes(next.a)))) {
+                    setDir(k);
+                    root.current.scrollTop = 0;
+                    rows.current.scrollTop = 0;
+                  } else select(k, area);
                 }}
               >
                 {labels[k]} <span>{fmt(all[k].length)}</span>
@@ -952,7 +1079,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         <div id="rgPanel">
           {atlas && (
             <div className="atlasTitle atlasOnly">
-              <h2>Каталог мест</h2>
+              <h2>Места на карте</h2>
               <span id="placeCount" className="sr" role="status" aria-label="Количество мест">
                 {fmt(n)}
               </span>
@@ -983,10 +1110,10 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           )}
           <div id="rgTools">
             {tools}
-            {atlas && !expanded && !wide && (
+            {atlas && !expanded && !wide && shortcuts.length > 0 && (
               <div className="pilotShortcuts">
                 <div role="group" aria-label="Фотографии в каталоге">
-                  {[photoFilter, archiveFilter].map((filter) => (
+                  {shortcuts.map((filter) => (
                     <button
                       key={filter}
                       aria-pressed={s.t === filter}
@@ -997,7 +1124,6 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                     </button>
                   ))}
                 </div>
-                <button id="discoverPlaces" onClick={discover} aria-haspopup="dialog">Подборки</button>
               </div>
             )}
             {atlas &&
@@ -1045,12 +1171,21 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             onScroll={
               atlas
                 ? (e) => {
-                    mapScroll.current.scroll = e.currentTarget.scrollTop;
+                    trackScroll('scroll', e.currentTarget.scrollTop);
                   }
                 : undefined
             }
           >
             <div id="rgTitleNote">
+              {s.nameGroup && (
+                <button onClick={() => change({ nameGroup: null })} title="Снять отбор по старому названию">
+                  {s.nameGroup.title} <Icon name="x" />
+                </button>
+              )}
+              {noMap && n > 0 && <div>У этих объектов пока нет координат.</div>}
+              {s.town && s.namesake && (
+                <div>В районе несколько мест с таким названием. В списке собраны совпадения по названию.</div>
+              )}
               {s.town && 'По названию «' + s.town + '» '}
               {(s.town || (s.subset && !atlas)) && (
                 <button id="allArea" onClick={() => change({ town: '' })}>
@@ -1058,10 +1193,6 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                 </button>
               )}
               {!atlas && s.subset && (n === 1 ? 'Выбранное место' : 'Места в выбранной группе')}
-              {atlas &&
-                n > 0 &&
-                !filtered.some((o) => o.pos) &&
-                'Координаты не указаны. Адреса и источники есть в карточках.'}
               {m === 'local' && 'В списке есть упразднённые и одноимённые поселения.'}
               {m === 'renames' && 'Прежняя нумерация домов может отличаться от современной.'}
             </div>
@@ -1080,13 +1211,12 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                 <Icon name="chevron-right" />
               </button>
             )}
-            {atlas && group && (
+            {atlas && group && group.ids.every((id) => idMap.get(id)?.pos) && (
               <p className="historicalNote"><b>{group.title}.</b> {group.note}</p>
             )}
             {atlas && s.a === city && s.t === 'Утраченные' && (
               <p className="historicalNote">
                 Утраченный Воронеж · В каталоге эти объекты отмечены как утраченные.
-                На карте показаны места, для которых известны координаты.
               </p>
             )}
             {s.oldCity && (
@@ -1098,7 +1228,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             {atlas && n > 0 && (paged || shown >= n) && <SupportFooter />}
           </div>
           {atlas && (
-            <div className="atlasOnly" id="atlasPages" hidden={n <= 40}>
+            <div className="atlasOnly" id="atlasPages" hidden={n <= 40 || (!paged && !expanded && !listScrolled)}>
               {paged ? (
                 <>
                   <Button
@@ -1159,7 +1289,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           />
           {wide && groupList}
           <div className="atlasOnly atlasBar">
-            <div className="atlasScope">
+            <div className="atlasScope" role="group" aria-label="Территория для карты и списка">
               {atlas && onEmpire && (
                 <button onClick={onEmpire} title="Общая карта регионов">
                   Россия
@@ -1167,25 +1297,25 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
               )}
               <button
                 id="cityOnly"
-                title="Показать места Воронежа"
-                aria-pressed={target === city}
+                title="Оставить на карте и в списке только Воронеж"
+                aria-pressed={s.a === city}
                 onClick={() => {
                   change({ a: city, town: '', overview: false });
                   engine.current?.centre();
                 }}
               >
-                {s.oldCity ? 'До 1917 г.' : 'Воронеж'}
+                {s.oldCity ? 'До 1917 г.' : 'Только Воронеж'}
               </button>
               <button
                 id="whole"
-                title="Показать весь регион, включая Воронеж"
-                aria-pressed={!s.a}
+                title="Показать всю область и Воронеж на карте и в списке"
+                aria-pressed={!s.a && s.overview}
                 onClick={() => {
                   change({ a: '', town: '', overview: true, oldCity: false });
                   engine.current?.fit(true);
                 }}
               >
-                Область
+                Вся область
               </button>
             </div>
             {atlas && (

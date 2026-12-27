@@ -79,10 +79,143 @@ test('Поквартальные названия не распространя�
   }
 });
 
+test('Борисоглебск — граница Почтовой и Гавриловской проходит у Народной', () => {
+  assert.deepEqual(ids('Борисоглебск Гавриловская 84'), ['3630702000']);
+  assert.deepEqual(ids('Борисоглебск Почтовая 84'), []);
+  assert.deepEqual(ids('Борисоглебск Гавриловская 118'), ['3630705000']);
+  assert.deepEqual(ids('Борисоглебск Почтовая 118'), []);
+  assert.deepEqual(ids('Борисоглебск Торговая 56'), ['3630724000']);
+  assert.deepEqual(ids('Борисоглебск Торговая 38'), []);
+  assert.deepEqual(ids('Борисоглебск Конторская 38'), ['3600000556']);
+  assert.deepEqual(ids('Борисоглебск Тюковская 58'), ['3630761000']);
+  assert.deepEqual(ids('Борисоглебск Дворянская 58'), []);
+});
+
+test('Базарная улица и площади разных городов, старые адреса Боброва и Новохопёрска', () => {
+  assert.deepEqual(ids('Борисоглебск Базарная 52'), ['3632513000']);
+  assert.deepEqual(ids('Богучар Базарная площадь 9'), ['3630581000']);
+  assert.deepEqual(ids('Россошь Базарная площадь 9').sort(), ['3632686000', '3632686002']);
+  assert.deepEqual(ids('Бобров Большая Московская 128/1'), ['3630331002']);
+  assert.deepEqual(ids('Бобров Большая Московская 11'), []);
+  assert.deepEqual(ids('Бобров Воронежская 52'), ['3630430000']);
+  assert.deepEqual(ids('Новохопёрск Московская 25'), ['3630299000']);
+  assert.deepEqual(ids('Новохопёрск Астраханская 21').sort(), ['3630271000', '3630271001']);
+});
+
+test('Выкрестово — часть Отрадного, а не прежнее название всего поселения', () => {
+  const row = renames.find((r) => r.before === 'Выкрестово' && r.place === 'Отрадное');
+  assert.deepEqual(catalog.filter((o) => o.former?.includes(row)).map((o) => o.id).sort(),
+    ['3631451000', '3631452000']);
+  assert.doesNotMatch(names('Новоусманский', 'Отрадное')?.search || '', /Выкрестово|Гололобово/);
+  assert.doesNotMatch(names('Бутурлиновский', 'Отрадное')?.search || '', /Выкрестово|Гололобово/);
+  assert.equal(search('Выкрестово 41'), null);
+  const other = { id: '3631452000', town: 'Отрадное', district: 'Бутурлиновский' };
+  addressIndex([other], [row], 'Воронеж');
+  assert.equal(other.former, undefined);
+});
+
+test('У пивоварни Клинсмана менялись и название улицы, и номер дома', () => {
+  for (const q of ['Набережная 28', 'Набережная ул., 28', 'ул. Набережная 28', 'Печковского 2']) {
+    assert.deepEqual(ids('Борисоглебск ' + q), ['3630735000']);
+  }
+  assert.deepEqual(ids('Борисоглебск Печковского 28'), []);
+  assert.deepEqual(ids('Борисоглебск Набережная 2'), []);
+});
+
+test('Сосновка и Дубовка — разные дачные места в Сомове', () => {
+  const city = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  addressIndex(city, renames, 'Воронеж');
+  const aliases = (id) => city.find((o) => o.id === id).streetAliases || '';
+  assert.match(aliases('3640071000'), /Сосновка/);
+  assert.doesNotMatch(aliases('3640071000'), /Дубовка/);
+  assert.match(aliases('3630222000'), /Дубовка/);
+  assert.doesNotMatch(aliases('3630222000'), /Сосновка/);
+  assert.doesNotMatch(aliases('3630206000'), /Дубовка|Сосновка/);
+  assert.match(aliases('3630012000'), /при станции Графская/);
+  assert.doesNotMatch(aliases('3610006000'), /при станции Графская/);
+});
+
+test('Одинаковые названия относятся к своему городу и только подтверждённым участкам', () => {
+  assert.deepEqual(ids('Калач Воронежская 23'), ['3600178000']);
+  assert.deepEqual(ids('Острогожск Воронежская 31'), ['3630150000']);
+  assert.deepEqual(ids('Калач Воронежская 31'), []);
+  assert.ok(ids('Калач Топиловка 2').includes('3600526000'));
+  assert.deepEqual(ids('Бобров Невский проспект 67'), ['3600102000']);
+  assert.deepEqual(ids('Бобров Невский проспект 51'), ['3630446000']);
+  assert.deepEqual(ids('Бобров Невский проспект 53'), []);
+  assert.deepEqual(ids('Бобров Невский проспект 19'), []);
+  assert.deepEqual(ids('Борисоглебск Преображенская 6'), ['3630766000']);
+  assert.deepEqual(ids('Борисоглебск Преображенская 8'), []);
+  assert.equal(search('Богучар Покровская 40')?.size || 0, 0);
+});
+
+test('Исторические названия сёл не переносятся между районами', () => {
+  assert.equal(names('Павловский', 'Пески').former, 'Лесковский');
+  assert.doesNotMatch(names('Поворинский', 'Пески')?.search || '', /Лесковский/);
+  assert.equal(names('Хохольский', 'Архангельское').former, 'Голышовка');
+  assert.doesNotMatch(names('Аннинский', 'Архангельское')?.search || '', /Голышовка/);
+  assert.match(names('Петропавловский', 'Новотроицкое').search, /Галапивка/);
+  assert.doesNotMatch(names('Терновский', 'Новотроицкое')?.search || '', /Галапивка/);
+});
+
+test('Село Отрожки, станция Отрожка и соседние объекты не наследуют названия друг друга', () => {
+  const city = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const lookup = addressIndex(city, renames, 'Воронеж');
+  const aliases = (id) => city.find((o) => o.id === id).streetAliases || '';
+  assert.match(aliases('3640015000'), /Раздельная/);
+  assert.doesNotMatch(aliases('3640015000'), /Отрожки|Трегубов починок/);
+  assert.doesNotMatch(aliases('3630246000'), /Раздельная/);
+  assert.match(aliases('3640074000'), /Трегубов починок/);
+  assert.match(aliases('3600083000'), /Отрожки/);
+  assert.doesNotMatch(aliases('3600083000'), /Раздельная/);
+  assert.match(aliases('3610016000'), /площадь Солнечных часов/);
+  assert.equal(lookup('Раздельная 1'), null);
+  assert.equal(lookup('Трегубов починок 3'), null);
+});
+
 test('Уточнённые виды комплексов помечены как частичные, архивные фото остаются ссылками', () => {
   const stories = data('stories');
   assert.match(stories['3630106003'].photoReport.label, /часть ограды/);
   assert.match(stories['3630267000'].photoReport.label, /за деревьями/);
   assert.ok(data('imperial-photos')['3600048000'].some((x) =>
     x.url === 'https://pastvu.com/p/1377555' && x.title.includes('1915')));
+});
+
+test('Одинаковые названия сёл и две Хворостани различаются по месту', () => {
+  assert.equal(names('Хохольский', 'Костёнки').former, 'Костёнск');
+  assert.equal(names('Новоусманский', 'Орлово').former, 'Орлов');
+  assert.equal(names('Новоусманский', 'Рыкань').former, 'Малая Усмань');
+  assert.equal(names('Лискинский', 'Давыдовка').former, 'Новая Хворостань');
+  assert.equal(names('Лискинский', 'Старая Хворостань').former, 'Избыльская');
+  assert.match(names('Семилукский', 'Девица').search, /Каменная Девица/);
+  assert.doesNotMatch(names('Острогожский', 'Девица')?.search || '', /Каменная Девица/);
+  assert.match(names('Семилукский', 'Нижняя Ведуга').search, /Киевка/);
+  assert.doesNotMatch(names('Таловский', 'Нижняя Ведуга')?.search || '', /Киевка/);
+  assert.equal(names('Павловский', 'Лосево').former, 'Битюцкая слобода');
+  assert.doesNotMatch(names('Семилукский', 'Лосево')?.search || '', /Битюцкая/);
+});
+
+test('Названия слобод и некрополя привязаны к памятникам без выдуманных номеров домов', () => {
+  const city = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const lookup = addressIndex(city, renames, 'Воронеж');
+  const aliases = (list, id) => list.find((o) => o.id === id).streetAliases || '';
+  assert.match(aliases(city, '3630234006'), /Романовская слободка/);
+  assert.doesNotMatch(aliases(city, '3640059000'), /Романовская слободка/);
+  assert.match(aliases(city, '3610014000'), /Митрофановское кладбище/);
+  assert.doesNotMatch(aliases(city, '3630060000'), /Митрофановское кладбище/);
+  assert.match(aliases(city, '3630011000'), /Константиновская пустынь/);
+  assert.match(aliases(catalog, '3631498000'), /Новая Сотня/);
+  assert.doesNotMatch(aliases(catalog, '3631527000'), /Новая Сотня/);
+  assert.match(aliases(catalog, '3631527000'), /слобода Пески/);
+  assert.match(aliases(catalog, '3600000494'), /Азовская слобода/);
+  assert.equal(lookup('Романовская слободка 111'), null);
+  assert.equal(search('Острогожск Новая Сотня 6'), null);
+});
+
+test('Загребайловка ведёт к Луговому в Богучарском районе', () => {
+  const town = names('Богучарский', 'Луговое');
+  assert.equal(town.former, 'Загребайловка');
+  assert.equal(town.names[0].date, '1959');
+  assert.ok(!names('Новоусманский', 'Луговое'));
+  assert.ok(catalog.some(o => o.id === '3600000673' && o.town === town.city));
 });

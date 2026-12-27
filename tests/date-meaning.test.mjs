@@ -1,8 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dateMeaning, yearOverlap } from '../src/dateMeaning.mjs';
+import { catalogDescription, dateMeaning, yearOverlap } from '../src/dateMeaning.mjs';
 import { attachDetails } from '../src/empireDetails.mjs';
 import { period } from '../src/period.mjs';
+test('Сверенная дата заменяет дубли из каталога, не затрагивая исторический текст', () => {
+  const place = { title: 'Парк', catalogYear: 'нач. XX в.', year: 'кон. XVIII – нач. XIX вв.' };
+  const text = 'Парк — Павловка. Датировка по каталогу — начало XX в. Пруды перестроены в 1915 г.';
+  assert.equal(catalogDescription(text, place), 'Парк — Павловка. Пруды перестроены в 1915 г.');
+  assert.equal(catalogDescription('Парк — Датировка в перечне не указана.', place), 'Парк — ');
+  assert.equal(catalogDescription('Чужая карточка — Датировка в перечне не указана.', place),
+    'Чужая карточка — Датировка в перечне не указана.');
+  const missing = 'Парк — В списке археологических памятников дата не указана.';
+  assert.equal(catalogDescription(missing, { ...place, year: '' }), missing);
+  assert.equal(catalogDescription(missing, place), 'Парк — ');
+});
 test('Год события остаётся в исходной записи, в выдачу идёт год открытия', () => {
   const row = ['671510325750006', 'Памятник Софийскому полку, война 1812 г.', '1812 г.', '', [], 'Памятник', 'Федерального значения'];
   const out = attachDetails(row, '67', null, { ref: '67-62228' });

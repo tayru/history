@@ -1,3 +1,4 @@
+import { publishedCatalogue } from '../src/catalogue.mjs';
 import { municipalPhotos } from '../municipal-photos.mjs';
 import { createHash } from 'node:crypto';
 import { mapFiles } from '../mapFiles.mjs';
@@ -188,9 +189,14 @@ test('Публичная папка содержит только материа
   assert.deepEqual(JSON.parse(gunzipSync(readFileSync('dist/web/empire/all.gz'))), all);
   assert.equal(all.filter((row) => row[4].length).length, 34482 + Object.keys(points).length);
   expected.add('empire/all.gz');
-  const pages = readingPages(built);
+  const visiblePlaces = publishedCatalogue(built);
+  const history = { ...built.history, catalog: visiblePlaces.filter((o) => o.town === undefined) };
+  const pages = readingPages({ history, region: built.region });
+  assert.ok(!pages.has('places/3640133000/index.html'));
+  assert.doesNotMatch(pages.get('sitemap.xml'), /places\/3640133000/);
+  assert.doesNotMatch(pages.get('streets/bolshaya-dvoryanskaya/index.html'), /3640133000|3600097000/);
   assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
-  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 45);
+  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 38);
   for (const [path, content] of pages) {
     assert.doesNotMatch(content, /<(img|script|iframe)\b/i);
     assert.equal(readFileSync('dist/web/' + path, 'utf8'), content);
@@ -284,7 +290,7 @@ test('Снимки с другим или пустым номером ЕГРОК
 });
 test('Областная привязка требует подтверждённого места даже без номера дома', () => {
   const missingPoint = load('data/pilot-domophoto');
-  Object.values(missingPoint).find((p) => p.location?.lat === null).title = 'Борисоглебск, Ленинская улица, 84';
+  missingPoint['216213'].title = 'Борисоглебск, Ленинская улица, 84';
   assert.throws(() => inventory((k) => (k === 'data/pilot-domophoto' ? missingPoint : load(k))));
   const changed = load('data/pilot-domophoto');
   Object.values(changed).find((p) => p.national).national.pt[0] += 0.001;
@@ -295,6 +301,69 @@ test('Областная привязка требует подтверждён�
     photo.location[field] = null;
     assert.throws(() => inventory((k) => (k === 'data/pilot-domophoto' ? records : load(k))));
   }
+});
+test('Одинаковые названия магазинов Зайцева в Павловске не смешивают фотографии разных домов', () => {
+  const { pilotPhotos } = inventory(load);
+  for (const [place, building, files] of [
+    ['3600000523', '289411', ['244270']],
+    ['3600250000', '289412', ['244271', '244272']],
+  ]) {
+    const records = pilotPhotos.get(place);
+    for (const id of files) {
+      const { p } = records.find((r) => r.id === id);
+      assert.equal(p.building, 'https://domophoto.ru/building/' + building + '/');
+      assert.equal(p.author, 'Valery');
+      assert.equal(p.license, 'CC BY 4.0');
+    }
+    assert.ok(!records.some(({ p }) => p.building?.endsWith(building === '289411' ? '/289412/' : '/289411/')));
+  }
+});
+test('Внешние галереи с пометкой Copyright не добавляют снимки в локальные подборки', () => {
+  const links = load('data/research').domophotoBuildings;
+  const records = load('data/domophoto-links-evidence');
+  const places = new Map([...load('data/history').catalog, ...load('data/region').catalog].map((p) => [p.id, p]));
+  const published = new Set([...Object.values(load('data/pilot-domophoto')),
+    ...Object.values(load('data/empire/municipal-photos'))].map((p) => p.source));
+  assert.equal(records['3600542002'].building, 'https://domophoto.ru/building/219908/');
+  for (const [id, r] of Object.entries(records)) {
+    assert.equal(r.status, 'link-only');
+    assert.equal(r.building, 'https://domophoto.ru/building/' + links[id] + '/');
+    assert.match(r.buildingPageSha256, /^[a-f0-9]{64}$/);
+    const p = places.get(id);
+    const [lat, lon] = r.point;
+    const distance = 111000 * Math.hypot(lat - p.lat, (lon - p.lon) * Math.cos(lat * Math.PI / 180));
+    assert.ok(distance <= 15 && r.match && r.photos.length, id);
+    for (const pic of r.photos) {
+      assert.ok(pic.author && pic.date);
+      assert.equal(pic.license, 'Copyright');
+      assert.match(pic.source, /^https:\/\/domophoto\.ru\/photo\/\d+\/$/);
+      assert.match(pic.photoPageSha256, /^[a-f0-9]{64}$/);
+      assert.ok(!published.has(pic.source), pic.source);
+    }
+  }
+});
+test('Один вид банковского ансамбля отдельно указывает оба здания и не подменяет соседний дом', () => {
+  const { pilotPhotos } = inventory(load);
+  const bank = (id) => pilotPhotos.get(id)?.find((item) => item.id === '216207');
+  assert.match(bank('3630714000').caption, /второй корпус/);
+  assert.match(bank('3600000560').caption, /слева от ворот/);
+  assert.match(bank('3600000682').caption, /справа от ворот/);
+  assert.equal(bank('3600138000'), undefined);
+  assert.deepEqual(pilotPhotos.get('3631730000').map((v) => v.p.source).sort(), [
+    'https://domophoto.ru/photo/242867/', 'https://domophoto.ru/photo/242868/',
+  ]);
+});
+test('Фасад и резьба в Тюковке требуют совпадения номера дома и точки из реестра', () => {
+  const { pilotPhotos } = inventory(load);
+  assert.deepEqual(pilotPhotos.get('3630786000').map((v) => v.id).sort(), ['237656', '237657']);
+  const change = (name, mutate) => (k) => {
+    const records = load(k);
+    if (k === 'data/' + name) mutate(records);
+    return records;
+  };
+  assert.throws(() => inventory(change('research', (r) => { r.coordinates['3630786000'].lat += 0.001; })));
+  assert.throws(() => inventory(change('research', (r) => { r.addresses['361610518360005'] = 'ул. Советская, 7'; })));
+  assert.throws(() => inventory(change('pilot-domophoto', (r) => { r['237657'].title = r['237657'].title.replace('17.', '17а.'); })));
 });
 test('Привязка ДомоФото требует совпадения карточки, снимка, источника и лицензии', () => {
   const change = (name, field, value) => (k) => {

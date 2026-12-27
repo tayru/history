@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
+import { prepareCatalogue } from '../src/catalogue.mjs';
+import { publicationGaps } from '../src/catalogVisibility.mjs';
 import { addressIndex, oldNamesIndex } from '../src/address.mjs';
 import { recordDates } from '../src/period.mjs';
 import { streetLines, streetView } from '../src/streetLines.mjs';
@@ -11,6 +14,38 @@ import { hasPhotoSource } from '../src/photoSources.mjs';
 import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
 const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
+const hiddenPlaces = new Map([
+  ['vrn-shkolny', ['photo']],
+  ['3600000390', ['approximate', 'photo']],
+  ['3630171000', ['photo']],
+  ['3630713000', ['coordinates', 'photo']],
+]);
+test('Скрытые карточки сохраняют датировки, описания и ссылки в архиве', () => {
+  const html = readFileSync('dist/web/index.html', 'utf8');
+  const { images } = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
+  const archive = JSON.parse(gunzipSync(readFileSync('dist/web/voronezh.gz')));
+  const { fullCatalog, cat } = prepareCatalogue(archive, images);
+  const entries = new Map(fullCatalog.map((o) => [o.id, o]));
+  for (const [id, gaps] of hiddenPlaces) {
+    assert.ok(entries.has(id), id);
+    assert.deepEqual(publicationGaps(entries.get(id)), gaps, id);
+    assert.ok(!cat.some((o) => o.id === id), id);
+  }
+  const school = entries.get('vrn-shkolny');
+  assert.match(archive.descriptions[school.id], /информационный стенд/);
+  assert.match(school.year, /2005/);
+  assert.equal(new URL(school.story.url).hostname, 'vestivrn.ru');
+  const grave = entries.get('3600000390');
+  assert.equal(grave.story.url, grave.regionUrl);
+  assert.match(grave.story.url, /q=4273$/);
+  assert.match(grave.story.text, /мае 1919/);
+  assert.deepEqual(entries.get('3630171000').dates.map((d) => d.date), ['1919 г.', '1943 г.']);
+  const bank = entries.get('3630713000');
+  assert.match(bank.year, /1869/);
+  assert.match(bank.yearNote, /концу XIX века/);
+  assert.match(bank.story.url, /q=4088$/);
+  assert.ok(bank.regionArchive);
+});
 test('Номер дома учитывает литеры и старые названия, поиск по году остаётся текстовым', () => {
   const city = 'Воронеж';
   const { catalog, events } = data('history');
@@ -247,7 +282,17 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.locator('#fdItems .fdOld').count(), 1);
   await page.fill('#fdQuery', 'Большая Дворянская');
   await page.click('#fdItems .streetLink');
-  assert.equal(await page.locator('.streetRow').count(), 45);
+  const hiddenAvenue = new Set([
+    '3600097000', '3640049000', '3630263000', '3630262000',
+    '3640133000', '3640132000', '3630261000',
+  ]);
+  const avenue = streetRecords(data('history').catalog).map((o) => o.id);
+  const published = avenue.filter((id) => !hiddenAvenue.has(id));
+  assert.equal(published.length, 38);
+  assert.deepEqual(
+    await page.locator('.streetRow .placeDetails').evaluateAll((rows) => rows.map((r) => r.dataset.rid)),
+    published
+  );
   await page.check('#onlyPairs');
   assert.equal(await page.locator('.streetRow').count(), 7);
   assert.equal(await page.locator('.streetRow [data-rid="3600026000"]').count(), 1);
@@ -270,28 +315,25 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.locator('#whatHere, #locateUser').count(), 0);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.layerMenu[open]').count(), 0);
-  await page.goto('https://atlas.test/#place=vrn-shkolny');
-  await page.waitForSelector('#recordIntro .description');
-  assert.match(await page.innerText('#recordIntro .description'), /информационный стенд/);
-  assert.match(await page.innerText('#recordIntro .recordEra'), /2005/);
-  assert.equal(await page.locator('#recordRefs a[href*="wikivoyage"]').count(), 0);
-  assert.equal(await page.locator('#recordRefs a[href*="vestivrn.ru"]').count(), 1);
-  await page.goto('https://atlas.test/#place=3600000390');
-  await page.waitForSelector('#recordIntro .regionalLink');
-  assert.equal(await page.locator('#recordMedia').count(), 0);
-  await page.goto('https://atlas.test/#place=3630171000');
+  for (const id of [...hiddenPlaces.keys(), '3640132000']) {
+    await page.goto('https://atlas.test/#place=' + id);
+    await page.waitForURL('https://atlas.test/#voronezh');
+    assert.equal(await page.locator('.recordSheet, [data-rid="' + id + '"]').count(), 0, id);
+  }
+  await page.goto('https://atlas.test/#place=3630200000');
   await page.waitForSelector('#recordIntro .recordEra .datedEra:nth-child(2)');
   const dates = await page.locator('#recordIntro .recordEra .datedEra').allTextContents();
   assert.equal(dates.length, 2);
-  assert.match(dates[0], /1919/);
-  assert.match(dates[1], /1943/);
-  await page.goto('https://atlas.test/#place=3630713000');
-  await page.waitForSelector('#recordIntro .recordEra');
-  assert.match(await page.innerText('#recordIntro .recordEra'), /1869.*концу XIX века/s);
+  assert.match(dates[0], /1942/);
+  assert.match(dates[1], /памятник установлен в 2000/);
+  await page.goto('https://atlas.test/#place=3600083000');
+  const churchSource = page.locator('#recordIntro a[href*="q=3202"]');
+  await churchSource.waitFor();
+  assert.match(await page.innerText('#recordIntro .recordEra'), /1909/);
   assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
-  const bankSource = page.locator('#recordIntro a[href*="q=4088"]');
-  assert.equal(await bankSource.count(), 1);
-  assert.match(await bankSource.innerText(), /архивные фото/);
+  assert.equal(await churchSource.count(), 1);
+  assert.match(await churchSource.innerText(), /архивные фото/);
+  assert.equal(await page.locator('dialog[open] img[src*="vrn-heritage.ru"]').count(), 0);
   await page.goto('https://atlas.test/#place=3631103000');
   await page.waitForSelector('.templeLinks a[href="https://sobory.ru/photo/152856"]');
   await page.waitForSelector('.templeLinks a[href$="/1291614655/gallery/"]');

@@ -108,3 +108,87 @@ test('Ольховатка и Староникольское — утрачен�
   assert.equal(links['3600149002'][0].url, 'https://sobory.ru/photo/440429');
   assert.equal(years['3600149002'], undefined);
 });
+
+test('Геометки различают постройки ансамбля, входы в пещеры и ориентиры у мемориалов', () => {
+  const { coordinates, landmarks } = data('research');
+  const sites = new Map([...data('history').catalog, ...data('region').catalog].map((o) => [o.id, o]));
+  const onMap = new Map();
+  for (const [id, site] of sites) {
+    const point = coordinates[id] || site;
+    if (Number.isFinite(point.lat)) {
+      const key = [point.lat, point.lon].join(',');
+      onMap.set(key, (onMap.get(key) || []).concat(id));
+    }
+  }
+  for (const [id, source, label, precision] of [
+    ['3630274000', 'way/273643464', 'Дзержинского, 7', 'yes'],
+    ['3630275000', 'way/764623354', 'Дзержинского, 13', 'yes'],
+    ['3630286000', 'way/418280890', 'Ленина, 36', 'yes'],
+    ['3630287000', 'way/689003508', 'Ленина, 37, 39', 'no'],
+    ['3630309000', 'way/514005497', 'Деревягина, 23', 'no'],
+    ['3630346001', 'node/472680171', 'Пещерные ходы', 'no'],
+    ['3630544000', 'node/1025473542', 'Больших Дивах', 'no'],
+    ['3600000480', 'node/2616495892', 'Калачеевская', 'no'],
+    ['3610035001', 'node/1374537916', 'Крепость хазарская', 'no'],
+    ['3600000245', 'node/766879502', 'Костёнки 11', 'no'],
+    ['3600000660', 'building/169208/', '1905 года, 36', 'no'],
+    ['3600000560', 'building/260283/', 'Банк коммерческий', 'no'],
+    ['3631232000', 'way/129709421', 'Куликовка', 'no'],
+    ['3631255000', 'node/1556825092', 'Софиевка', 'no'],
+    ['3631256000', 'node/1312764788', 'Талы', 'no'],
+  ]) {
+    const site = sites.get(id);
+    const point = coordinates[id];
+    assert.ok([site.title, site.address, site.town].some((text) => text?.includes(label)), id);
+    const origin = source.startsWith('building/') ? 'https://domophoto.ru/' : 'https://www.openstreetmap.org/';
+    assert.equal(point.url, origin + source, id);
+    assert.equal(point.precise, precision, id);
+    assert.deepEqual(onMap.get([point.lat, point.lon].join(',')), [id]);
+    assert.equal(landmarks[id], undefined);
+  }
+  assert.equal(landmarks['3630714000'].url, coordinates['3600000560'].url);
+  assert.equal(coordinates['3630714000'], undefined);
+  assert.equal(coordinates['3600000682'], undefined);
+});
+
+test('Даты дома в Новохопёрске и пещерного храма в Костомарове не сливаются в интервалы', () => {
+  const multiple = data('multi-dates');
+  const stories = data('stories');
+  for (const [id, dates, source] of [
+    ['3630274000', ['1870 г.', '1943 г.'], 'www.novohopmuzei.ru'],
+    ['3631064001', ['1903 г.', 'начало XXI в.'], 'kostomarovo.ru'],
+  ]) {
+    assert.deepEqual(multiple[id].dates, dates);
+    assert.equal(new URL(multiple[id].url).hostname, source);
+    assert.equal(multiple[id].url, stories[id].url);
+  }
+  assert.match(stories['3631419000'].text, /1785.+1795/);
+  assert.equal(data('research').reviewedYears['3631419000'], undefined);
+});
+
+test('Одноимённые корпуса Рамони имеют разные адреса и справки', () => {
+  const stories = data('stories');
+  const catalog = new Map(data('region').catalog.map((o) => [o.id, o]));
+  for (const [id, address, host] of [
+    ['3630238002', 'улица Калинина, 23', 'vrnency.ru'],
+    ['3630239002', 'улица Мосина, 23', 'dvoretsvramoni.ru'],
+  ]) {
+    assert.equal(catalog.get(id).address, address);
+    assert.equal(new URL(stories[id].url).hostname, host);
+  }
+});
+
+test('Датировка стоянок Костёнок не меняет сведения об одноимённых поселениях', () => {
+  const { years } = data('research');
+  const sites = new Map(data('region').catalog.map((o) => [o.id, o]));
+  assert.match(sites.get('3600000244').title, /Костёнки 10.+Аносовка 1/);
+  assert.match(sites.get('3600000245').title, /Костёнки 11.+Аносовка 2/);
+  for (let id = 3600000240; id <= 3600000254; id++) {
+    assert.match(years[id].year, /палеолит/);
+    assert.equal(sites.get(String(id)).town, 'Костёнки');
+  }
+  for (const id of ['3600000238', '3600000239']) {
+    assert.equal(years[id], undefined);
+    assert.match(sites.get(id).year, /ранний железный век/);
+  }
+});

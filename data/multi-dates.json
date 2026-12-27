@@ -193,5 +193,240 @@
     ],
     "url": "https://pomnim.1sept.ru/8810",
     "note": "Первое захоронение относится к 1921 году. В 1943 году могила стала братской."
+  },
+  "3630274000": {
+    "dates": [
+      "1870 г.",
+      "1943 г."
+    ],
+    "url": "https://www.novohopmuzei.ru/",
+    "note": "В 1870 году построили жилой дом. В 1943 году здесь размещался штаб бригады."
+  },
+  "3631064001": {
+    "dates": [
+      "1903 г.",
+      "начало XXI в."
+    ],
+    "url": "https://kostomarovo.ru/hramizatvori",
+    "note": "Работы начались в 1903 году. Храм достроили и освятили в начале XXI века."
+  },
+  "3630220000": {
+    "dates": [
+      "1941–1945 гг.",
+      "1951 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=8959",
+    "note": "В 1951 году рядом с братской могилой № 3 появился отдельный воинский некрополь № 4."
+  },
+  "3600382000": {
+    "dates": [
+      "1855 г.",
+      "1891 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5779",
+    "note": "В старом перечне также указан XVIII век. Областная инспекция датирует каменное здание 1855 годом, а расширение приделов — 1891-м."
+  },
+  "3630735000": {
+    "dates": [
+      "1878 г.",
+      "1902 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4145",
+    "note": "Открытие завода и постройка нового корпуса. Указанный в каталоге 1870 год относится к прошению о строительстве."
+  },
+  "3600000580": {
+    "dates": [
+      "1910 г.",
+      "1943 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5087",
+    "note": "Строительство приходского училища и формирование 5-й гвардейской танковой армии."
+  },
+  "3630380000": {
+    "dates": [
+      "1919–1920 гг.",
+      "1934 г.",
+      "1935 г.",
+      "1956 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3746",
+    "note": "Первые захоронения и последующие погребения участников Гражданской войны. В реестре указан 1919 год."
+  },
+  "3630130001": {
+    "dates": [
+      "1830-е гг.",
+      "1893–1894 гг."
+    ],
+    "note": "Строительство купеческого дома и переустройство под больницу Красного Креста.",
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3228"
+  },
+  "3630130002": {
+    "dates": [
+      "1912–1913 гг.",
+      "1914–1916 гг."
+    ],
+    "note": "Строительство флигеля для приюта и размещение госпиталя.",
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3228"
+  },
+  "3630260000": {
+    "dates": [
+      "1976 г.",
+      "2018 г."
+    ],
+    "note": "Установка на Советской площади и перенос на Кольцовский бульвар.",
+    "url": "https://visit-voronezh.ru/guide/chto-posetit/pamyatniki-i-skulpturyi/pamyatnik-a-v-kolczovu-na-kolczovskom-bulvare.html"
+  },
+  "3630435000": {
+    "dates": [
+      "нач. XX в.",
+      "1943 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3806",
+    "note": "Дом построен в начале XX века. В январе 1943 года сюда перевели штаб Воронежского фронта."
+  },
+  "3630709000": {
+    "dates": [
+      "1830–1840-е гг.",
+      "нач. XX в."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4080#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202018%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "note": "Предполагаемое время постройки и последующая перестройка. Старый объём отмечен на плане 1847 года."
+  },
+  "3600197000": {
+    "dates": [
+      "1942 г.",
+      "1974 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4734#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%202009%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "note": "Гибель Чолпонбая Тулебердиева и установка нынешнего памятника."
+  },
+  "3630278000": {
+    "dates": [
+      "кон. XIX — нач. XX вв.",
+      "1943 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4861#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201990%20%D0%B3",
+    "note": "Период постройки жилого дома и время проживания Людвика Свободы."
+  },
+  "3600101000": {
+    "dates": [
+      "нач. XX в.",
+      "1914–1917 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3779",
+    "note": "Постройка здания и годы учёбы Ивана Боброва."
+  },
+  "3630539000": {
+    "dates": [
+      "нач. XX в.",
+      "1925–1943 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3913",
+    "note": "Период постройки дома и годы жизни Владимира Левакова в Хреновом."
+  },
+  "3600128000": {
+    "dates": [
+      "кон. XIX в.",
+      "1916–1920 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4076",
+    "note": "Постройка дома и годы проживания писателя по описанию инспекции. Исходная карточка указывает 1912–1921 годы."
+  },
+  "3600132000": {
+    "dates": [
+      "кон. XIX в.",
+      "1933–1934 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4127",
+    "note": "Реестровая датировка здания и годы учёбы Владимира Середина. Училище как учреждение открыли в 1878 году."
+  },
+  "3600135000": {
+    "dates": [
+      "кон. XIX в.",
+      "1942–1943 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4187",
+    "note": "Датировка здания по таблице инспекции и работа эвакогоспиталя № 1604."
+  },
+  "3600158000": {
+    "dates": [
+      "кон. XIX в.",
+      "1943 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4316",
+    "note": "Дом отнесён в реестровой таблице к концу XIX века, в описании — к началу XX века. В 1943 году здесь размещался штаб."
+  },
+  "3600539000": {
+    "dates": [
+      "кон. XIX в.",
+      "1942–1943 гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4506",
+    "note": "Датировка здания по реестровой таблице и работа госпиталя № 1154. Штаб фронта находился здесь в декабре 1942 года."
+  },
+  "3600189000": {
+    "dates": [
+      "1776 г.",
+      "1844 г.",
+      "1869 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4504",
+    "note": "Возведение каменного храма, первая перестройка и расширение трапезной."
+  },
+  "3630934000": {
+    "dates": [
+      "1875 г.",
+      "нач. XX в."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4414",
+    "note": "Открытие школы в Большой Приваловке и строительство сохранившегося здания."
+  },
+  "3630974000": {
+    "dates": [
+      "1870 г.",
+      "нач. XX в."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4430",
+    "note": "Открытие училища и строительство сохранившегося кирпичного здания."
+  },
+  "3631449000": {
+    "dates": [
+      "1872 г.",
+      "1914 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=16129",
+    "note": "Открытие первой школы Орлова и постройка для неё нового здания."
+  },
+  "3600000405": {
+    "dates": [
+      "1921 г.",
+      "1950-е гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4356",
+    "note": "Захоронение и установка кирпичного памятника."
+  },
+  "3631192000": {
+    "dates": [
+      "1942–1943 гг.",
+      "1960-е гг."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4578",
+    "note": "Захоронения у сельской больницы и перенос останков в центр Карпенкова."
+  },
+  "3631195000": {
+    "dates": [
+      "1943 г.",
+      "1975 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4584",
+    "note": "Захоронение и установка скульптурной группы."
+  },
+  "3630466000": {
+    "dates": [
+      "1942 г.",
+      "1968 г."
+    ],
+    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3894",
+    "note": "Захоронение в Верхнем Икорце и установка памятника."
   }
 }

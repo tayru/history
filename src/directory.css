@@ -1,0 +1,73 @@
+.directoryMapToggle {
+  display: none;
+}
+
+#region:not(.atlas) .rgMeta {
+  flex-wrap: wrap;
+}
+
+#region.reader #rgState {
+  grid-column: 1 / -1;
+}
+
+#region.reader #rgTools:has(#rgArea[hidden]) #rgState {
+  grid-column: auto;
+}
+
+/* Filtered records without a map use the full reading width. */
+@media (min-width: 851px) {
+  #region.reader #rgTools:has(.epochPicker) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #region.reader #rgTools:has(.epochPicker) > :is(label, .epochPicker) {
+    grid-column: span 3;
+  }
+  #region.reader #rgTools:has(.epochPicker) > select {
+    grid-column: span 2;
+  }
+}
+
+#region:not(.atlas) #rgTools:has(#rgKind[hidden]) #rgArea {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 850px) {
+  #region:not(.atlas):not(.directoryMapOpen) #rgScene {
+    display: none;
+  }
+  #region:not(.atlas) .rgTitle {
+    gap: 8px;
+  }
+  #region:not(.atlas) .directoryMapToggle {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 6px;
+    min-height: 36px;
+    gap: 5px;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .directoryMapToggle svg {
+    width: 16px;
+  }
+  #region:not(.atlas) .directoryMapToggle[aria-expanded=true] {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  #region:not(.atlas) .rgTitle h2 {
+    font-size: 19px;
+  }
+  #region:not(.atlas) .directoryMapToggle svg {
+    display: none;
+  }
+  #region.atlas .atlasScope button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+}

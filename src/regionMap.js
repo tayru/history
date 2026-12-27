@@ -219,7 +219,7 @@ export function mountRegion(
       : atlas
         ? districts
         : area.value
-          ? [byName.get(a)]
+          ? [byName.get(a) || byName.get(city)]
           : section === 'districts'
             ? filtered
             : section === 'local'
@@ -317,7 +317,7 @@ export function mountRegion(
         a ||
         (subset && !force) ||
         nodes.length < 30 ||
-        (atlas && nodes.length < cat.length && (q.value || kind.value || state.value)))
+        (atlas && nodes.length < cat.length && (activeEra || q.value || kind.value || state.value)))
     ) {
       const bounds = preview
         ? preview.map(([lon, lat]) => ({ pos: toPoint({ lon, lat }) }))
@@ -425,7 +425,10 @@ export function mountRegion(
     pad = 0;
     ctx = screen;
     if (useBuffer) {
-      pad = Math.round(Math.min(304, Math.max(108, W * 0.19)));
+      // Avoid loading a large ring of detail tiles at city-wide scales.
+      // A short drag still reuses the already rendered frame.
+      const maxPad = national ? 304 : Math.min(304, S * 40);
+      pad = Math.round(Math.max(108, Math.min(W * 0.19, maxPad)));
       const margin = Math.round(pad * d);
       pad = margin / d;
       if (buffer.width !== cv.width + 2 * margin) buffer.width = cv.width + 2 * margin;
@@ -500,7 +503,8 @@ export function mountRegion(
         for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
       },
       status,
-      oldCity || streetNames?.current
+      oldCity || streetNames?.current,
+      3 // Until this scale neither building footprints nor old street names are drawn.
     );
     ctx.restore();
     if (!national) showStatus(status);
@@ -564,6 +568,39 @@ export function mountRegion(
       foldedPlaces.set(items, places);
     }
     return places;
+  }
+  // A selected marker has a 23px hit radius and wins ties. A second place at
+  // the same address would otherwise remain unreachable even at maximum zoom.
+  function separateFromFocus(groups, x, y, reserved) {
+    const result = groups.slice();
+    for (const [i, group] of groups.entries()) {
+      if (Math.hypot(group.x - x, group.y - y) >= 34) continue;
+      // Avoid the caption below the pin. Try a second row in dense streets.
+      for (const [dx, dy] of [
+        [-50, 0], [50, 0], [0, -50], [-42, -42], [42, -42],
+        [-84, 0], [84, 0], [0, -84], [-76, -48], [76, -48],
+      ]) {
+        const u = x + dx, v = y + dy;
+        if (
+          u < 21 || u > W - 21 || v < 21 || v > H - 21 ||
+          reserved.some(([l, t, r, b]) => u > l - 21 && u < r + 21 && v > t - 21 && v < b + 21) ||
+          result.some((other) => other !== group && Math.hypot(u - other.x, v - other.y) < 44)
+        )
+          continue;
+        ctx.beginPath();
+        ctx.moveTo(group.x, group.y);
+        ctx.lineTo(u, v);
+        ctx.strokeStyle = '#fffcf4';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.strokeStyle = '#792234';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        result[i] = { ...group, x: u, y: v };
+        break;
+      }
+    }
+    return result;
   }
   // One world centred on Russia. Longitudes east of 180° are stored unwrapped.
   function constrainWorld() {
@@ -796,13 +833,13 @@ export function mountRegion(
         onStack(stack ? subset : null);
       }
       // Keep the selected object independent of clusters. Neighbours remain clickable.
-      if (focus)
-        bubbles = bubbles.concat({
-          x: px(focus.pos[0]),
-          y: py(focus.pos[1]) + ((useStreets && backdrop)?.dy?.(py(focus.pos[1])) || 0),
-          items: [focus],
-          featured: true,
-        });
+      if (focus) {
+        const x = px(focus.pos[0]);
+        const y = py(focus.pos[1]) + ((useStreets && backdrop)?.dy?.(py(focus.pos[1])) || 0);
+        if (!national && atlas && x >= 0 && x <= W && y >= 0 && y <= H)
+          bubbles = separateFromFocus(bubbles, x, y, used);
+        bubbles = bubbles.concat({ x, y, items: [focus] });
+      }
       for (const { x, y, items } of bubbles) {
         if (x < -24 - pad || x > W + 24 + pad || y < -24 - pad || y > H + 24 + pad) continue;
         const picked = items[0] === focus;
@@ -839,7 +876,10 @@ export function mountRegion(
           const ww = ctx.measureText(line).width + 18,
             xx = x - ww / 2,
             yy = y + (picked ? 25 : 13);
-          if (xx > 0 && xx + ww < W && yy + 28 < H - 23) {
+          if (
+            xx > 0 && xx + ww < W && yy + 28 < H - 23 &&
+            !used.some(([l, t, r, b]) => xx < r && xx + ww > l && yy < b && yy + 27 > t)
+          ) {
             ctx.fillStyle = '#fffcf4';
             ctx.fillRect(xx, yy, ww, 27);
             ctx.fillStyle = eras[markerEra(items[0])]?.color || '#38352b';
@@ -943,12 +983,18 @@ export function mountRegion(
         here.title = 'Показать эти места списком';
       }
     }
+    // Clusters are cached across tile arrivals and photo loads. Which labels
+    // fit, on the other hand, is a decision for this frame alone.
+    const showLandmarks = atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus;
+    // At city scale the street pairs can occupy every available label slot.
+    // Reserve room for two landmarks, then give streets priority at close zoom.
+    const earlyLabels = showLandmarks && streetNames?.current && S < 12;
+    let landmarks = earlyLabels ? landmarkLabels(bubbles, used, small, 2) : null;
     const paired =
       !oldCity && streetNames?.current && closeUp
         ? paintOldLabels(ctx, closeUp, used, W, H, true)
         : undefined;
-    if (atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus)
-      landmarkLabels(bubbles, used, small);
+    if (showLandmarks && !earlyLabels) landmarks = landmarkLabels(bubbles, used, small);
     const marks = (atlas && closeUp && S >= 2.1 ? [] : centers)
       .map((c) => [c, px(c.pos[0]), py(c.pos[1])])
       .filter(([, x, y]) => x > 0 && y > 0 && x < W && y < H);
@@ -1042,7 +1088,7 @@ export function mountRegion(
       }
     }
     labelStreets(closeUp, used, paired);
-    if (atlas && !focus && !historicPlan) atlasLabels(bubbles, used);
+    if (atlas && !focus && !historicPlan) atlasLabels(bubbles, used, landmarks);
     if (userPoint) {
       ctx.save();
       ctx.beginPath();
@@ -1061,8 +1107,8 @@ export function mountRegion(
     if (highlighted) showHighlight();
   }
   // Landmarks open one record. Numbered symbols still open the whole group.
-  function landmarkLabels(bubbles, used, small) {
-    const limit = small ? 2 : W < 720 ? 3 : 5;
+  function landmarkLabels(bubbles, used, small, limit = small ? 2 : W < 720 ? 3 : 5) {
+    const labelled = new Set();
     let count = 0,
       photographs = 0;
     const ordered = bubbles
@@ -1076,7 +1122,7 @@ export function mountRegion(
     ctx.font = 'bold ' + (small ? 12 : 14) + 'px "PT Serif",Georgia,serif';
     for (const { b, o, title, photo } of ordered) {
       if (count >= limit) break;
-      if (b.featured || b.x < 0 || b.x > W || b.y < 60 || b.y > H - 42) continue;
+      if (labelled.has(b) || b.x < 0 || b.x > W || b.y < 60 || b.y > H - 42) continue;
       const x = Math.round(b.x),
         y = Math.round(b.y);
       const short = small ? title.replace(/^Дом «|^Гостиница «|»$/g, '') : title;
@@ -1110,8 +1156,8 @@ export function mountRegion(
             : []),
         ];
         const pinned = landmarkOffsets.get(o.id);
-        for (const [a, d] of pinned?.size === size ? [pinned.offset] : positions) {
-          if (pinned?.size && !size) break;
+        if (pinned?.size === size) positions.unshift(pinned.offset);
+        for (const [a, d] of positions) {
           const cx = Math.round(x + a),
             cy = Math.round(y + d);
           const box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
@@ -1162,13 +1208,14 @@ export function mountRegion(
           hits.push({ box, items: [o] });
           used.push(box);
           count++;
-          b.featured = true;
+          labelled.add(b);
           break;
         }
-        if (b.featured) break;
+        if (labelled.has(b)) break;
       }
     }
     ctx.restore();
+    return labelled;
   }
 
   // Animate discrete mouse notches and button clicks only. Trackpads and
@@ -1426,7 +1473,7 @@ export function mountRegion(
   };
   zoomIn.onclick = () => stepZoom(1.85);
   zoomOut.onclick = () => stepZoom(1 / 1.85);
-  function atlasLabels(bubbles, used) {
+  function atlasLabels(bubbles, used, landmarks) {
     if (S < base * 1.35 || nodes.length < 2 || (!national && S >= 4 && nodes.length > 30 && S < 12))
       return;
     ctx.save();
@@ -1448,7 +1495,7 @@ export function mountRegion(
     const matchName = (row) => query.length && [row.before, ...(row.aliases || [])].find(requested);
     for (const b of bubbles) {
       const o = b.items[0];
-      if (b.featured) continue;
+      if (landmarks?.has(b)) continue;
       const historical = national || (o.town && streetNames?.current);
       const commonStreet =
         historical &&

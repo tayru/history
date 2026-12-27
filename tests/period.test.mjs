@@ -1,6 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { period, recordDates, primaryPeriod } from '../src/period.mjs';
+test('Возведение, восстановление и перенос сохраняют свои даты и эпохи', () => {
+  for (const [year, eras] of [
+    ['1860 г.; 1956 г. (восстановление)', ['Имперский', 'Советский']],
+    ['1950 г. (открыт в Вильнюсе); 1993 г. (перенесен в Воронеж)', ['Советский', 'Современный']],
+    ['1942 г., памятник установлен в 2000 г.', ['Советский', 'Современный']],
+    ['1820-е - 1830-е гг., 1950-е - 1960-е гг.', ['Имперский', 'Советский']],
+    ['кон. XIX - нач. XX вв., 1926 г.', ['', 'Советский']],
+    ['эпоха бронзы, средневековье (IX-X вв.)', ['Древность', 'Средневековье']],
+    ['эпоха бронзы, средневековье (XV-XVII вв.)', ['Древность', '']],
+  ]) {
+    const dates = recordDates(year);
+    assert.deepEqual(dates.map((item) => item.era), eras, year);
+    assert.deepEqual(dates.map((item) => item.date), year.split(/[,;] /), year);
+  }
+  for (const year of [
+    '1830-1840-е гг. (либо 1850-е гг., 1902-1908 гг.)',
+    'XIX в., год неизвестен',
+    '1918–1943 гг.',
+  ]) assert.equal(recordDates(year).length, 1, year);
+  assert.equal(period('1910 - е гг.'), '');
+});
 test('Братские могилы двух войн сохраняют обе датировки и отличимы от поздних памятников', () => {
   const record = (year, title = 'Братская могила № 48') => {
     const dates = recordDates(year);

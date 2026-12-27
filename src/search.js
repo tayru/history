@@ -2,7 +2,6 @@ import {onPilot} from './data';
 import {
   lite,
   renames,
-  city,
   events,
   places,
   credits,
@@ -23,10 +22,10 @@ import {
 const labels = {
   photos: 'Фотоархив',
   renames: 'Старые названия',
-  districts: 'Территории',
+  districts: 'Районы и округа',
   local: 'Города и сёла',
   events: 'Хроника',
-  catalog: 'Наследие',
+  catalog: 'Объекты',
   library: 'Библиотека',
 };
 const entries = [];
@@ -87,7 +86,7 @@ for (const x of cat)
     'catalog',
     x,
     x.title,
-    [x.town || city, x.address, x.year].filter(Boolean).join(' · '),
+    [x.town || areaLabel(x.area), x.address, x.year].filter(Boolean).join(' · '),
     x.note || '',
     x.streetAliases || ''
   );

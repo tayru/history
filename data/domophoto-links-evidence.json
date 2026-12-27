@@ -1,0 +1,331 @@
+{
+  "3600000437": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/215941/",
+    "buildingTitle": "Бобровский район, прочие н.п., с. Слобода, Центральная усадьба конного завода, 14 – Проекты 2-этажных домов до 1920 года — ДомоФото",
+    "buildingPageSha256": "db936c40ef2ed666be732d83b63a35b105a987200571e3e4c9e14595a8d085bb",
+    "point": [
+      51.133632360473,
+      40.296784043312
+    ],
+    "match": "Жилой дом XVIII–XIX веков на центральной усадьбе конного завода. Следующий одноимённый дом 3600000438 расположен более чем в 50 м от точки ДомоФото.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/164701/",
+        "author": "А36",
+        "date": "16 ноября 2019",
+        "license": "Copyright",
+        "photoPageSha256": "c01c5f057092f6e7b51db21519a6c79fde57564b691cd7c42ebe5e9cee01c9e1"
+      },
+      {
+        "source": "https://domophoto.ru/photo/164654/",
+        "author": "А36",
+        "date": "16 ноября 2019",
+        "license": "Copyright",
+        "photoPageSha256": "848a1e409bf24a9d2d28c640b40a7f870411903fdd0b1884eb8955626ea453df"
+      }
+    ]
+  },
+  "3600000448": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/215949/",
+    "buildingTitle": "Бобровский район, прочие н.п., с. Слобода, Центральная усадьба конного завода, 22А – Фермы, здания и сооружения для лошадей — ДомоФото",
+    "buildingPageSha256": "7f9115b54225adf986b59760c9bb3840372135fb08e723e9df56a2b03e091225",
+    "point": [
+      51.131811207566,
+      40.292830467224
+    ],
+    "match": "Тренерская конюшня Хреновского конного завода. Название и годы строительства 1902–1908 совпадают.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/164706/",
+        "author": "А36",
+        "date": "16 ноября 2019",
+        "license": "Copyright",
+        "photoPageSha256": "fb9eb0e7087dc70e615cb4929ea0056c15c1a02baabed3af9065c57e0538970d"
+      }
+    ]
+  },
+  "3600542002": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/219908/",
+    "buildingTitle": "Семилукский район, прочие н.п., с. Новая Покровка, Улица Лермонтова, 1 – Проекты 1-этажных домов до 1920 года — ДомоФото",
+    "buildingPageSha256": "74a09bdf8a3e83a7c3e374ac56b3985ab6937c0f5ac6c2868caa01221f47f6d3",
+    "point": [
+      51.884001438078,
+      38.61747443676
+    ],
+    "match": "Флигель усадьбы в Новой Покровке, где останавливался М. Ю. Лермонтов. Дом № 1 на улице Лермонтова совпадает с адресом ЕГРОКН.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/170487/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "20c9b3513cc03072dbc054bfddef9267ada414334c9f6d5fd489069311d2aa43"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170481/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "a1d1a9e011fc11e656402c11aac3d7dd1e3a957bb3e522c4678727f31cc2c55e"
+      }
+    ]
+  },
+  "3632094000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/166979/",
+    "buildingTitle": "Репьёвский район, прочие н.п., С. Репьёвка, Площадь Победы, 4 – Проекты 2-этажных домов до 1920 года — ДомоФото",
+    "buildingPageSha256": "18fa6ae1b70e709e710a1fd707540287ed484ac91263c2366a31a8b571384038",
+    "point": [
+      51.076799444272,
+      38.640595078468
+    ],
+    "match": "Жилой дом на площади Победы, 4. Соседний дом № 5 относится к отдельной карточке.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/118728/",
+        "author": "А36",
+        "date": "17 июня 2018",
+        "license": "Copyright",
+        "photoPageSha256": "40a16c8805a4c0d69a0b632b7288aa65f865fefea820ce4a6e83f2d7451339bc"
+      }
+    ]
+  },
+  "3632095000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/166978/",
+    "buildingTitle": "Репьёвский район, прочие н.п., С. Репьёвка, Площадь Победы, 5 – Проекты 2-этажных домов до 1920 года — ДомоФото",
+    "buildingPageSha256": "a695cf07d4d90925d4f64658548edf8a478136833749f6529bfcb5025253408b",
+    "point": [
+      51.076762370445,
+      38.640900850296
+    ],
+    "match": "Жилой дом на площади Победы, 5. В описании галереи указан дом купца Баженова конца XIX века.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/175641/",
+        "author": "А36",
+        "date": "26 апреля 2020",
+        "license": "Copyright",
+        "photoPageSha256": "3aafa5cfbca56efde3dce91a6222a2b3d016a8b9aa76ff1c1e7bf55b8d34378d"
+      },
+      {
+        "source": "https://domophoto.ru/photo/118729/",
+        "author": "А36",
+        "date": "17 июня 2018",
+        "license": "Copyright",
+        "photoPageSha256": "2ec680d5768b79dd87ed9c331d01a7aadbb86dd8507d1da42658958a9041984b"
+      },
+      {
+        "source": "https://domophoto.ru/photo/118721/",
+        "author": "А36",
+        "date": "17 июня 2018",
+        "license": "Copyright",
+        "photoPageSha256": "dd20e518b9659412a36d74bace5da1cb900d41ecdc058d0df63336ab693c1378"
+      }
+    ]
+  },
+  "3632739003": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/244017/",
+    "buildingTitle": "Воронеж, Улица Фридриха Энгельса, 88 корп. 2 – Хлебозаводы и пекарни — ДомоФото",
+    "buildingPageSha256": "9621d953b1d7bab693f48ea2c1cf771d6ad35357835d13c025796b64b594d8a0",
+    "point": [
+      51.658660426349,
+      39.187352657318
+    ],
+    "match": "Одноэтажный корпус хлебозавода № 1. В галерее есть снимки здания до сноса в 2020 году.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/198473/",
+        "author": "Vrn",
+        "date": "22 ноября 2020",
+        "license": "Copyright",
+        "photoPageSha256": "6d3a52accd22b83db0ecebc718c4ca987eab1a93e2ca7ad016403e88ca8aed68"
+      },
+      {
+        "source": "https://domophoto.ru/photo/196092/",
+        "author": "Vrn",
+        "date": "21 ноября 2020",
+        "license": "Copyright",
+        "photoPageSha256": "e81f67fe7088ff8f0a7ef2e4cbe51c2328faf4bd60e23fdf1b65484c5e16846e"
+      },
+      {
+        "source": "https://domophoto.ru/photo/196091/",
+        "author": "Vrn",
+        "date": "3 сентября 2017",
+        "license": "Copyright",
+        "photoPageSha256": "e09f30bc67b05557300745fc6bf2626c54ef17f3ee8447bcdaa8bf9387c120c7"
+      }
+    ]
+  },
+  "3640020000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/132487/",
+    "buildingTitle": "Воронеж, Улица Бехтерева, 1 – Проекты 1-этажных домов до 1920 года — ДомоФото",
+    "buildingPageSha256": "9630f856d77944d17ed635273a833c2decb1a4c0a501a2c9f4b92b5539b2ef8c",
+    "point": [
+      51.661795096498,
+      39.216250777245
+    ],
+    "match": "Дом Фролова на Бехтерева, 1. Совпадают название, номер и время постройки.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/94792/",
+        "author": "Vrn",
+        "date": "20 августа 2016",
+        "license": "Copyright",
+        "photoPageSha256": "457690f930199b3b90dea08d22a0cfbb7f780b3000848d584a07568640dc5f90"
+      },
+      {
+        "source": "https://domophoto.ru/photo/94791/",
+        "author": "Vrn",
+        "date": "20 августа 2016",
+        "license": "Copyright",
+        "photoPageSha256": "3e99199d9f1a99f82781fa0ad9b082881da5217528e4ddee1d820f9e4d38461a"
+      }
+    ]
+  },
+  "3640054002": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/110242/",
+    "buildingTitle": "Воронеж, Улица Фридриха Энгельса, 31А – Административные здания — ДомоФото",
+    "buildingPageSha256": "e143e184806ce098ff717d3ad512feb814551ebf32ff339bc1962e984d6c5fd9",
+    "point": [
+      51.668166926251,
+      39.204754829407
+    ],
+    "match": "Сохранившийся дворовый корпус управы на Фридриха Энгельса, 31а. Уездный съезд учтён отдельно.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/138805/",
+        "author": "Vrn",
+        "date": "2 января 2019",
+        "license": "Copyright",
+        "photoPageSha256": "cf1476615e3d59f3a72544ff40e999a59af4bdeb5f0282079bb1c6fc4ace809b"
+      },
+      {
+        "source": "https://domophoto.ru/photo/138804/",
+        "author": "Vrn",
+        "date": "2 января 2019",
+        "license": "Copyright",
+        "photoPageSha256": "858be1915e02d747aee9231bc9bab5772a9318b61e39641ef4ff15f9577444cd"
+      },
+      {
+        "source": "https://domophoto.ru/photo/70770/",
+        "author": "Vrn",
+        "date": "2 января 2017",
+        "license": "Copyright",
+        "photoPageSha256": "a314c39f26e56ef5b3b07310704acd52061245d332a7205a55abfeaa64d01311"
+      },
+      {
+        "source": "https://domophoto.ru/photo/70769/",
+        "author": "Vrn",
+        "date": "2 января 2017",
+        "license": "Copyright",
+        "photoPageSha256": "c3a7c166ea59f7973118e7cf63b2d2fd8c1f6b5e15b0627088b36d2cd191a06b"
+      }
+    ]
+  },
+  "3640063000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/126046/",
+    "buildingTitle": "Воронеж, Беговая улица, 65 – 1-233-2 (ММ-8-50, ММ-8-52) — ДомоФото",
+    "buildingPageSha256": "8f927e677db2e60000b9d974a2eb42d506ffcc6c5041b31a084e4f37a82a99a4",
+    "point": [
+      51.697405953088,
+      39.184573888779
+    ],
+    "match": "Беговая, 65. Год постройки дома 1955 попадает в указанные в каталоге 1950-е. Соседний дом № 63 исключён.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/98347/",
+        "author": "Vrn",
+        "date": "30 декабря 2016",
+        "license": "Copyright",
+        "photoPageSha256": "dfd1fd0059f6275b3be24040d1ad3ca30ef382f68052e4e1384f76b4715c01b4"
+      }
+    ]
+  },
+  "3640082000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/106555/",
+    "buildingTitle": "Воронеж, Улица Полины Осипенко, 13 – Прачечные, химчистки — ДомоФото",
+    "buildingPageSha256": "d8f1b51a6df9b99e09891203c7c65aa4e28c400d44cafd7153edbbb46375c42b",
+    "point": [
+      51.642757454182,
+      39.242472052574
+    ],
+    "match": "Прачечная 1937 года. Адрес и назначение здания совпадают.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/68144/",
+        "author": "Vrn",
+        "date": "20 ноября 2016",
+        "license": "Copyright",
+        "photoPageSha256": "8a593170c3aada9058a4de395366f3f14754d85dee4cf58576efe21d3a07f376"
+      },
+      {
+        "source": "https://domophoto.ru/photo/68143/",
+        "author": "Vrn",
+        "date": "20 ноября 2016",
+        "license": "Copyright",
+        "photoPageSha256": "78410334cf17057d768d52ba4056a7ad5f1a5b4ab3bb37b0e9bea13ac22d81c8"
+      }
+    ]
+  },
+  "3640086000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/81077/",
+    "buildingTitle": "Воронеж, Улица Циолковского, 15 – Проекты 4-этажных домов 1920-1941 годов — ДомоФото",
+    "buildingPageSha256": "4cc5b42579d782997e933f3ab0773e474277c1d50ce34b01608fa6f5e68a4c81",
+    "point": [
+      51.639022209342,
+      39.242488145828
+    ],
+    "match": "Циолковского, 15. Совпадают назначение дома, адрес и период постройки до послевоенного восстановления.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/164936/",
+        "author": "Vrn",
+        "date": "2 января 2020",
+        "license": "Copyright",
+        "photoPageSha256": "8230b747b041d42fe6eb46a4b5d73d0de876ecadcfc587dbcd6803ecc4f58652"
+      },
+      {
+        "source": "https://domophoto.ru/photo/161495/",
+        "author": "Vrn",
+        "date": "22 декабря 2019",
+        "license": "Copyright",
+        "photoPageSha256": "922603650da085d6450a7af6fe925a7effde0baed15e0f2f00a2d233089c3125"
+      },
+      {
+        "source": "https://domophoto.ru/photo/46798/",
+        "author": "Vrn",
+        "date": "17 апреля 2016",
+        "license": "Copyright",
+        "photoPageSha256": "57c59d8368ab964875201e2952a7eb177c5b74e2239cff561f03c9b3873d65b1"
+      },
+      {
+        "source": "https://domophoto.ru/photo/47046/",
+        "author": "Vrn",
+        "date": "26 декабря 2014",
+        "license": "Copyright",
+        "photoPageSha256": "1ad16f0d9b192295a26924bd2c5b60c992e49e38b86e89cbef96356af50ce570"
+      }
+    ]
+  }
+}

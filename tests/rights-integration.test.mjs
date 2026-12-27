@@ -204,10 +204,13 @@ test('Фотография Бехтерева, 6 не попадает в кар
 
 test('Для адресных галерей ДомоФото храним номера зданий отдельно от фотографий', () => {
   const dirs = json('data/research.json').domophotoBuildings;
+  const places = new Set([...pilot.history.catalog, ...pilot.region.catalog].map((o) => o.id));
   assert.equal(dirs['3640036000'], 119567);
   assert.equal(dirs['3630107007'], 124083);
+  assert.equal(dirs['3632094000'], 166979);
+  assert.equal(dirs['3632095000'], 166978);
   for (const [id, building] of Object.entries(dirs)) {
-    assert.ok(pilot.history.catalog.some(o => o.id === id));
+    assert.ok(places.has(id), id);
     assert.ok(Number.isSafeInteger(building) && building > 0);
   }
 });

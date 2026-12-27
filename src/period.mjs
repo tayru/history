@@ -34,13 +34,17 @@ export function period(value = '') {
     return /средневек|железн|н\.\s*э|\d{4}/i.test(first) ? '' : 'Древность';
   }
   if (/тыс|археол|железн/i.test(first)) return '';
-  if (/средневек/i.test(first))
-    return /^(?:позднее |раннее )?средневековье$/i.test(first) ? 'Средневековье' : '';
+  if (/средневек/i.test(first)) {
+    const medieval = /^(?:позднее |раннее )?средневековье(?:\s*\(([^()]+)\))?$/i.exec(first);
+    if (!medieval) return '';
+    // Explicit centuries must also lie entirely within the atlas band.
+    return !medieval[1] || period(medieval[1]) === 'Средневековье' ? 'Средневековье' : '';
+  }
   const years = first.match(/\d{4}/g)?.map(Number) || [];
   const roman = first.match(/\b[IVX]+\b/g) || [];
   if (years.length) {
     if (roman.length || /\d{4}\s*-\s*\d{1,3}\b|\d{5}/.test(first)) return '';
-    const end = Math.max(...years) + (/\d{4}-[ех]/.test(first) ? 9 : 0);
+    const end = Math.max(...years) + (/\d{4}\s*-\s*[ех]/.test(first) ? 9 : 0);
     return band(Math.min(...years), end);
   }
   if (!roman.length || !roman.every((v) => centuries.includes(v))) return '';
@@ -57,13 +61,25 @@ export function epochKey(o) {
   return o.era || (String(o.year ?? '').trim() ? 'uncertain' : 'undated');
 }
 
-// A range crossing a boundary stays ambiguous. Split independently listed catalogue years only.
+// Only top-level lists of dates, never explanatory text or alternatives in parentheses.
+// Keep the full label (e.g. "1956 г. (восстановление)") with its own period.
+function listedDates(year) {
+  const parts = year.split(/[,;]/).map((part) => part.trim());
+  if (parts.length < 2 || /либо|(?:^|\s)или\s|возможно|вероятно|\?/i.test(year)) return [year];
+  const dated = parts.every((part) => {
+    const outside = part.replace(/\([^()]*\)/g, '');
+    if (/[()]/.test(outside)) return false;
+    return (
+      /\b\d{4}\s*(?:г|[-–—])/.test(outside) ||
+      /[IVXХ]+\s*(?:вв?(?:\.|$)|тыс\.|[-–—])/iu.test(part) ||
+      /палеолит|мезолит|неолит|бронз|железный век|средневековье|новое время|древняя русь/iu.test(outside)
+    );
+  });
+  return dated ? parts : [year];
+}
+
 export function recordDates(year, verified) {
-  const parts = (year || '').split(/[,;]/).map((part) => part.trim());
-  const simple = parts.length > 1 && parts.every((part) =>
-    /^(?:\d{4}(?:\s*[-–—]\s*\d{4})?\s*гг?\.?|[IVXХ]+(?:\s*[-–—]\s*[IVXХ]+)?\s*вв?\.?)$/u.test(part)
-  );
-  const dates = verified?.dates || (simple ? parts : [year]);
+  const dates = verified?.dates || listedDates(year || '');
   return dates.map((date) => ({ date, era: period(date) }));
 }
 // A shared burial keeps both dates in chronological order. This only selects the default map symbol.

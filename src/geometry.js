@@ -182,7 +182,7 @@ function decode(key, status) {
   cache.set(key, b);
   return b;
 }
-export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = false) {
+export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = false, detailScale = 2.1) {
   const left = -x / s,
     top = -y / s,
     right = (w - x) / s,
@@ -217,7 +217,7 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = fa
   }
   // z11 and z14 share the same world coordinates. Fill gaps while detail loads.
   const detail = [];
-  let needsBase = s * 64 < 2.1;
+  let needsBase = s * 64 < detailScale;
   if (!needsBase) {
     for (let i = Math.floor(left / unit); i < Math.ceil(right / unit); i++)
       for (let j = Math.floor(top / unit); j < Math.ceil(bottom / unit); j++) {
@@ -242,7 +242,9 @@ export function paintTiles(ctx, x, y, s, w, h, paint, status = {}, extended = fa
       }
   }
   for (const args of detail) block(...args);
-  if (extended && detail.length) {
+  // The georeferenced historic street lines are part of the local catalogue.
+  // They can anchor names while the city detail request is still in flight.
+  if (extended && painted && s * 64 >= 3) {
     extraStreets ??= compile({
       data: [],
       labels: geo.streetGeometry.features.map((f) => f.label),

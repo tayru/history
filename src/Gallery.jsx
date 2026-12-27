@@ -1,11 +1,10 @@
-import {onPilot} from './data';
 import { useLayoutEffect, useRef, useState } from 'react';
 import {
   periods,
   cat,
   city,
-  catalogueSource,
-  catalogueImages,
+  onPilot,
+  fmt,
   areaLabel,
   allFrames,
   extraFrames,
@@ -21,7 +20,7 @@ import {
   photoObjects,
 } from './data';
 import { EraBadge } from './Era';
-import { useApp, Button, Select, Link, Picture, SearchBox } from './ui';
+import { useApp, Button, Select, Link, Picture, SearchBox, PhotoCredit, Icon } from './ui';
 export function Timeline({ children }) {
   const { period, setPeriod } = useApp();
   const ref = useRef(),
@@ -83,7 +82,6 @@ export function Timeline({ children }) {
               <button
                 key={text}
                 data-period={i + 1}
-                disabled={!!children && !allFrames.some(({ f }) => f[1] === i + 1)}
                 aria-pressed={i + 1 === period}
                 onClick={() => setPeriod(i + 1)}
               >
@@ -122,7 +120,9 @@ export function Reading({ items }) {
   ) : null;
 }
 let wiki;
-onPilot(() => {wiki = cat.filter((o) => o.hasPicture);});
+onPilot(() => {
+  wiki = cat.filter((o) => o.hasPicture);
+});
 function Wiki({ items, area, kind, pairsOnly, set }) {
   const { show } = useApp(),
     [offset, page] = useState(0);
@@ -140,7 +140,8 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
             ['', 'Вся область'],
             ['city', 'Воронеж'],
             ['region', 'Вне Воронежа'],
-            ...uniq(wiki, 'district').map((n) => [n, areaLabel(n)]),
+            ...uniq(wiki.filter((o) => o.area === city), 'district').map((n) => [n, 'Воронеж · ' + areaLabel(n)]),
+            ...uniq(wiki.filter((o) => o.area !== city), 'district').map((n) => [n, areaLabel(n)]),
           ]}
           value={area}
           change={(a) => set({ area: a })}
@@ -153,44 +154,29 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
           options={uniq(wiki, 'kind')}
           change={(k) => set({ kind: k })}
         />
-        <button id="paired" aria-pressed={pairsOnly} onClick={() => set({ pairsOnly: !pairsOnly })}>
-          До 1990 и с 2000 года
+        <button id="paired" title="Снимки до 1990 года и с 2000 года" aria-pressed={pairsOnly} onClick={() => set({ pairsOnly: !pairsOnly })}>
+          Тогда и сейчас
         </button>
       </div>
-      <p>Здесь указаны даты объектов. Годы съёмки и источники приведены в карточках.</p>
+      {pairsOnly && <p>У каждого места есть снимки до 1990 года и с 2000 года. Ракурсы могут отличаться.</p>}
       <div id="wikiRows">
         {items.slice(offset, offset + 30).map((o) => (
-          <div key={o.id}>
+          <article key={o.id}>
             <button
               className="withImage"
               data-openobj={o.id}
-              onClick={() => show('record', { id: o.id })}
+              onClick={() => show('record', { id: o.id, startPhotos: pairsOnly })}
             >
-              <img
-                loading="lazy"
-                src={catalogueImages[o.image] || o.personal || o.views[0]?.src}
-                alt=""
-              />
+              <img loading="lazy" decoding="async" src={o.preview.src} alt="" />
               <strong>{o.title}</strong>
               <span>
-                {[o.town ?? city, areaLabel(o.district), o.address].filter(Boolean).join(' · ')}
+                {[o.town || areaLabel(o.area), o.address || (o.town || o.area === city ? areaLabel(o.district) : null)].filter(Boolean).join(' · ')}
               </span>
-              <small>
-                <EraBadge value={o.era} /> {o.year || o.kind}
-              </small>
             </button>
-            <Link
-              url={
-                o.image
-                  ? catalogueSource(o)
-                  : o.personal
-                    ? 'https://pastvu.com/p/' + o.pastId
-                    : o.views[0].url
-              }
-            >
-              Источник
-            </Link>
-          </div>
+            <div className="hsource">
+              <PhotoCredit {...o.preview} />
+            </div>
+          </article>
         ))}
       </div>
       {items.length > 30 && (
@@ -240,7 +226,7 @@ export function Gallery() {
               : area === 'region'
                 ? o.area !== city
                 : o.district === area)) &&
-          match(dataIndex.get(o) + ' ' + lite(o.image || ''))
+          match(dataIndex.get(o) + ' ' + lite([o.image, o.streetAliases].join(' ')))
       )
     : (frames ? allFrames.concat(extraFrames) : allFrames).filter(({ p, f }) => {
         if ((period && f[1] !== period) || (!frames && seen.has(p.id))) return false;
@@ -277,7 +263,11 @@ export function Gallery() {
         <div className="wrap">
           <div className="heading">
             <h2 id="heading">Фотоархив</h2>
-            <button id="storyMap" onClick={() => openMap()}>Фото на карте</button>
+            {!isWiki && (
+              <button id="storyMap" onClick={() => openMap()}>
+                <Icon name="map" /> Фотоистории на карте
+              </button>
+            )}
             <SearchBox
               id="query"
               label={isWiki ? 'Место, адрес или номер' : 'Место, год или автор'}
@@ -290,7 +280,7 @@ export function Gallery() {
               {[
                 ['frames', 'По годам'],
                 ['places', 'Фотоистории'],
-                ['wiki', 'Все объекты'],
+                ['wiki', 'Места с фото'],
               ].map(([id, t]) => (
                 <button
                   key={id}
@@ -300,14 +290,14 @@ export function Gallery() {
                   onClick={() => set({ tab: id })}
                 >
                   {t}
-                  {id === 'wiki' && <span>{wiki.length}</span>}
+                  {id === 'wiki' && <span>{fmt(wiki.length)}</span>}
                 </button>
               ))}
             </div>
-            <span id="matchCount" hidden={rows.length === total}>
+            <span id="matchCount" role="status" hidden={rows.length === total}>
               Найдено {rows.length} из {total}
             </span>
-            {isWiki && (q || area || kind || pairsOnly) && (
+            {(q || (isWiki ? area || kind || pairsOnly : period > 0)) && (
               <button id="wikiReset" onClick={reset}>
                 Сбросить
               </button>
@@ -356,7 +346,7 @@ export function Gallery() {
               ))}
             </div>
           )}
-          {!rows.length && (isWiki || q || !outside.some((r) => !period || r[1] === period)) && (
+          {!rows.length && (!frames || q || !outside.some((r) => !period || r[1] === period)) && (
             <div className="empty">
               <h2>Совпадений нет</h2>
               <button className="primary" data-action="reset" onClick={reset}>
@@ -364,7 +354,7 @@ export function Gallery() {
               </button>
             </div>
           )}
-          {!isWiki && !q && (
+          {frames && !q && (
             <div id="external">
               <Reading items={outside.filter((r) => !period || r[1] === period)} />
             </div>

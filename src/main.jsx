@@ -42,6 +42,14 @@ const tabIcons = {
   region: 'book-open',
   photos: 'images',
 };
+function normalizePlaceLink() {
+  const { pathname, search, hash } = window.location;
+  if (!pilotReady || !hash.startsWith('#place=')) return;
+  const id = new URLSearchParams(hash.slice(1)).get('place');
+  // An old bookmark may refer to a record no longer in the public catalogue.
+  if (!idMap.has(id))
+    history.replaceState(null, '', pathname + search + (voronezhOnly ? '' : '#voronezh'));
+}
 function linkedOverlay() {
   const params = new URLSearchParams(window.location.hash.slice(1));
   if (params.has('old-street')) {
@@ -154,11 +162,13 @@ function App() {
     return base + (wasNational.current ? mapLink(route) : '#voronezh');
   }
   useEffect(() => {
+    normalizePlaceLink();
     function navigate() {
       if (redirectLocalBookmark()) return;
       if (voronezhOnly) normalizeRegionalRoute(window.location, history);
       cancelPilot();
       if (!pilotReady && pilotAddress()) return openPilot(navigate);
+      normalizePlaceLink();
       const linked = linkedOverlay();
       const current = overlays.current;
       if (
@@ -210,6 +220,7 @@ function App() {
       !startPlans &&
       !sharedMap &&
       window.location.hash !== '#voronezh' &&
+      !window.location.hash.startsWith('#place=') &&
       (!stack.length ||
         stack[0].type === 'rights' ||
         (stack[0].type === 'info' && (!pilotReady || history.state?.national !== false)))
@@ -296,6 +307,7 @@ function App() {
     }
   }
   function show(type, options = {}) {
+    if (type === 'record' && !idMap?.has(options.id)) return;
     const s = overlays.current;
     const parent = s.at(-1);
     const keep =
@@ -394,12 +406,14 @@ function App() {
     setStack((s) => s.slice(0, -1));
   }
   function replace(type, options = {}) {
-    if (type === 'record' && idMap.has(options.id))
+    if (type === 'record') {
+      if (!idMap?.has(options.id)) return;
       history.replaceState(
         history.state?.atlasRecord ? { atlasRecord: true } : null,
         '',
-        '#place=' + options.id
+        '#place=' + encodeURIComponent(options.id)
       );
+    }
     setStack((s) => [...s.slice(0, -1), { type, ...options }]);
   }
   function locate(point, togglePin = false) {
@@ -528,7 +542,7 @@ function App() {
           <span>Поиск</span>
         </button>
         {(empire || mode === 'atlas') && <ShareLink mapRef={empire ? null : shareMap} />}
-        <button id="info" aria-label="О проекте" onClick={() => show('info')}>
+        <button id="info" title="О проекте" aria-label="О проекте" onClick={() => show('info')}>
           <Icon name="info" />
           <span>О проекте</span>
         </button>

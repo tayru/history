@@ -87,3 +87,27 @@ export function dateLabel(o) {
   if (!o.facts && o.yearUrl && o.yearNote) return;
   return o.facts?.dateInfo || (!o.dating && dateMeaning(o.reg, o.title, o.year));
 }
+
+// Remove only a generated sentence matching the source record. A corrected date
+// must not leave the old catalogue year in either the intro or the search index.
+export function catalogDescription(text, { title, catalogYear, year }) {
+  const prefix = title + ' — ';
+  if (!year || !text?.startsWith(prefix)) return text;
+  let body = text.slice(prefix.length);
+  if (catalogYear && body.includes('Датировка по каталогу — ')) {
+    const expanded = catalogYear
+      .replaceAll('кон.', 'конец')
+      .replaceAll('нач.', 'начало')
+      .replaceAll('сер.', 'середина')
+      .replaceAll('до н.э.', 'до н. э.')
+      .replaceAll(' - ', ' – ');
+    for (const date of new Set([catalogYear, expanded])) {
+      body = body.replace('Датировка по каталогу — ' + date.replace(/\.+$/, '') + '.', '');
+    }
+  }
+  return prefix + body
+    .replace('Датировка в перечне не указана.', '')
+    .replace('В списке археологических памятников дата не указана.', '')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}

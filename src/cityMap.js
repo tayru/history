@@ -14,14 +14,6 @@ export function mountCity(
   const toolbar = $('mapActions'),
     ctx = $('canvas').getContext('2d'),
     filtered = () => list;
-  const dust = document.createElement('canvas');
-  dust.width = dust.height = 190;
-  const dg = dust.getContext('2d');
-  for (let i = 0; i < 12500; i++) {
-    dg.fillStyle = i % 2 ? '#6646230b' : '#ffffff21';
-    dg.fillRect(Math.random() * 190, Math.random() * 190, 1, 1);
-  }
-  const grain = ctx.createPattern(dust, 'repeat');
   const anchors = streetAnchors();
   let W,
     H,
@@ -185,8 +177,6 @@ export function mountCity(
       $('cityRetry').textContent = failed
         ? (second?.failed ? 'План справа не загрузился · Повторить' : 'План не загрузился · Повторить')
         : 'Карта загружена частично · Повторить';
-    ctx.fillStyle = grain;
-    ctx.fillRect(0, 0, W, H);
     const rectangles = [],
       used = new Set();
     const label = (x, y, n, a, font, col, glow, pad) => {
@@ -416,6 +406,11 @@ export function mountCity(
   }
   cv.onkeydown = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === 'Home') {
+      e.preventDefault();
+      $('home').click();
+      return;
+    }
     let d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (d) {
       e.preventDefault();
@@ -551,7 +546,7 @@ export function mountCity(
       layer.im.onload = layer.im.onerror = null;
       if (!layer.im.naturalWidth) layer.im = null;
     }
-    $('cityRetry').onclick = null;
+    $('home').onclick = $('plus').onclick = $('minus').onclick = $('cityRetry').onclick = null;
     cv.onkeydown = cv.ondblclick = null;
     return { X, Y, S, previousSheet: hidden ? plan || previousSheet : undefined };
   }

@@ -220,7 +220,7 @@ function regionPages(pages) {
 }
 
 // Only publish records with a sourced chronology. No client-side code or copied images.
-export function readingPages({ history, region }, { voronezhOnly = false } = {}) {
+export function readingPages({ history, region }, { voronezhOnly = false, placesOnly = false } = {}) {
   const pages = new Map();
   const street = streetRecords(history.catalog);
   const rename = region.renames.find((r) => r.place === 'Воронеж' && r.after === streetName);
@@ -264,6 +264,7 @@ export function readingPages({ history, region }, { voronezhOnly = false } = {})
     paths.set(o.id, path);
     pages.set(path + 'index.html', page(path, title, timeline[0].text, text, voronezhOnly));
   }
+  if (placesOnly) return pages;
   const intro =
     'В ' +
     rename.date +

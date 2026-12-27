@@ -1,0 +1,938 @@
+{
+  "3600035000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3179#:~:text=%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D0%B7%D0%B0%D1%80%D0%BC.%20%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B8%D0%B7%D0%B0%D0%BB%D0%B8%D1%82%20%D1%8E%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%84%D0%B0%D1%81%D0%B0%D0%B4%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Объект, адрес и подпись",
+    "caption": "Здание казарм. Восточный ризалит южного фасада. Фото 2016 года",
+    "sourcePageSha256": "0021c0e55dab2a3029789398603192cf0e5627f479c40cb34abd02eb5241a99e",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 33608
+    },
+    "fileUrlSha256": "1ad1189a70c4c364e08be60c6011355f96124d039ba93bf7b8c7f5e3eb4f8864"
+  },
+  "3630334002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3876#:~:text=%D0%A4%D0%BB%D0%B8%D0%B3%D0%B5%D0%BB%D1%8C%2F%20%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610909690015",
+    "caption": "Флигель/ Лавка. Фото 2016 года",
+    "sourcePageSha256": "a759476ec62af27586f1ff10a1e6c26500667d18a3524517c3908edd38edaae6",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 488973
+    },
+    "fileUrlSha256": "1a26ef32f093c50c625cf5cd94795cb09e07c39ebbc29c17a653d80fde4a30ef"
+  },
+  "3630334003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3876#:~:text=%D0%90%D0%BC%D0%B1%D0%B0%D1%80%D1%8B.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Амбары усадьбы Аносова в Боброве, адрес, отдельные подписи к снимкам. Номер из атласа в публикации не указан.",
+    "reg": "362310909690035",
+    "caption": "Амбары. Фото 2016 года",
+    "sourcePageSha256": "a759476ec62af27586f1ff10a1e6c26500667d18a3524517c3908edd38edaae6",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 475887
+    },
+    "fileUrlSha256": "4e51bb249f3c2bbe5543e973284bd0c7f403d3c70f75ae43838c9ebcb8a8f85f"
+  },
+  "3630331002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3818#:~:text=%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%D0%BA%D1%83%D0%BF%D1%86%D0%B0%20%D0%A5%D0%BB%D0%BE%D0%BF%D0%BE%D0%B2%D0%B0%3A%20%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%84%D0%BB%D0%B8%D0%B3%D0%B5%D0%BB%D1%8C.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись. Это западный из двух флигелей по долготе относительно главного дома.",
+    "reg": "361710910970035",
+    "caption": "Усадьба купца Хлопова: западный флигель. Фото 2016 года",
+    "sourcePageSha256": "1bdc22fd4508518f84d67c28bc93cfd592039dd2dd85f8095e69af4995674d21",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 267589
+    },
+    "fileUrlSha256": "ccbd35246638806e1e659d2abf9c522d85077ae73219f7743f577b716ce55e34"
+  },
+  "3630331003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3818#:~:text=%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%D0%BA%D1%83%D0%BF%D1%86%D0%B0%20%D0%A5%D0%BB%D0%BE%D0%BF%D0%BE%D0%B2%D0%B0%3A%20%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%84%D0%BB%D0%B8%D0%B3%D0%B5%D0%BB%D1%8C.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись. Это восточный из двух флигелей по долготе относительно главного дома.",
+    "reg": "361710910970015",
+    "caption": "Усадьба купца Хлопова: восточный флигель. Фото 2016 года",
+    "sourcePageSha256": "1bdc22fd4508518f84d67c28bc93cfd592039dd2dd85f8095e69af4995674d21",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 251543
+    },
+    "fileUrlSha256": "c2746e890aa6bf2b8927c9c6a19369e05af15499e88d1becda4b4711cfdbd83e"
+  },
+  "3630352003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4779#:~:text=%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%B8%D1%8E%D1%82.%20%D0%A4%D0%BE%D1%82%D0%BE%202010%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610568900035",
+    "caption": "Детский приют. Фото 2010 года",
+    "sourcePageSha256": "dbebf28d62267e280c42de0fce965fd2f944cffebc598d1f190aaaaacf670192",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 268742
+    },
+    "fileUrlSha256": "afebb2cae938203374a575d3a5ec52096393316119589dee922ea51c422f9e6c"
+  },
+  "3600000481": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4498#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D1%8B%20%D0%A5%D0%A5%20%D0%B2%D0%B5%D0%BA%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361510333580035",
+    "caption": "Фото первой половины ХХ века",
+    "sourcePageSha256": "28c4235fe4dbb2e79769e2792ecb2e5a836eac1b4f2fe2358edeb5706c4f15dd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 34788
+    },
+    "fileUrlSha256": "88cdb5ef6d5c6f27621644e632810a60a7d584de00db59cb95866dcc00e806ac"
+  },
+  "3630343000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4436#:~:text=%D0%9F%D0%B0%D1%80%D0%BA%2C%20%D0%BF%D1%80%D1%83%D0%B4.%20%D0%A4%D0%BE%D1%82%D0%BE%202017%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361620564720015",
+    "caption": "Парк, пруд. Фото 2017 года",
+    "sourcePageSha256": "cf3c4296e74b9d52ea34d957492067de4044b0d3a52b9e9b8134785e0ff964f2",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 196944
+    },
+    "fileUrlSha256": "971a5012973155b91c7a5ee6754a8aff6e8d3682fed13208c816dc98a4896a52"
+  },
+  "3630343001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4436#:~:text=%D0%94%D0%BE%D0%BC%20%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9.%20%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%B8%20%D1%8E%D0%B6%D0%BD%D1%8B%D0%B9%20%D1%84%D0%B0%D1%81%D0%B0%D0%B4%D1%8B.%20%D0%A4%D0%BE%D1%82%D0%BE%202017%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610564720025",
+    "caption": "Дом жилой. Западный и южный фасады. Фото 2017 года",
+    "sourcePageSha256": "cf3c4296e74b9d52ea34d957492067de4044b0d3a52b9e9b8134785e0ff964f2",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 191387
+    },
+    "fileUrlSha256": "2b160baad5d1a78cc88337b605e0e492fdd7eb8a0d163a4085e41543d8df558e"
+  },
+  "3630343002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4436#:~:text=%D0%A1%D0%BB%D1%83%D0%B6%D0%B1%D1%8B%3A%20%D0%BA%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D1%80%D0%B0%D0%B9.%20%D0%A4%D0%BE%D1%82%D0%BE%202010%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610564720045",
+    "caption": "Службы: конный сарай. Фото 2010 года",
+    "sourcePageSha256": "cf3c4296e74b9d52ea34d957492067de4044b0d3a52b9e9b8134785e0ff964f2",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 263512
+    },
+    "fileUrlSha256": "a65db02120ddf76c7e798958893c45a4b153cec8fd3db8c43fc39da24e83a0bd"
+  },
+  "3630343003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4436#:~:text=%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%2C%20%D0%BF%D0%BE%D0%B3%D1%80%D0%B5%D0%B1%D0%B0.%20%D0%92%D1%85%D0%BE%D0%B4%20%D0%B2%20%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA.%20%D0%A4%D0%BE%D1%82%D0%BE%202017%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610564720055",
+    "caption": "Ледник, погреба. Вход в ледник. Фото 2017 года",
+    "sourcePageSha256": "cf3c4296e74b9d52ea34d957492067de4044b0d3a52b9e9b8134785e0ff964f2",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 185866
+    },
+    "fileUrlSha256": "b3f170c0252f0f04afeafb5c14e21e713fc79f8d399ceff97d78c84cebd8da36"
+  },
+  "3630343005": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4436#:~:text=%D0%A4%D0%BB%D0%B8%D0%B3%D0%B5%D0%BB%D1%8C.%20%D0%A4%D0%BE%D1%82%D0%BE%202017%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610564720035",
+    "caption": "Флигель. Фото 2017 года",
+    "sourcePageSha256": "cf3c4296e74b9d52ea34d957492067de4044b0d3a52b9e9b8134785e0ff964f2",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 188957
+    },
+    "fileUrlSha256": "8a0686e9735456eb6597ddf4278b135e7a3230ee5c99268f4e0564de009ffeb0"
+  },
+  "3630351001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6072#:~:text=%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610568860015",
+    "caption": "Учебный корпус. Фото 2016 года",
+    "sourcePageSha256": "259a301dcf58ee611705f51925f3e96b1f042f43e3199e99657b51a0d3936b3f",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 116734
+    },
+    "fileUrlSha256": "3c8ada0c4fad4eb121d23cfce9241bf4178deb015686362b555a2e03763a4fe1"
+  },
+  "3630351002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6072#:~:text=%D0%94%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610568860025",
+    "caption": "Дом инспектора. Фото 2016 года",
+    "sourcePageSha256": "259a301dcf58ee611705f51925f3e96b1f042f43e3199e99657b51a0d3936b3f",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 100946
+    },
+    "fileUrlSha256": "a4987cee29b454ce0e2b9e4a466d15574d66e07d46b74a5a4009d78bdb13c01b"
+  },
+  "3630351003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6072#:~:text=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5.%20%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610568860035",
+    "caption": "Мастерские. Фото 2016 года",
+    "sourcePageSha256": "259a301dcf58ee611705f51925f3e96b1f042f43e3199e99657b51a0d3936b3f",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 137434
+    },
+    "fileUrlSha256": "2abc6a03aaf312bd5fd44bd890626cd5f9a9f8e2016ee468e6750bd0843b9eef"
+  },
+  "3600224000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5035#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201920-%D1%85%20%D0%B3%D0%B3.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610519990005",
+    "caption": "Архивное фото 1920-х гг.",
+    "sourcePageSha256": "a2202b5dc90de351984a2614f2e152908289be371d23b41fba8c30c02e7eda3a",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 163541
+    },
+    "fileUrlSha256": "1c329d5399057cecfd77c0ca6dd8963bdbdaeec5fd9de620cc27ef9bf536014d"
+  },
+  "3631660000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4979#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201989%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610705800005",
+    "caption": "Архивное фото 1989 года",
+    "sourcePageSha256": "fe55e4a31f6eb98470efde82d98b4af1bd031b0a6ffc81f35d7d705cef11ee09",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 100473
+    },
+    "fileUrlSha256": "1519883a88e6b996a9ab163326dc7961ef324cc1e4fcabcc5e78e6aed787c0d5"
+  },
+  "3630291000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4833#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361710828880005",
+    "caption": "Фото 2016 года",
+    "sourcePageSha256": "4cb53803b5f838d68fdc30796e83d8f430c1f74cf286c07ced12811f1c8e4399",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 208858
+    },
+    "fileUrlSha256": "746f73178332f6ca4b5d32d3d45dd42061f6b116ba9578e31f28eb113053e08a"
+  },
+  "3631424000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4811#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201991%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361610694700005",
+    "caption": "Архивное фото 1991 года",
+    "sourcePageSha256": "f2ba1afb5892cb574f5bab9a19ba4ccfa5376e2c22f44cd810bc4d86bf301183",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 188567
+    },
+    "fileUrlSha256": "f4e7dece7bc5c2f5861e620195104cd895fec14bd9c56a81b186ae1974bafff9"
+  },
+  "3630345000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4498#:~:text=%D0%A2%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%20%281863%20%D0%B3.%29",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и раздел о корпусе 1863 года. Ссылка ведёт на заголовок перед снимком, поскольку подпись повторяется у соседних строений.",
+    "reg": "361510333580045",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "28c4235fe4dbb2e79769e2792ecb2e5a836eac1b4f2fe2358edeb5706c4f15dd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 117494
+    },
+    "fileUrlSha256": "180fb5511ea4a738d5c12bcb24852974bad7ac4a6b295eb2fac3b6a6cbc2ee81"
+  },
+  "3600538002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4498#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201970-%D1%85%20%D0%B3%D0%B3.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и подпись",
+    "reg": "361510333580025",
+    "caption": "Архивное фото 1970-х гг.",
+    "sourcePageSha256": "28c4235fe4dbb2e79769e2792ecb2e5a836eac1b4f2fe2358edeb5706c4f15dd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 34190
+    },
+    "fileUrlSha256": "f522af7511cdbde5b6bce13515610a05fb3ab8b2356dbe21257c2dddb66eb915"
+  },
+  "3600538003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4498#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201989%20%D0%B3.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Калач, приходская школа Успенского комплекса, дата постройки и отдельный раздел с фотографиями. В таблице инспекции указан иной регистрационный номер 361510335380005, по нему связь не устанавливалась.",
+    "reg": "361510333580055",
+    "caption": "Архивное фото 1989 г.",
+    "sourcePageSha256": "28c4235fe4dbb2e79769e2792ecb2e5a836eac1b4f2fe2358edeb5706c4f15dd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 146097
+    },
+    "fileUrlSha256": "fe5cbf34a76366f2c915cc2b75cc0caef177b7b5184446532a2b4aefed1f7ae7"
+  },
+  "3600182000": {
+    "source": "https://riavrn.ru/districts/kalacheyevsky/v-kalache-voronezhskoj-oblasti-dom-zhiloj-postroennyj-v-xix-veke-otrestavriruyut-do-konca-2027-goda/",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Город, адрес, вид дома и охранная табличка XIX века",
+    "credit": "Архив РИА «Воронеж»",
+    "sourcePageSha256": "091a8aeec751229915407e839c5367fc227dd01c825c69f6f10c9b114ecfc078",
+    "head": {
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 216202
+    },
+    "fileUrlSha256": "b322f8b1816afade324b8f7a432ff36586076f4a02f775cab50b2779284f13b5"
+  },
+  "3600117000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%20%D1%83%D0%B5%D0%B7%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2C%201",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 123061
+    },
+    "fileUrlSha256": "5e9bb4af81b8e0d0b8c486d5724abbbc640e990f68ba11a1d2cfb93ff2980850",
+    "reg": "361610520610015"
+  },
+  "3600000545": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%91%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%20%D1%83%D0%BB.%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2C%203.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку · адрес источника отличается",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 86578
+    },
+    "fileUrlSha256": "c68caa2af28e928b0828225453769c5219ea72a15928aa27e1bbade48a9ada5d",
+    "reg": "361610520610025"
+  },
+  "3600000550": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 163692
+    },
+    "fileUrlSha256": "ca150f4c3fedafe8d5689c3a39972f9ba689e6c8c86c83c43e1a85612f7857a0",
+    "reg": "361610520610035"
+  },
+  "3600125001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%94%D0%BE%D0%BC%20%D0%B0%D1%80%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 145932
+    },
+    "fileUrlSha256": "cc8000731df4f6626dfce7eb67b98053980d328a13649b0700c6fc676acccad7",
+    "reg": "361610520610045"
+  },
+  "3600125002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%91%D0%BE%D0%B3%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8F.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 135032
+    },
+    "fileUrlSha256": "e0e31f419f08ae7de691b664d429c0fab7390ac18051e6a0ccacd20655816cf7",
+    "reg": "361610520610055"
+  },
+  "3630337004": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%A5%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Хозяйственный корпус. Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 154076
+    },
+    "fileUrlSha256": "7ca641557c414ca54321be5ae249285d1c0e8557d3f4327d94e23ac7128488f4",
+    "reg": "361610520610065"
+  },
+  "3630337002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%A3%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%B5.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Училище. Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 193077
+    },
+    "fileUrlSha256": "6febf302efeb46a0bef20206bb5678fe437dd6f4091aaaebb5c92609aa702ca5"
+  },
+  "3630337003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3548#:~:text=%D0%94%D0%BE%D0%BC%20%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Дом жилой. Фото 2017 года",
+    "sourcePageSha256": "76eafbf73db1587d02dc7ed572fae823c6353a3b8944c74aaa3843f8a30f5a58",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 144339
+    },
+    "fileUrlSha256": "56a548435d505e1f224a87a35ef578bef0d22fe7b4f330ba49ebddd75ae620ed",
+    "reg": "361610520610075"
+  },
+  "3630330001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3774#:~:text=%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Старый корпус. Фото 2017 года",
+    "sourcePageSha256": "d991df0385530dd1f93ab70bc321be6912a4ede66cdc7b51f1a71527a894c079",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 107570
+    },
+    "fileUrlSha256": "9b540b5f47ab4c31a854f18892f45a4386d4095b508d599f7057dca39a81384f",
+    "reg": "361610564250015"
+  },
+  "3630330002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3774#:~:text=%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Производственный корпус. Фото 2017 года",
+    "sourcePageSha256": "d991df0385530dd1f93ab70bc321be6912a4ede66cdc7b51f1a71527a894c079",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 133289
+    },
+    "fileUrlSha256": "f341b225ef50930a371ffef65bf9bf98686016b5d5e81f5f459d7523ffc567fa",
+    "reg": "361610564250025"
+  },
+  "3630330003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3774#:~:text=%D0%94%D0%BE%D0%BC%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B5%D0%B3%D0%BE.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Дом управляющего. Фото 2017 года",
+    "sourcePageSha256": "d991df0385530dd1f93ab70bc321be6912a4ede66cdc7b51f1a71527a894c079",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 135739
+    },
+    "fileUrlSha256": "2e6b06b6fe1d93c24159f63cda77e2d390d9af136e52d17b233dba6a66929819",
+    "reg": "361610564250035"
+  },
+  "3600360001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4014#:~:text=%D0%9A%D0%B5%D0%BB%D1%8C%D0%B8.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Кельи. Фото 2017 года",
+    "sourcePageSha256": "734da9e9153013cc07a1ecabe018cf223f061415e2e3be573aeddbf2605aaacd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 138181
+    },
+    "fileUrlSha256": "07f92a402b788362b762c6936c8a6be019c308a5ab12bba7b5c75b2074142d07",
+    "reg": "361510330350025"
+  },
+  "3600360002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4014#:~:text=%D0%91%D0%B0%D1%88%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Башня водонапорная. Фото 2017 года",
+    "sourcePageSha256": "734da9e9153013cc07a1ecabe018cf223f061415e2e3be573aeddbf2605aaacd",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 178977
+    },
+    "fileUrlSha256": "c958facedb8f7b841b635f0ce08fbbc464c852530a19d38f5c0f8f0c99a87e90",
+    "reg": "361510330350015"
+  },
+  "3600524002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3737#:~:text=%D0%94%D0%BE%D0%BC%20%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B5%D0%B3%D0%BE%20%28%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9%29",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Фото 2011 года",
+    "sourcePageSha256": "0dcc7de4bd25cba60e560a31d0c1d5403e6c471e90de10ae41c81f8ac0ba9de8",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 126647
+    },
+    "fileUrlSha256": "6d47f7d2a84a0e52df80b97387e2f8c826b56372565b77e23c38b1ea64ca9cd8",
+    "reg": "361610564280015"
+  },
+  "3630334001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3876#:~:text=%D0%94%D0%BE%D0%BC%20%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Дом жилой. Фото 2016 года",
+    "sourcePageSha256": "a759476ec62af27586f1ff10a1e6c26500667d18a3524517c3908edd38edaae6",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 475207
+    },
+    "fileUrlSha256": "a069dec7fb4de7e12f44d174024451fe14c9f3639e0a9d0312e08e95a3269664",
+    "reg": "361610909690025"
+  },
+  "3630271002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4847#:~:text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0%20%E2%84%9623%2F1.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Лавка №23/1. Фото 2018 года",
+    "sourcePageSha256": "f1f34711a0c7c11f8764d007580e91d994dc13dcfa13cf70d02bf6295e52ed85",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 88401
+    },
+    "fileUrlSha256": "c348cec77cf1dcfd6adeb3e65f2190b1962807fb1e856ec3767e077821d74015",
+    "reg": "361610520200025"
+  },
+  "3630271003": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4847#:~:text=%D0%A2%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%80%20%E2%84%9625%2F1.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Трактир №25/1. Фото 2018 года",
+    "sourcePageSha256": "f1f34711a0c7c11f8764d007580e91d994dc13dcfa13cf70d02bf6295e52ed85",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 23972
+    },
+    "fileUrlSha256": "8be6bcd1daec871a0da9c5d76e3a319bd2fd824d8ba227d3d8efd3626ce9a9fa"
+  },
+  "3630271004": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4847#:~:text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0%20%E2%84%9627%2F2.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Лавка №27/2. Фото 2018 года",
+    "sourcePageSha256": "f1f34711a0c7c11f8764d007580e91d994dc13dcfa13cf70d02bf6295e52ed85",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 32526
+    },
+    "fileUrlSha256": "2d33ad70c55ae45e739a14b06d4201ebbcf2975f81dd5b49f9c08bf261818b0b",
+    "reg": "361610520200045"
+  },
+  "3600526001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6044#:~:text=%D0%96%D0%98%D0%9B%D0%9E%D0%99%20%D0%94%D0%9E%D0%9C.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "ЖИЛОЙ ДОМ. Фото 2018 года",
+    "sourcePageSha256": "de949600b2dde0778c2c9dc460b06a254585a6d42bab74989b1b4b78f2fddec8",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 106548
+    },
+    "fileUrlSha256": "e3778a40eac18cae4ec380232a560968853903ab6f53163998f1774f8174bc28"
+  },
+  "3600526002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6044#:~:text=%D0%A4%D0%9B%D0%98%D0%93%D0%95%D0%9B%D0%AC.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "ФЛИГЕЛЬ. Фото 2018 года",
+    "sourcePageSha256": "de949600b2dde0778c2c9dc460b06a254585a6d42bab74989b1b4b78f2fddec8",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 123157
+    },
+    "fileUrlSha256": "bbeeeb1734f024a112157251cb0b1c75ae5fa47d7066766b158ef2e54f4b295d"
+  },
+  "3630352005": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4779#:~:text=%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Водонапорная башня. Фото 2016 года",
+    "sourcePageSha256": "dbebf28d62267e280c42de0fce965fd2f944cffebc598d1f190aaaaacf670192",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 218637
+    },
+    "fileUrlSha256": "3cba962302ec19f21fada713ba2d269200dc530544fadc06b0350098877bfb74",
+    "reg": "361610568900045"
+  },
+  "3630350001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4775#:~:text=%D0%94%D0%BE%D0%BC%20%D0%A1%D0%B8%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Дом Сидорова. Фото 2016 года",
+    "sourcePageSha256": "8c5a89e6ec4dbc59ebf3f1306de858ba440a0326757559b6ddb9b49b2eee1dba",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 135984
+    },
+    "fileUrlSha256": "096a82a0ba470f50c77791d2fc515aaa4bc92fbc6a424cf8cffe1cdcfc18e080"
+  },
+  "3630350002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4775#:~:text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0.%20%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Лавка. Архивное фото 2010 года.",
+    "sourcePageSha256": "8c5a89e6ec4dbc59ebf3f1306de858ba440a0326757559b6ddb9b49b2eee1dba",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 200404
+    },
+    "fileUrlSha256": "7321d85a9b52b6b20933db11c19efaeed5a0669675e46a854dd9b54fa5b5d57c"
+  },
+  "3631482002": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4944#:~:text=%D0%94%D0%BE%D0%BC%20%D0%92%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D0%BA.%2019%20%D0%B2.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Дом Волкова, к. 19 в.",
+    "sourcePageSha256": "8cfd36b2a71d47900c6a634a28d273fbd237ff24f8746a7c9b78704796f0f3fb",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 122922
+    },
+    "fileUrlSha256": "66f73ba4521420f2c0d952cf42653596717ad93225ab13dc3855bd81cf3b9fc2",
+    "reg": "361610522210015"
+  },
+  "3631482001": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4944#:~:text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0%2C%20%D0%BA.%2019%20%D0%B2.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "Ансамбль, отдельное здание и подпись к снимку",
+    "caption": "Лавка, к. 19 в.",
+    "sourcePageSha256": "8cfd36b2a71d47900c6a634a28d273fbd237ff24f8746a7c9b78704796f0f3fb",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 125227
+    },
+    "fileUrlSha256": "e38e096644ab4c60ddddad92d69734773b89683efa0edf01565e865f85e585c6",
+    "reg": "361610522210025"
+  },
+  "3600334000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3679#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%202004%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции",
+    "caption": "Архивное фото 2004 года",
+    "sourcePageSha256": "013ebf511c2aa573a3e51168d85e7ed99556295a503aa62da76319db45daa8b0",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 72934
+    },
+    "fileUrlSha256": "30f9290f6727b12192d37b0de2d7fa44decb6b0fc4119f2eb09fa3414b03a42e",
+    "reg": "361410115660005"
+  },
+  "3630448000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3842#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес источника отличается",
+    "caption": "Фото 2016 года",
+    "sourcePageSha256": "63b9d16ce68943403c661e1d262edc4c68c24034cb39688c7cccf3b766dd081e",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 133214
+    },
+    "fileUrlSha256": "61438a71664f605102bd20f5d7a614512564aa486051538ccac399fd6759972b",
+    "reg": "361510213940005"
+  },
+  "3600000667": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3934#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202021%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции",
+    "caption": "Фото 2021 года",
+    "sourcePageSha256": "bb01ca5ddc2758b1437b3576ba68cf267a304758c371ca08cab6888287e8544b",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 211176
+    },
+    "fileUrlSha256": "4f0bd27efb65f616305cec824701c8090d4d9366e80888c36a4507e61a21bf20",
+    "reg": "361410073080005"
+  },
+  "3630709000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4080#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202018%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции",
+    "caption": "Фото 2018 года",
+    "sourcePageSha256": "662ef0bbdd260389d9f688627ae552bc097eae31422677fab925352570a7d80c",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 120509
+    },
+    "fileUrlSha256": "a81911362bb5e03fe87d2eac9a305bb6c0ce3202c5584d8718d659dd21415892",
+    "reg": "361410109320005"
+  },
+  "3600163000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4300#:~:text=%D0%A4%D0%BE%D1%82%D0%BE%202016%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · назначение в заголовке отличается, адрес совпадает",
+    "caption": "Фото 2016 года",
+    "sourcePageSha256": "ffddd440e2c621532c437b5672836c02edc2cc58a9dff2137251fb49f4ced8e8",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 108698
+    },
+    "fileUrlSha256": "962d1f5830c881f7d55385246c1a9b53a4ad8b9bd62f3fb2233e311d3f6f0e8f",
+    "reg": "361410138230005"
+  },
+  "3600197000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4734#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%202009%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции",
+    "caption": "Архивное фото 2009 года",
+    "sourcePageSha256": "03e1afb148d6f54bba83d8bf5acfe27c2e6bf470e34cc3f46314d6fe7988638c",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 106050
+    },
+    "fileUrlSha256": "b404e888a531fcd53091a520d10370df64c2d8ea958a50a243128cbc52b33ad0",
+    "reg": "361711249440005"
+  },
+  "3630278000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4861#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201990%20%D0%B3",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес источника отличается",
+    "caption": "Архивное фото 1990 г",
+    "sourcePageSha256": "f77d443d494b7dce09cf74e7c92524cf8c58189a3660e18735462a0846453ebe",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 113539
+    },
+    "fileUrlSha256": "2507894c3faa93450f89d8742e3b0f80f1b4527a122a54b86e5a7827095af8aa",
+    "reg": "361710828860005"
+  },
+  "3630288000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6113#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201990%20%D0%B3.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес источника отличается",
+    "caption": "Архивное фото 1990 г.",
+    "sourcePageSha256": "dfed0574b73a2461d7d25dfeeb6487b41d022d028237c95a069d18166d538ab0",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 197250
+    },
+    "fileUrlSha256": "acfda36a265604ce95b50872cf530678029b8936e6387ffe5cc7ff3d5db3da68",
+    "reg": "361610520260005"
+  },
+  "3630290000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4881#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%BD%D0%B0%D1%87.%20XX%20%D0%B2.%20%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%84%D0%B0%D1%81%D0%B0%D0%B4.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес источника отличается",
+    "caption": "Архивное фото нач. XX в. Западный фасад.",
+    "sourcePageSha256": "1c8b8fda38205108d6cb95d729217ca99991ac03daae9fac97a573d6516edd36",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 194666
+    },
+    "fileUrlSha256": "d671afa76639664bd5409e489042a4c1fc4fbceae7493b39f2781072b477f9a5",
+    "reg": "361710828870005"
+  },
+  "3631458000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=16154#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%202010%D1%85%20%D0%B3%D0%B3.",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес по перечню правительства области",
+    "caption": "Архивное фото 2010х гг.",
+    "sourcePageSha256": "54789b986d9349798478332059437c32d401e113ecb850052a3aa231a5880012",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 56735
+    },
+    "fileUrlSha256": "8ee04198adbe0fda2a64257a63b9f5e3c43e4e072e097a5959f089bed6e60cbc",
+    "reg": "361710909740005"
+  },
+  "3631457000": {
+    "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=16152#:~:text=%D0%90%D1%80%D1%85%D0%B8%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%201991%20%D0%B3%D0%BE%D0%B4%D0%B0",
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "rights": "Разрешение на публикацию не подтверждено",
+    "match": "ЕГРОКН и описание здания на странице инспекции · адрес по перечню правительства области",
+    "caption": "Архивное фото 1991 года",
+    "sourcePageSha256": "ee4d8e52581ab398301518a1a9a49b8d074e66e692d057be25c6c8101e61f6dc",
+    "head": {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 187662
+    },
+    "fileUrlSha256": "9908a3b11f7d7eeb1c90fd5dbd46cb2f39b03ef6d264a0619b80c99fd2f4924e",
+    "reg": "361710909730005"
+  }
+}
