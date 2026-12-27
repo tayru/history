@@ -267,9 +267,11 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
     if (o.exhibitAt) return false;
     const gaps = publicationGaps(o);
     if (!gaps.length) return true;
-    // Private preview only. A source link is never a licence in publicationGaps.
-    return regionalReview && gaps.length === 1 && gaps[0] === 'credit' &&
-      o.inspection?.some(v => v.src === o.preview?.src && v.src.startsWith('regional-review/'));
+    // Keep the credit gap in audits. Only the explicit regional editions include these copies.
+    const prefix = regionalReview ? 'regional-review/' :
+      input.regionalPhotos === true ? 'heritage-photos/' : null;
+    return prefix && gaps.length === 1 && gaps[0] === 'credit' &&
+      o.inspection?.some(v => v.src === o.preview?.src && v.src.startsWith(prefix));
   });
   for (const o of cat) o.placeType = placeType(o);
   return { fullCatalog, cat, catalogueSource, heritageLink };
