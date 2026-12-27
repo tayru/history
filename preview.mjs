@@ -5,7 +5,10 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream';
 
-const root = fileURLToPath(new URL('./dist/web/', import.meta.url));
+const reviewing = process.argv.includes('--regional-review');
+const root = fileURLToPath(new URL(reviewing ? './dist/voronezh/' : './dist/web/', import.meta.url));
+const review = reviewing ? (await import('./regional-preview.mjs')).regionalPreview(root) : null;
+if (review) console.log('Локальный просмотр ·', review.count, 'мест ·', review.files.size, 'фотографий');
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -19,7 +22,7 @@ const types = {
   '.txt': 'text/plain; charset=utf-8',
 };
 const local = '127.0.0.1';
-const port = Number(process.env.PORT || 4173);
+const port = Number(process.env.PORT || (review ? 5198 : 4173));
 const home = 'http://' + local + ':' + port;
 const server = createServer((req, res) => {
   try {
@@ -30,6 +33,23 @@ const server = createServer((req, res) => {
     const url = new URL(req.url, home);
     const path = decodeURIComponent(url.pathname);
     if (url.origin !== home || path.includes('\\') || path.includes(':')) throw Error('Invalid path');
+    if (review) {
+      if (req.headers.host !== local + ':' + port || req.headers['sec-fetch-site'] === 'cross-site')
+        return res.writeHead(403).end();
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+      res.setHeader('X-Robots-Tag', 'noindex');
+      if (path === '/' || path === '/index.html' || path === '/voronezh.gz') {
+        const archive = path === '/voronezh.gz';
+        res.setHeader('Content-Type', archive ? types['.gz'] : types['.html']);
+        return res.end(req.method === 'HEAD' ? undefined : archive ? review.bytes : review.page);
+      }
+      if (review.files.has(path)) {
+        res.setHeader('Content-Type', types['.jpg']);
+        if (req.method === 'HEAD') return res.end();
+        return pipeline(createReadStream(review.files.get(path)), res, err => { if (err) res.destroy(); });
+      }
+    }
     const file = resolve(root, '.' + path + (path.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(resolve(root) + sep)) throw Error('Invalid path');
     const stat = statSync(file);

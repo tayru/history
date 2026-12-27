@@ -2,6 +2,7 @@ import { hasPhotoSource } from './photoSources.mjs';
 import { PhotoComparison } from './ComparisonSlider';
 import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
+import { selectedEpoch } from './period.mjs';
 import { isOverview } from './sharedHouses.mjs';
 import { StreetLink } from './StreetLink';
 import { streetNumber } from './street.mjs';
@@ -49,7 +50,7 @@ import {
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
 import { RecordDates } from './Era';
-import { arms, eagle, mark, featured } from './eras';
+import { arms, eagle, mark, featured, eras } from './eras';
 import { paintTiles, covered, watchTiles } from './geometry';
 export function Event({ x }) {
   return (
@@ -88,6 +89,24 @@ function LocalNames({ rows }) {
   );
 }
 
+function LibrarySheet({ entry }) {
+  const [open, setOpen] = useState(false);
+  const { sheet, title, url } = entry;
+  const credit = [sheet.author, sheet.license, sheet.terms || ''];
+  return (
+    <>
+      <button type="button" className="librarySheet" onClick={() => setOpen(true)}
+        aria-haspopup="dialog" aria-label={'Увеличить · ' + title}>
+        <img src={sheet.src} alt={title} loading="lazy" decoding="async" />
+        <span><Icon name="maximize-2" /> Увеличить</span>
+      </button>
+      {open && (
+        <PhotoViewer items={[{ ...sheet, title, url, credit }]} index={0}
+          close={() => setOpen(false)} closeLabel="К библиотеке" />
+      )}
+    </>
+  );
+}
 export function Row({
   x,
   section,
@@ -125,7 +144,7 @@ export function Row({
         <div
           className="placeRow"
           data-selected={selected}
-          data-era={x.epochs.includes(activeEra) ? activeEra : x.era}
+          data-era={selectedEpoch(x, activeEra)}
         >
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
             {preview || (img && <img loading="lazy" decoding="async" src={img} alt="" />)}
@@ -135,6 +154,7 @@ export function Row({
               </strong>
 
               {showEpisode && x.episode && <span className="pastLine">{x.episode.text}</span>}
+              {x.exhibitLabel && <span className="rowAddress">{x.exhibitLabel}</span>}
               {(oldCity || x.facts || x.town) && x.former?.length > 0 && (
                 <span className="oldAddress">{x.former.map((v) => v.before).join(' · ')}</span>
               )}
@@ -150,7 +170,7 @@ export function Row({
                   ? x.address || x.area
                   : x.area === city
                     ? x.address || place
-                    : [x.town || x.area, x.address || x.kind].join(' · ')}
+                    : [x.town || x.area, x.address || x.placeType || x.kind].join(' · ')}
               </span>
               <small className="placeDate">
                 {metres != null && <b>{metres} м · </b>}
@@ -186,7 +206,8 @@ export function Row({
         <span>
           <small>{place}</small>
           <strong>{x.title}</strong>
-          <span>{x.address || x.kind}</span>
+          {x.exhibitLabel && <span>{x.exhibitLabel}</span>}
+          <span>{x.address || x.placeType || x.kind}</span>
         </span>
         <span className="hdate">{date}</span>
         <Icon name="chevron-right" />
@@ -265,9 +286,12 @@ export function Row({
       <article className="rgEntry libEntry">
         <small>{[x.category, x.period, x.place].filter(Boolean).join(' · ')}</small>
         <h3>{x.title}</h3>
+        {x.sheet?.src && <LibrarySheet entry={x} />}
         <p>{x.description}</p>
         <div className="rgActions">
-          <Link url={x.url}>{x.org}</Link>
+          {x.sheet?.src
+            ? <PhotoCredit credit={[x.sheet.author, x.sheet.license, x.sheet.terms || '']} url={x.url} />
+            : <Link url={x.url}>{x.org}</Link>}
         </div>
         <small>{x.access}</small>
       </article>
@@ -370,7 +394,7 @@ function PhotoNote({ item }) {
 function fallbackPreview(event, item, fail) {
   if (!tryNextImage(event.currentTarget, item.src, item.thumb)) fail?.();
 }
-function PhotoViewer({ items, index, select, close }) {
+function PhotoViewer({ items, index, select, close, closeLabel = 'К карточке' }) {
   const [zoom, setZoom] = useState(false);
   const [attempt, retry] = useState(0);
   const [status, setStatus] = useState('loading');
@@ -449,7 +473,7 @@ function PhotoViewer({ items, index, select, close }) {
           disabled={status !== 'ready'}
           onClick={toggle}
         />
-        <Button name="x" label="К карточке" onClick={close} />
+        <Button name="x" label={closeLabel} onClick={close} />
       </div>
       <div
         className="viewerStage"
@@ -574,6 +598,7 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
             <Link url={v.url}>
               {v.date || 'Дата неизвестна'} · {v.regional ? 'Областной каталог' : v.title}
             </Link>
+            {v.regional && <figcaption>Права на публикацию не подтверждены</figcaption>}
             {!v.regional && (
               <figcaption>
                 <PhotoCredit credit={[v.author, v.license, v.terms]} url={v.url} />
@@ -676,7 +701,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const { locate, replace, show, parentType } = useApp(),
     o = national || idMap.get(id);
   const streetIndex = national ? -1 : avenue.indexOf(o);
-  const badge = o.epochs.includes(activeEra) ? activeEra : o.era;
+  const badge = selectedEpoch(o, activeEra);
   const order = sequence || (national ? [] : avenue);
   const position = order.indexOf(o);
   const next = position >= 0 ? order[position + 1] : null;
@@ -687,7 +712,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
   const own = o.views.filter((v) => !inPair(v.src));
-  const remaining = [...own, ...o.contextPhotos];
+  const exhibitImages = (o.exhibits || []).map((item) => item.image);
+  const remaining = [...own, ...o.contextPhotos, ...exhibitImages];
   const otherPast = o.pastIds.filter((cid) => {
     if (personal[cid]) return !inPair(personal[cid]);
     return !o.imperialPhotos?.some(({ url }) => url === 'https://pastvu.com/p/' + cid);
@@ -744,7 +770,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
         ]
       : []),
     ...(img && !inPair(img)
-      ? [{ src: img, date: o.shot, title: o.title, url: catalogueSource(o), credit: m }]
+      ? [{ src: img, date: o.shot, title: o.imageCaption || o.title, url: catalogueSource(o), credit: m }]
       : []),
   ];
   // Local photos can be embedded data URLs. Store a short reference in history.
@@ -913,6 +939,9 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   date={cover.date || cover.frame?.[2]}
                   url={cover.url}
                 />
+                {((cover.src === img && o.imageCaption) || cover.part) && cover.title && (
+                  <p className="hsource">{cover.title}</p>
+                )}
                 <PhotoNote item={cover} />
               </figcaption>
             </figure>
@@ -920,7 +949,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
             {badge === 'Имперский' && <RecordArms />}
             <div className="etop">
-              {o.kind && (!national || !intro.startsWith(o.kind)) && o.kind + ' · '}
+              {o.kind && (!national || !intro.startsWith(o.kind)) && (o.placeType || o.kind) + ' · '}
               {national ? o.area : areaLabel(o.district)}
             </div>
             <h2>{o.title}</h2>
@@ -943,13 +972,14 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                     {o.dating.url !== o.story?.url && <Link url={o.dating.url}>Источник датировки</Link>}
                   </small>
                 ) : o.yearUrl ? (
-                  o.yearUrl === o.story?.url && !o.story.citationOnly ? (
+                  (o.yearUrl === o.story?.url && !o.story.citationOnly) || o.yearUrl === o.registerEntry?.url ? (
                     <small>{o.yearNote}</small>
                   ) : (
                     <Link url={o.yearUrl}>{o.yearNote}</Link>
                   )
                 ) : (
                   o.era &&
+                  !o.laterDate &&
                   o.kind !== 'Архитектура' && (
                     <small>У памятников дата может относиться к событию.</small>
                   )
@@ -1037,6 +1067,27 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 </p>
               </div>
             )}
+            {o.exhibits?.map((e) => (
+              <section key={e.id} className="museumExhibit">
+                <h3>{e.title}</h3>
+                <div className="exhibitBody">
+                  <button type="button" onClick={() => open(e.image.src)} aria-label={'Увеличить фото · ' + e.title}>
+                    <img loading="lazy" decoding="async" src={e.image.src} alt={e.title} />
+                  </button>
+                  <div>
+                    <strong>{e.year} · {eras[e.era].name}</strong>
+                    <p>{e.story.text}</p>
+                  </div>
+                </div>
+                <p className="hsource">
+                  <PhotoCredit credit={[e.image.author, e.image.license, e.image.terms]} url={e.image.url} date={e.image.date} />
+                </p>
+                <p className="hsource">
+                  <Link url={e.story.url}>{e.story.source}</Link>{' · '}
+                  <Link url={e.museumUrl}>Адрес музея</Link>
+                </p>
+              </section>
+            ))}
             {o.regionArchive && o.regionUrl !== o.story?.url && (
               <p className="regionalLink">
                 <Link url={o.regionUrl}>Архивные фото в областном каталоге</Link>
@@ -1178,10 +1229,14 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   </p>
                 </>
               )}
+              {exhibitImages.length > 0 && (
+                <Collection open={open} items={exhibitImages} heading="Экспонаты музея" />
+              )}
               {o.contextPhotos.length > 0 && (
                 <section className="contextImages">
                   <p className="hFlag">
-                    {contextNotes[o.id] ||
+                    {(o.contextPhotos.every(v => v.ensemble) && 'Общие виды комплекса. Отдельное здание может быть за пределами кадра.') ||
+                      contextNotes[o.id] ||
                       'Иллюстрация к истории места. Сам объект может отсутствовать в кадре.'}
                   </p>
                   <Collection open={open} items={o.contextPhotos} heading="Окрестности и иллюстрации" />
@@ -1330,6 +1385,12 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
               <p key={text}>{text}</p>
             ))}
             {o.references}
+            {o.registerEntry && !o.governmentAddress && (
+              <p>
+                Правительство Воронежской области. «Список объектов культурного наследия»,
+                2024 · стр. {o.registerEntry.page}, № {o.registerEntry.position}
+              </p>
+            )}
             {o.registry && (
               <p>
                 {o.registry.join(' ')} ·{' '}

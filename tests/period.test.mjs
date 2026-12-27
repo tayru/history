@@ -1,6 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { period, recordDates, primaryPeriod } from '../src/period.mjs';
+test('Конец 1920-х отделён от всего десятилетия и дат перехода', () => {
+  for (const date of ['кон. 1920-х гг.', 'конец 1920-х годов', 'кон. 1920-х – нач. 1930-х гг.'])
+    assert.equal(period(date), 'Советский', date);
+  for (const date of ['1920-е гг.', 'нач. 1920-х гг.', '1920–1930 гг.', 'кон. 1920-х — 1992 г.'])
+    assert.equal(period(date), '', date);
+});
+test('Год революции в уточнённой датировке не становится годом постройки', () => {
+  for (const range of ['кон. XIX – нач. XX вв.', 'нач. XX в.']) {
+    assert.equal(period(range), '');
+    assert.equal(period(range + ' (до революции 1917 года)'), 'Имперский');
+  }
+  assert.equal(period('кон. XX в. (до революции 1917 года)'), '');
+  assert.equal(period('1917 г.'), 'Революция');
+});
 test('Возведение, восстановление и перенос сохраняют свои даты и эпохи', () => {
   for (const [year, eras] of [
     ['1860 г.; 1956 г. (восстановление)', ['Имперский', 'Советский']],
@@ -22,6 +36,21 @@ test('Возведение, восстановление и перенос со�
   ]) assert.equal(recordDates(year).length, 1, year);
   assert.equal(period('1910 - е гг.'), '');
 });
+test('Для смешанных комплексов нужны отдельные даты, начало десятилетия отличается от всего интервала', () => {
+  for (const date of ['палеолит – кон. XX в.', 'неолит — IX в.', 'бронзовый век – ХХ век',
+    '1910-е гг.', '1910-е гг. (после 1912 г.)', 'нач. 1910-х гг. – 1920 г.']) assert.equal(period(date), '', date);
+  assert.equal(period('нач. 1910-х гг.'), 'Имперский');
+  assert.equal(period('начало 1910-х годов'), 'Имперский');
+  assert.equal(period('палеолит'), 'Древность');
+});
+test('Начало XX века требует подтверждённой границы до 1917 года', () => {
+  for (const year of [1901, 1910, 1916])
+    assert.equal(period('нач. XX в. (не позднее ' + year + ' г.)'), 'Имперский');
+  for (const year of [1900, 1917, 1924])
+    assert.equal(period('нач. XX в. (не позднее ' + year + ' г.)'), '');
+  for (const date of ['нач. XX в.', 'нач. XX в. (фото 1910 г.)', 'нач. XX в. (не позднее 1910 г.) – 1930 г.'])
+    assert.equal(period(date), '');
+});
 test('Братские могилы двух войн сохраняют обе датировки и отличимы от поздних памятников', () => {
   const record = (year, title = 'Братская могила № 48') => {
     const dates = recordDates(year);
@@ -38,9 +67,10 @@ test('Братские могилы двух войн сохраняют обе 
   assert.equal(primaryPeriod(record('1919 г.')), 'Революция');
 });
 test('Оба конца интервала внутри Российской империи', () => {
-  for (const date of ['кон. XVIII — нач. XIX вв.', 'кон. XVIII - XIX вв.'])
+  for (const date of ['кон. XVIII — нач. XIX вв.', 'кон. XVIII - XIX вв.',
+    'конец XVIII – начало XIX вв.', 'конец XVIII — середина XIX в.'])
     assert.equal(period(date), 'Имперский');
-  for (const date of ['XVIII–XIX вв.', 'кон. XIX – нач. XX вв.']) assert.equal(period(date), '');
+  for (const date of ['XVIII–XIX вв.', 'кон. XIX – нач. XX вв.', 'конец XIX – начало XX вв.', 'начало XVIII – начало XIX вв.']) assert.equal(period(date), '');
 });
 test('Не приписываем спорные даты одной эпохе', () => {
   for (const date of [
@@ -79,4 +109,11 @@ test('Эпохи определяются по первой датировке, 
     ['2003 г.', 'Современный'],
   ])
     assert.equal(period(date), expected, date);
+});
+
+test('Середина 1720-х годов позже перехода от царства к империи', () => {
+  assert.equal(period('с середины 1720-х гг.'), 'Имперский');
+  assert.equal(period('середина 1720-х годов'), 'Имперский');
+  for (const date of ['1720-е гг.', 'нач. 1720-х гг.', '1721 г.', 'с середины 1720-х гг. до 1918 г.'])
+    assert.equal(period(date), '', date);
 });

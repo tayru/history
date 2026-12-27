@@ -1,4 +1,5 @@
 import {onPilot} from './data';
+import { atlasYear } from './period.mjs';
 import {
   lite,
   renames,
@@ -86,7 +87,7 @@ for (const x of cat)
     'catalog',
     x,
     x.title,
-    [x.town || areaLabel(x.area), x.address, x.year].filter(Boolean).join(' · '),
+    [x.town || areaLabel(x.area), x.address, atlasYear(x)].filter(Boolean).join(' · '),
     x.note || '',
     x.streetAliases || ''
   );

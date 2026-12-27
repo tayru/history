@@ -31,7 +31,9 @@ export function period(value = '') {
     return 'Древность';
   }
   if (/палеолит|мезолит|неолит|бронз/i.test(first)) {
-    return /средневек|железн|н\.\s*э|\d{4}/i.test(first) ? '' : 'Древность';
+    // A site may span many periods, e.g. «палеолит – кон. XX в.».
+    // Without separate dates the first term cannot classify the whole site.
+    return /средневек|железн|н\.\s*э|\d{4}|\b[IVX]+\s*в/i.test(first) ? '' : 'Древность';
   }
   if (/тыс|археол|железн/i.test(first)) return '';
   if (/средневек/i.test(first)) {
@@ -43,13 +45,26 @@ export function period(value = '') {
   const years = first.match(/\d{4}/g)?.map(Number) || [];
   const roman = first.match(/\b[IVX]+\b/g) || [];
   if (years.length) {
+    // Here 1917 marks the revolution, not the construction year.
+    if (/^(?:кон\. XIX - нач\. XX вв\.|нач\. XX в\.) \(до революции 1917 года\)$/i.test(first))
+      return 'Имперский';
+    // A dated photograph sets an upper bound, not a construction year.
+    const limit = /^нач(?:\.|ало)\s+XX\s*в\.\s*\(не позднее (19\d\d) г\.\)$/i.exec(first);
+    if (limit) return Number(limit[1]) >= 1901 ? band(1901, Number(limit[1])) : '';
+    // The full 1720s cross the 1721 boundary. Their middle years fall after it.
+    if (/^(?:с середины|середина)\s+1720-х\s+(?:гг\.|годов)$/i.test(first)) return 'Имперский';
+    // Only the explicitly early part predates 1917. The full decade straddles the boundary.
+    if (/^нач(?:\.|ало)\s+1910-х(?:\s+(?:гг?\.?|годов))?$/i.test(first)) return 'Имперский';
+    // The full 1920s straddle the Civil War boundary. Their closing years do not.
+    if (/^кон(?:\.|ец)\s+1920-х(?:\s*-\s*нач(?:\.|ало)\s+1930-х)?(?:\s+(?:гг?\.?|годов))?$/i.test(first))
+      return 'Советский';
     if (roman.length || /\d{4}\s*-\s*\d{1,3}\b|\d{5}/.test(first)) return '';
     const end = Math.max(...years) + (/\d{4}\s*-\s*[ех]/.test(first) ? 9 : 0);
     return band(Math.min(...years), end);
   }
   if (!roman.length || !roman.every((v) => centuries.includes(v))) return '';
   const nums = roman.map((v) => centuries.indexOf(v) + 1);
-  if (/^кон\.\s*XVIII\s*-\s*(?:нач\.\s*)?XIX\s*вв\.?$/i.test(first)) return 'Имперский';
+  if (/^кон(?:\.|ец)\s*XVIII\s*-\s*(?:(?:нач\.|начало|середина)\s*)?XIX\s*вв?\.?$/i.test(first)) return 'Имперский';
   if (nums.length === 1) {
     if (nums[0] === 18 && /(?:сер|кон|2 пол|[34] четв)/i.test(first)) return 'Имперский';
     if (nums[0] === 20 && /сер/i.test(first)) return 'Советский';
@@ -82,6 +97,20 @@ export function recordDates(year, verified) {
   const dates = verified?.dates || listedDates(year || '');
   return dates.map((date) => ({ date, era: period(date) }));
 }
+// A 1917–1922 date can refer to an event at an older building. Only reclassify
+// reviewed entries, retaining the original dates for search and source checks.
+export function atlasDates(o) {
+  // A transfer, restoration or later catalogue date is shown in the details only.
+  const dates = o.laterDate ? o.dates.filter((item) => item.date !== o.laterDate.date) : o.dates;
+  if (!o.transition) return dates;
+  return dates.map((item) =>
+    item.era === 'Революция' ? { ...item, era: o.transition.era } : item
+  );
+}
+export function atlasYear(o) {
+  if (o.laterDate) return atlasDates(o).map((item) => item.date).join(', ');
+  return o.transition?.label || o.year;
+}
 // A shared burial keeps both dates in chronological order. This only selects the default map symbol.
 export function primaryPeriod(o) {
   if (
@@ -95,6 +124,21 @@ export function epochKeys(o) {
   return o.epochs?.length ? o.epochs : [epochKey(o)];
 }
 
+// Group only for navigation. Keep the actual period of each date for sources and map symbols.
+export const preRevolution = 'Дореволюционный';
+export const since1917 = 'С 1917 года';
+export function filterEpoch(key) {
+  if (['Археология', 'Древность', 'Средневековье'].includes(key)) return preRevolution;
+  if (key === 'Революция' || key === 'Советский' || key === 'Современный') return since1917;
+  return key === 'Царство' || key === 'Имперский' ? preRevolution : key;
+}
+export function filterEpochs(o) {
+  return [...new Set(epochKeys(o).map(filterEpoch))];
+}
+export function selectedEpoch(o, filter) {
+  return (filter && o.epochs?.find((key) => filterEpoch(key) === filterEpoch(filter))) || o.era;
+}
+
 // Keep a selected empty period visible after another filter or a shared URL narrows the list.
 export function epochOptions(eras, counts, current) {
   return [
@@ -102,5 +146,5 @@ export function epochOptions(eras, counts, current) {
     ...Object.entries(eras).map(([key, era]) => [key, era.name]),
     ['uncertain', 'Датировка есть, эпоха неясна'],
     ['undated', 'Без датировки'],
-  ].filter(([key]) => !key || key === current || counts[key] > 0);
+  ].filter(([key]) => !key || eras[key]?.persistent || key === current || counts[key] > 0);
 }

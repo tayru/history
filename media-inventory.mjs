@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 export function inventory(load) {
   const data = (k) => load('data/' + k);
   const linked = data('links-only');
-  const region = data('region').catalog;
+  const { catalog: region, library } = data('region');
   const regionalIds = new Set(region.map((o) => o.id));
   const items = [...data('history').catalog, ...region];
   const catalog = new Map(items.map((o) => [o.id, o]));
@@ -85,7 +85,8 @@ export function inventory(load) {
         license,
         terms,
         undefined,
-        title
+        title,
+        research.contextImages?.[obj.id]?.image !== n
       );
     }
     for (const v of recordPhotos(collection, o.id))
@@ -128,6 +129,12 @@ export function inventory(load) {
     ]);
   }
 
+  // A city view belongs to the library, never to a place's photo count.
+  for (const { sheet, title, url } of library || []) {
+    if (!sheet) continue;
+    assert.ok(/^\d+$/.test(sheet.file));
+    add('collection/' + sheet.file + '.jpg', null, url, sheet.author, sheet.license, sheet.terms, undefined, title);
+  }
   for (const file in linked) assert.ok(photos.has(file) && linked[file].reason, file);
   // These sources have their own rights ledger, separate from the Commons CSV.
   const pilotPhotos = new Map();

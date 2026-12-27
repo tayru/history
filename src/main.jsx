@@ -3,7 +3,7 @@ import { overlayYears } from './mapArchive';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Fragment, useEffect, useState, useRef } from 'react';
-import { idMap, places, routeStops, loadPilot, pilotReady, historicStreets } from './data';
+import { exhibitHosts, idMap, places, routeStops, loadPilot, pilotReady, historicStreets } from './data';
 import { AppContext, Icon } from './ui';
 import { Brand } from './Brand';
 import { Directory } from './Directory';
@@ -46,6 +46,11 @@ function normalizePlaceLink() {
   const { pathname, search, hash } = window.location;
   if (!pilotReady || !hash.startsWith('#place=')) return;
   const id = new URLSearchParams(hash.slice(1)).get('place');
+  const hostId = exhibitHosts.get(id);
+  if (hostId && idMap.has(hostId)) {
+    history.replaceState(null, '', pathname + search + '#place=' + encodeURIComponent(hostId));
+    return;
+  }
   // An old bookmark may refer to a record no longer in the public catalogue.
   if (!idMap.has(id))
     history.replaceState(null, '', pathname + search + (voronezhOnly ? '' : '#voronezh'));
@@ -61,7 +66,8 @@ function linkedOverlay() {
   if (window.location.hash === streetHash) return [{ type: 'street' }];
   if (window.location.hash === '#rights') return [{ type: 'rights', title: 'Источники и права' }];
   if (window.location.hash === '#about') return [{ type: 'info' }];
-  const id = params.get('place');
+  const place = params.get('place');
+  const id = exhibitHosts.get(place) || place;
   if (!idMap?.has(id)) return [];
   const result = [{ type: 'record', id }];
   const story = idMap.get(id).photo;

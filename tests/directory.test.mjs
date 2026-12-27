@@ -6,16 +6,17 @@ import { chromium } from 'playwright-core';
 test('Карта и каталог показывают только полные карточки, сохраняют фильтры и связи со старыми названиями', async (t) => {
   const load = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
   const { renames } = load('region');
-  const { id, district, kind } = load('history').catalog.find((o) => o.id === '3600047000');
+  const { id, district } = load('history').catalog.find((o) => o.id === '3600047000');
+  const kind = 'Промышленность и транспорт';
   // Each record misses one requirement only, after applying catalogue corrections.
   const hidden = {
     coordinates: '3640055001',
     approximate: '3600000412',
-    precision: '3630068000',
+    precision: '3640016001',
     date: '3630244003',
-    period: '3630694000',
+    period: '3630028000',
     photo: '3630378000',
-    story: '3600105000',
+    story: '3600242000',
   };
   const browser = await chromium.launch(
     process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
@@ -29,19 +30,29 @@ test('Карта и каталог показывают только полны�
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   const count = async () => Number((await page.innerText('#rgTotal')).replace(/\s/g, '').match(/\d+/)[0]);
   async function checkDirectory(atlas) {
-    assert.equal(await count(), 636);
-    const filters = await page.locator('#rgState option').allTextContents();
-    for (const name of ['С фото', 'Фото только по ссылке', 'С координатами', 'Без координат']) {
-      assert.ok(!filters.includes(name), name);
-    }
-    assert.equal(await page.locator('.epochPicker option:is([value="uncertain"],[value="undated"])').count(), 0);
+    assert.equal(await count(), 901);
+    const filters = await page.locator('#rgState option').evaluateAll((options) =>
+      options.map((o) => o.textContent.split(' · ')[0]));
+    assert.deepEqual(filters, [
+      'Любые фото', 'Архивные фото и ссылки', 'Тогда и сейчас',
+      'Два фото и больше', 'Фото с 2020 года',
+    ]);
+    await page.selectOption('#rgArea', 'Воронеж');
+    const lost = await page.locator('#lostPlaces').textContent();
+    await page.click('#lostPlaces');
+    assert.equal(await count(), Number(lost.split(' · ')[1]));
+    await page.fill('#rgQuery', 'zzzzzzz');
+    assert.equal(await page.getAttribute('#lostPlaces', 'aria-pressed'), 'true');
+    assert.equal(await count(), 0);
+    await page.click('#rgClear');
+    assert.equal(await page.locator('.epochPicker button:is([value="uncertain"],[value="undated"])').count(), 0);
     for (const [gap, key] of Object.entries(hidden)) {
       await page.fill('#rgQuery', key);
       assert.equal(await count(), 0, gap);
       assert.equal(await page.locator('#rgList [data-rid], .searchFullCatalog').count(), 0, gap);
       if (atlas) assert.equal(await page.innerText('#placeCount'), '0', gap);
     }
-    for (const key of [id, '3630695000']) {
+    for (const key of [id, '3630695000', '3600105000']) {
       await page.fill('#rgQuery', key);
       assert.equal(await count(), 1, key);
       if (atlas) {
@@ -75,14 +86,14 @@ test('Карта и каталог показывают только полны�
   await page.click('.directoryMapToggle');
   assert.equal(await page.isVisible('#rgCanvas'), true);
   await page.click('.directoryMapToggle');
-  await page.selectOption('.epochPicker select', 'Имперский');
+  await page.click('.epochPicker button[value="Дореволюционный"]');
   assert.ok(await page.locator('#rgList [data-rid]').count());
   await page.selectOption('#rgArea', district);
   await page.click('[data-rg=local]');
   assert.equal(await page.inputValue('#rgArea'), 'Воронеж');
   await page.click('[data-rg=catalog]');
   assert.equal(await page.inputValue('#rgArea'), district);
-  assert.equal(await page.inputValue('.epochPicker select'), 'Имперский');
+  assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
   await page.click('#rgClear');
   await page.click('[data-rg=renames]');
   const groups = await page.locator('#rgKind option').allTextContents();
@@ -108,11 +119,18 @@ test('Карта и каталог показывают только полны�
   await page.selectOption('#rgArea', 'Борисоглебск');
   await page.fill('#rgQuery', 'Нижнеплощадная улица');
   const street = page.locator('[data-former="Нижнеплощадная улица"]');
-  assert.match(await street.innerText(), /· 6 →/);
+  const expectedStreetIds = [
+    '3630692000', '3632419000', '3632420000', '3630694000', '3630695000',
+    '3630696000', '3600000681', '3630698000', '3630699000', '3630700000',
+    '3632426000', '3632427000', '3600151000',
+  ];
+  assert.ok((await street.innerText()).includes('· ' + expectedStreetIds.length + ' →'));
   await street.click();
   await page.waitForSelector('#rgList [data-rid]');
   assert.match(await page.innerText('#rgTitleNote'), /Нижнеплощадная улица/);
-  assert.equal(await count(), 6);
+  assert.equal(await count(), expectedStreetIds.length);
+  const ids = await page.locator('#rgList [data-rid]').evaluateAll((els) => els.map(el => el.dataset.rid));
+  assert.deepEqual(ids.sort(), expectedStreetIds.sort());
   assert.match(await page.innerText('#rgList'), /Дубровинская улица, 65/);
   assert.equal(await page.locator('[data-rid="' + hidden.period + '"]').count(), 0);
   await page.click('#rgClear');

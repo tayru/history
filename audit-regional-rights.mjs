@@ -11,6 +11,12 @@ const out = file(exceptions ? 'exception-review.json' : 'rights-review.json');
 const archive = JSON.parse(gunzipSync(read(file('commons.json.gz'))));
 const legacy = JSON.parse(read(file('links.json')));
 const records = {};
+// An independent check of the original can override the upload's license template.
+const localHolds = new Set(
+  Object.values(JSON.parse(read(file('../links-only.json'))))
+    .map((item) => item.originalSha1 || item.audit?.originalSha1)
+    .filter(Boolean)
+);
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const clean = (s = '') =>
   s
@@ -165,6 +171,7 @@ function examine(item, page, checked) {
   }
   if (id === '361811364160006') reasons.push('sculpture-rights');
   if (tombs.has(id)) reasons.push('grave-artwork-unconfirmed');
+  if (!reasons.length && localHolds.has(info?.sha1)) reasons.push('local-original-on-hold');
   return {
     file,
     source,
@@ -242,6 +249,7 @@ for (const line of read(file('../CREDITS.csv'), 'utf8').trim().split(/\r?\n/).sl
 }
 let localMatches = 0;
 for (const r of values) {
+  if (localHolds.has(r.originalSha1)) assert.equal(r.status, 'link-only', r.file);
   if (!local.has(r.file) || !r.originalSha1) continue;
   if (local.get(r.file) !== r.originalSha1) {
     if (refresh || replay) {

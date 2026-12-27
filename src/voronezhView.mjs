@@ -23,6 +23,7 @@ export function viewHash(view, state, names) {
   if (state.a && !(state.oldCity && state.a === 'Воронеж')) params.set('area', state.a);
   if (state.collection) params.set('collection', state.collection);
   if (state.epoch) params.set('era', state.epoch);
+  if (state.lost) params.set('lost', '1');
   if (state.t) params.set('filter', state.t);
   if (state.k) params.set('kind', state.k);
   if (state.town) params.set('town', state.town);
@@ -55,6 +56,7 @@ export function readView(hash, toPoint, options) {
   field('a', 'area', options.area);
   field('collection', 'collection', options.collection);
   field('epoch', 'era', options.era);
+  if (params.get('lost') === '1') state.lost = true;
   field('t', 'filter', options.filter);
   field('k', 'kind', options.kind);
   field('town', 'town', options.town);

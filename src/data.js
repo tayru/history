@@ -83,6 +83,7 @@ const planSheets = {
 
 // Exact associations for the old-name catalogue, indexed once per edition.
 export const placesByName = new WeakMap();
+export const exhibitHosts = new Map();
 export const areaLabel = (n) =>
   ['Воронеж', 'Борисоглебск', 'Нововоронеж'].includes(n) ? n : n + ' район';
 export { hasObjectPhoto, normalize, city, fmt, toPoint, lite, formerNames, planSheets };
@@ -275,13 +276,15 @@ function indexPilot(input) {
     pictures: photos,
     photos: album,
   } = input;
-  const { fullCatalog, cat, catalogueSource, heritageLink } = prepareCatalogue(input, catalogueImages);
+  const { fullCatalog, cat, catalogueSource, heritageLink } = prepareCatalogue(input, catalogueImages,
+    input.regionalReview === true && location.hostname === '127.0.0.1');
   const idMap = new Map(cat.map((o) => [o.id, o]));
   const visible = (o) => idMap.has(o.id);
   archiveData.catalog = archiveData.catalog.filter(visible);
   regionData.catalog = regionData.catalog.filter(visible);
   const related = {};
   for (const o of cat) {
+    for (const exhibit of o.exhibits || []) exhibitHosts.set(exhibit.id, o.id);
     const ids = relations[o.id]?.filter((id) => idMap.has(id));
     if (ids?.length) related[o.id] = ids;
   }
@@ -359,20 +362,26 @@ function indexPilot(input) {
       lite(
         [
           o.title,
+          o.catalogTitle,
           o.address,
           o.town,
           o.historicalCity?.search,
           a,
           o.district,
           o.kind,
+          o.placeType,
           o.year,
+          o.transition?.label,
+          o.transition?.era === 'Советский' ? 'Гражданская война' : '',
           ...o.epochs.flatMap((key) => [key, eras[key]?.name]),
+          o.epochs.some((key) => key === 'Царство' || key === 'Имперский') ? 'Дореволюционная Россия' : '',
           o.epochs.includes('Имперский') ? 'Российской империи' : '',
           ...(o.imperialPhotos || []).map((link) => link.title),
           o.style,
           o.author,
           o.story?.text,
           o.story?.source,
+          ...(o.exhibits || []).flatMap((e) => [e.id, e.title, e.museum, e.story.text, e.year]),
           o.registryHistory,
           o.dating?.note,
           ...(o.templeLinks || []).map((link) => link.title),

@@ -1,12 +1,26 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { epochKeys, epochOptions, recordDates } from '../src/period.mjs';
+import { filterEpoch, epochKeys, epochOptions, filterEpochs, selectedEpoch, recordDates } from '../src/period.mjs';
 
 const eras = {
   Древность: { name: 'Древность' },
   Имперский: { name: 'Российская Империя' },
   Советский: { name: 'Советская эпоха' },
 };
+
+test('Дореволюционный фильтр объединяет два периода без потери точной датировки', () => {
+  const church = { epochs: ['Царство', 'Имперский'], era: 'Царство' };
+  assert.deepEqual(filterEpochs(church), ['Дореволюционный']);
+  assert.deepEqual(epochKeys(church), ['Царство', 'Имперский']);
+  assert.equal(selectedEpoch(church, 'Дореволюционный'), 'Царство');
+  const building = { epochs: ['Имперский', 'Советский'], era: 'Имперский' };
+  assert.deepEqual(filterEpochs(building), ['Дореволюционный', 'С 1917 года']);
+  assert.equal(selectedEpoch(building, 'С 1917 года'), 'Советский');
+  const modern = { epochs: ['Современный'], era: 'Современный' };
+  assert.deepEqual(filterEpochs(modern), ['С 1917 года']);
+  assert.equal(selectedEpoch(modern, 'С 1917 года'), 'Современный');
+  assert.equal(selectedEpoch(building, 'Дореволюционный'), 'Имперский');
+});
 
 test('В списке эпох остаются доступные записи и сброс, включая пустую выдачу', () => {
   const counts = { '': 3, Имперский: 2, Древность: 0, uncertain: 1 };
@@ -32,4 +46,22 @@ test('Границы эпох и пропуск датировки дают ра
   assert.deepEqual(keys('1992 г.'), ['Современный']);
   assert.deepEqual(keys('1919 г., 1943 г.'), ['Революция', 'Советский']);
   assert.deepEqual(keys('1903 г., 1911 г.'), ['Имперский']);
+});
+
+test('Ранние эпохи остаются в карточках, в фильтре Дивногорье учитывается один раз за период', () => {
+  const site = { epochs: ['Древность', 'Средневековье', 'Царство', 'Имперский', 'Советский'] };
+  for (const legacy of ['Археология', 'Древность', 'Средневековье'])
+    assert.equal(filterEpoch(legacy), 'Дореволюционный');
+  assert.deepEqual(filterEpochs(site), ['Дореволюционный', 'С 1917 года']);
+  assert.equal(selectedEpoch(site, 'Дореволюционный'), 'Древность');
+  assert.equal(selectedEpoch(site, 'С 1917 года'), 'Советский');
+  assert.equal(selectedEpoch({ epochs: ['Средневековье'] }, 'Дореволюционный'), 'Средневековье');
+});
+
+test('Основные периоды остаются на месте даже при пустом поиске', () => {
+  const periods = {
+    before: { name: 'До 1917 года', persistent: true },
+    after: { name: 'С 1917 года', persistent: true },
+  };
+  assert.deepEqual(epochOptions(periods, {}, '').map(([key]) => key), ['', 'before', 'after']);
 });

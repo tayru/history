@@ -12,7 +12,7 @@ const options = {
   area: (s) => ['Воронеж', 'Центральный'].includes(s),
   collection: (s) => s === 'gardeniny',
   era: (s) => s === 'Имперский',
-  filter: (s) => s === 'Утраченные',
+  filter: (s) => ['Утраченные', 'Архивные фото'].includes(s),
   kind: (s) => s === 'Архитектура',
   town: (s) => s === 'Воронеж',
   streets: [street],
@@ -46,6 +46,7 @@ test('Режимы карты сохраняют фильтры, но не ли�
   for (const state of [
     { a: 'Воронеж', t: 'Утраченные' },
     { collection: 'gardeniny' },
+    { lost: true, t: 'Архивные фото' },
     { a: 'Центральный', k: 'Архитектура', town: 'Воронеж', focus: place },
   ]) {
     const hash = viewHash({ ...view, userPoint: [4200, 8134] }, { ...state, q: 'private' }, true);

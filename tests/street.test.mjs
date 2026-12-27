@@ -15,10 +15,10 @@ import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
 const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
 const hiddenPlaces = new Map([
-  ['vrn-shkolny', ['photo']],
   ['3600000390', ['approximate', 'photo']],
   ['3630171000', ['photo']],
-  ['3630713000', ['coordinates', 'photo']],
+  ['3630712000', ['coordinates', 'photo']],
+  ['3630315000', ['approximate', 'photo']],
 ]);
 test('Скрытые карточки сохраняют датировки, описания и ссылки в архиве', () => {
   const html = readFileSync('dist/web/index.html', 'utf8');
@@ -32,6 +32,10 @@ test('Скрытые карточки сохраняют датировки, о�
     assert.ok(!cat.some((o) => o.id === id), id);
   }
   const school = entries.get('vrn-shkolny');
+  assert.ok(cat.includes(school));
+  assert.equal(school.preview.src, 'collection/79014835.jpg');
+  assert.equal(school.preview.credit[0], 'Kemal KOZBAEV');
+  assert.equal(school.preview.credit[1], 'CC BY-SA 4.0');
   assert.match(archive.descriptions[school.id], /информационный стенд/);
   assert.match(school.year, /2005/);
   assert.equal(new URL(school.story.url).hostname, 'vestivrn.ru');
@@ -45,6 +49,11 @@ test('Скрытые карточки сохраняют датировки, о�
   assert.match(bank.yearNote, /концу XIX века/);
   assert.match(bank.story.url, /q=4088$/);
   assert.ok(bank.regionArchive);
+  assert.ok(cat.includes(bank));
+  assert.equal(bank.locationSource.reg, bank.reg);
+  assert.equal(bank.preview.src, 'collection/197522836.jpg');
+  assert.match(bank.locationSource.url, /way\/700466904$/);
+  assert.ok(!entries.get('3630315000').views.length);
 });
 test('Номер дома учитывает литеры и старые названия, поиск по году остаётся текстовым', () => {
   const city = 'Воронеж';
@@ -83,7 +92,15 @@ test('Номер дома учитывает литеры и старые наз
 });
 const dataSources = data('history').sources;
 test('Дореволюционные фото сторонних архивов остаются ссылками на конкретные материалы', () => {
+  const guide = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent('Спутник_пассажира_по_юго-восточным_железным_дорогам._Выпуск_1.pdf') + '?page=';
   const museum = new Map([
+    [guide + 93, '3600268000'],
+    [guide + 107, '3610008000'],
+    [guide + 108, '3610015000'],
+    [guide + 121, '3610021000'],
+    [guide + 164, '3610035006'],
+    [guide + 166, '3610035000'],
+    [guide + 185, '3600000532'],
     ['https://museum-vrn.ru/eksponats/eksponat-7970/', '3600047000'],
     ['https://voronezhliter.ru/kollekcii/eksponat-20571/', '3610016000'],
     ['https://www.voronezhliter.ru/files/catalogs/katalog-bunin.pdf#page=64', '3630002000'],
@@ -283,12 +300,12 @@ test('Подложка обновляется после задержки, пл�
   await page.fill('#fdQuery', 'Большая Дворянская');
   await page.click('#fdItems .streetLink');
   const hiddenAvenue = new Set([
-    '3600097000', '3640049000', '3630263000', '3630262000',
-    '3640133000', '3640132000', '3630261000',
+    '3600097000', '3640049000', '3630262000',
+    '3640133000', '3640132000',
   ]);
   const avenue = streetRecords(data('history').catalog).map((o) => o.id);
   const published = avenue.filter((id) => !hiddenAvenue.has(id));
-  assert.equal(published.length, 38);
+  assert.equal(published.length, 40);
   assert.deepEqual(
     await page.locator('.streetRow .placeDetails').evaluateAll((rows) => rows.map((r) => r.dataset.rid)),
     published
@@ -329,7 +346,7 @@ test('Подложка обновляется после задержки, пл�
   await page.goto('https://atlas.test/#place=3600083000');
   const churchSource = page.locator('#recordIntro a[href*="q=3202"]');
   await churchSource.waitFor();
-  assert.match(await page.innerText('#recordIntro .recordEra'), /1909/);
+  assert.match(await page.innerText('#recordIntro .recordEra'), /1903–1911/);
   assert.doesNotMatch(await page.innerText('#recordIntro .description'), /Датировка по каталогу/);
   assert.equal(await churchSource.count(), 1);
   assert.match(await churchSource.innerText(), /архивные фото/);
@@ -380,7 +397,7 @@ test('Подложка обновляется после задержки, пл�
   await page.click('article:has-text("Платонова") .historicFilter');
   await page.click('#listReturn');
   assert.equal(await page.innerText('#placeCount'), '11');
-  await page.selectOption('.epochPicker select', 'Имперский');
+  await page.click('.epochPicker button[value="Дореволюционный"]');
   assert.equal(await page.innerText('#placeCount'), '11');
   await page.click('#toggleMap');
   await page.click('.oldListButton');

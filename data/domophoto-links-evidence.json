@@ -327,5 +327,383 @@
         "photoPageSha256": "1ad16f0d9b192295a26924bd2c5b60c992e49e38b86e89cbef96356af50ce570"
       }
     ]
+  },
+  "3600000609": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/232160/",
+    "buildingTitle": "Бобровский район, прочие н.п., с. Шестаково, Улица Калинина, 12А – Православные храмы — ДомоФото",
+    "buildingPageSha256": "bd8337e95b6c097e03c30cad831dfa8ea08c43bd1cb75fb51b45038f81430041",
+    "point": [
+      50.795960168126,
+      40.05029976368
+    ],
+    "match": "В Шестакове совпадают посвящение церкви и улица Калинина. На ДомоФото у дома 12 указана литера А.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/184002/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "7ba1fa7cd6279aec92c85162c3f8d8c2c530389c2ca25c6748077c9dbbf362dc"
+      },
+      {
+        "source": "https://domophoto.ru/photo/184001/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "0a41e856d478f8f157518377e56c2b169075a71bd64026f740ee3cca605db8c3"
+      },
+      {
+        "source": "https://domophoto.ru/photo/183996/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "4a26bb09dcaf1c72ce1063b5cb81ed9323d3dd302fd107376b3e8590e0910081"
+      }
+    ]
+  },
+  "3600000611": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/130941/",
+    "buildingTitle": "Бобровский район, прочие н.п., пос. Ясенки, Комсомольская улица, 23А – Православные храмы — ДомоФото",
+    "buildingPageSha256": "75663f6d605d3b5e6ea3d2f9fe722c995c0a27d98d2c13e4e9ccf2ef16518eb6",
+    "point": [
+      51.054613877019,
+      39.981635212898
+    ],
+    "match": "Успенская церковь в Ясенках, Комсомольская, 23А. Совпадают храм, населённый пункт и адрес.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/84625/",
+        "author": "А36",
+        "date": "16 августа 2015",
+        "license": "Copyright",
+        "photoPageSha256": "1e0e1703f9c3cbd89ee4ed2a672845f1a4cba93d35f613991fe62b6a2ea51500"
+      },
+      {
+        "source": "https://domophoto.ru/photo/84624/",
+        "author": "А36",
+        "date": "16 августа 2015",
+        "license": "Copyright",
+        "photoPageSha256": "e2a76479c97938483cc8df81ee0937dc473b444d51dce12b974dc39c66cb9729"
+      },
+      {
+        "source": "https://domophoto.ru/photo/84623/",
+        "author": "А36",
+        "date": "16 августа 2015",
+        "license": "Copyright",
+        "photoPageSha256": "2230ee79a24fa1d04b09f2a38181262d92ddb698363462a0c1685299fc28bbbf"
+      }
+    ]
+  },
+  "3600000680": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/234716/",
+    "buildingTitle": "Нижний Кисляй, Советская улица, 10 – Образцовый проект каменной церкви № 25 — ДомоФото",
+    "buildingPageSha256": "205fab60191464d79edee71cb9dee8f81d940e09aab5ddbac0b2c55483ba170e",
+    "point": [
+      50.847535696457,
+      40.16737818718
+    ],
+    "match": "Дмитриевский храм в Нижнем Кисляе на Советской, 10. Совпадают название, номер и положение.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/186987/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "956e23075efa444a51c3ee2fb1c9c09dabab196abea9cac5fd13dac95ec81699"
+      },
+      {
+        "source": "https://domophoto.ru/photo/186986/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "f2016146a14522c0ef6d6b5b7dd7c269bd888efb1b485b4d7d3d4abef258d30f"
+      },
+      {
+        "source": "https://domophoto.ru/photo/186985/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "916f16af25bc9fa52f94d29477c74b4f584e1b1086f599c48f7404195a5a3f95"
+      },
+      {
+        "source": "https://domophoto.ru/photo/186984/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "28b7f503c4b7976a203b7ce712bba4421dd01c410192de1a9a9a3262eddb0de5"
+      },
+      {
+        "source": "https://domophoto.ru/photo/186983/",
+        "author": "А36",
+        "date": "21 июня 2020",
+        "license": "Copyright",
+        "photoPageSha256": "e5b7e2db860d08a7cd2c8939711183bc378ab7fae6171826ab421841ead52185"
+      }
+    ]
+  },
+  "3600503000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/205668/",
+    "buildingTitle": "Острогожский район, прочие н.п., с. Гнилое, Улица Мира, 6 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "dfb39978554df9a9802177c73f96b1f4ea9e5897557dae8969deb5e7a0276346",
+    "point": [
+      50.813758281096,
+      39.066717624664
+    ],
+    "match": "Храм в Гнилом на улице Мира, 6. Оба посвящения церквей в одном здании совпадают.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/149601/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "152d21372174a813ef558d48f9c7a6ed0dd742c6a62356b2abd23a4a580edb3e"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149600/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "e0fd322df7212394c76a547b067d94cb6b971b1869f792a9fcd66b7ba885a8ce"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149599/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "4a842be76458cf046c8c405c6c43e68f3d6bc17c5bf0f75c43f41154f9e741b9"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149598/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "5ec9bfe3e72fcf6a38ce1a3f6703529a240984ea57cfd1cba16df76a8a6a0d2f"
+      }
+    ]
+  },
+  "3600387000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/205664/",
+    "buildingTitle": "Острогожский район, прочие н.п., с. Дальняя Полубянка, Меловая улица, 27 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "240c7f8a552fd347b7c1790fa7fc998fefa37adaf172e60ceb48860c36ead937",
+    "point": [
+      50.725643961653,
+      39.034048318863
+    ],
+    "match": "Вознесенская церковь в Дальней Полубянке. Совпадают село, название, улица Меловая и номер 27.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/149594/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "20736c8b9f6bd06aaa48f7df2cdc304e606ba291775c62553204241361d3221d"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149593/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "50e99204ce9a39286c91c81ab9aa913cd9a67a0c983278a78b78b4aa370b8b34"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149592/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "351dc094bd738ac52356511ba0e6c40bc2b23bba008bf32806bafc8ade4c88b3"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149591/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "64b87d888a66765b6cdff5b760ae01e72135ac2d471a847eb3d211e2d282962e"
+      },
+      {
+        "source": "https://domophoto.ru/photo/149590/",
+        "author": "А36",
+        "date": "25 августа 2019",
+        "license": "Copyright",
+        "photoPageSha256": "ba0663f3391ffc18c731e7a3d298825229dcecfeb7a13d9147ccbb138a130836"
+      }
+    ]
+  },
+  "3631868000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/274726/",
+    "buildingTitle": "Панинский район, прочие н.п., с. Михайловка 1-я, Дорожная улица, 10 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "68e5fdc1ca02be275e2e47aae2a956221009f87350e0341df392e58f94900b5e",
+    "point": [
+      51.6353898714,
+      40.376939177513
+    ],
+    "match": "Церковь Андрея Блаженного в Михайловке 1-й на Дорожной, 10. Совпадают посвящение и адрес.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/228725/",
+        "author": "А36",
+        "date": "28 августа 2021",
+        "license": "Copyright",
+        "photoPageSha256": "bf1fe8f6e05bb37e40360a594b658596c20ae1877ba7bae64a7cf295930e1e34"
+      },
+      {
+        "source": "https://domophoto.ru/photo/228724/",
+        "author": "А36",
+        "date": "28 августа 2021",
+        "license": "Copyright",
+        "photoPageSha256": "ccb1727b2cb1e745781781bad5ef9661f6ab2080870f03b8dc8a906834907e62"
+      }
+    ]
+  },
+  "3600000697": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/203888/",
+    "buildingTitle": "Семилукский район, прочие н.п., с. Меловатка, Улица Романевка, 23 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "8d6c145d16bc44530c5a4b783bb254a9330cc58d3545105f2a19bad522d5839e",
+    "point": [
+      51.836768625203,
+      38.666762709618
+    ],
+    "match": "Митрофаньевская церковь в Меловатке. В фотокаталоге Романевка вместо Рамоневки, совпадают номер 23, село и храм.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/147360/",
+        "author": "А36",
+        "date": "27 июля 2019",
+        "license": "Copyright",
+        "photoPageSha256": "10c66479ca471dc8065bd68bddc871efefc782b733dae647cce759e61c76b7c8"
+      },
+      {
+        "source": "https://domophoto.ru/photo/147359/",
+        "author": "А36",
+        "date": "27 июля 2019",
+        "license": "Copyright",
+        "photoPageSha256": "bf34ed6f38c203f47be4394b35b500ebeea0ba91104d5edaa2bdb99f5693c1c2"
+      },
+      {
+        "source": "https://domophoto.ru/photo/147358/",
+        "author": "А36",
+        "date": "27 июля 2019",
+        "license": "Copyright",
+        "photoPageSha256": "6c1caf5a81a92cc1558b1481ec3057147898e81dfe69e63e033f618c967e4468"
+      }
+    ]
+  },
+  "3600542001": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/219927/",
+    "buildingTitle": "Семилукский район, прочие н.п., с. Новая Покровка, Улица Лермонтова, 13 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "3a514512e973e5779238643a800e31b545013813fbbf959ce80356afea4670b7",
+    "point": [
+      51.885551060918,
+      38.612930774689
+    ],
+    "match": "Покровская церковь в Новой Покровке, Лермонтова, 13. Совпадают название храма, адрес и положение.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/170488/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "02859e0c4774fa519349cd50307be3c3c00e96668194e7ca394db24c1a9802df"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170486/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "833d8d65e812ac54cf7c75e687e60193d554130ab0fc1ea7d61694aaf83d1e72"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170485/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "2dbf98e164bc98fbed70abb8148e88e33470cb593ce742527ecd42956901c44a"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170484/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "88e642397cf0e65014ec97cf9108e9287f8989bbc84ca2cdb9fb2d29f6e592b2"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170483/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "27199aa1950d62a654962f8ca9c7f261e0d1d7099d14a84ac297868a6a1328dc"
+      },
+      {
+        "source": "https://domophoto.ru/photo/170482/",
+        "author": "А36",
+        "date": "9 марта 2020",
+        "license": "Copyright",
+        "photoPageSha256": "a1e2bd36668aebebf973edafcdf15c8ef6fa953d2565c6ca151d4a67dd0be004"
+      }
+    ]
+  },
+  "3632363000": {
+    "checkedAt": "2026-12-27",
+    "status": "link-only",
+    "building": "https://domophoto.ru/building/227281/",
+    "buildingTitle": "Эртильский район, прочие н.п., с. Щучье, Улица Ленина, 48 – Православные храмы — ДомоФото",
+    "buildingPageSha256": "da3896bc144dd7cbd6af258c3a80fc0eb3246f93c09e2ea1084a9e3b18637e84",
+    "point": [
+      51.762926364949,
+      40.494377017021
+    ],
+    "match": "Дмитриевская церковь в Щучьем, улица Ленина, 48. Совпадают село, адрес и посвящение.",
+    "photos": [
+      {
+        "source": "https://domophoto.ru/photo/177968/",
+        "author": "А36",
+        "date": "16 мая 2020",
+        "license": "Copyright",
+        "photoPageSha256": "2ab3e1fbf9b56ab93e7ad55470424d986313f14860152ee0f1696b1d79ca3560"
+      },
+      {
+        "source": "https://domophoto.ru/photo/177967/",
+        "author": "А36",
+        "date": "16 мая 2020",
+        "license": "Copyright",
+        "photoPageSha256": "b7e7f9bdbb8b9b0981461718f535a40859819d03e37e5473de2a66011fac0ccd"
+      },
+      {
+        "source": "https://domophoto.ru/photo/177966/",
+        "author": "А36",
+        "date": "16 мая 2020",
+        "license": "Copyright",
+        "photoPageSha256": "32dc64a3247b527ef64a9a2f4283d3e10fc8bbcb128f01b9451ac316023cf590"
+      },
+      {
+        "source": "https://domophoto.ru/photo/177965/",
+        "author": "А36",
+        "date": "16 мая 2020",
+        "license": "Copyright",
+        "photoPageSha256": "aba92394631cb5bc78e2cf03bb2bca0419685548dbe32d13af0b21939291f271"
+      },
+      {
+        "source": "https://domophoto.ru/photo/177964/",
+        "author": "А36",
+        "date": "16 мая 2020",
+        "license": "Copyright",
+        "photoPageSha256": "16b60cfb42aa93b9ae5e04272d62802f6fbce7b406c5e67d222e2416bf849dbb"
+      }
+    ]
   }
 }

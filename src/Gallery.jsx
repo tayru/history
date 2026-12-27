@@ -149,9 +149,9 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
         <Select
           id="wikiKind"
           label="Вид объекта"
-          placeholder="Все виды"
+          placeholder="Все типы мест"
           value={kind}
-          options={uniq(wiki, 'kind')}
+          options={uniq(wiki, 'placeType')}
           change={(k) => set({ kind: k })}
         />
         <button id="paired" title="Снимки до 1990 года и с 2000 года" aria-pressed={pairsOnly} onClick={() => set({ pairsOnly: !pairsOnly })}>
@@ -169,6 +169,7 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
             >
               <img loading="lazy" decoding="async" src={o.preview.src} alt="" />
               <strong>{o.title}</strong>
+              {o.exhibitLabel && <span>{o.exhibitLabel}</span>}
               <span>
                 {[o.town || areaLabel(o.area), o.address || (o.town || o.area === city ? areaLabel(o.district) : null)].filter(Boolean).join(' · ')}
               </span>
@@ -219,7 +220,7 @@ export function Gallery() {
     ? wiki.filter(
         (o) =>
           (!pairsOnly || o.pair) &&
-          (!kind || o.kind === kind) &&
+          (!kind || o.placeType === kind) &&
           (!area ||
             (area === 'city'
               ? o.area === city

@@ -1,4 +1,5 @@
 import { paintPlan } from './planTransform.mjs';
+import { selectedEpoch } from './period.mjs';
 import { walkMarkers } from './journeys.mjs';
 import { clusterCache } from './clusters.mjs';
 import { baseMaps } from './baseMaps';
@@ -50,7 +51,7 @@ export function mountRegion(
     centre: initialCentre,
   }
 ) {
-  const markerEra = (o) => (activeEra && o.epochs?.includes(activeEra) ? activeEra : o.era);
+  const markerEra = (o) => selectedEpoch(o, activeEra);
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
     cv = $('rgCanvas'),

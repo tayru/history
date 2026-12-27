@@ -1,47 +1,68 @@
-.discoverList .randomPlace,
-.discoverList .discoverItem {
-  width: 100%;
-  text-align: left;
-  padding: 14px 0;
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1fr 20px;
-  gap: 4px 16px;
-  border-bottom: 1px solid var(--line);
+.discoverList .peopleGroup {
+  margin-top: 22px;
 }
-.discoverList .randomPlace {
-  grid-template-columns: 24px 1fr;
-  background: var(--claret);
-  color: white;
-  padding-inline: 16px;
-  margin-bottom: 10px;
-  font-weight: 700;
-  border-radius: 6px;
-}
-.discoverList .randomPlace:disabled {
-  opacity: 0.6;
-}
-.discoverList .randomPlace svg {
-  grid-area: 1 / 1 / 3;
-}
-.discoverList .discoverItem svg {
-  grid-area: 1 / 2 / 3;
-  width: 18px;
-}
-.discoverList .discoverItem strong {
-  font: 700 20px/1.26 var(--serif);
-}
-.discoverList .discoverItem small {
-  color: #63584d;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.discoverList h3 {
-  margin-top: 24px;
-  color: var(--claret);
+.discoverList .peopleGroup h3 {
+  margin: 0;
   font: 700 22px/1.2 var(--serif);
 }
-.discoverList .discoverItem:hover {
-  color: var(--claret);
-  background: #f7f2e7;
+.discoverList .peopleGroup p {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.peopleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 8px;
+}
+.discoverList .peopleGrid button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 50px;
+  padding: 9px 12px;
+  text-align: left;
+  background: #faf7ee;
+  border: 1px solid #d9cfbd;
+  border-radius: 4px;
+}
+.peopleGrid strong {
+  font: 700 17px/1.2 var(--serif);
+}
+.peopleGrid span {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+.peopleGrid svg {
+  width: 16px;
+  color: var(--red);
+}
+.discoverList .peopleGrid button:hover {
+  border-color: var(--red);
+}
+.discoverLinks {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.discoverLinks button {
+  min-height: 44px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
+.discoverLinks button:hover {
+  text-decoration: underline;
+}
+#rgTools .pilotShortcuts {
+  justify-content: flex-start;
+}
+#rgTools .pilotShortcuts button:disabled {
+  opacity: .55;
+}
+.atlas .rgMeta {
+  flex-wrap: wrap;
 }

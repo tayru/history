@@ -168,67 +168,80 @@ header button:focus-visible {
 
 .epochPicker {
   grid-column: 1/-1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#rgTools .epochPicker label {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  flex: 1;
-  color: var(--red);
-  background: #fffdfa;
-}
-#rgTools .epochPicker span {
-  display: flex;
-  flex: none;
-}
-#rgTools .epochPicker label {
-  position: relative;
-  gap: 9px;
-  min-height: 42px;
-  padding-right: 12px;
-}
-#rgTools .epochPicker strong {
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.35;
-  flex: 1;
-  padding-block: 5px;
-}
-#rgTools .epochPicker strong small {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-}
-#rgTools .epochPicker label::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-#rgTools .epochPicker label:focus-within {
-  outline: 2px solid var(--red);
-}
-#rgTools .epochPicker select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: pointer;
-  opacity: 0;
-  font-size: 16px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  gap: 2px;
+  background: #faf7ee;
+  border: 1px solid #c8bda6;
+  border-radius: 5px;
 }
 .epochPicker button {
-  min-width: 40px;
-  height: 40px;
-  font-size: 24px;
-  background: #eeeae0;
-  border-radius: 6px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 7px;
+  min-height: 46px;
+  padding: 4px 2px;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--ink);
+}
+.epochPicker svg {
+  grid-row: span 2;
+  color: #89632e;
+}
+.epochPicker strong {
+  font: 700 14px/1.2 var(--serif);
+}
+.epochPicker span {
+  font: 600 12px/1.25 var(--sans, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color: #645a48;
+}
+.epochPicker button:enabled:hover {
+  background: #efe8d7;
+}
+.epochPicker button[aria-pressed='true'],
+.epochPicker button[aria-pressed='true']:hover {
+  background: #20272e;
+  color: #fffdf6;
+  box-shadow: inset 0 0 0 2px #20272e, inset 0 0 0 3px #9d885e;
+}
+.epochPicker button[aria-pressed='true'] :is(svg, span) {
+  color: #f2d599;
+}
+.epochPicker button:focus-visible {
+  outline: 2px solid #00759e;
+  outline-offset: 1px;
+}
+@container (max-width: 395px) {
+  .epochPicker button {
+    column-gap: 4px;
+  }
+  .epochPicker strong {
+    font-size: 13px;
+  }
+  .epochPicker svg {
+    width: 23px;
+  }
+}
+@container (max-width: 345px) {
+  .epochPicker strong {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .epochPicker svg {
+    grid-area: 2 / 1;
+    justify-self: end;
+    width: 18px;
+    height: 18px;
+  }
+  .epochPicker span {
+    justify-self: start;
+  }
 }
 .about .keyLine {
   display: grid;
@@ -1176,10 +1189,6 @@ span.viewerMessage {
   width: 48px;
   height: 48px;
   padding: 0;
-}
-.epochPicker .eraSymbol {
-  width: 24px;
-  height: 24px;
 }
 .recordSheet[data-period='Имперский'] .recordNav {
   background: #272727;

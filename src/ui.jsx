@@ -84,6 +84,8 @@ export function PhotoCredit({ credit, url, date }) {
   const [opened, setOpened] = useState(null);
   const expanded = opened === (url || credit);
   const card = cardNotes[url];
+  if (!credit?.[0] && url?.startsWith('https://vrn-heritage.ru/'))
+    return <span className="regionalAttribution"><Link url={url}>Областной каталог наследия</Link> · Права на публикацию не подтверждены</span>;
   if (!credit?.[0]) return url ? <Link url={url}>Источник</Link> : null;
   const [name, label, terms] = credit;
   const author = displayAuthor(name);

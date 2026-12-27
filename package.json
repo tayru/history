@@ -4,6 +4,7 @@
   "scripts": {
     "test": "node --test --test-concurrency=2",
     "preview": "node preview.mjs",
+    "preview:regional": "node preview.mjs --regional-review",
     "audit:sources": "node audit-sources.mjs --refresh && node source-report.mjs",
     "transport": "node transport.mjs --export-transport",
     "photos:replace": "npm run rights && node photo-search.mjs --replace",

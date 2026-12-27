@@ -13,12 +13,16 @@ test('Ссылки, фотографии и записи согласованы'
   const all = [...data('history').catalog, ...data('region').catalog],
     images = data('image-index'),
     descriptions = data('descriptions');
-  assert.equal(all.length, 4332);
+  assert.equal(all.length, 4333);
   assert.equal(new Set(all.map((x) => x.id)).size, all.length);
   const { coordinates } = data('research');
   const located = (x) => Number.isFinite(x?.lat) && Number.isFinite(x?.lon);
-  assert.equal(all.filter(located).length, 1916);
-  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2245);
+  assert.equal(all.filter(located).length, 1917);
+  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2265);
+  for (const id of ['3600000691', '3610065000', '3600385000', '3600148000']) {
+    assert.ok(located(coordinates[id]) && coordinates[id].precise === 'yes', id);
+    assert.ok(coordinates[id].url.startsWith('https://'), id);
+  }
   assert.equal(all.filter((x) => images[x.image]).length, 860);
   assert.equal(Object.keys(images).length, 853);
   assert.ok(all.every((x) => descriptions[x.id]?.startsWith(x.title + ' — ')));
@@ -55,12 +59,6 @@ test('Адреса из перечня привязаны к регистрац�
 test('Автономный атлас в браузере', async (t) => {
   const load = (k) => JSON.parse(readFileSync(new URL('../' + k + '.json', import.meta.url)));
   const { local, catalog, commons } = inventory(load);
-  const linked = Object.entries(load('data/imperial-photos')).filter(([, links]) => links.length);
-  const withPastVu = new Set(Object.keys(load('data/past-matches')));
-  for (const [id, links] of linked) {
-    if (links.some(({ url }) => url.startsWith('https://pastvu.com/p/'))) withPastVu.add(id);
-  }
-  const near = Object.entries(load('data/nearby').nearby).filter(([, shots]) => shots.some(([, metres]) => metres <= 100));
   assert.ok(!local.has('3630139000') && !commons.has('3630139000'));
   assert.ok(commons.has('3600080000'));
   assert.ok(!commons.has('3600037000')); // Context image of the works, not the workshops.
@@ -186,7 +184,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('nav [data-nav=atlas]');
   await click('#atlasOptions');
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
-  assert.equal(await n(), 196);
+  assert.equal(await n(), visible.filter((o) => o.archive || o.regionArchive || o.imperialPhotos?.length).length);
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 2);
@@ -202,9 +200,10 @@ test('Автономный атлас в браузере', async (t) => {
   await click('[data-collection="baranov"]');
   assert.equal(await n(), 7);
   await click('#rgClear:visible, #clearCompact:visible');
-  await click('#discoverPlaces');
-  await click('.discoverItem');
-  assert.equal(await n(), city.filter((o) => o.lost && mappedIds.has(o.id)).length);
+  await click('#lostPlaces');
+  assert.equal(await n(), visible.filter((o) => o.lost).length);
+  await page.selectOption('#rgState', 'Несколько изображений');
+  assert.equal(await n(), visible.filter((o) => o.lost && o.pictureCount > 1).length);
   await click('#rgClear:visible, #clearCompact:visible');
   await click('#atlasOptions');
   await click('.layerMenu summary');
@@ -378,53 +377,46 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.selectedTitle').count(), 0);
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
-  for (const [value, total] of [
-    ['Средневековье', 1],
-    ['Царство', 7],
-    ['Имперский', 552],
-    ['Революция', 5],
-    ['Советский', 89],
-    ['Современный', 10],
+  assert.deepEqual(await page.locator('.epochPicker button').allTextContents(), [
+    'Все эпохи 901', 'До 1917 года 779', 'С 1917 года 144',
+  ]);
+  for (const [value, total, period] of [
+    ['Дореволюционный', 779, 'Имперский'],
+    ['С 1917 года', 144, 'Советский'],
     ['', mappedIds.size],
   ]) {
-    await page.selectOption('.epochPicker select', value);
+    await page.click('.epochPicker button[value="' + value + '"]');
     assert.equal(await n(), total);
-    if (value) {
-      await click('.placeDetails');
-      assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), value);
-      await checkSupport();
-      for (const target of ['.epochPicker', `.recordDialog .recordEra [data-era="${value}"]`]) {
-        const badge = page.locator(target + ' .eraSymbol').first();
-        assert.equal(await badge.getAttribute('viewBox'), '0 0 64 64');
-        if (value === 'Современный') {
-          assert.deepEqual(
-            await badge
-              .locator('rect[fill]:not([fill="none"])')
-              .evaluateAll((rows) => rows.map((r) => r.getAttribute('fill'))),
-            ['#fff', '#0039a6', '#d52b1e']
-          );
-          assert.equal(await badge.locator('path').count(), 0);
-          continue;
-        }
-        assert.equal(await badge.locator('path').count(), value === 'Имперский' ? 0 : 1);
-        assert.equal(
-          await badge.locator(value === 'Имперский' ? 'image' : 'g path').count(),
-          1,
-          target + value
-        );
-      }
-      const arms = page.locator('.recordArms img');
-      assert.equal(await arms.count(), value === 'Имперский' ? 1 : 0);
-      if (value === 'Имперский') await arms.evaluate((img) => img.decode());
+    if (!value) continue;
+    const valid = period === 'Имперский' ? ['Древность', 'Средневековье', 'Царство', 'Имперский'] : ['Советский', 'Современный'];
+    const markers = await page.locator('.placeRow').evaluateAll((rows) => rows.map((r) => r.dataset.era));
+    assert.ok(markers.length && markers.every((era) => valid.includes(era)));
+    await click('.placeRow[data-era="' + period + '"] .placeDetails');
+    assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), period);
+    await checkSupport();
+    const badge = page.locator('.recordDialog .recordEra [data-era="' + period + '"] .eraSymbol').first();
+    assert.equal(await badge.getAttribute('viewBox'), '0 0 64 64');
+    assert.equal(await badge.locator(period === 'Имперский' ? 'image' : 'g path').count(), 1);
+    const arms = page.locator('.recordArms img');
+    assert.equal(await arms.count(), period === 'Имперский' ? 1 : 0);
+    if (period === 'Имперский') await arms.evaluate((img) => img.decode());
+    await close();
+    if (period === 'Советский') {
+      await page.fill('#rgQuery', '3630256000');
+      assert.equal(await n(), 1);
+      await click('.placeRow[data-era="Современный"] .placeDetails');
+      const flag = page.locator('.recordDialog .recordEra [data-era="Современный"] .eraSymbol');
+      assert.deepEqual(
+        await flag.locator('rect[fill]:not([fill="none"])').evaluateAll((rows) => rows.map((r) => r.getAttribute('fill'))),
+        ['#fff', '#0039a6', '#d52b1e']
+      );
+      assert.match(await page.innerText('.recordEra'), /2003/);
       await close();
+      await page.fill('#rgQuery', '');
     }
-    if (value) assert.equal(await page.locator('.placeRow:not([data-era="' + value + '"])').count(), 0);
   }
-  for (const value of ['uncertain', 'undated', 'Древность']) {
-    assert.equal(await page.locator('.epochPicker option[value="' + value + '"]').count(), 0);
-  }
-  await page.selectOption('.epochPicker select', 'Имперский');
-  await click('.epochPicker button');
+  await page.click('.epochPicker button[value="Дореволюционный"]');
+  await click('.epochPicker button[value=""]');
   assert.equal(await n(), mappedIds.size);
   await click('.layerMenu summary');
   assert.equal(await page.locator('.layerOptions button:visible').count(), 2);
@@ -432,6 +424,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#mapKey');
   assert.equal(await page.innerText('dialog .about h2'), 'Как читать карту');
   assert.equal(await page.locator('dialog .keyLine .eraBadge:visible').count(), 6);
+  assert.equal(await page.locator('dialog .keyLine [data-era="Революция"]').count(), 0);
   assert.equal(await page.locator('dialog .byline').count(), 0);
   await close();
   await click('#info');
@@ -453,18 +446,13 @@ test('Автономный атлас в браузере', async (t) => {
     177
   );
   assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 6);
-  assert.match(await page.innerText('dialog .about'), /опубликовано 636 мест/);
+  assert.match(await page.innerText('dialog .about'), /опубликовано 901 мест/);
   await close();
   await click('#atlasOptions');
   for (const [label, total] of [
-    ['Ссылка на областной каталог', countMapped(Object.keys(load('data/heritage')))],
-    ['Галереи храмов', 12],
-    ['С описанием Викигида', countMapped(Object.keys(load('data/supplement').notes))],
-    ['С фото на Викискладе', countMapped(commons)],
-    ['Архивные фото на PastVu', countMapped(withPastVu)],
-    ['Снимки в радиусе 100 м', countMapped(near.map(([id]) => id))],
-    ['Архивные фото по ссылке', countMapped(linked.map(([id]) => id))],
-    ['Фото до 1990 года и с 2000 года', 15],
+    ['Снимки с 2020 года', visible.filter((o) => o.recent).length],
+    ['Несколько изображений', visible.filter((o) => o.pictureCount > 1).length],
+    ['Фото до 1990 года и с 2000 года', visible.filter((o) => o.pair).length],
   ]) {
     await page.selectOption('#rgState', label);
     assert.equal(await n(), total);
@@ -483,11 +471,11 @@ test('Автономный атлас в браузере', async (t) => {
   await page.waitForSelector('#photoViewer', { state: 'detached' });
   await click('.recordNav [data-section=photos]');
   assert.equal(await page.locator('dialog .thenNow img').count(), 2);
-  assert.equal(await page.locator('dialog .timeViews img').count(), 2);
+  assert.equal(await page.locator('dialog .timeViews img').count(), 3);
   await click('dialog .thenNow button');
   await page.waitForSelector('#photoViewer[open]');
   await page.keyboard.press('ArrowRight');
-  assert.match(await page.innerText('.viewerBar'), /^2 из 5/);
+  assert.match(await page.innerText('.viewerBar'), /^2 из 6/);
   await click('.viewerImage');
   assert.equal(await page.getAttribute('.viewerImage', 'aria-pressed'), 'true');
   await click('#photoViewer [aria-label="Уместить снимок"]');
@@ -497,7 +485,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.isVisible('.recordDialog'), true);
   await page.goForward();
   await page.waitForSelector('#photoViewer[open]');
-  assert.match(await page.innerText('.viewerBar'), /^2 из 5/);
+  assert.match(await page.innerText('.viewerBar'), /^2 из 6/);
   await page.keyboard.press('Escape');
   await page.waitForSelector('#photoViewer', { state: 'detached' });
   assert.equal(await page.isVisible('.recordDialog'), true);

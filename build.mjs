@@ -128,6 +128,9 @@ function copyPersonal(folder, name) {
   return url;
 }
 const validIds = new Set(catalog.map((x) => x.id));
+for (const entry of data.region.library) {
+  if (entry.sheet) entry.sheet.src = image('collection/' + entry.sheet.file);
+}
 for (const [id, items] of Object.entries(data.collection)) {
   if (!validIds.has(id)) throw Error(id);
   for (const item of items) {
@@ -477,6 +480,19 @@ if (!local) {
       meta.note = 'На Викискладе указан 1869 год. Тогда подготовили проект вокзала, а в эксплуатацию его ввели в 1871 году. Точная дата съёмки неизвестна.';
       meta.url = 'https://dzv.rzdsupport.ru/stations/borisoglebsk';
       meta.label = 'Дирекция железнодорожных вокзалов';
+    } else if (entry.file === 'collection/138918078.jpg') {
+      meta.note = 'На общем виде станции различимы пути и служебные постройки. Точная дата съёмки неизвестна.';
+      meta.url = frame.book;
+      meta.label = 'Альбом видов железной дороги, лист 11';
+    } else if (frame?.basis?.startsWith('railway-guide-')) {
+      const issue = frame.basis === 'railway-guide-1900' ? 2 : 3;
+      meta.note = `Выпуск ${issue} путеводителя вышел в ${frame.dateText} году. Снимок мог быть сделан раньше. В скане это лист ${frame.folio}.`;
+      meta.url = frame.book;
+      meta.label = frame.printedPage
+        ? 'НЭБ · «Спутник пассажира», с. ' + frame.printedPage
+        : 'НЭБ · «Спутник пассажира», вкладка после с. 226';
+      if (!frame.printedPage) meta.note = 'План опубликован в третьем выпуске путеводителя в 1899 году. В скане это лист ' + frame.folio + '.';
+      meta.originalSize = createHash('sha1').update(read('data/' + entry.file)).digest('hex') === entry.originalSha1;
     } else if (frame?.basis === 'nikitin-1913') {
       meta.note = 'И. С. Никитин. Полное собрание сочинений. 3-е изд. Москва, А. С. Панафидина, 1913. Фотограф не указан. Год издания задаёт верхнюю границу даты снимка.';
       meta.url = frame.book;

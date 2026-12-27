@@ -9,6 +9,18 @@ const names = localityIndex(local, renames);
 const search = addressIndex(catalog, renames, 'Воронеж');
 const ids = (q) => [...search(q)].map((o) => o.id);
 
+test('Богучар и Бутурлиновка — частичные названия не распространяются на всю улицу', () => {
+  const former = (id) => catalog.find((o) => o.id === id).former?.map((row) => row.before) || [];
+  assert.ok(former('3630572000').includes('Никольская улица'));
+  assert.ok(former('3600120000').includes('Малая Ильинская улица'));
+  assert.ok(former('3600000407').includes('Штанькова улица'));
+  const boguchar = catalog.filter((o) => o.town === 'Богучар');
+  assert.ok(boguchar.every((o) => !former(o.id).includes('Большая Ильинская улица')));
+  const sections = renames.filter((r) => r.place === 'Богучар' && r.before === 'Большая Ильинская улица');
+  assert.deepEqual(sections.map((r) => r.after).sort(), ['улица Карла Маркса', 'улица Урицкого']);
+  assert.ok(sections.every((r) => r.scope === 'section'));
+});
+
 test('Область — источники, территория и тип поселения проверяются для каждой связи', () => {
   const regions = new Set();
   for (const row of renames.filter((r) => r.scope)) {
@@ -53,6 +65,9 @@ test('Одноимённые сёла и город Лиски не наслед
   const liski = local.filter((x) => x[0] === 'Лискинский' && x[1] === 'Лиски');
   assert.ok(liski.find((x) => x[2] === 'город').names.some((r) => r.before === 'город Георгиу-Деж'));
   assert.deepEqual(liski.find((x) => x[2] === 'село').names.map((r) => r.before), ['Петропавловка']);
+  assert.ok(liski.find((x) => x[2] === 'село').names[0].aliases.includes('Петропавловская слобода'));
+  assert.ok(!liski.find((x) => x[2] === 'город').names.some((r) => r.aliases?.includes('Петропавловская слобода')));
+  assert.match(names('Лискинский', 'Щучье').search, /Переезжая/);
   assert.ok(names('Новоусманский', 'Новая Усмань').search.includes('Усмань Собакина'));
 });
 
@@ -176,7 +191,11 @@ test('Село Отрожки, станция Отрожка и соседние
 test('Уточнённые виды комплексов помечены как частичные, архивные фото остаются ссылками', () => {
   const stories = data('stories');
   assert.match(stories['3630106003'].photoReport.label, /часть ограды/);
-  assert.match(stories['3630267000'].photoReport.label, /за деревьями/);
+  const buildings = new Map(data('history').catalog.map(o => [o.id, o]));
+  const left = buildings.get('3630267000');
+  assert.equal(left.image, buildings.get('3600317000').image);
+  assert.match(left.imageCaption, /за деревьями слева от ворот/);
+  assert.equal(stories[left.id].photoReport, undefined);
   assert.ok(data('imperial-photos')['3600048000'].some((x) =>
     x.url === 'https://pastvu.com/p/1377555' && x.title.includes('1915')));
 });
@@ -218,4 +237,42 @@ test('Загребайловка ведёт к Луговому в Богуча�
   assert.equal(town.names[0].date, '1959');
   assert.ok(!names('Новоусманский', 'Луговое'));
   assert.ok(catalog.some(o => o.id === '3600000673' && o.town === town.city));
+});
+
+test('Старые названия селений и одного участка переулка не переходят на соседей', () => {
+  assert.equal(names('Острогожский', 'Рыбное').former, 'Рибенсдорф');
+  assert.equal(names('Аннинский', 'Анна').former, 'Анненск');
+  assert.equal(names('Павловский', 'Елизаветовка').former, 'Гаврильская слобода');
+  assert.notEqual(names('Острогожский', 'Елизаветовка')?.former, 'Гаврильская слобода');
+  const lane = catalog.filter((o) => o.streetAliases?.includes('переулок Кащенко') ||
+    o.former?.some((item) => item.before === 'переулок Кащенко'));
+  assert.deepEqual(lane.map((o) => o.id), ['3630341002']);
+  for (const before of ['слобода Песковатка', 'слобода Лысогорка', 'Казацкая слобода']) {
+    assert.ok(renames.some((r) => r.before === before && r.scope === 'section'));
+    assert.ok(!catalog.some((o) => o.former?.some((item) => item.before === before)));
+  }
+});
+
+test('Бывшие площади Борисоглебска ограничены подтверждёнными адресами', () => {
+  for (const before of ['Новособорная площадь', 'Хлебная площадь']) {
+    const place = renames.find((r) => r.before === before && r.place === 'Борисоглебск');
+    const linked = catalog.filter((o) => o.former?.some((r) => r.before === before && r.place === place.place));
+    assert.deepEqual(linked.map((o) => o.id).sort(), [...place.only].sort());
+    assert.ok(!place.only.includes('3630709000'));
+  }
+});
+
+test('Старые имена городов и местные названия Россоши не подменяют современные адреса', () => {
+  const town = names('Острогожский', 'Острогожск');
+  assert.match(town.search, /Новый Черкасский город/);
+  assert.match(town.search, /Рыбный/);
+  assert.doesNotMatch(names('Острогожский', 'Рыбное').search, /Рыбный/);
+  assert.equal(names('Бобровский', 'Бобров').former, 'Бобровская слобода');
+  assert.notEqual(names('Нижнедевицкий', 'Бобров')?.former, 'Бобровская слобода');
+  assert.equal(names('Борисоглебск', 'Селома').former, 'Селама');
+  assert.equal(names('Борисоглебск', 'Богана').former, 'Боганы');
+  assert.ok(!names('Борисоглебск', 'Калинино'));
+  const sections = renames.filter((r) => r.place === 'Россошь' && r.scope === 'section');
+  assert.ok(sections.some((r) => r.before === 'Калитва'));
+  assert.ok(!catalog.some((o) => o.former?.some((n) => sections.includes(n))));
 });

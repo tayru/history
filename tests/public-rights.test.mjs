@@ -196,7 +196,7 @@ test('Публичная папка содержит только материа
   assert.doesNotMatch(pages.get('sitemap.xml'), /places\/3640133000/);
   assert.doesNotMatch(pages.get('streets/bolshaya-dvoryanskaya/index.html'), /3640133000|3600097000/);
   assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
-  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 38);
+  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 40);
   for (const [path, content] of pages) {
     assert.doesNotMatch(content, /<(img|script|iframe)\b/i);
     assert.equal(readFileSync('dist/web/' + path, 'utf8'), content);
@@ -214,6 +214,14 @@ test('Публичная папка содержит только материа
     else {
       assert.equal(existsSync(new URL('../data/' + file, import.meta.url)), false);
       assert.equal(item.url, linked[file].url);
+      const { audit, copySha256 } = linked[file];
+      if (audit) {
+        assert.equal(audit.file, file);
+        assert.equal(audit.license, item.license);
+        assert.match(audit.revision, /^https:\/\/commons\.wikimedia\.org\/w\/index\.php\?oldid=\d+$/);
+        assert.match(audit.responseSha256, /^[a-f0-9]{64}$/);
+        assert.match(copySha256, /^[a-f0-9]{64}$/);
+      }
       if (['images/3630245000.jpg', 'images/3630257000.jpg'].includes(file)) {
         assert.match(item.url, /^https:\/\/ru\.wikivoyage\.org\/wiki\/Файл:/);
         assert.match(linked[file].warning, /^https:\/\/ru\.wikivoyage\.org\/w\/index\.php\?oldid=\d+$/);
@@ -221,7 +229,7 @@ test('Публичная папка содержит только материа
       } else {
         assert.ok(item.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
       }
-      assert.ok(links.has(item.url), file);
+      assert.equal(links.has(item.url), !linked[file].mismatch, file);
     }
   }
   assert.equal(Object.keys(built.heritage).length, 908);

@@ -103,8 +103,8 @@ test('Проверка общественного достояния привя�
   const { evidence } = json('data/source-audit.json');
   const ledger = new Map(evidence.map((x) => [x.file, x]));
   const live = evidence.filter((x) => x.license === 'Public domain');
-  assert.equal(Object.keys(pd).length, 92);
-  assert.equal(live.length, 73);
+  assert.equal(Object.keys(pd).length, 101);
+  assert.equal(live.length, 82);
   for (const [key, r] of Object.entries(pd)) {
     if (r.basis === 'link-only') {
       assert.equal(r.source, blocked[key].url);
@@ -143,7 +143,10 @@ test('Уточнения дат постройки привязаны к исх�
     assert.ok(construction.note && construction.catalogYear);
     assert.equal(construction.catalogYear, places.get(id).year);
     assert.equal(new URL(url).hostname, 'vrn-heritage.ru');
-    assert.ok(text.includes(construction.year.split(' ')[0]));
+    const normalized = text.replace(/концом XIX века/g, 'кон. XIX в.').replace(/1880-м годам/g, '1880-е гг.');
+    if (['кон. XIX в.', '1880-е гг.'].includes(construction.year))
+      assert.ok(normalized.includes(construction.year), id);
+    else assert.ok(text.includes(construction.year.split(' ')[0]), id);
   }
   assert.equal(stories['3630067000'].construction.year, '1907–1908 гг.');
   assert.equal(stories['3632735000'].construction.year, '1883–1884 гг.');
@@ -171,6 +174,15 @@ test('Репное и Таврово — фасады относятся тол�
 test('Борисоглебск — дата проекта не подменяет дату съёмки вокзала', () => {
   const view = pilot.collection['3600000706'].find(v => v.file === '138918076');
   assert.equal(view.date, 'вторая половина XIX века');
+  const views = pilot.collection['3600000706'];
+  const facade = views.find(v => v.file === '197522841');
+  const yard = views.find(v => v.file === '138918078');
+  assert.equal(facade.date, 'не позднее 1899 года');
+  assert.equal(facade.author, 'В. Чеховский');
+  assert.ok(!facade.context && pilot.cardNotes[facade.url].originalSize);
+  assert.match(pilot.cardNotes[facade.url].label, /217/);
+  assert.equal(yard.context, true);
+  assert.match(pilot.cardNotes[yard.url].label, /лист 11/);
   assert.match(pilot.cardNotes[view.url].note, /проект вокзала/);
   assert.equal(pilot.cardNotes[view.url].url, 'https://dzv.rzdsupport.ru/stations/borisoglebsk');
 });
@@ -239,7 +251,9 @@ test('Исключённые сетевые фото доступны тольк
   }
   assert.equal(
     withheld.size,
-    35 +
+    json('data/empire/photo-holds.json').length +
+      json('data/empire/rights-review.json').summary.withheld +
+      secondary.summary.withheld +
       bulk.summary.withheld +
       Object.values(subjects.records).filter((s) => s.status === 'link-only').length
   );
@@ -303,5 +317,37 @@ test('Пары из Воронежа ссылаются только на ост
       assert.equal(f.src, match.src || match.url);
       assert.equal(f.url, match.source || match.url);
     }
+  }
+});
+
+test('Борисоглебск — банк и гимназия сверены по разным листам издания 1899 года', () => {
+  for (const [id, file, page, scan] of [
+    ['3630713000', '197522836', 231, 251],
+    ['3600535000', '197522837', 235, 255],
+  ]) {
+    const view = pilot.collection[id].find(x => x.file === file);
+    const note = pilot.cardNotes[view.url];
+    assert.equal(view.date, 'не позднее 1899 года');
+    assert.equal(view.author, 'В. Чеховский');
+    assert.ok(note.label.endsWith('с. ' + page) && note.note.includes('лист ' + scan + '.'));
+    assert.equal(pd['collection/' + file + '.jpg'].folio, scan);
+  }
+});
+
+test('Библиотека отделена от карточек, номера листов обоих путеводителей сохранены', () => {
+  for (const [file, folio] of [['197522846', 245], ['197522844', 243]]) {
+    const item = pilot.region.library.find(x => x.sheet?.file === file);
+    assert.equal(item.sheet.src, 'collection/' + file + '.jpg');
+    assert.equal(pd[item.sheet.src].folio, folio);
+    assert.ok(!pilot.cardNotes[item.url].label.includes('null'));
+    assert.ok(!Object.values(pilot.collection).flat().some(v => v.file === file));
+  }
+  for (const [id, file, folio] of [
+    ['3600198000', '197513288', 147], ['3632370000', '197513293', 159], ['3630290000', '197513307', 195],
+  ]) {
+    const view = pilot.collection[id].find(x => x.file === file);
+    assert.equal(view.date, 'не позднее 1900 года');
+    assert.match(pilot.cardNotes[view.url].note, /Выпуск 2.*1900/);
+    assert.equal(pd[view.src].folio, folio);
   }
 });

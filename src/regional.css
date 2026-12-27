@@ -88,3 +88,14 @@
 .rgEntry .rgActions button,.rgEntry .rgActions a{min-height:30px}
 #rgList .hdate{line-height:1.45}
 .rgTabs button{border-bottom-width:2px}
+
+.libEntry .librarySheet {
+  position: relative; display: block; width: min(100%, 460px); padding: 0;
+  margin: 12px 0; border: 1px solid var(--line); background: #f3efe6; cursor: zoom-in;
+}
+.librarySheet img { display: block; width: 100%; height: 224px; object-fit: contain; }
+.librarySheet span {
+  position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center;
+  gap: 6px; padding: 7px 10px; font-size: 13px; border-radius: 4px; background: #202830; color: white;
+}
+.librarySheet svg { width: 16px; height: 16px; }

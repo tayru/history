@@ -153,6 +153,40 @@
   color: var(--claret);
   font-weight: 700;
 }
+.museumExhibit {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #ded8ce);
+}
+.museumExhibit h3 {
+  margin: 0 0 10px;
+}
+.exhibitBody {
+  display: grid;
+  grid-template-columns: minmax(84px, 30%) 1fr;
+  align-items: start;
+  gap: 14px;
+}
+.exhibitBody button {
+  cursor: zoom-in;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.exhibitBody img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+.exhibitBody strong {
+  font-size: 13px;
+}
+.exhibitBody p {
+  margin: 4px 0 0;
+}
+.museumExhibit .hsource {
+  margin: 6px 0 0;
+}
 .contextImages {
   border-top: 1px solid var(--line);
   margin-top: 16px;

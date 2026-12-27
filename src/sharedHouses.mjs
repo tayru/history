@@ -32,6 +32,9 @@ export function bridgePhotos(place, collection, images) {
 
 // A photo reviewed for a second card is tied to one file, never to the full gallery.
 const relatedViews = {
+  3610053002: ['3610052000', '28631097', 'Балкон главного дома усадьбы Веневитиновых со стороны сада.'],
+  3630269002: ['3600307000', '73073935', 'Справа видны окно и карниз одноэтажного дома Снопова. Вход слева относится к соседнему дому.'],
+  3630106003: ['3630106000', '43778419', 'Ограда усадьбы Глущенко справа от дома. На решётке виден ряд металлических колец.'],
   3600334000: ['3600334002', '43771674', 'Ворота усадьбы архитектора Афанасьева на улице Освобождения Труда'],
   3630327000: ['3600038000', '43772418', 'Один из корпусов Синицынских казарм. Улица Цюрупы, 5, литера А'],
   3640016001: ['3640016000', '63808872', 'Железнодорожные мастерские Воронежско-Козловской дороги. Общий вид, около 1868 года.'],
@@ -42,8 +45,33 @@ const relatedViews = {
   3640008003: ['3630018000', '43818336', 'Справа видны ограда с калиткой и ворота завода. Свечной переулок, 1'],
 };
 
+// Only reviewed overview files, never the entire gallery. They do not qualify a
+// component for publication, replace its cover, or enter photo comparisons.
+const ensembleViews = {
+  3630169000: { 21739980: 'Конный завод в Хлебном' },
+  3630270000: { 116148648: 'Дом священнослужителя и флигель на Въезжей улице, 6–8' },
+  3600210000: { 95229233: 'Ансамбль Воскресенского собора в Новохопёрске' },
+  3630271000: {
+    59066692: 'Торговые ряды со стороны тротуара на улице 25 Октября',
+    116472082: 'Фасады торговых рядов на улице 25 Октября',
+  },
+  3630107000: { 43768907: 'Покровский девичий монастырь на улице Рабочий Городок' },
+};
+const parentByPart = new Map(Object.keys(ensembleViews).flatMap(parent =>
+  groups[parent].map(id => [id, parent])
+));
+
 export function recordPhotos(collection, id) {
-  const own = collection[id] || [];
+  const own = [...(collection[id] || [])];
+  const parent = parentByPart.get(id);
+  if (parent) {
+    for (const photo of collection[parent] || []) {
+      const title = ensembleViews[parent][photo.file];
+      if (title && !photo.context && !own.some(v => v.file === photo.file)) {
+        own.push({ ...photo, title, context: true, ensemble: parent });
+      }
+    }
+  }
   if (Object.hasOwn(relatedViews, id)) {
     const [part, file, title, context] = relatedViews[id];
     const photo = collection[part]?.find((v) => v.file === file && !v.context);

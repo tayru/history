@@ -84,7 +84,11 @@ test('Сверка охватывает исходные привязки и FAL
 
 test('Спорные снимки недоступны через обе галереи, но исходная ссылка сохранена', () => {
   const held = Object.entries(records).filter(([, r]) => r.status === 'link-only');
-  assert.equal(held.length, 12);
+  assert.equal(held.length, 13);
+  const school = records['361610519800005'];
+  assert.equal(school.status, 'link-only');
+  assert.equal(school.originalSha1, blocked['images/3631656000.jpg'].originalSha1);
+  assert.deepEqual(school.reasons, ['local-original-on-hold']);
   assert.equal(held.length, summary.withheld);
   const published = new Set([
     ...Object.values(main).map((m) => filename(m.credit[0])),

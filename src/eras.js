@@ -34,7 +34,7 @@ export const eras = {
     soft: '#f8e3ee',
   },
   Советский: {
-    range: '1923–1991',
+    range: '1917–1991',
     name: 'Советская эпоха',
     color: '#ac372b',
     soft: '#fae8df',

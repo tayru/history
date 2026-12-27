@@ -98,13 +98,15 @@ export function useExternalLinks(data, catalog, index) {
     const ref = linked['images/' + index[o.image] + '.jpg'];
     const links = [];
     if (ref) {
-      links.push([o.title, ref.url]);
+      // A neighbouring monument must not be offered as a photo of this site.
+      if (!ref.mismatch) links.push([o.title, ref.url]);
       delete o.image;
     }
     if (data.collection[o.id])
       data.collection[o.id] = data.collection[o.id].filter((v) => {
-        if (!linked['collection/' + v.file + '.jpg']) return true;
-        links.push([v.title, v.url]);
+        const entry = linked['collection/' + v.file + '.jpg'];
+        if (!entry) return true;
+        if (!entry.mismatch) links.push([v.title, v.url]);
         return false;
       });
     if (links.length) o.externalPhotos = links;
@@ -161,7 +163,35 @@ const nikitinFolios = {
   46: '821baa8b05fd7990ebb2190bbd106225e6f62c67dd9a9e9adfe1dd702a6ac3f1',
   47: '6e5f428427479b3311e54db9dcdef7473372da1ebbb0b286a3c6f8660ebcd665',
 };
+// Printed page, scan page and original file hash were matched against the 1899 edition.
+const secondIssue = {
+  'collection/197513288.jpg': [119, 147, '5bc370078c65072b89e2eea7cd52ba02737c02a6'],
+  'collection/197513293.jpg': [131, 159, 'e44cf962ee97dd0ce3807a6d59d1d423424bdbfb'],
+  'collection/197513307.jpg': [167, 195, '7b9e2767092d82720d54130c2525bf4940a61e90'],
+};
+const guidePlates = {
+  'collection/197522844.jpg': [225, 243, '2c3ab3747a52b5df68e285a2713ef2e603eda607'],
+  'collection/197522846.jpg': [null, 245, '271fd6d72b590d73be73d798dd603ac7351b833f'],
+  'collection/197522836.jpg': [231, 251, '0b759da2b76b8c0f4cac2c06d472b4d016f771c3'],
+  'collection/197522837.jpg': [235, 255, '570e89a71ac17c4ad998b2d55234d11c56733c1c'],
+  'collection/197522841.jpg': [217, 235, '55aaf94220d5a452a86d30f958a49ba59f72f968'],
+};
 function reviewedBasis(key, r) {
+  const second = Object.hasOwn(secondIssue, key);
+  const plate = second ? secondIssue[key] : guidePlates[key];
+  if (plate || r.basis?.startsWith('railway-guide-')) {
+    const year = second ? '1900' : '1899';
+    return !!plate && r.basis === 'railway-guide-' + year &&
+      r.template === 'PD-RusEmpire' && r.dateText === year &&
+      r.book === 'https://rusneb.ru/catalog/000199_000009_00396316' + (second ? '1/' : '0/') &&
+      r.scan === 'https://commons.wikimedia.org/?curid=' + (second ? '197393309' : '138413203') &&
+      r.scanSha1 === (second ? 'f477ca301f4658f6c4218354823958df8a06c722' : '2a2f8c5a9bd7d4654f52955e92ca0700981a18a4') &&
+      r.printedPage === plate[0] && r.folio === plate[1] && r.originalSha1 === plate[2];
+  }
+  if (key === 'collection/138918078.jpg')
+    return r.basis === 'scherer' && r.plate === 11 && r.template === 'PD-RusEmpire' &&
+      r.originalSha1 === 'c53685771f693a02b193c05c4a5501a77154247e' &&
+      r.book === 'https://and110.ucoz.ru/DR/19/sam01.html';
   if (r.basis === 'nikitin-1913' || Object.hasOwn(nikitinPlates, key))
     return r.basis === 'nikitin-1913' && r.template === 'PD-RusEmpire' &&
       Object.hasOwn(nikitinPlates, key) && r.folio === nikitinPlates[key] &&

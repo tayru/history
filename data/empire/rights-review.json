@@ -5,8 +5,8 @@
     "legacy": 619,
     "fal": 247,
     "creditChanged": 249,
-    "verified": 853,
-    "withheld": 12
+    "verified": 852,
+    "withheld": 13
   },
   "records": {
     "771710804490105": {
@@ -12058,8 +12058,10 @@
       "license": "CC BY-SA 4.0",
       "terms": "https://creativecommons.org/licenses/by-sa/4.0",
       "credit": "Volk890",
-      "status": "verified",
-      "reasons": [],
+      "status": "link-only",
+      "reasons": [
+        "local-original-on-hold"
+      ],
       "basis": "self",
       "revision": "https://commons.wikimedia.org/w/index.php?oldid=1194677824",
       "originalSha1": "631eb84f5288a2104d8ab09c24d78574737c3b68",

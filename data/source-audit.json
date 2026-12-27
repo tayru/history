@@ -1,5 +1,5 @@
 {
- "creditsSha256": "6e50c55c5fbc297dca3436be3dc774eeb23be00148752fc848ef26db19cb1233",
+ "creditsSha256": "4e310c02bb942ca200de993a296bed0b285b7e9f016e9173012d918514f64bcc",
  "evidence": [
   {
    "file": "0.jpg",
@@ -2023,32 +2023,6 @@
    "responseSha256": "0ef58da50fffc8c1a60e3a29b908a761f9a254d3bce5e25ca757a3e31a10b37f"
   },
   {
-   "file": "collection/110561424.jpg",
-   "checked": "2026-12-26T12:27:15Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1193555628",
-   "originalSha1": "ebb80ff094f468a03ecb7754b751ee58f9b05f63",
-   "sourceTitle": "Помятный комплекс на День Победы",
-   "license": "CC BY-SA 4.0",
-   "artist": "Greta Aleksandrovna2",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "43586ccf5c90aba7a8c61632737d9ead1be876150fd6c6b0d4fff3e22a0b8398"
-  },
-  {
-   "file": "collection/110561425.jpg",
-   "checked": "2026-12-26T12:27:15Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1081740397",
-   "originalSha1": "b0367b0fcb9bdae4f68615a095f382aeba2fbbd8",
-   "sourceTitle": "Памятный монумент",
-   "license": "CC BY-SA 4.0",
-   "artist": "Greta Aleksandrovna2",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "d3c2859e5b39552cc7c065a9f2b99a28cc41b2e3b634f1df9956c5d970671f4e"
-  },
-  {
    "file": "collection/110561618.jpg",
    "checked": "2026-12-26T12:27:15Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1192840132",
@@ -2855,32 +2829,6 @@
    "responseSha256": "85edddc81c368d09e26a3a79d86cdd4ea19a756b64710fe5a1960b378d48546a"
   },
   {
-   "file": "collection/116508133.jpg",
-   "checked": "2026-12-26T12:27:21Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393250",
-   "originalSha1": "a0b7d90a29fdb3e93d569fad59281246eff2f4e1",
-   "sourceTitle": "7467.1. Kamenka-Sadovka. Memorial",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "0ac0d10b4ec7636f283f6ada3601163a0da9598f48e712d91fa5228f143762d8"
-  },
-  {
-   "file": "collection/116508135.jpg",
-   "checked": "2026-12-26T12:27:21Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393267",
-   "originalSha1": "e6f504a2f0a1f30d8f92e4a42ef4a02d9f71fed6",
-   "sourceTitle": "7467.3. Kamenka-Sadovka. Memorial",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "8ce1864b4b643451e5196a6ff4240e4e7e499dc1efb70be1d19271dfdeea5dd5"
-  },
-  {
    "file": "collection/116531661.jpg",
    "checked": "2026-12-26T12:27:21Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=991396153",
@@ -2892,6 +2840,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "1839121971791e5c5d874d5f300b7e362480c813f5e7f8ffd1e80272b38aa09f"
+  },
+  {
+   "file": "collection/116531662.jpg",
+   "checked": "2026-12-27T17:00:27Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=991395429",
+   "originalSha1": "31e420d50fb123c47241a7d0dba348724ec34644",
+   "sourceTitle": "7474. Novokhopyorsk. Lenin Street, 37",
+   "license": "CC BY-SA 4.0",
+   "artist": "GAlexandrova",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "8d255c97147e4acc183f3c525d6cea8678519066ea2a710be30fd07bd20a439e",
+   "conversion": {
+    "copySha256": "f55e8e41413ff7717433c3c0cf575f7247d57af51f5b0db75fbf120bfe95625b",
+    "resized": true
+   }
   },
   {
    "file": "collection/116531779.jpg",
@@ -3582,6 +3547,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "763c6895d9b9a28c857bdddb814241c633f67e16503bc131c67040abda5e72df"
+  },
+  {
+   "file": "collection/126625552.jpg",
+   "checked": "2026-12-27T16:06:55Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1111123128",
+   "originalSha1": "dfb31d6701699e6c3c73b6507ab777fd433efa44",
+   "sourceTitle": "Pavlovsk. Teachers College P7220750 2575",
+   "license": "CC BY-SA 4.0",
+   "artist": "Alexxx1979",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "dbbfb5c22c838c3a9884cae19bb153988bdacfd17dff72ad2cb69081369bb048",
+   "conversion": {
+    "copySha256": "0439158bd8d955bc5a2a3ec17f82e50a58d7d8851f686286dbe0a209942f89ff",
+    "resized": true
+   }
   },
   {
    "file": "collection/126942573.jpg",
@@ -4751,30 +4733,36 @@
    "responseSha256": "cfa4b726762cdae915f13e170ed58d45e36603c8c78f9e3a58f911bcd2cd4504"
   },
   {
-   "file": "collection/141233750.jpg",
-   "checked": "2026-12-26T12:27:30Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1028804309",
-   "originalSha1": "4271a9830764cff4c5e9c39cc6c6319ccbde3840",
-   "sourceTitle": "Russkaya-trostyanka-1137369",
-   "license": "CC BY-SA 4.0",
-   "artist": "Volk890",
-   "note": "",
-   "pd": [],
+   "file": "collection/138918078.jpg",
+   "checked": "2026-12-27T18:29:57Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262081765",
+   "originalSha1": "c53685771f693a02b193c05c4a5501a77154247e",
+   "sourceTitle": "Album of views of the Gryaze-Tsaritsyn railway. Part 1. 11 General view of Borisoglebsk station",
+   "license": "Public domain",
+   "artist": "фотографы Шерер, Набгольц и К°",
+   "note": "Без слова «фотографы»",
+   "pd": [
+    "PD-RusEmpire"
+   ],
    "objectWarning": false,
-   "responseSha256": "61105acf9e58391d0436b583d7eba945c038c70774766e420baad607a7659ccf"
+   "responseSha256": "4ff68b855aba6ee98a578aae52d1377c8695c5881391e6a4d1daf6761fd9fe99"
   },
   {
-   "file": "collection/141233751.jpg",
-   "checked": "2026-12-26T12:27:30Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1073712027",
-   "originalSha1": "0dd4c1a1fae8bc68ac4ae92850e797ebb4a80b71",
-   "sourceTitle": "Russkaya-trostyanka-1137370",
+   "file": "collection/142728727.jpg",
+   "checked": "2026-12-27T13:58:00Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1045049136",
+   "originalSha1": "6743e3d4a3f1dc98b6077b313091268d78cc0c8e",
+   "sourceTitle": "2J7A4210",
    "license": "CC BY-SA 4.0",
-   "artist": "Volk890",
+   "artist": "Spb600100",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "757a447504093fe0c2481bbc1d62afd30ee2a50232d8412f903c761389aa446c"
+   "responseSha256": "14860875797f16edbbe50c10b478653b74640421f007df611228eb15a0925741",
+   "conversion": {
+    "copySha256": "590ba36370be0ef98900d809edfb473503f83f6494158f0f5aaab6e99aefeb5d",
+    "resized": false
+   }
   },
   {
    "file": "collection/142986775.jpg",
@@ -4827,6 +4815,19 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "f49fc5d9eb4df8e1e3ff2e024fcfbe99c1abed672db8dc620736df4d91a19d98"
+  },
+  {
+   "file": "collection/15085074.jpg",
+   "checked": "2026-12-27T20:14:34Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1131078569",
+   "originalSha1": "48a3f4766c0cbe8956157ae50069dee38032f95f",
+   "sourceTitle": "Hlebnoe in march",
+   "license": "CC BY-SA 3.0",
+   "artist": "Шалин",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "5f06ce0a68de02ca7249e3bd292ddd6d757570f514b1921c095d13db9a1595ad"
   },
   {
    "file": "collection/15223488.jpg",
@@ -5154,32 +5155,6 @@
    "responseSha256": "ff1ce665fc94f53fd6c2d71e8b9937b15f1e3a61f53e611dd8c36874471cdbf5"
   },
   {
-   "file": "collection/152952171.jpg",
-   "checked": "2026-12-26T12:27:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=927041390",
-   "originalSha1": "39927889b1455d942800fb0d7bce78ae256010bd",
-   "sourceTitle": "Selyavnoe-Vtoroe-001",
-   "license": "CC BY-SA 4.0",
-   "artist": "Alexander Novikov",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "47e0ea923c5e5320e0d36e432c518c6d9283c5424cd4629061f3cd22ed467311"
-  },
-  {
-   "file": "collection/152952271.jpg",
-   "checked": "2026-12-26T12:27:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=927041406",
-   "originalSha1": "db69de5fdb9fccb84180bae345a3cf9b03c595ca",
-   "sourceTitle": "Selyavnoe-Vtoroe-002",
-   "license": "CC BY-SA 4.0",
-   "artist": "Alexander Novikov",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "7acfd9d843e4a0ab39d86a3d3a8f90b005b606bbc2e6c22de3c29349b93632fc"
-  },
-  {
    "file": "collection/152952379.jpg",
    "checked": "2026-12-26T12:27:33Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1313250091",
@@ -5217,19 +5192,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "e94af9bab6f793349a5010089befcb51a05698681dae870d31fad2a62f5e113b"
-  },
-  {
-   "file": "collection/152952856.jpg",
-   "checked": "2026-12-26T12:27:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1027899262",
-   "originalSha1": "7e5881974ee6d9b4c2c73dbe1ff9a6988856a336",
-   "sourceTitle": "Selyavnoe-Vtoroe-006",
-   "license": "CC BY-SA 4.0",
-   "artist": "Alexander Novikov",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "b0b635dd679e1c3c9825a4ceea4a89951e23be1b6dc48b13afb20d337d12cc25"
   },
   {
    "file": "collection/153320867.jpg",
@@ -5295,6 +5257,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "b93e837c727dec1265dc0fa2a7e23e82e34cd709d9e07b5060060be07c572f9a"
+  },
+  {
+   "file": "collection/157357938.jpg",
+   "checked": "2026-12-27T16:42:34Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1319106922",
+   "originalSha1": "cbb5161b34d78c9a3e8a173ac3783c96d65cf08f",
+   "sourceTitle": "Medvedev's trip to Voronezh Oblast (2010-09-06) 17",
+   "license": "CC BY 3.0",
+   "artist": "kremlin.ru",
+   "note": "Выбрана CC BY 3.0 из двух лицензий в описании файла. Шаблон Kremlin.ru для материалов 2010 года, Wikimedia VRT #2008100310034004.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "d953847d46a536fb680e2539270892f37d6e87d810972653ebcaa318a77b197b",
+   "conversion": {
+    "copySha256": "a6453f8534afafee4606126ece80ca3b45f203121840bcb136f36a82df1309bd",
+    "resized": false
+   }
   },
   {
    "file": "collection/15924456.jpg",
@@ -5741,6 +5720,126 @@
    "responseSha256": "b907be15ba98750d63a6cbd53f25fab0589b29fc1dc5db5d6476d1cd1eafced5"
   },
   {
+   "file": "collection/197513288.jpg",
+   "checked": "2026-12-27T18:45:18Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261569676",
+   "originalSha1": "5bc370078c65072b89e2eea7cd52ba02737c02a6",
+   "sourceTitle": "Дивогорский монастырь, близ гор. Коротояка",
+   "license": "Public domain",
+   "artist": "Чеховский В.",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "8a9c5006a26c91ab11795a2c3425bd7e761576cfcf89f18fcbf5447901c51b5d"
+  },
+  {
+   "file": "collection/197513293.jpg",
+   "checked": "2026-12-27T18:45:18Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261569683",
+   "originalSha1": "e44cf962ee97dd0ce3807a6d59d1d423424bdbfb",
+   "sourceTitle": "По донскому косогору. Столбы. (Большие Дивы)",
+   "license": "Public domain",
+   "artist": "Чеховский В.",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "7f111aa22f6675c153af4b935308a8d058328a77be143c8b3bd732254d082ecb"
+  },
+  {
+   "file": "collection/197513307.jpg",
+   "checked": "2026-12-27T18:45:18Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261569693",
+   "originalSha1": "7b9e2767092d82720d54130c2525bf4940a61e90",
+   "sourceTitle": "Станция Новохопёрск",
+   "license": "Public domain",
+   "artist": "Чеховский В.",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "e0e439e793fcfc5d92fcd86a08727b59a982d2ba9e8c70c6bab069af8dd0271e"
+  },
+  {
+   "file": "collection/197522836.jpg",
+   "checked": "2026-12-27T18:37:59Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261572271",
+   "originalSha1": "0b759da2b76b8c0f4cac2c06d472b4d016f771c3",
+   "sourceTitle": "Борисоглебск. Отделение государственного банка",
+   "license": "Public domain",
+   "artist": "В. Чеховский",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "2505c47ddab35bfea56759f765a374d1ef768138e1b842c3768301681499f966"
+  },
+  {
+   "file": "collection/197522837.jpg",
+   "checked": "2026-12-27T18:37:59Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261573899",
+   "originalSha1": "570e89a71ac17c4ad998b2d55234d11c56733c1c",
+   "sourceTitle": "Борисоглебск. Александровская классическая мужская гимназия",
+   "license": "Public domain",
+   "artist": "В. Чеховский",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "f2242eb931314e7afae95e7f4fb345141b209e97ccbc0bee9f7ce1437ac82db7"
+  },
+  {
+   "file": "collection/197522841.jpg",
+   "checked": "2026-12-27T18:29:57Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262081109",
+   "originalSha1": "55aaf94220d5a452a86d30f958a49ba59f72f968",
+   "sourceTitle": "Вокзал на станции Борисоглебск",
+   "license": "Public domain",
+   "artist": "В. Чеховский",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "bb17811911a8d077b1cfff2272a359e8c7218b58beb09badcb9d3e6e7732cdf0"
+  },
+  {
+   "file": "collection/197522844.jpg",
+   "checked": "2026-12-27T18:43:13Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261572484",
+   "originalSha1": "2c3ab3747a52b5df68e285a2713ef2e603eda607",
+   "sourceTitle": "Общий вид города Борисоглебска",
+   "license": "Public domain",
+   "artist": "В. Чеховский",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "bc43d623ee91cdbfaf1465153cf37255acb23a1371e55a89b56a604d20aed361"
+  },
+  {
+   "file": "collection/197522846.jpg",
+   "checked": "2026-12-27T18:43:13Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261573034",
+   "originalSha1": "271fd6d72b590d73be73d798dd603ac7351b833f",
+   "sourceTitle": "План города Борисоглебска",
+   "license": "Public domain",
+   "artist": "В. Чеховский",
+   "note": "",
+   "pd": [
+    "PD-RusEmpire"
+   ],
+   "objectWarning": false,
+   "responseSha256": "d60b3ceae45a5e144c51d189b1dec243947df7f9c4c1bdea49710e94601c3964"
+  },
+  {
    "file": "collection/21000385.jpg",
    "checked": "2026-12-26T12:27:33Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1272754840",
@@ -5843,6 +5942,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "fff69e8d57ba43165c96b72ba358edf0cdc6b81e212ee3a0a2343f44b02a6021"
+  },
+  {
+   "file": "collection/2119921.jpg",
+   "checked": "2026-12-27T15:29:45Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1247385370",
+   "originalSha1": "836e1d0fb461607a55272d8ca803ad89936cfd06",
+   "sourceTitle": "Никольская церковь 15.05.2007",
+   "license": "CC BY-SA 3.0",
+   "artist": "Шалин",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "085d9262444b1cb08d72795162c8dcf7253db40c98b2390ec35212516a66e4ad",
+   "conversion": {
+    "copySha256": "c08c7d75bd645c3c31c35651ce246dfa8685afb1266bb0eaf2366dc49cf0215b",
+    "resized": true
+   }
   },
   {
    "file": "collection/21214521.jpg",
@@ -8316,6 +8432,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "bd2c560d830a9a7607a788d1e007b45a102ed67d76a52bfecbd06eec666aa74a"
+  },
+  {
+   "file": "collection/25078464.jpg",
+   "checked": "2026-12-27T16:06:55Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1216251537",
+   "originalSha1": "f1e208dcd3234ee3fd45fa3fca74988dc7c138c6",
+   "sourceTitle": "Дендропарк посёлка Анна.",
+   "license": "CC BY-SA 3.0",
+   "artist": "Wand666",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "bcb5b17500696c22499777ca47e99ae4b5ee0c83fe8b3769920c8963120bdf5d",
+   "conversion": {
+    "copySha256": "c5d13f7c620ae43d2dab352aa3d70f7ab3bcd040e4a54cf6885c96eb880939d8",
+    "resized": true
+   }
   },
   {
    "file": "collection/28069496.jpg",
@@ -11060,6 +11193,23 @@
    "responseSha256": "b1c95affaf182e4c95ed3ef56eb4599cf26d1e53686f66ee7c521ec721938f22"
   },
   {
+   "file": "collection/36460413.jpg",
+   "checked": "2026-12-27T16:06:55Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1322259202",
+   "originalSha1": "2261fe26378b5cf7219f6e144b87db781fd5732e",
+   "sourceTitle": "Павловская гимназия",
+   "license": "CC BY-SA 4.0",
+   "artist": "Город моего детства",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "3c9ec035a0110eef46392a28b09cfa7ed22196338f5d658ba9d4155955feb04b",
+   "conversion": {
+    "copySha256": "4981f72240e815dadeab0b7ff5ceb256aacd8dd42aa05c426c92f0b90ba6558e",
+    "resized": true
+   }
+  },
+  {
    "file": "collection/36478351.jpg",
    "checked": "2026-12-26T12:28:04Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1244139423",
@@ -12074,19 +12224,6 @@
    "responseSha256": "c886a6a79600e45df53165e1dddcb0cefc20ef470adce2002a95a24f285293b5"
   },
   {
-   "file": "collection/36527561.jpg",
-   "checked": "2026-12-26T12:28:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1225971753",
-   "originalSha1": "f3f16dfc43c057c285d5e4f4aeba333266de63b4",
-   "sourceTitle": "Дендрарий ЛТИ - Тимирязева, 8",
-   "license": "CC BY-SA 3.0",
-   "artist": "Павел Кулинич",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "ddaf87c25c659ed3c0d144ff1304ad0a034d1ed196c75826a235d133d2f9c80f"
-  },
-  {
    "file": "collection/36527717.jpg",
    "checked": "2026-12-26T12:28:07Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1225972798",
@@ -12128,6 +12265,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "7e532bda2fafc97ae23e32c46c5b9e2262bff27b3046237fc021185dba7ceb69"
+  },
+  {
+   "file": "collection/38976525.jpg",
+   "checked": "2026-12-27T13:58:01Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1058498505",
+   "originalSha1": "71bf841653b683c437f952ad4196e06e0758c943",
+   "sourceTitle": "Картинная галерея им. Петра Шолохова в Борисоглебске",
+   "license": "CC BY-SA 4.0",
+   "artist": "Ivan Kotousov",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "42bcd34ceae436aaec94cce27295dd846a51f060abca3964bfb842711cb93446",
+   "conversion": {
+    "copySha256": "d2cc9181bc5b2b61eae0b8ac19132f09960c9e846776f2d28dcc8b0ffcae84d6",
+    "resized": true
+   }
   },
   {
    "file": "collection/39289648.jpg",
@@ -12956,19 +13110,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "f652fec3f309ddebb79325b1a7f109a8a9824fb6571fba908b2f37c141119dfc"
-  },
-  {
-   "file": "collection/43573952.jpg",
-   "checked": "2026-12-26T12:28:11Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246377992",
-   "originalSha1": "cb615698fbfeef01fd23c2c658d2c04d20612acb",
-   "sourceTitle": "Voronezh. Monument to Lenin",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "ba2b66daac5f94d8f80d0602e6d6a11df7ef732cbe92bec44ba07e836fc2cdff"
   },
   {
    "file": "collection/43585035.jpg",
@@ -15532,7 +15673,7 @@
   },
   {
    "file": "collection/43778419.jpg",
-   "checked": "2026-12-26T12:28:20Z",
+   "checked": "2026-12-27T16:42:34Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246795899",
    "originalSha1": "bfa11855db3179d4d950d61d6b4ac4be307616fb",
    "sourceTitle": "Усадьба Н. А. Глущенко",
@@ -15541,7 +15682,11 @@
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "1e06f6509035cf801cfe3ff5c2d0b057e7d9e0f012c01f17671c5a2a80bba30b"
+   "responseSha256": "e85c62b437c2abb7ab34d8742d0ced186854a9b20a61ed0a1f1724dfb3e8c6e3",
+   "conversion": {
+    "copySha256": "2971552f029c2191f7a5fa04343b36037b8166804dc7c75d3ca16307c5dd25ab",
+    "resized": true
+   }
   },
   {
    "file": "collection/43778496.jpg",
@@ -19940,6 +20085,23 @@
    "responseSha256": "165f670d2092f6183f13c507656b2f40c1153910b633990814600eac0c5d209f"
   },
   {
+   "file": "collection/4718022.jpg",
+   "checked": "2026-12-27T15:29:43Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1165584958",
+   "originalSha1": "efc455ce130a8d6a5688b00050ed0661dbf7deb7",
+   "sourceTitle": "Каменный мост 3",
+   "license": "CC BY-SA 3.0",
+   "artist": "Insider",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "2302247ec68adc89379541dde9579916f442e4166dd3314b8b1f9aa118f31b68",
+   "conversion": {
+    "copySha256": "0086ea4cf6b588ec184ac51a12fc0175c1bfdbba3963e2d0aeee6c3cb5195c13",
+    "resized": true
+   }
+  },
+  {
    "file": "collection/4928639.jpg",
    "checked": "2026-12-26T12:28:45Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289486266",
@@ -20900,6 +21062,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "5dac95dbd0221e37e53e76437adeaeaacb9dbda97c5d9bb2f8bdb067b7470547"
+  },
+  {
+   "file": "collection/51621430.jpg",
+   "checked": "2026-12-27T16:06:55Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1029863371",
+   "originalSha1": "a30c451d52f84590d6a1d71cf0fd90cd93d4979c",
+   "sourceTitle": "Казанская церковь Павловск",
+   "license": "CC BY-SA 4.0",
+   "artist": "Danvintius Bookix",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "df546858e23f7acda1177128c1d358a5089c8465aa17e6902dec7d0a3d58e0c5",
+   "conversion": {
+    "copySha256": "4c5ef39470dd3fdde34c5fe66b4ec518673b445f323e3eaa2a038a3b871a0a41",
+    "resized": true
+   }
   },
   {
    "file": "collection/51634885.jpg",
@@ -22345,6 +22524,23 @@
    "responseSha256": "9dba9cdf4df4eee2d9bdb157435ef2771a1ace0f46a1bb2eff03b632806c1054"
   },
   {
+   "file": "collection/52294153.jpg",
+   "checked": "2026-12-27T16:42:34Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1234499840",
+   "originalSha1": "80b20e7305c867eda570e7758cfed87d71a9703f",
+   "sourceTitle": "Novokhopyorsk, Voronezh Oblast, Russia - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "Анатолий Таранцов",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "b55a0f76ff282b33bbb247b8edc6cfca26b1369f8f14a04a80aaba48f2b5741a",
+   "conversion": {
+    "copySha256": "8baa9cf7adfd8778b12f6c807a7835fecfaaf51aa7ab5d39cf52ad6e5e068901",
+    "resized": true
+   }
+  },
+  {
    "file": "collection/53074152.jpg",
    "checked": "2026-12-26T12:29:01Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=700376925",
@@ -22395,6 +22591,108 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "b820897aada1d4a5d98c8afe10c15e80bb9d9ecefcd537cf0ea357176bf4016f"
+  },
+  {
+   "file": "collection/53303605.jpg",
+   "checked": "2026-12-27T15:29:41Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1150984159",
+   "originalSha1": "96ab36269b5a1846cd5460f8cf06ddf68765e850",
+   "sourceTitle": "Каменный мост - panoramio (1)",
+   "license": "CC BY 3.0",
+   "artist": "Наталья Филатова",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "9221efc52ea1bbb6ac99f8bf1ec00881bd7ede7e687c36025f26b413527e7f0f",
+   "conversion": {
+    "copySha256": "d5f830a8381f810b0fcef1c5a94bc751e35c58ef5fdc71e42a540b2cca7e2e7f",
+    "resized": true
+   }
+  },
+  {
+   "file": "collection/53716981.jpg",
+   "checked": "2026-12-27T17:00:27Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=779551179",
+   "originalSha1": "e3a79c04311d54f9606b42e798d48c2c67ef4ec6",
+   "sourceTitle": "Abandoned church - panoramio (1)",
+   "license": "CC BY 3.0",
+   "artist": "Igor Togidnyy",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "3c1ea640d76606eccad44d09e32c89cae84cedba544c8b7dfc7627dea69b4070",
+   "conversion": {
+    "copySha256": "0e8bc791a0de8b3987a10cde1de3a6f54e25abd0d63886748b9666cdc89d34c2",
+    "resized": true
+   }
+  },
+  {
+   "file": "collection/53889138.jpg",
+   "checked": "2026-12-27T17:00:27Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230638",
+   "originalSha1": "f379418f67d5f40e58b531bb592c255ca7ced4d8",
+   "sourceTitle": "Спасо-Преображенский собор - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "daserna",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "1298d01179812087ae488e390037e91f48c9baff1d4b17d191909d3e3fb00cd0",
+   "conversion": {
+    "copySha256": "8444ceeb1d1e85606c7e74eeabee97f1d479b322a63adf02671642971dab8c82",
+    "resized": false
+   }
+  },
+  {
+   "file": "collection/53889169.jpg",
+   "checked": "2026-12-27T16:42:34Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230636",
+   "originalSha1": "89ca7cc41bf4e389fe6627637fbee77ec7bfae75",
+   "sourceTitle": "Спасо-Преображенский собор - panoramio (1)",
+   "license": "CC BY 3.0",
+   "artist": "daserna",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "0bccdba02b7a8ff6a31fd825f7342e23196cf6277b9f71d46f2235797345b134",
+   "conversion": {
+    "copySha256": "17fbf32aa0e58d60c7ecbb4f282c37126a292f937378544118eae52f15c6b7b1",
+    "resized": false
+   }
+  },
+  {
+   "file": "collection/53889191.jpg",
+   "checked": "2026-12-27T15:29:42Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230634",
+   "originalSha1": "b301a81ac2a5363faf73861caf9d501ca1b1ad11",
+   "sourceTitle": "Спасо-Преображенский собор - panoramio (2)",
+   "license": "CC BY 3.0",
+   "artist": "daserna",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "95aab5918351973ad96c900a9ef43a1a2c647de3a9312157a8925991112368bd",
+   "conversion": {
+    "copySha256": "6bed0cb4343b7efe5c0a8c84a87c0ca55e9e375ec13a5420f3720ad8d0de2621",
+    "resized": false
+   }
+  },
+  {
+   "file": "collection/53889207.jpg",
+   "checked": "2026-12-27T15:29:42Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1122195426",
+   "originalSha1": "0d0e2a102ff487e4dcea1451e05d3541ce29e1b9",
+   "sourceTitle": "Спасо-Преображенский собор - panoramio (3)",
+   "license": "CC BY 3.0",
+   "artist": "daserna",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "a53f8dd4a5123470c9409ec11c1efa0ac45ba383976dd4c51a41fd37be6bdef3",
+   "conversion": {
+    "copySha256": "eeb4266464365bdbebcce0caf79d2a0638ed277a99eed6ee6190d79391d4fc0c",
+    "resized": false
+   }
   },
   {
    "file": "collection/55026738.jpg",
@@ -22566,6 +22864,36 @@
    "responseSha256": "48e24427be2c0dc1430764bdda4b5aeb8921fb252c33c6eb94700274c5269a91"
   },
   {
+   "file": "collection/59066692.jpg",
+   "checked": "2026-12-27T20:12:18Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217214868",
+   "originalSha1": "23cb7f53c6aa0cacdfb7808d70a59962345a58ff",
+   "sourceTitle": "Novokhopyorsk, Voronezh Oblast, Russia - panoramio (3)",
+   "license": "CC BY 3.0",
+   "artist": "Анатолий Таранцов",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "5868dd95691451737313588769f243e6b22e998ce1bbeff41b5c3738fcc860cd"
+  },
+  {
+   "file": "collection/59110326.jpg",
+   "checked": "2026-12-27T16:42:34Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217214948",
+   "originalSha1": "c155dfd4bcb750a0a727f19e4d14b83fb675c509",
+   "sourceTitle": "Novokhopyorsk, Voronezh Oblast, Russia - panoramio (9)",
+   "license": "CC BY 3.0",
+   "artist": "Анатолий Таранцов",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "0e966ce43e2adedd405c2753e08e4b6c504e21a3ccf3e1b8fa3751b6c9542352",
+   "conversion": {
+    "copySha256": "5fea0d950714bce0d1e66ad7b685a11978ff489b6962921f87e1f4fc8cf96cc7",
+    "resized": true
+   }
+  },
+  {
    "file": "collection/60313727.jpg",
    "checked": "2026-12-26T12:29:01Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289452001",
@@ -22733,6 +23061,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "b7bf7f1a4eb2e9aa89af2808b1e911141f3632f95df5521c06e24cfc96db11dc"
+  },
+  {
+   "file": "collection/60388425.jpg",
+   "checked": "2026-12-27T17:08:25Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=734583749",
+   "originalSha1": "a21114fb5cbf82aaf0a82c70ece29352ede8cad5",
+   "sourceTitle": "Церковка - panoramio (2)",
+   "license": "CC BY 3.0",
+   "artist": "Сергей Аксёнов",
+   "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "74003ea494bbb9598714bfa95d06e58219dc1c8de8e81f4f72ff78745cafbd3e",
+   "conversion": {
+    "copySha256": "8ccfc17b3dc4a872111d6cef1955b341f18e84a440e09d9f1281dcab84d4c5b9",
+    "resized": true
+   }
   },
   {
    "file": "collection/61161192.jpg",
@@ -23337,19 +23682,6 @@
    "responseSha256": "c61da388c25077bc8af6ec1615235976bc7511720fff397bfca26e0e00cc5720"
   },
   {
-   "file": "collection/62899387.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1055729957",
-   "originalSha1": "f2867d72f55a528af96a38a1db4a0861530c1251",
-   "sourceTitle": "Памятник Ленину на одноимённой площади",
-   "license": "CC BY-SA 4.0",
-   "artist": "KlaughTs",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "b480861a8ac8405483865f08d553b8b680792e346762b39b556d5b0fcc50cb6b"
-  },
-  {
    "file": "collection/62899621.jpg",
    "checked": "2026-12-26T12:29:07Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=929569257",
@@ -23670,71 +24002,6 @@
    ],
    "objectWarning": false,
    "responseSha256": "5380d241375e2dd41408d064179f5d01cb15bc7c705b6e17803966e497712103"
-  },
-  {
-   "file": "collection/66505480.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=960995334",
-   "originalSha1": "b86a1c37ec45a5783033b648768dfa4830d3b8cb",
-   "sourceTitle": "1423. Новохоперск",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "6dc576d4114c5429a4411b084d2a7ce8383f7b92a56f5b6c2b0cb985ca8716e2"
-  },
-  {
-   "file": "collection/66505483.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=960995818",
-   "originalSha1": "27aaddaa3db13e2ff9cbe40485b527cc61702424",
-   "sourceTitle": "1424. Novohopersk",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "6b8dc841e050891d098474ef3309a2645ee87b931e6418b3679c419f25d74e6e"
-  },
-  {
-   "file": "collection/66505484.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996230",
-   "originalSha1": "95333ea2ef174dc83265a0ffba9a0c7cebf33e91",
-   "sourceTitle": "1425. Новохоперск",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "68c7a6b56fa3f0c15aa34bf0097ccf460abc3833e65cd0068064bee98bfde0e4"
-  },
-  {
-   "file": "collection/66505487.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996550",
-   "originalSha1": "53835d2c5dfa64c1fdbdf0c80d1d7a62da3c27fa",
-   "sourceTitle": "1427. Новохоперск",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "1f5d2bd2f9e12dfde9a6f4abbb138e6ab7228ab1052bfbc38637f0bad217ce4a"
-  },
-  {
-   "file": "collection/66505488.jpg",
-   "checked": "2026-12-26T12:29:07Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996399",
-   "originalSha1": "0b7d1d0d005eab7af648e95d59a0ce096b3351d6",
-   "sourceTitle": "1426. Новохоперск",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "6a297141a2587aa30f416c5a157c67514c427f2e243c8230f581e25100056f35"
   },
   {
    "file": "collection/66529847.jpg",
@@ -25138,6 +25405,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "421cc4c5476d565eb601159aa6e268df133c6a7a37cb7fae68a5170643d0ee1d"
+  },
+  {
+   "file": "collection/79014835.jpg",
+   "checked": "2026-12-27T13:44:23Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1002458195",
+   "originalSha1": "657acccabd723f8f680fb931dddef22c51e4f837",
+   "sourceTitle": "Сквер Школьный, Воронеж 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kemal KOZBAEV",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "033ab9e317af8384c2be9eefb225bc0cc41d0c26a21e26e3dbbea9b6594b0636",
+   "conversion": {
+    "copySha256": "f7f90a042a9c3d6e0786309d8398c08027fb3337e2cdd31f7e44e1a9b12ccfd7",
+    "resized": true
+   }
   },
   {
    "file": "collection/81813366.jpg",
@@ -26843,6 +27127,40 @@
    "responseSha256": "e06b3864183b3bf6cc01cb29763282e519eff1ef803179524ba0ac41172cbecc"
   },
   {
+   "file": "collection/87141878.jpg",
+   "checked": "2026-12-27T17:00:27Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=883821957",
+   "originalSha1": "cc12212b53c87973c367a5f1c8783c33a61586c6",
+   "sourceTitle": "3981. Novokhopyorsk. Parish House and Sunday School",
+   "license": "CC BY-SA 4.0",
+   "artist": "GAlexandrova",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "0aa5665bbe9a8f151f5e40bd0068108ca9018a38a9de57a044e7c84b7af90180",
+   "conversion": {
+    "copySha256": "330f5167a6bb4fd5a461c734df133f8a1951680c0d1c341aad2abd931ee4a808",
+    "resized": true
+   }
+  },
+  {
+   "file": "collection/88909844.jpg",
+   "checked": "2026-12-27T17:00:27Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=883824672",
+   "originalSha1": "cdc3663e3281e83d2d76c9ec87a9ab4af7c68da3",
+   "sourceTitle": "4391. Новохопёрск. Крестовоздвиженская церковь",
+   "license": "CC BY-SA 4.0",
+   "artist": "GAlexandrova",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "11528d6afd68a132753f2fa2f95ebd9e76f00ccfe0b5eed9013de0d7c660515f",
+   "conversion": {
+    "copySha256": "7ea5bf3905b809da265c5e9551bf522bdaccbcb93f25ffb6aa84b6d7a1361c4a",
+    "resized": true
+   }
+  },
+  {
    "file": "collection/88910332.jpg",
    "checked": "2026-12-26T12:29:25Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=849300321",
@@ -26869,69 +27187,38 @@
    "responseSha256": "76f9b245094b5fe07ba1cdbe86ce65fde36e56f511ea77f829b0f7569bf0d9aa"
   },
   {
-   "file": "collection/90005582.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358786",
-   "originalSha1": "c0fb049da8f28d613e83c5a95398e7ad2bae6daa",
-   "sourceTitle": "3991-3. Novokhopyorsk. Mass grave 417",
+   "file": "collection/89329065.jpg",
+   "checked": "2026-12-27T16:06:55Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1207666490",
+   "originalSha1": "844f78f751c81f341e2ca75c5ed47579b7f02e2a",
+   "sourceTitle": "Церковь Параскевы Пятницы в с. Кривоносово",
    "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
+   "artist": "SergKalashnikov",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "e59790e4e0e60dd0987ecb5db21ac76dc06e7a21dbed1021d81f42f31c92f4ad"
+   "responseSha256": "1b9d927bfeb802321c9b2e16944f84ba8001b981ac6252a807d7027946e5065c",
+   "conversion": {
+    "copySha256": "63b7c850359937ada29b2353bb188ac2943820d7b69e0f61a89b52b861e2829e",
+    "resized": true
+   }
   },
   {
-   "file": "collection/90005583.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358779",
-   "originalSha1": "d8af45efea6f0e55b8b2fcf82330fbed039187ef",
-   "sourceTitle": "3991-1. Новохоперск. Мемориал советским и чехословацким воинам",
+   "file": "collection/89477476.jpg",
+   "checked": "2026-12-27T16:06:54Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=909809083",
+   "originalSha1": "52b932872e8dc79a0575debfc27a74028b1c7749",
+   "sourceTitle": "Nativity of Christ Church, Anna 001",
    "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
+   "artist": "P.Fisxo",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "c7be09b5896344364351df48871599bfe6cb1a34497b7b0f40f3f72b25cddab1"
-  },
-  {
-   "file": "collection/90005587.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358782",
-   "originalSha1": "939e3d80ee9351d3786f24c63a95ea50b1c72bc9",
-   "sourceTitle": "3991-2. Novokhopyorsk. Mass grave 417",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "81ece1504d09738997354ba154849accda9982d490eacf2f7f629a1a55d39fb4"
-  },
-  {
-   "file": "collection/90005591.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358794",
-   "originalSha1": "a2e17602777b63edc018b0f008c0cd9ba9c3bad0",
-   "sourceTitle": "3991-4. Novokhopyorsk. Mass grave 417",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "2889a46eb10424e2a896f80c1ca35021d8419fe5386afaa996ad3356524b622e"
-  },
-  {
-   "file": "collection/90005592.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358800",
-   "originalSha1": "a9f9dd80c61e9341a6817d0ebaa43e55e1b317a3",
-   "sourceTitle": "3991-5. Novokhopyorsk. Mass grave 417",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "5ce6486710aafa6629a8ed13a0d08a9f50da8da8cb4ce5ac8a4d4aa1ead65309"
+   "responseSha256": "f32129bfbffb1590042a234dbf1411ac02ff847cca532a72b32e5a1b9b933705",
+   "conversion": {
+    "copySha256": "6f31a32e6461bbb8e773bc8b4e94514c09594581fb3001b8c8b21e951f494a2e",
+    "resized": true
+   }
   },
   {
    "file": "collection/9006758.jpg",
@@ -26973,17 +27260,17 @@
    "responseSha256": "4d41b14d75900ae460509e57339094709db29d42ebe81cf8ca4f7808a94f107f"
   },
   {
-   "file": "collection/91625414.jpg",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1179019021",
-   "originalSha1": "602914967553821f599f02f9352cbe98543d0f2b",
-   "sourceTitle": "Schatrische 2018 (Cave)",
+   "file": "collection/91625413.jpg",
+   "checked": "2026-12-27T20:02:50Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=933958512",
+   "originalSha1": "197076c75133d29c6b28482267a05a485777345e",
+   "sourceTitle": "Schatrische 2018 (Tunnel in cave)",
    "license": "CC BY-SA 4.0",
    "artist": "Georgy Gerasimov",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "4bfc79b0fa3e52cfccae32a336e27be82b8d9af31d18f64fa5bede794f9c3fe7"
+   "responseSha256": "69c03f996d5fd979bea33c53cf0614ec448de798d74bb0e6b7e5e6be38e09fdc"
   },
   {
    "file": "collection/91721790.jpg",
@@ -27491,19 +27778,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "ac630716cf3f2b2c4298f57991cad12ff709d97cd234f68965094b05fd8fb55f"
-  },
-  {
-   "file": "collection/94672795.jpg",
-   "checked": "2026-12-26T12:29:28Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=948032979",
-   "originalSha1": "82fb1792d2cff06f63b7deb6491c92cf54063766",
-   "sourceTitle": "Братская могила № 117, Давыдовка, центр",
-   "license": "CC BY-SA 4.0",
-   "artist": "LiudmilaLiudmila",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "3fcf6de794b56cd37f46c2f008eef278e5107c4af8f2945a7dee8bbf3d107fa1"
   },
   {
    "file": "collection/94672796.jpg",
@@ -28869,110 +29143,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "9737b8622af76dfe6a4bdc28dda4e128e467bba80dff40c3cfc325927ce40e69"
-  },
-  {
-   "file": "collection/95542827.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=733389314",
-   "originalSha1": "b90b632adb6a30b76186fc8636b589b66db4f7c0",
-   "sourceTitle": "Скульптура В.И.Ленин",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "a8c348ef0b9fa36490ce69b31bcddb0ec4ead1aae3d53f9701d4242dc1ff2abb"
-  },
-  {
-   "file": "collection/95542828.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240485889",
-   "originalSha1": "85a03d1424fa44083c8c7a40b50bc6cb1bab3b8b",
-   "sourceTitle": "Скульптура В.И. Ленин",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "a6c70b9db89386af62d2e287574b76cb156b871a4b0672e0bc3a611453009362"
-  },
-  {
-   "file": "collection/95542829.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1301382616",
-   "originalSha1": "cf51b9945bef7bd1715bdcd12bd03dd432b835c9",
-   "sourceTitle": "Скульптура В.И. Ленину",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "aad502577a99ac763d1e58946b4fb34f63c7036d0f78aa8984a6e09217367f03"
-  },
-  {
-   "file": "collection/95557963.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1072295280",
-   "originalSha1": "f41acb83a0cb2e1fcbcc29b0a35e60a8d317c255",
-   "sourceTitle": "Lenin on square",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "642fdf8523c9d535d794e0a45d10b99c0f1afc2f3c12a0390117cea91f69e5dd"
-  },
-  {
-   "file": "collection/95557964.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=669131411",
-   "originalSha1": "4c945c3b866e0a487ec77f22facf3740700993e5",
-   "sourceTitle": "Lenin's square",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "37eaf981b32f794cf74c192720b92641cbe801d2cec9fe183f966fe261ad0cc7"
-  },
-  {
-   "file": "collection/95557966.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=947859566",
-   "originalSha1": "a596e0ae6292718d1b9ae71b1b4df272d6c6e89c",
-   "sourceTitle": "Lenin V.I. monument",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "df7451cd82f817119b7708b8b4f18ce82eb9a0958252e62e8f45a304ff9b92d6"
-  },
-  {
-   "file": "collection/95557970.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=947859577",
-   "originalSha1": "74678e0c9b295b227afb5c4e29235ef99157c9a9",
-   "sourceTitle": "Lenin monument on square",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "8726679733af2d6bea2ef7fce1a35326a2640dd3f3ac9bb1802b600471661e49"
-  },
-  {
-   "file": "collection/95557971.jpg",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1118621853",
-   "originalSha1": "f38b0cdff9f81724d1f5f4e66f87c5062f012aeb",
-   "sourceTitle": "Lenin back side",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sermok",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "3e17b28b796b7876708b5dd711d912840f37c97722434765f17b87203dbd3da6"
   },
   {
    "file": "collection/95558103.jpg",
@@ -30587,32 +30757,6 @@
    "responseSha256": "53f28fc5f39c359a92fbb10b4f85cd95f910825ee880f37dfb7752a6f49a1ce5"
   },
   {
-   "file": "embedded/3630271003-0",
-   "checked": "2026-12-26T12:29:22Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1288005260",
-   "originalSha1": "9697a8e4d8f3cb0a10f5846582a2b9dbab1cc481",
-   "sourceTitle": "5020. Novokhopyorsk. 25 October Street, 25",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "a14066fd7a0d732cdce20564247b9e41e429c5c539dddd529bfce1da52d146e5"
-  },
-  {
-   "file": "embedded/3630271004-0",
-   "checked": "2026-12-26T12:29:35Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=768921698",
-   "originalSha1": "1f639c52e4877e680824fdc97efac138ab14c8ce",
-   "sourceTitle": "5317. Novokhopyorsk. Street of the 25th October, 27",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "e88dfe57cc7b3d991a92964fd946edc6a981bceb470aead5438347e1774c870d"
-  },
-  {
    "file": "embedded/3630346000-0",
    "checked": "2026-12-26T12:27:10Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1194771553",
@@ -30639,19 +30783,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "ac89aaec23332582893d731a54a8eeba232701bbdd6765502993b62acb212faa"
-  },
-  {
-   "file": "embedded/3630346000-2",
-   "checked": "2026-12-26T12:29:25Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1179019021",
-   "originalSha1": "602914967553821f599f02f9352cbe98543d0f2b",
-   "sourceTitle": "Schatrische 2018 (Cave)",
-   "license": "CC BY-SA 4.0",
-   "artist": "Georgy Gerasimov",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "4bfc79b0fa3e52cfccae32a336e27be82b8d9af31d18f64fa5bede794f9c3fe7"
   },
   {
    "file": "embedded/3631313000-0",
@@ -30760,19 +30891,6 @@
    "responseSha256": "3479d5ed3262bfc7f2a3585ab37e222f131d80857931ce0c3aa7257bcc6cb15c"
   },
   {
-   "file": "images/3600000421.jpg",
-   "checked": "2026-12-26T12:29:42Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1196666727",
-   "originalSha1": "5535bf38a0ba3d6f60d564aceab459cbd39f606d",
-   "sourceTitle": "Новохоперск. Воинское кладбище бойцов 1-й чехословацкой бригады",
-   "license": "CC BY-SA 4.0",
-   "artist": "Александров",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "72673e53dfe6a92ae7418480c304210e4f0dcdd1221d01e7b6b6f559d43a6bd9"
-  },
-  {
    "file": "images/3600000422.jpg",
    "checked": "2026-12-26T12:29:42Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246795524",
@@ -30797,19 +30915,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "997de4d1f19d0ea45d52b82d340a5d4fd7fcdbb7fb5957ee3cbf2ef71dd05966"
-  },
-  {
-   "file": "images/3600000427.jpg",
-   "checked": "2026-12-26T12:29:42Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246739587",
-   "originalSha1": "db04c4fd6708b7bb811b57400b6488a7d2aec9b3",
-   "sourceTitle": "Памятник С. М. Кирову. Воронеж",
-   "license": "CC BY-SA 4.0",
-   "artist": "Insider",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "b79f7d6bb47c1e738b69a01a920738d0aef5aff838f40a78f966e3a8d701778b"
   },
   {
    "file": "images/3600000429.jpg",
@@ -32790,19 +32895,6 @@
    "responseSha256": "e98d6d5bf7b43a906a8baba26bf8602b6748d9412f1c891122ab30d5838381cf"
   },
   {
-   "file": "images/3600197000.jpg",
-   "checked": "2026-12-26T12:29:53Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=619143087",
-   "originalSha1": "3c24962d5eaefbe8740a74050cf0b65ed3180329",
-   "sourceTitle": "Могила героя Советского Союза Ч.Тулебердиева",
-   "license": "CC BY-SA 4.0",
-   "artist": "Tanya-terehov",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "21606d31302508def40ce9fa295e407afb3df1cfc5c51d9311a76f11d53cc67f"
-  },
-  {
    "file": "images/3600198000.jpg",
    "checked": "2026-12-26T12:29:53Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1247158176",
@@ -34092,19 +34184,6 @@
    "responseSha256": "1c28d3b0fea9db9863db117774687f6e166c5dca8ec69883d688c7ea5aad8052"
   },
   {
-   "file": "images/3600385000.jpg",
-   "checked": "2026-12-26T12:30:01Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1249071604",
-   "originalSha1": "29bdbd0e9a63b3e30134d3767ada583eaf57ff12",
-   "sourceTitle": "Братская могила (№162) в Коротояке",
-   "license": "CC BY-SA 4.0",
-   "artist": "Елена Ч.",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "3eb468234b61492dae786e465ab73896910f443cfcfa8157774d90c31f2588ae"
-  },
-  {
    "file": "images/3600392000.jpg",
    "checked": "2026-12-26T12:30:01Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1305670100",
@@ -34506,19 +34585,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "d15f0beb3e0eabecb2feca6a6ed5c3f1ccc7b9c6feb5acf51c55d9d18eae19fa"
-  },
-  {
-   "file": "images/3610009000.jpg",
-   "checked": "2026-12-26T12:30:01Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246736357",
-   "originalSha1": "86dce49a8a7c4779f063a08ef43c64c8f05069f2",
-   "sourceTitle": "Памятник В. И. Ленину в Воронеже",
-   "license": "CC BY-SA 4.0",
-   "artist": "Insider",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "49b379fcc70ce9f806edf867acfc8d873841ccca6c201b1f3c9ee07956710d8e"
   },
   {
    "file": "images/3610010000.jpg",
@@ -37166,19 +37232,6 @@
    "responseSha256": "1ff8584afbd52fb51238f89d85a5b7ae3989c16ed41f61a7d5ee96c5318938e7"
   },
   {
-   "file": "images/3630178000.jpg",
-   "checked": "2026-12-26T12:30:19Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246739971",
-   "originalSha1": "77fa646900488106baad622c4440624d6e6994e4",
-   "sourceTitle": "Памятник Черняховскому на привокзальной площади",
-   "license": "CC BY-SA 4.0",
-   "artist": "Елена ю.",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "46ef6e9dfeb43e33da6be7c21698778a35402a2911a57e904523bd4918fcaa37"
-  },
-  {
    "file": "images/3630179000.jpg",
    "checked": "2026-12-26T12:30:19Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246472259",
@@ -37985,19 +38038,6 @@
    "responseSha256": "9b7ab807e566a7b0fe395d92cb4345274838309117f9a25ab3940be1387583a0"
   },
   {
-   "file": "images/3630235000.jpg",
-   "checked": "2026-12-26T12:30:23Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246498336",
-   "originalSha1": "7176701ac6dbca07f60244cb686365a33a7c6560",
-   "sourceTitle": "Братская могила № 170",
-   "license": "CC BY-SA 4.0",
-   "artist": "Insider",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "1904615905c2585a10d1005d5d768f2604f5f0ae0463e09352d04c2baf5be7a1"
-  },
-  {
    "file": "images/3630238001.jpg",
    "checked": "2026-12-26T12:30:23Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246576169",
@@ -38595,19 +38635,6 @@
    "responseSha256": "8d6adaa4bbf4703bb76529166e39252b1a29c8757470c401312546a4c40421f2"
   },
   {
-   "file": "images/3630253000.jpg",
-   "checked": "2026-12-26T12:30:26Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1070741762",
-   "originalSha1": "93ad98249915de128bfb9a805aeaa1c4e1294f4d",
-   "sourceTitle": "Ленин у ВМЗ",
-   "license": "CC BY-SA 3.0",
-   "artist": "Insider",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "aab2f1fd955428b4f078d9bda06ee31164232dc4e97c784cf2992314ee00aadd"
-  },
-  {
    "file": "images/3630254000.jpg",
    "checked": "2026-12-26T12:30:26Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1102108561",
@@ -39193,19 +39220,6 @@
    "responseSha256": "997511b8cb25d244cbb275ea36b47a12018b783e6b47758cb633fd728aa868f7"
   },
   {
-   "file": "images/3630315000.jpg",
-   "checked": "2026-12-26T12:30:28Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393257",
-   "originalSha1": "5826ddb9b45ba3b68f0037a09c1ef91b64d73196",
-   "sourceTitle": "7467.2. Каменка-Садовка. Мемориал",
-   "license": "CC BY-SA 4.0",
-   "artist": "GAlexandrova",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "5ef08abd64d6f6d805573f77a8909b38070873e1dd29380a3b8da16e0a280e12"
-  },
-  {
    "file": "images/3630319000.jpg",
    "checked": "2026-12-26T12:30:28Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1288005641",
@@ -39490,19 +39504,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "b42072642217eba70684798486c98a75ef295061ccb630e33786c4d1e9d38f1a"
-  },
-  {
-   "file": "images/3630495000.jpg",
-   "checked": "2026-12-26T12:30:31Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1169333307",
-   "originalSha1": "293ad176a744c151abab53feeec85c0289d97cb1",
-   "sourceTitle": "Памятник и стела с именами павших солдат",
-   "license": "CC BY-SA 4.0",
-   "artist": "Greta Aleksandrovna2",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "54e02d675bc16fe8a6d6a1eaec75c08163bb95a2129cfcc6c848b0e55f0dd381"
   },
   {
    "file": "images/3630496000.jpg",
@@ -40038,19 +40039,6 @@
    "responseSha256": "583eccf499ce96ef4d2c5bd730b8ad890042c7c82bb3303ebeef55db0002fa43"
   },
   {
-   "file": "images/3631042000.jpg",
-   "checked": "2026-12-26T12:30:31Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1174465275",
-   "originalSha1": "9961e8f8d9fd6365d0adce89169d4acaf2a9da62",
-   "sourceTitle": "Памятник героям Гражданской войны. c. Верхний Карачан, Воронежская область.",
-   "license": "CC BY-SA 4.0",
-   "artist": "Yashin.v",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "35080378f42062f3d39258f55523bc0d795e4e114c5eecf69bc3b0fb5df79381"
-  },
-  {
    "file": "images/3631064000.jpg",
    "checked": "2026-12-26T12:30:33Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1192839464",
@@ -40272,19 +40260,6 @@
    "responseSha256": "be8cb6af9fe8f0f44d5b3b9dc8f7af3b556e8dfa8679224a18d56f6307c3c36e"
   },
   {
-   "file": "images/3631317000.jpg",
-   "checked": "2026-12-26T12:30:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1055465034",
-   "originalSha1": "a8f3942d86914f4a58de347086a8f46eec88cb1c",
-   "sourceTitle": "Братская могила № 117 в Давыдовке",
-   "license": "CC BY-SA 4.0",
-   "artist": "LiudmilaLiudmila",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "1d82d2fe4f513dec62d7e2e18f631e89adb6ee03bedbcbab3e5668c00f920d8b"
-  },
-  {
    "file": "images/3631318000.jpg",
    "checked": "2026-12-26T12:30:33Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=709980687",
@@ -40426,32 +40401,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "3a0a3b274eb35375c459f85c3ccede84b47132cfa13ad225338c8dd9514e3538"
-  },
-  {
-   "file": "images/3631656000.jpg",
-   "checked": "2026-12-26T12:30:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1194677824",
-   "originalSha1": "631eb84f5288a2104d8ab09c24d78574737c3b68",
-   "sourceTitle": "Russkaya-trostyanka-1137303",
-   "license": "CC BY-SA 4.0",
-   "artist": "Volk890",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "fd48cd84ce9a813e36508d2fe5edeac1eab7e0a5bf4297a8989ff80ad5e9e4b4"
-  },
-  {
-   "file": "images/3631659000.jpg",
-   "checked": "2026-12-26T12:30:33Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1038822757",
-   "originalSha1": "78b6a49d1a78782cebb95d21e14036ee97a5ade6",
-   "sourceTitle": "Soldatskoe",
-   "license": "CC BY-SA 4.0",
-   "artist": "Van4uk",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "e038b7e69f13ba06b69310684d62e0dc3a854eb9c36d5d70774a89e96dabb15a"
   },
   {
    "file": "images/3631668000.jpg",
@@ -40987,19 +40936,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "c9ce93ef318b701693bc176b2d8450e2b74cbbd19c881963e93add82d1e0cb30"
-  },
-  {
-   "file": "images/3632738000.jpg",
-   "checked": "2026-12-26T12:30:36Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217332847",
-   "originalSha1": "a9d4a504dbe17a515b3b69839eb356790c5b7705",
-   "sourceTitle": "Pavlovsk. Monument to Lenin P7220745 2575",
-   "license": "CC BY-SA 4.0",
-   "artist": "Alexxx1979",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "68f85cf07f1e033923733748ed49d4254051ff055eb5b1bc4d247e884dff3611"
   },
   {
    "file": "images/3640004000.jpg",

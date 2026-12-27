@@ -2,6 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const data = (k) => JSON.parse(readFileSync(new URL('../data/' + k + '.json', import.meta.url)));
+
+test('Уточнения храмов сохраняют обе версии дат и отдельно учитывают поздние работы', () => {
+  const { reviewedYears: years, laterDates } = data('research');
+  assert.equal(years['3631064006'].year, 'сер. XIX в.');
+  assert.equal(years['3631064006'].catalogYear, '1903 г.');
+  assert.equal(years['3631838000'].year, 'XIX в.');
+  assert.match(years['3631838000'].note, /1892.*1844/);
+  assert.equal(years['3600083000'].year, '1903–1911 гг.');
+  assert.equal(years['3630107002'].year, '1832–1835 гг.');
+  assert.equal(years['3600000488'].year.split(', ')[1], laterDates['3600000488'].date);
+});
+
+test('Новохопёрск — снимки площади Коммунаров привязаны к могиле № 215', () => {
+  const items = data('region').catalog;
+  const at = (id) => items.find((o) => o.id === id);
+  const collection = data('collection');
+  assert.match(at('3630281000').image, /Советская ул/);
+  assert.match(at('3600000419').image, /чехословацкой/);
+  assert.ok(!at('3600000421').image);
+  assert.deepEqual(collection['3630281000'].map((v) => v.file).sort(), ['94765807', '94765808']);
+  assert.ok(!collection['3600000419']?.length);
+  const { coordinates, reviewedCoordinates } = data('research');
+  const first = reviewedCoordinates['3600000419'], second = coordinates['3600000421'];
+  assert.ok(first.lon < second.lon);
+  assert.ok(Math.abs(first.lon - reviewedCoordinates['3630281000'].lon) > 0.01);
+});
 test('Три храма Павловска находятся на разных участках', () => {
   const places = new Map(data('region').catalog.map((o) => [o.id, o]));
   for (const [id, lat, lon] of [
@@ -55,6 +81,29 @@ test('Уточнения с источниками не перезаписыва
   for (const [id, parts] of Object.entries(ensembles)) {
     assert.ok(records.has(id));
     for (const part of parts) assert.ok(part.title && meta[records.get(part.id).image]);
+  }
+});
+
+test('Уточнения геометок сохраняют проверенные исходные точки и номера ЕГРОКН', () => {
+  const { coordinates, reviewedCoordinates } = data('research');
+  const records = new Map([...data('history').catalog, ...data('region').catalog].map((x) => [x.id, x]));
+  for (const [id, fix] of Object.entries(reviewedCoordinates)) {
+    const record = records.get(id);
+    const point = Number.isFinite(record.lat) ? record : coordinates[id];
+    assert.equal(fix.reg, record.reg, id);
+    assert.deepEqual(fix.previous, { lat: point.lat, lon: point.lon, precise: point.precise }, id);
+    if (fix.correctsPoint) {
+      assert.equal(point.precise, 'yes', id);
+      assert.ok(record.address && record.title, id);
+      assert.equal(fix.address, record.address, id);
+      assert.equal(fix.catalogTitle, record.title, id);
+      assert.notDeepEqual([fix.lat, fix.lon], [point.lat, point.lon], id);
+    } else {
+      assert.ok(record.reg, id);
+      assert.ok(point.precise === 'no' || point.precise === '', id);
+    }
+    assert.ok(fix.note.trim() && fix.url.startsWith('https://'), id);
+    assert.ok(fix.lat > 48 && fix.lat < 53 && fix.lon > 37 && fix.lon < 44, id);
   }
 });
 
@@ -130,9 +179,9 @@ test('Геометки различают постройки ансамбля, �
     ['3630544000', 'node/1025473542', 'Больших Дивах', 'no'],
     ['3600000480', 'node/2616495892', 'Калачеевская', 'no'],
     ['3610035001', 'node/1374537916', 'Крепость хазарская', 'no'],
-    ['3600000245', 'node/766879502', 'Костёнки 11', 'no'],
     ['3600000660', 'building/169208/', '1905 года, 36', 'no'],
     ['3600000560', 'building/260283/', 'Банк коммерческий', 'no'],
+    ['3600138000', 'building/260284/', 'Дом аптекаря', 'yes'],
     ['3631232000', 'way/129709421', 'Куликовка', 'no'],
     ['3631255000', 'node/1556825092', 'Софиевка', 'no'],
     ['3631256000', 'node/1312764788', 'Талы', 'no'],
@@ -148,7 +197,16 @@ test('Геометки различают постройки ансамбля, �
   }
   assert.equal(landmarks['3630714000'].url, coordinates['3600000560'].url);
   assert.equal(coordinates['3630714000'], undefined);
-  assert.equal(coordinates['3600000682'], undefined);
+  const house = coordinates['3600000682'];
+  assert.equal(house.precise, 'no');
+  assert.match(house.url, /mainTemplate\.php\?q=4092$/);
+  assert.ok(coordinates['3600000560'].lat > house.lat && house.lat > coordinates['3600138000'].lat);
+  assert.deepEqual(onMap.get([house.lat, house.lon].join(',')), ['3600000682']);
+  const siteXI = coordinates['3600000245'];
+  assert.equal(siteXI.url, 'https://nationalatlas.ru/tom4/359.html');
+  assert.match(siteXI.note, /павильон.*Костёнки XI/);
+  assert.deepEqual([siteXI.lat, siteXI.lon, siteXI.precise], [51.385748, 39.05157, 'yes']);
+  assert.equal(coordinates['3600135000'].precise, 'no');
 });
 
 test('Даты дома в Новохопёрске и пещерного храма в Костомарове не сливаются в интервалы', () => {

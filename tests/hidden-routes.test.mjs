@@ -46,3 +46,61 @@ test('Устаревшая ссылка не открывает скрытую �
   );
   assert.deepEqual(errors, []);
 });
+
+test('Изваяния открываются в музее, старые ссылки на эпохи ведут к общей выдаче', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, viewport: { width: 390, height: 800 } });
+  page.setDefaultTimeout(10000);
+  const base = new URL('../dist/Voronezh.html', import.meta.url).href;
+  await page.goto(base + '#place=3640055000');
+  await page.waitForURL(base + '#place=3600335000');
+  assert.match(await page.innerText('#recordIntro h2'), /Здание школы слепых/);
+  assert.match(await page.innerText('.recordEra'), /1901–1902/);
+  const exhibit = page.locator('.museumExhibit');
+  assert.match(await exhibit.innerText(), /XII–XIII вв. · Средневековье/);
+  assert.match(await exhibit.innerText(), /CC BY-SA 4.0/);
+  await exhibit.locator('img').evaluate((img) => img.decode());
+  await exhibit.getByRole('button', { name: /Увеличить фото/ }).click();
+  await page.waitForSelector('#photoViewer[open]');
+  assert.match(await page.innerText('#photoViewer'), /Половецкие каменные бабы/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  await page.click('.recordNav [data-section=photos]');
+  assert.equal(await page.locator('#recordMedia img[alt="Половецкие каменные бабы"]').count(), 1);
+  await page.click('dialog .close');
+  await page.fill('#rgQuery', 'Половецкие каменные бабы');
+  assert.equal(await page.innerText('#placeCount'), '1');
+  assert.match(await page.innerText('[data-rid="3600335000"]'), /Краеведческий музей/);
+  // Keep the first map link a cold start, then follow bookmarks in the same offline document.
+  const map = base + '?check=bookmarks';
+  for (const before of ['Царство', 'Имперский']) {
+    await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent(before));
+    assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
+    assert.equal(await page.innerText('#placeCount'), '779');
+  }
+  await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Революция'));
+  assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'С 1917 года');
+  assert.equal(await page.innerText('#placeCount'), '144');
+  for (const [id, filter] of [['3630029001', 'Дореволюционный'], ['3630258000', 'С 1917 года']]) {
+    await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Современный') +
+      '&focus=' + id);
+    assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), filter);
+    await page.waitForSelector('.selectedTitle');
+  }
+  await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Революция') +
+    '&focus=3600078000');
+  assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
+  assert.match(await page.innerText('.selectedTitle'), /Увечный воин/);
+  await page.goto(map + '#place=3600078000');
+  await page.waitForSelector('.recordEra .eraBadge');
+  assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
+  assert.match(await page.innerText('.recordEra .datedEra'), /Российская Империя.*1915–1917/s);
+  assert.match(await page.innerText('.recordEra small'), /1918 году здесь открыли кинематограф/);
+  await page.goto(map + '#place=3610029002');
+  await page.waitForSelector('.recordEra .eraBadge');
+  assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
+  assert.match(await page.innerText('.recordEra'), /1712–1720.*1749–1755/);
+});

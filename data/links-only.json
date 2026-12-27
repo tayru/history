@@ -540,5 +540,879 @@
     "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
     "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
     "copySha256": "f275e85c16309d8cac9bcd39b09ebd3022a00ffe51c6d7092625f49563452f34"
+  },
+  "images/3630253000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D1%83_%D0%92%D0%9C%D0%97.JPG",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "images/3630253000.jpg",
+      "checked": "2026-12-26T12:30:26Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1070741762",
+      "originalSha1": "93ad98249915de128bfb9a805aeaa1c4e1294f4d",
+      "sourceTitle": "Ленин у ВМЗ",
+      "license": "CC BY-SA 3.0",
+      "artist": "Insider",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "aab2f1fd955428b4f078d9bda06ee31164232dc4e97c784cf2992314ee00aadd"
+    },
+    "copySha256": "82152bb5fe6b8d90a39fe23a9774681fa841916920d9aea39f25b02e3fa78f9d"
+  },
+  "images/3632738000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Pavlovsk._Monument_to_Lenin_P7220745_2575.jpg",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "images/3632738000.jpg",
+      "checked": "2026-12-26T12:30:36Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217332847",
+      "originalSha1": "a9d4a504dbe17a515b3b69839eb356790c5b7705",
+      "sourceTitle": "Pavlovsk. Monument to Lenin P7220745 2575",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexxx1979",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "68f85cf07f1e033923733748ed49d4254051ff055eb5b1bc4d247e884dff3611"
+    },
+    "copySha256": "363ec593c246207464576cda2ef34ed977f29767f4652ab5bafc54250ee8db4b"
+  },
+  "images/3630235000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_170.JPG",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "images/3630235000.jpg",
+      "checked": "2026-12-26T12:30:23Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246498336",
+      "originalSha1": "7176701ac6dbca07f60244cb686365a33a7c6560",
+      "sourceTitle": "Братская могила № 170",
+      "license": "CC BY-SA 4.0",
+      "artist": "Insider",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "1904615905c2585a10d1005d5d768f2604f5f0ae0463e09352d04c2baf5be7a1"
+    },
+    "copySha256": "0c07bbd991bf3b834068f75c719b0c4cfc4737278083ae5407ec1fd55c0889e8"
+  },
+  "images/3600197000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%B3%D0%B5%D1%80%D0%BE%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%A1%D0%BE%D1%8E%D0%B7%D0%B0_%D0%A7.%D0%A2%D1%83%D0%BB%D0%B5%D0%B1%D0%B5%D1%80%D0%B4%D0%B8%D0%B5%D0%B2%D0%B0.jpg",
+    "reason": "Архивный вид мемориала. До уточнения прав на художественное оформление используем в карточке современные общие виды.",
+    "audit": {
+      "file": "images/3600197000.jpg",
+      "checked": "2026-12-26T12:29:53Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=619143087",
+      "originalSha1": "3c24962d5eaefbe8740a74050cf0b65ed3180329",
+      "sourceTitle": "Могила героя Советского Союза Ч.Тулебердиева",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tanya-terehov",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "21606d31302508def40ce9fa295e407afb3df1cfc5c51d9311a76f11d53cc67f"
+    },
+    "copySha256": "22cc341aed2f805fd35c650be4b96ebd1ec33dd0bc55bcbd2775c9eaa94cc8b4"
+  },
+  "collection/95542827.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%92.%D0%98.%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD.jpg",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "collection/95542827.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=733389314",
+      "originalSha1": "b90b632adb6a30b76186fc8636b589b66db4f7c0",
+      "sourceTitle": "Скульптура В.И.Ленин",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "a8c348ef0b9fa36490ce69b31bcddb0ec4ead1aae3d53f9701d4242dc1ff2abb"
+    },
+    "copySha256": "2e25cd72c901661e62e1624d26e7020946bc24daba0f0ea3881ec659b22de31d"
+  },
+  "collection/95542828.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%92.%D0%98._%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD.jpg",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "collection/95542828.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1240485889",
+      "originalSha1": "85a03d1424fa44083c8c7a40b50bc6cb1bab3b8b",
+      "sourceTitle": "Скульптура В.И. Ленин",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "a6c70b9db89386af62d2e287574b76cb156b871a4b0672e0bc3a611453009362"
+    },
+    "copySha256": "b5381ef71ed36b069f63bece5e367e62bb988da68370385db8e9b61111825205"
+  },
+  "collection/95542829.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%92.%D0%98._%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%83.jpg",
+    "reason": "Фотография скульптуры. Для изображения самого памятника не подтверждены условия публикации.",
+    "audit": {
+      "file": "collection/95542829.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1301382616",
+      "originalSha1": "cf51b9945bef7bd1715bdcd12bd03dd432b835c9",
+      "sourceTitle": "Скульптура В.И. Ленину",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "aad502577a99ac763d1e58946b4fb34f63c7036d0f78aa8984a6e09217367f03"
+    },
+    "copySha256": "c63ae54ee9b543c39f48ec9a3a20a97a1348847d9541645b4b044e61a0b71e28"
+  },
+  "collection/152952171.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Selyavnoe-Vtoroe-001.jpg",
+    "reason": "На снимке место гибели Чолпонбая Тулебердиева. Автор отдельно обозначает его могилу. Оставлена ссылка на оригинал.",
+    "audit": {
+      "file": "collection/152952171.jpg",
+      "checked": "2026-12-26T12:27:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=927041390",
+      "originalSha1": "39927889b1455d942800fb0d7bce78ae256010bd",
+      "sourceTitle": "Selyavnoe-Vtoroe-001",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexander Novikov",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "47e0ea923c5e5320e0d36e432c518c6d9283c5424cd4629061f3cd22ed467311"
+    },
+    "copySha256": "aca6c0b83ea43c080fd7a585f7a5f3523cd1270614d0bb50b9c6f4dbd51cfa87"
+  },
+  "collection/152952271.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Selyavnoe-Vtoroe-002.jpg",
+    "reason": "На снимке место гибели Чолпонбая Тулебердиева. Автор отдельно обозначает его могилу. Оставлена ссылка на оригинал.",
+    "audit": {
+      "file": "collection/152952271.jpg",
+      "checked": "2026-12-26T12:27:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=927041406",
+      "originalSha1": "db69de5fdb9fccb84180bae345a3cf9b03c595ca",
+      "sourceTitle": "Selyavnoe-Vtoroe-002",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexander Novikov",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "7acfd9d843e4a0ab39d86a3d3a8f90b005b606bbc2e6c22de3c29349b93632fc"
+    },
+    "copySha256": "840fc42f5fdd83e9cf2837336cb0060f50811b867ae20f62b9ec2fd23459ff7a"
+  },
+  "collection/152952856.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Selyavnoe-Vtoroe-006.jpg",
+    "reason": "Крупный план портрета на надгробии. До уточнения прав на портрет оставлена ссылка.",
+    "audit": {
+      "file": "collection/152952856.jpg",
+      "checked": "2026-12-26T12:27:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1027899262",
+      "originalSha1": "7e5881974ee6d9b4c2c73dbe1ff9a6988856a336",
+      "sourceTitle": "Selyavnoe-Vtoroe-006",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexander Novikov",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "b0b635dd679e1c3c9825a4ceea4a89951e23be1b6dc48b13afb20d337d12cc25"
+    },
+    "copySha256": "b27f987bd3091b0dc04111443cb3c2dad4c2fb96fe9d70468c8e711d7c4b4058"
+  },
+  "images/3631317000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_117_%D0%B2_%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BE%D0%B2%D0%BA%D0%B5.jpg",
+    "reason": "На переднем плане скульптура воина 1970-х годов. Для независимой галереи отдельное основание не подтверждено.",
+    "audit": {
+      "file": "images/3631317000.jpg",
+      "checked": "2026-12-26T12:30:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1055465034",
+      "originalSha1": "a8f3942d86914f4a58de347086a8f46eec88cb1c",
+      "sourceTitle": "Братская могила № 117 в Давыдовке",
+      "license": "CC BY-SA 4.0",
+      "artist": "LiudmilaLiudmila",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "1d82d2fe4f513dec62d7e2e18f631e89adb6ee03bedbcbab3e5668c00f920d8b"
+    },
+    "copySha256": "8d7668e5353b96dc29092c8fe57ed23067100e5c9faa587d0d0bf5d7f2981a4c"
+  },
+  "collection/94672795.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_117,_%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BE%D0%B2%D0%BA%D0%B0,_%D1%86%D0%B5%D0%BD%D1%82%D1%80.jpg",
+    "reason": "На первом плане сюжетная графика, права на неё отдельно не проверены.",
+    "audit": {
+      "file": "collection/94672795.jpg",
+      "checked": "2026-12-26T12:29:28Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=948032979",
+      "originalSha1": "82fb1792d2cff06f63b7deb6491c92cf54063766",
+      "sourceTitle": "Братская могила № 117, Давыдовка, центр",
+      "license": "CC BY-SA 4.0",
+      "artist": "LiudmilaLiudmila",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "3fcf6de794b56cd37f46c2f008eef278e5107c4af8f2945a7dee8bbf3d107fa1"
+    },
+    "copySha256": "fa204d4ae87dc2a0a2f1bd91507a449d5c5ec15a65c5a87c22cc8f9d3262bbb3"
+  },
+  "images/3600000421.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA._%D0%92%D0%BE%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%B1%D0%BE%D0%B9%D1%86%D0%BE%D0%B2_1-%D0%B9_%D1%87%D0%B5%D1%85%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%86%D0%BA%D0%BE%D0%B9_%D0%B1%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D1%8B.JPG",
+    "reason": "Фигура чехословацкого воина у могилы № 218. Отдельное использование изображения скульптуры требует проверки.",
+    "audit": {
+      "file": "images/3600000421.jpg",
+      "checked": "2026-12-26T12:29:42Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1196666727",
+      "originalSha1": "5535bf38a0ba3d6f60d564aceab459cbd39f606d",
+      "sourceTitle": "Новохоперск. Воинское кладбище бойцов 1-й чехословацкой бригады",
+      "license": "CC BY-SA 4.0",
+      "artist": "Александров",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "72673e53dfe6a92ae7418480c304210e4f0dcdd1221d01e7b6b6f559d43a6bd9"
+    },
+    "copySha256": "50d295f96f8027b709717734f29bbea0908adadc33e90df5aed12e0b0f0404ff"
+  },
+  "collection/66505480.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1423._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/66505480.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=960995334",
+      "originalSha1": "b86a1c37ec45a5783033b648768dfa4830d3b8cb",
+      "sourceTitle": "1423. Новохоперск",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "6dc576d4114c5429a4411b084d2a7ce8383f7b92a56f5b6c2b0cb985ca8716e2"
+    },
+    "copySha256": "c7b86752b3387f6dff0f12205d6fbde8fce4eb316c3752f44eff96d9482989da"
+  },
+  "collection/66505483.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1424._Novohopersk.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/66505483.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=960995818",
+      "originalSha1": "27aaddaa3db13e2ff9cbe40485b527cc61702424",
+      "sourceTitle": "1424. Novohopersk",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "6b8dc841e050891d098474ef3309a2645ee87b931e6418b3679c419f25d74e6e"
+    },
+    "copySha256": "8b2cc6f86bf33cb2f64d5180cd0d04ecd8bd6740338c1e4c0044057233a967ab"
+  },
+  "collection/66505484.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1425._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA.jpg",
+    "reason": "Фигура с венком соответствует советской могиле № 417, но скульптура является главным предметом кадра. Только в справочном контексте после оценки применения постановления КС РФ.",
+    "audit": {
+      "file": "collection/66505484.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996230",
+      "originalSha1": "95333ea2ef174dc83265a0ffba9a0c7cebf33e91",
+      "sourceTitle": "1425. Новохоперск",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "68c7a6b56fa3f0c15aa34bf0097ccf460abc3833e65cd0068064bee98bfde0e4"
+    },
+    "copySha256": "533e496a708b61a75a1428c8041593b1b2a0445d39ae8e8b25dec480855b025a"
+  },
+  "collection/66505487.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1427._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/66505487.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996550",
+      "originalSha1": "53835d2c5dfa64c1fdbdf0c80d1d7a62da3c27fa",
+      "sourceTitle": "1427. Новохоперск",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "1f5d2bd2f9e12dfde9a6f4abbb138e6ab7228ab1052bfbc38637f0bad217ce4a"
+    },
+    "copySha256": "5f10e86c75ed3a9bd9661242d6c47bb3e304efa1bd52abcbc3ae0fafdab3739e"
+  },
+  "collection/66505488.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:1426._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/66505488.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=960996399",
+      "originalSha1": "0b7d1d0d005eab7af648e95d59a0ce096b3351d6",
+      "sourceTitle": "1426. Новохоперск",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "6a297141a2587aa30f416c5a157c67514c427f2e243c8230f581e25100056f35"
+    },
+    "copySha256": "d90efa1912f53b63f0230e5cbec4d1b35615d21a32bc13939367980e8ff32ae7"
+  },
+  "collection/90005582.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:3991-3._Novokhopyorsk._Mass_grave_417.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/90005582.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358786",
+      "originalSha1": "c0fb049da8f28d613e83c5a95398e7ad2bae6daa",
+      "sourceTitle": "3991-3. Novokhopyorsk. Mass grave 417",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "e59790e4e0e60dd0987ecb5db21ac76dc06e7a21dbed1021d81f42f31c92f4ad"
+    },
+    "copySha256": "3d8c8f26bd77eca22274358d6f64939587b0004b4268151d1fea73917aa5c66f"
+  },
+  "collection/90005583.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:3991-1._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA._%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D0%B8%D0%B0%D0%BB_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%BC_%D0%B8_%D1%87%D0%B5%D1%85%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%86%D0%BA%D0%B8%D0%BC_%D0%B2%D0%BE%D0%B8%D0%BD%D0%B0%D0%BC.jpg",
+    "reason": "Фигура с венком соответствует советской могиле № 417, но скульптура является главным предметом кадра. Только в справочном контексте после оценки применения постановления КС РФ.",
+    "audit": {
+      "file": "collection/90005583.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358779",
+      "originalSha1": "d8af45efea6f0e55b8b2fcf82330fbed039187ef",
+      "sourceTitle": "3991-1. Новохоперск. Мемориал советским и чехословацким воинам",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "c7be09b5896344364351df48871599bfe6cb1a34497b7b0f40f3f72b25cddab1"
+    },
+    "copySha256": "7bba875a4955fb203cea350eca7108e52b5cd84b67f2b4be093d66812a12d2fa"
+  },
+  "collection/90005587.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:3991-2._Novokhopyorsk._Mass_grave_417.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/90005587.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358782",
+      "originalSha1": "939e3d80ee9351d3786f24c63a95ea50b1c72bc9",
+      "sourceTitle": "3991-2. Novokhopyorsk. Mass grave 417",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "81ece1504d09738997354ba154849accda9982d490eacf2f7f629a1a55d39fb4"
+    },
+    "copySha256": "8e48937cceb7f8390cda2bdd731be35755d45918617c26b791ef61a369cf68a3"
+  },
+  "collection/90005591.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:3991-4._Novokhopyorsk._Mass_grave_417.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/90005591.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358794",
+      "originalSha1": "a2e17602777b63edc018b0f008c0cd9ba9c3bad0",
+      "sourceTitle": "3991-4. Novokhopyorsk. Mass grave 417",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "2889a46eb10424e2a896f80c1ca35021d8419fe5386afaa996ad3356524b622e"
+    },
+    "copySha256": "726c47c4f5ef8e07da7841d524a55947b85c7b22ba656016912f343fba349312"
+  },
+  "collection/90005592.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:3991-5._Novokhopyorsk._Mass_grave_417.jpg",
+    "reason": "Парный мемориал советским и чехословацким бойцам. Открытые скульптуры, права на самостоятельный показ отдельно не подтверждены. Осторожно с привязкой к одной могиле.",
+    "audit": {
+      "file": "collection/90005592.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=973358800",
+      "originalSha1": "a9f9dd80c61e9341a6817d0ebaa43e55e1b317a3",
+      "sourceTitle": "3991-5. Novokhopyorsk. Mass grave 417",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "5ce6486710aafa6629a8ed13a0d08a9f50da8da8cb4ce5ac8a4d4aa1ead65309"
+    },
+    "copySha256": "aba86166b4944e7a4a2440b26e5823bf50f01912af575abb876e21b38e3ecd55"
+  },
+  "images/3630495000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B8_%D1%81%D1%82%D0%B5%D0%BB%D0%B0_%D1%81_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8_%D0%BF%D0%B0%D0%B2%D1%88%D0%B8%D1%85_%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82.jpg",
+    "reason": "Соседняя скульптура и мемориальная стена 1941–1945 годов. Обелиск на могиле 1930 года находится правее. Снимок не относится к этой карточке.",
+    "audit": {
+      "file": "images/3630495000.jpg",
+      "checked": "2026-12-26T12:30:31Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1169333307",
+      "originalSha1": "293ad176a744c151abab53feeec85c0289d97cb1",
+      "sourceTitle": "Памятник и стела с именами павших солдат",
+      "license": "CC BY-SA 4.0",
+      "artist": "Greta Aleksandrovna2",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "54e02d675bc16fe8a6d6a1eaec75c08163bb95a2129cfcc6c848b0e55f0dd381"
+    },
+    "copySha256": "0c44deed5c4c98d8e0406c5a11c993ddf597f96a0c661aff84f53ea6030ad9fe",
+    "mismatch": true
+  },
+  "collection/110561424.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BC%D1%8F%D1%82%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BD%D0%B0_%D0%94%D0%B5%D0%BD%D1%8C_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B.jpg",
+    "reason": "Соседняя скульптура и мемориальная стена 1941–1945 годов. Обелиск на могиле 1930 года находится правее. Снимок не относится к этой карточке.",
+    "audit": {
+      "file": "collection/110561424.jpg",
+      "checked": "2026-12-26T12:27:15Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1193555628",
+      "originalSha1": "ebb80ff094f468a03ecb7754b751ee58f9b05f63",
+      "sourceTitle": "Помятный комплекс на День Победы",
+      "license": "CC BY-SA 4.0",
+      "artist": "Greta Aleksandrovna2",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "43586ccf5c90aba7a8c61632737d9ead1be876150fd6c6b0d4fff3e22a0b8398"
+    },
+    "copySha256": "f7229ac2f6a509ab6edccbac26074113c54d751347710ce49f2dc75bf9153e93",
+    "mismatch": true
+  },
+  "images/3631659000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Soldatskoe.jpg",
+    "reason": "В каталоге описана кирпичная стела со звездой, видимая на снимке инспекции 2021 года. На фото Commons скульптурная группа из двух фигур, связь с могилой № 369 не подтверждена. Снимок не относится к этой карточке.",
+    "audit": {
+      "file": "images/3631659000.jpg",
+      "checked": "2026-12-26T12:30:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1038822757",
+      "originalSha1": "78b6a49d1a78782cebb95d21e14036ee97a5ade6",
+      "sourceTitle": "Soldatskoe",
+      "license": "CC BY-SA 4.0",
+      "artist": "Van4uk",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "e038b7e69f13ba06b69310684d62e0dc3a854eb9c36d5d70774a89e96dabb15a"
+    },
+    "copySha256": "4a617850334652157984531ad1b5337e60ab6c7fd317b2915284d00aa1a03336",
+    "mismatch": true
+  },
+  "images/3631656000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Russkaya-trostyanka-1137303.jpg",
+    "reason": "У снимков земской школы в Русской Тростянке расходятся сведения об авторе и загрузившем серию участнике. Право на выдачу лицензии не подтверждено.",
+    "audit": {
+      "file": "images/3631656000.jpg",
+      "checked": "2026-12-26T12:30:33Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1194677824",
+      "originalSha1": "631eb84f5288a2104d8ab09c24d78574737c3b68",
+      "sourceTitle": "Russkaya-trostyanka-1137303",
+      "license": "CC BY-SA 4.0",
+      "artist": "Volk890",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "fd48cd84ce9a813e36508d2fe5edeac1eab7e0a5bf4297a8989ff80ad5e9e4b4"
+    },
+    "copySha256": "b1bc75a7e611ef96525528e80943ab2c19fa39b71c84a2788bdc2b0b4bc49289",
+    "originalSha1": "631eb84f5288a2104d8ab09c24d78574737c3b68"
+  },
+  "collection/141233750.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Russkaya-trostyanka-1137369.jpg",
+    "reason": "У снимков земской школы в Русской Тростянке расходятся сведения об авторе и загрузившем серию участнике. Право на выдачу лицензии не подтверждено.",
+    "audit": {
+      "file": "collection/141233750.jpg",
+      "checked": "2026-12-26T12:27:30Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1028804309",
+      "originalSha1": "4271a9830764cff4c5e9c39cc6c6319ccbde3840",
+      "sourceTitle": "Russkaya-trostyanka-1137369",
+      "license": "CC BY-SA 4.0",
+      "artist": "Volk890",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "61105acf9e58391d0436b583d7eba945c038c70774766e420baad607a7659ccf"
+    },
+    "copySha256": "128285e1c908c12b09313908d958ad169fdec525b58b90a841d9223cc63c7780",
+    "originalSha1": "4271a9830764cff4c5e9c39cc6c6319ccbde3840"
+  },
+  "collection/141233751.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Russkaya-trostyanka-1137370.jpg",
+    "reason": "У снимков земской школы в Русской Тростянке расходятся сведения об авторе и загрузившем серию участнике. Право на выдачу лицензии не подтверждено.",
+    "audit": {
+      "file": "collection/141233751.jpg",
+      "checked": "2026-12-26T12:27:30Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1073712027",
+      "originalSha1": "0dd4c1a1fae8bc68ac4ae92850e797ebb4a80b71",
+      "sourceTitle": "Russkaya-trostyanka-1137370",
+      "license": "CC BY-SA 4.0",
+      "artist": "Volk890",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "757a447504093fe0c2481bbc1d62afd30ee2a50232d8412f903c761389aa446c"
+    },
+    "copySha256": "730425f21182c18c163ba2679cf3ef0159ea6e81efd1b08c081f093ae3b2e11f",
+    "originalSha1": "0dd4c1a1fae8bc68ac4ae92850e797ebb4a80b71"
+  },
+  "images/3631042000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B3%D0%B5%D1%80%D0%BE%D1%8F%D0%BC_%D0%93%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B._c._%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9_%D0%9A%D0%B0%D1%80%D0%B0%D1%87%D0%B0%D0%BD%2C_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C..jpg",
+    "reason": "Скульптура занимает основную часть кадра. Условия её воспроизведения требуют отдельной проверки.",
+    "audit": {
+      "file": "images/3631042000.jpg",
+      "checked": "2026-12-26T12:30:31Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1174465275",
+      "originalSha1": "9961e8f8d9fd6365d0adce89169d4acaf2a9da62",
+      "sourceTitle": "Памятник героям Гражданской войны. c. Верхний Карачан, Воронежская область.",
+      "license": "CC BY-SA 4.0",
+      "artist": "Yashin.v",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "35080378f42062f3d39258f55523bc0d795e4e114c5eecf69bc3b0fb5df79381"
+    },
+    "copySha256": "afc2fbe779b5b7501de824422c5eeba0558a8b4d35a4b038c130674da6f3a702",
+    "originalSha1": "9961e8f8d9fd6365d0adce89169d4acaf2a9da62"
+  },
+  "collection/91625414.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Schatrische_2018_(Cave).jpg",
+    "reason": "На скале виден рельеф. Время его создания и условия воспроизведения пока не подтверждены.",
+    "audit": {
+      "file": "collection/91625414.jpg",
+      "checked": "2026-12-26T12:29:25Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1179019021",
+      "originalSha1": "602914967553821f599f02f9352cbe98543d0f2b",
+      "sourceTitle": "Schatrische 2018 (Cave)",
+      "license": "CC BY-SA 4.0",
+      "artist": "Georgy Gerasimov",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "4bfc79b0fa3e52cfccae32a336e27be82b8d9af31d18f64fa5bede794f9c3fe7"
+    },
+    "copySha256": "e43eb5156594013a9aeffcbbb61d3c0808b5fb5cbf1a6f2dc82e830be071959a",
+    "originalSha1": "602914967553821f599f02f9352cbe98543d0f2b"
+  },
+  "collection/110561425.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82.jpg",
+    "reason": "Обелиск в Коршеве занимает основную часть кадра. Автор и условия воспроизведения самого памятника пока не подтверждены.",
+    "audit": {
+      "file": "collection/110561425.jpg",
+      "checked": "2026-12-26T12:27:15Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1081740397",
+      "originalSha1": "b0367b0fcb9bdae4f68615a095f382aeba2fbbd8",
+      "sourceTitle": "Памятный монумент",
+      "license": "CC BY-SA 4.0",
+      "artist": "Greta Aleksandrovna2",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "d3c2859e5b39552cc7c065a9f2b99a28cc41b2e3b634f1df9956c5d970671f4e"
+    },
+    "copySha256": "c5b2c9dceb52dbef1789712a6c52e7ccbb867741369849696e7070ff530c59b5",
+    "originalSha1": "b0367b0fcb9bdae4f68615a095f382aeba2fbbd8"
+  },
+  "images/3600385000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_(%E2%84%96162)_%D0%B2_%D0%9A%D0%BE%D1%80%D0%BE%D1%82%D0%BE%D1%8F%D0%BA%D0%B5.jpg",
+    "reason": "Коротояк, братская могила № 162. В центре снимка фигура солдата. Авторство и основание для воспроизведения самой скульптуры не установлены.",
+    "audit": {
+      "file": "images/3600385000.jpg",
+      "checked": "2026-12-26T12:30:01Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1249071604",
+      "originalSha1": "29bdbd0e9a63b3e30134d3767ada583eaf57ff12",
+      "sourceTitle": "Братская могила (№162) в Коротояке",
+      "license": "CC BY-SA 4.0",
+      "artist": "Елена Ч.",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "3eb468234b61492dae786e465ab73896910f443cfcfa8157774d90c31f2588ae"
+    },
+    "copySha256": "794af318f44d7f037eac61437683e04e3fe254d495a00b364a3a03e15afd03b4",
+    "originalSha1": "29bdbd0e9a63b3e30134d3767ada583eaf57ff12"
+  },
+  "collection/36527561.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D0%BD%D0%B4%D1%80%D0%B0%D1%80%D0%B8%D0%B9_%D0%9B%D0%A2%D0%98_-_%D0%A2%D0%B8%D0%BC%D0%B8%D1%80%D1%8F%D0%B7%D0%B5%D0%B2%D0%B0,_8.jpg",
+    "reason": "Координаты снимка указывают на центр города. Требуется уточнить место съёмки.",
+    "audit": {
+      "file": "collection/36527561.jpg",
+      "checked": "2026-12-26T12:28:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1225971753",
+      "originalSha1": "f3f16dfc43c057c285d5e4f4aeba333266de63b4",
+      "sourceTitle": "Дендрарий ЛТИ - Тимирязева, 8",
+      "license": "CC BY-SA 3.0",
+      "artist": "Павел Кулинич",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "ddaf87c25c659ed3c0d144ff1304ad0a034d1ed196c75826a235d133d2f9c80f"
+    },
+    "copySha256": "c552b47440adf8ce7d697dabe66a5dd91a293047fa8dcb02d30f2dfaae17b001",
+    "originalSha1": "f3f16dfc43c057c285d5e4f4aeba333266de63b4",
+    "mismatch": true
+  },
+  "images/3600000427.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%A1._%D0%9C._%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D1%83._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.JPG",
+    "reason": "Памятник С. М. Кирову у завода. Условия воспроизведения самой скульптуры отдельно не подтверждены.",
+    "audit": {
+      "file": "images/3600000427.jpg",
+      "checked": "2026-12-26T12:29:42Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246739587",
+      "originalSha1": "db04c4fd6708b7bb811b57400b6488a7d2aec9b3",
+      "sourceTitle": "Памятник С. М. Кирову. Воронеж",
+      "license": "CC BY-SA 4.0",
+      "artist": "Insider",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "b79f7d6bb47c1e738b69a01a920738d0aef5aff838f40a78f966e3a8d701778b"
+    },
+    "copySha256": "7295fd73c072cd617b30ba89a685b1b62fde5dd7e19b33b5ec255be8eeba8d94",
+    "originalSha1": "db04c4fd6708b7bb811b57400b6488a7d2aec9b3"
+  },
+  "images/3630178000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%A7%D0%B5%D1%80%D0%BD%D1%8F%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC%D1%83_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B8%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.JPG",
+    "reason": "Памятник И. Д. Черняховскому работы Н. В. Томского. Нет отдельного подтверждения для воспроизведения скульптуры.",
+    "audit": {
+      "file": "images/3630178000.jpg",
+      "checked": "2026-12-26T12:30:19Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246739971",
+      "originalSha1": "77fa646900488106baad622c4440624d6e6994e4",
+      "sourceTitle": "Памятник Черняховскому на привокзальной площади",
+      "license": "CC BY-SA 4.0",
+      "artist": "Елена ю.",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "46ef6e9dfeb43e33da6be7c21698778a35402a2911a57e904523bd4918fcaa37"
+    },
+    "copySha256": "48f3779440f875d06fe129c403d2112263f9b07bce56210eb76f76a7807dd5d5",
+    "originalSha1": "77fa646900488106baad622c4440624d6e6994e4"
+  },
+  "images/3610009000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92._%D0%98._%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%83_%D0%B2_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D0%B5.JPG",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "images/3610009000.jpg",
+      "checked": "2026-12-26T12:30:01Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246736357",
+      "originalSha1": "86dce49a8a7c4779f063a08ef43c64c8f05069f2",
+      "sourceTitle": "Памятник В. И. Ленину в Воронеже",
+      "license": "CC BY-SA 4.0",
+      "artist": "Insider",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "49b379fcc70ce9f806edf867acfc8d873841ccca6c201b1f3c9ee07956710d8e"
+    },
+    "copySha256": "9093227d16779c89d3b0bd2d12ff5ec55236160a5532eaccdf15feb370b76ca0",
+    "originalSha1": "86dce49a8a7c4779f063a08ef43c64c8f05069f2"
+  },
+  "collection/43573952.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Voronezh._Monument_to_Lenin.JPG",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/43573952.jpg",
+      "checked": "2026-12-26T12:28:11Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246377992",
+      "originalSha1": "cb615698fbfeef01fd23c2c658d2c04d20612acb",
+      "sourceTitle": "Voronezh. Monument to Lenin",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "ba2b66daac5f94d8f80d0602e6d6a11df7ef732cbe92bec44ba07e836fc2cdff"
+    },
+    "copySha256": "7cc850afe47d0371e07f608eb8687f08cb637fe653df22dd60e06c455286aecd",
+    "originalSha1": "cb615698fbfeef01fd23c2c658d2c04d20612acb"
+  },
+  "collection/62899387.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%83_%D0%BD%D0%B0_%D0%BE%D0%B4%D0%BD%D0%BE%D0%B8%D0%BC%D1%91%D0%BD%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/62899387.jpg",
+      "checked": "2026-12-26T12:29:07Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1055729957",
+      "originalSha1": "f2867d72f55a528af96a38a1db4a0861530c1251",
+      "sourceTitle": "Памятник Ленину на одноимённой площади",
+      "license": "CC BY-SA 4.0",
+      "artist": "KlaughTs",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "b480861a8ac8405483865f08d553b8b680792e346762b39b556d5b0fcc50cb6b"
+    },
+    "copySha256": "dc8e0389c18593160cdff8cea403b92aa34c35d0941cabd33554d31f91bb4820",
+    "originalSha1": "f2867d72f55a528af96a38a1db4a0861530c1251"
+  },
+  "collection/95557963.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lenin_on_square.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/95557963.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1072295280",
+      "originalSha1": "f41acb83a0cb2e1fcbcc29b0a35e60a8d317c255",
+      "sourceTitle": "Lenin on square",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "642fdf8523c9d535d794e0a45d10b99c0f1afc2f3c12a0390117cea91f69e5dd"
+    },
+    "copySha256": "640e8b19167ac1c58f2fb4ebc28025823bc82d3b153532021a9dee4d6260e5a4",
+    "originalSha1": "f41acb83a0cb2e1fcbcc29b0a35e60a8d317c255"
+  },
+  "collection/95557964.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lenin%27s_square.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/95557964.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=669131411",
+      "originalSha1": "4c945c3b866e0a487ec77f22facf3740700993e5",
+      "sourceTitle": "Lenin's square",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "37eaf981b32f794cf74c192720b92641cbe801d2cec9fe183f966fe261ad0cc7"
+    },
+    "copySha256": "9fb7c998fb1200866f66089fabc68c3934743e2dfb69e149122d2f3c307fa085",
+    "originalSha1": "4c945c3b866e0a487ec77f22facf3740700993e5"
+  },
+  "collection/95557970.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lenin_monument_on_square.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/95557970.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=947859577",
+      "originalSha1": "74678e0c9b295b227afb5c4e29235ef99157c9a9",
+      "sourceTitle": "Lenin monument on square",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "8726679733af2d6bea2ef7fce1a35326a2640dd3f3ac9bb1802b600471661e49"
+    },
+    "copySha256": "bcff0a62f0b95a2b0ce719c92e989f62dedd01a0a256944f28316257a2813311",
+    "originalSha1": "74678e0c9b295b227afb5c4e29235ef99157c9a9"
+  },
+  "collection/95557971.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lenin_back_side.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/95557971.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1118621853",
+      "originalSha1": "f38b0cdff9f81724d1f5f4e66f87c5062f012aeb",
+      "sourceTitle": "Lenin back side",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "3e17b28b796b7876708b5dd711d912840f37c97722434765f17b87203dbd3da6"
+    },
+    "copySha256": "26ef5b8540b424d145e8650c586f2e90252401089c513708d305bc7bb1b76595",
+    "originalSha1": "f38b0cdff9f81724d1f5f4e66f87c5062f012aeb"
+  },
+  "collection/95557966.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lenin_V.I._monument.jpg",
+    "reason": "Памятник В. И. Ленину работы Н. В. Томского. Не подтверждены условия показа произведения в карточке этой скульптуры.",
+    "audit": {
+      "file": "collection/95557966.jpg",
+      "checked": "2026-12-26T12:29:35Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=947859566",
+      "originalSha1": "a596e0ae6292718d1b9ae71b1b4df272d6c6e89c",
+      "sourceTitle": "Lenin V.I. monument",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sermok",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "df7451cd82f817119b7708b8b4f18ce82eb9a0958252e62e8f45a304ff9b92d6"
+    },
+    "copySha256": "435299941d9c9c64fa44fb653db6e97b25217bd39520015d5f2370c4bbd5c4d6",
+    "originalSha1": "a596e0ae6292718d1b9ae71b1b4df272d6c6e89c"
+  },
+  "collection/116508133.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:7467.1._Kamenka-Sadovka._Memorial.jpg",
+    "reason": "Каменка-Садовка. В кадре мемориал 1941–1945 годов. Принадлежность снимка братской могиле № 336 времён Гражданской войны не подтверждена.",
+    "audit": {
+      "file": "collection/116508133.jpg",
+      "checked": "2026-12-26T12:27:21Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393250",
+      "originalSha1": "a0b7d90a29fdb3e93d569fad59281246eff2f4e1",
+      "sourceTitle": "7467.1. Kamenka-Sadovka. Memorial",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "0ac0d10b4ec7636f283f6ada3601163a0da9598f48e712d91fa5228f143762d8"
+    },
+    "copySha256": "6ddc6d84cd014837ae8c926fad9357e87049f22571eff047439365ada10c8c9e",
+    "originalSha1": "a0b7d90a29fdb3e93d569fad59281246eff2f4e1",
+    "mismatch": true
+  },
+  "collection/116508135.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:7467.3._Kamenka-Sadovka._Memorial.jpg",
+    "reason": "Каменка-Садовка. В кадре мемориал 1941–1945 годов. Принадлежность снимка братской могиле № 336 времён Гражданской войны не подтверждена.",
+    "audit": {
+      "file": "collection/116508135.jpg",
+      "checked": "2026-12-26T12:27:21Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393267",
+      "originalSha1": "e6f504a2f0a1f30d8f92e4a42ef4a02d9f71fed6",
+      "sourceTitle": "7467.3. Kamenka-Sadovka. Memorial",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "8ce1864b4b643451e5196a6ff4240e4e7e499dc1efb70be1d19271dfdeea5dd5"
+    },
+    "copySha256": "05ac7e83dce38fd180edcdfb4b5844537b71eae75813514dd48cd3c1bae234e1",
+    "originalSha1": "e6f504a2f0a1f30d8f92e4a42ef4a02d9f71fed6",
+    "mismatch": true
+  },
+  "images/3630315000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:7467.2._%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%B0-%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%BA%D0%B0._%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D0%B8%D0%B0%D0%BB.jpg",
+    "reason": "Каменка-Садовка. В кадре мемориал 1941–1945 годов. Принадлежность снимка братской могиле № 336 времён Гражданской войны не подтверждена.",
+    "audit": {
+      "file": "images/3630315000.jpg",
+      "checked": "2026-12-26T12:30:28Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=991393257",
+      "originalSha1": "5826ddb9b45ba3b68f0037a09c1ef91b64d73196",
+      "sourceTitle": "7467.2. Каменка-Садовка. Мемориал",
+      "license": "CC BY-SA 4.0",
+      "artist": "GAlexandrova",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "5ef08abd64d6f6d805573f77a8909b38070873e1dd29380a3b8da16e0a280e12"
+    },
+    "copySha256": "5694d9ae60f84b5965626acf5c51fa05c26bb8a7a35d102012ef6eeac7afcc43",
+    "originalSha1": "5826ddb9b45ba3b68f0037a09c1ef91b64d73196",
+    "mismatch": true
   }
 }

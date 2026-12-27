@@ -109,6 +109,7 @@ const services = {
   events: [],
   Icon: empty,
   dateLabel: require('../src/dateMeaning.mjs').dateLabel,
+  selectedEpoch: require('../src/period.mjs').selectedEpoch,
   RecordDates: empty,
   ProjectAuthor: empty,
   SupportFooter: empty,

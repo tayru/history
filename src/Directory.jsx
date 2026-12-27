@@ -24,7 +24,7 @@ import {
   places,
   pairs,
 } from './data';
-import { epochKeys } from './period.mjs';
+import { epochKeys, filterEpoch, filterEpochs } from './period.mjs';
 import { streetQuery } from './street.mjs';
 import { streetView } from './streetLines.mjs';
 import { StreetLink } from './StreetLink';
@@ -135,7 +135,7 @@ const labels = {
   renames: 'Старые названия',
   library: 'Библиотека',
 };
-const kinds = { events: 'topic', catalog: 'kind', renames: 'kind', library: 'category', local: 2 };
+const kinds = { events: 'topic', catalog: 'placeType', renames: 'kind', library: 'category', local: 2 };
 // Sources use both singular and plural forms and distinguish sections of a street.
 // Group them for browsing, retaining the original wording in the records.
 const nameGroups = {
@@ -177,7 +177,7 @@ const filters = {
   'Архивные фото на PastVu': (x) =>
     x.pastId || x.imperialPhotos?.some(({ url }) => url.startsWith('https://pastvu.com/p/')),
   'Снимки в радиусе 100 м': (x) => x.hasNearby,
-  'Несколько изображений': (x) => x.pictureCount + (x.article?.count || 0) > 1,
+  'Несколько изображений': (x) => x.pictureCount > 1,
   'С описанием Викигида': (x) => supplement.notes[x.id],
   'С фото на Викискладе': (x) => x.hasCommonsPhoto,
   'С фотоисториями': (x) => x.photo != null,
@@ -187,14 +187,15 @@ const filters = {
   'С координатами': (x) => x.pos,
   'Без координат': (x) => !x.pos,
 };
-const filterGroups = {
-  Объекты: ['С координатами', 'Без координат', 'Утраченные', 'С номером ЕГРОКН'],
-  Фотографии: [photoFilter, 'Фото только по ссылке', archiveFilter, pairFilter,
-    'Архив до 1990 года', 'Снимки с 2020 года', 'Несколько изображений',
-    'С фотоисториями', 'Снимки в радиусе 100 м'],
-  Источники: ['Ссылка на областной каталог', 'Галереи храмов', 'Архивные фото по ссылке',
-    'Архивные фото на PastVu', 'С описанием Викигида', 'С фото на Викискладе'],
-};
+// The original keys remain valid in shared map links.
+const objectChoices = new Map([
+  [archiveFilter, 'Архивные фото и ссылки'],
+  [pairFilter, 'Тогда и сейчас'],
+  ['Несколько изображений', 'Два фото и больше'],
+  ['Снимки с 2020 года', 'Фото с 2020 года'],
+]);
+const filterLabel = (key) => objectChoices.get(key) || key;
+
 function catalogOptions(objects) {
   const areas = new Set();
   for (const o of objects) {
@@ -208,27 +209,24 @@ function catalogOptions(objects) {
   }
   return { areas, available };
 }
-function ObjectFilter({ available, history, value, change }) {
+function ObjectFilter({ counts, history, value, change }) {
+  const keys = [...objectChoices.keys()];
+  if (history) keys.push('Имперские объекты', 'Советские объекты', 'Без датировки');
+  if (value && !keys.includes(value)) keys.push(value);
   return (
     <select
       id={history ? 'hLast' : 'rgState'}
-      aria-label="Объекты, фотографии и источники"
+      aria-label="Фотографии места"
       value={value}
       onChange={(e) => change(e.target.value)}
     >
-      <option value="">Все записи</option>
-      {Object.entries(filterGroups).map(([label, names]) => {
-        const options = names.filter((name) => available.has(name));
-        return options.length > 0 && (
-          <optgroup key={label} label={label}>
-            {options.map((name) => <option key={name}>{name}</option>)}
-          </optgroup>
+      <option value="">Любые фото · {fmt(counts.get('') || 0)}</option>
+      {keys.map((key) => {
+        const count = counts.get(key) || 0;
+        return (count > 0 || key === value) && (
+          <option key={key} value={key}>{filterLabel(key)} · {fmt(count)}</option>
         );
       })}
-      {/* Keep old links readable. New searches use the epoch picker. */}
-      {['Имперские объекты', 'Советские объекты', 'Без датировки']
-        .filter((name) => (history && available.has(name)) || value === name)
-        .map((name) => <option key={name}>{name}</option>)}
     </select>
   );
 }
@@ -245,6 +243,7 @@ const eras = [
 const CatalogueRow = memo(Row);
 const initial = {
   collection: '',
+  lost: false,
   epoch: '',
   overview: false,
   oldCity: false,
@@ -267,8 +266,6 @@ function fits(x, s, m, history, atlas) {
   if (s.a) {
     if (history) {
       if ((m === 'events' ? x.era : x.district) !== s.a) return false;
-    } else if (m === 'catalog' && cityDistricts.includes(s.a)) {
-      if (x.area !== city || x.district !== s.a) return false;
     } else if (
       m === 'events'
         ? !x.areas.includes(s.a)
@@ -278,10 +275,6 @@ function fits(x, s, m, history, atlas) {
   }
   if (s.k && category(x, m) !== s.k) return false;
   if (!s.t) return true;
-  if (m === 'catalog') {
-    const matches = filters[s.t];
-    return matches ? Boolean(matches(x)) : true;
-  }
   if (m === 'library') return x.accessGroup === s.t;
   if (s.t === 'С фотографиями') return x.places?.length;
   if (s.t === 'С пометками') return x.flag;
@@ -313,15 +306,25 @@ function sharedEntry(hash) {
   const entry = readView(hash, toPoint, {
     area: (v) => areas.has(v),
     collection: (id) => byCollection.get(id)?.ids.some((key) => idMap.get(key)?.pos),
-    era: (v) => mapped.some((o) => epochKeys(o).includes(v === 'Археология' ? 'Древность' : v)),
+    era: (v) => mapped.some((o) => filterEpochs(o).includes(filterEpoch(v))),
     filter: (v) => available.has(v === 'До 1990 и после 1999' ? pairFilter : v),
-    kind: (v) => mapped.some((o) => o.kind === v),
+    kind: (v) => mapped.some((o) => o.placeType === v || o.kind === v),
     town: (v) => mapped.some((o) => (o.town ?? city) === v),
     streets: historicStreets,
     places: idMap,
   });
-  if (entry?.state.epoch === 'Археология') entry.state.epoch = 'Древность';
+  if (entry?.state.epoch) {
+    const { epoch, focus } = entry.state;
+    // A shared pre-migration view may focus either a building or a burial.
+    const reclassified = (epoch === 'Революция' && focus?.transition) ||
+      (epoch === 'Современный' && focus?.laterDate);
+    entry.state.epoch = filterEpoch(reclassified ? focus.era : epoch);
+  }
   if (entry?.state.t === 'До 1990 и после 1999') entry.state.t = pairFilter;
+  if (entry?.state.t === 'Утраченные') {
+    entry.state.lost = true;
+    entry.state.t = '';
+  }
   return entry;
 }
 export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
@@ -496,6 +499,8 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     if (m !== 'renames') return uniq(source, kinds[m]);
     return [...new Set(source.map((x) => category(x, m)))].sort((a, b) => a.localeCompare(b, 'ru'));
   }, [source, m]);
+  // A saved registry filter may cover several of today's visitor categories.
+  const legacyKind = catalog && s.k && !categories.includes(s.k);
   const oldStreet = s.oldCity && s.q && historicStreets.find((r) => lite(r.before) === lite(s.q));
   const streetHits = useMemo(() => {
     const query = lite(s.q);
@@ -504,18 +509,24 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       [row.before, row.after, ...(row.aliases || [])].some((name) => lite(name) === query)
     );
   }, [m, s.a, s.q]);
-  const matches = useMemo(() => {
+  const { matches, facets } = useMemo(() => {
     const words = lite(s.q).split(' ');
     const exact =
       m === 'catalog' &&
       (s.a === city && streetQuery(lite(s.q)) ? new Set(avenue) : addressMatches(s.q));
+    // Count each menu with the other filters applied, excluding its own selection.
+    const facets = { lost: 0, area: new Map(), kind: new Map(), status: new Map() };
+    const add = (map, key) => map.set(key, (map.get(key) || 0) + 1);
+    const base = m === 'catalog' ? { ...s, a: '', k: '', t: '' } : s;
+    const tests = catalog ? [...catalog.available].filter((name) =>
+      objectChoices.has(name) || history || name === s.t) : [];
     const filtered = source.filter(
       (x) =>
         (!s.oldCity ||
           (oldVoronezh.has(x) &&
             (!oldStreet ||
               x.former?.some((v) => (s.street ? v === s.street : v.before === oldStreet.before))))) &&
-        fits(x, s, m, history, atlas) &&
+        fits(x, base, m, history, atlas) &&
         (exact
           ? exact.has(x)
           : words.every(
@@ -524,7 +535,33 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                 (x.streetAliases && lite(x.streetAliases).includes(w))
             ))
     );
-    if (s.t === 'Сначала новые') filtered.reverse();
+    const selected = !catalog ? filtered : filtered.filter((x) => {
+      const area = history ? x.district : x.area;
+      const district = !history && area === city ? x.district : null;
+      const inArea = !s.a || s.a === area || s.a === district;
+      const kind = category(x, m);
+      const inKind = !s.k || s.k === (legacyKind ? x.kind : kind);
+      const inStatus = !s.t || !filters[s.t] || filters[s.t](x);
+      const inLoss = !s.lost || x.lost;
+      if (!s.epoch || filterEpochs(x).includes(s.epoch)) {
+        if (inArea && inKind && inStatus && x.lost) facets.lost++;
+        if (!inLoss) return false;
+        if (inKind && inStatus) {
+          add(facets.area, area);
+          if (district) add(facets.area, district);
+        }
+        if (inArea && inStatus) {
+          add(facets.kind, kind);
+          if (legacyKind && inKind) add(facets.kind, s.k);
+        }
+        if (inArea && inKind) {
+          add(facets.status, '');
+          for (const name of tests) if (filters[name](x)) add(facets.status, name);
+        }
+      }
+      return inArea && inKind && inStatus && inLoss;
+    });
+    if (s.t === 'Сначала новые') selected.reverse();
     // Лиски also matches the district Лискинский. Put actual place names and
     // their historic equivalents first without dropping district matches.
     const query = words.join(' ');
@@ -538,18 +575,20 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         ranks.set(row, keys.includes(query) ? 0 : keys.some((name) => name.startsWith(query)) ? 1 :
           keys.some((name) => name.includes(query)) ? 2 : 3);
       }
-      filtered.sort((a, b) => ranks.get(a) - ranks.get(b));
+      selected.sort((a, b) => ranks.get(a) - ranks.get(b));
     }
     if (atlas)
-      filtered.sort(
+      selected.sort(
         (a, b) =>
           (featured.get(a.id)?.rank ?? 100) - (featured.get(b.id)?.rank ?? 100) ||
           (a.photo ?? 999) - (b.photo ?? 999) ||
           Number(b.hasPicture) - Number(a.hasPicture)
       );
-    return filtered;
+    return { matches: selected, facets };
   }, [
     source,
+    catalog,
+    s.epoch,
     m,
     atlas,
     history,
@@ -557,6 +596,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     s.q,
     s.k,
     s.t,
+    s.lost,
     s.collection,
     s.town,
     s.subset,
@@ -571,13 +611,13 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     const counts = { '': 0 };
     if (showEpoch)
       for (const o of matches) {
-        for (const k of epochKeys(o)) counts[k] = (counts[k] || 0) + 1;
+        for (const k of filterEpochs(o)) counts[k] = (counts[k] || 0) + 1;
         counts['']++;
       }
     return counts;
   }, [matches, showEpoch]);
   const filtered = useMemo(
-    () => (s.epoch ? matches.filter((o) => epochKeys(o).includes(s.epoch)) : matches),
+    () => (s.epoch ? matches.filter((o) => filterEpochs(o).includes(s.epoch)) : matches),
     [matches, s.epoch]
   );
   const listItems = useMemo(() => {
@@ -589,7 +629,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const group = byCollection.get(s.collection);
   function discover() {
     show('discover', {
-      title: 'Воронеж · Подборки',
+      title: 'Воронеж · Архитекторы и семьи',
       count: listItems.length,
       random: () => {
         const o = pickPlace(listItems, lastRandom.current);
@@ -637,6 +677,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         !s.subset &&
         !s.q &&
         !s.k &&
+        !s.lost &&
         !s.t &&
         !s.town,
       subset: s.subset,
@@ -741,8 +782,10 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     : [
         ...districts
           .filter((d) => !catalog || catalog.areas.has(d.name) || d.name === s.a)
-          .map((d) => [d.name, areaLabel(d.name)]),
-        ...(m === 'catalog' ? cityDistricts.map((d) => [d, d + ' район']) : []),
+          .flatMap((d) => [
+            [d.name, areaLabel(d.name)],
+            ...(catalog && d.name === city ? cityDistricts.map((name) => [name, name + ' район']) : []),
+          ]),
       ];
   const status =
     m === 'events'
@@ -760,12 +803,23 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     s.k ||
     s.a ||
     s.t ||
+    s.lost ||
     s.town ||
     s.related != null
   );
   const clear = hasFilters || !!s.subset;
   const shortcuts = [photoFilter, archiveFilter].filter((name) => catalog?.available.has(name));
-  const visibleStatus = shortcuts.includes(s.t) ? '' : s.t;
+  const visibleStatus = shortcuts.includes(s.t) ? '' : filterLabel(s.t);
+  function counted(items, counts, current) {
+    return items.flatMap((item) => {
+      const [key, label] = Array.isArray(item) ? item : [item, item];
+      const count = counts.get(key) || 0;
+      return count || key === current ? [[key, label + ' · ' + fmt(count)]] : [];
+    });
+  }
+  // Changing area also clears these constraints, so totals would be misleading.
+  const countAreas = catalog && !s.town && !s.oldCity && !s.collection && !s.nameGroup &&
+    !s.subset && !streetQuery(lite(s.q));
   const extraFilters = [s.k, s.a, visibleStatus].filter(Boolean).length;
   function toggleFilters() {
     setExpanded(!expanded);
@@ -815,22 +869,22 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
         hidden={m === 'library'}
         placeholder={history ? (m === 'events' ? 'Все эпохи' : 'Все районы') : 'Вся область'}
         value={s.a}
-        options={options}
+        options={countAreas ? counted(options, facets.area, s.a) : options}
         change={(a) =>
           change({ a, town: '', oldCity: !!s.oldCity && (a === city || cityDistricts.includes(a)) })
         }
       />
       <Select
         id={history ? 'hSecond' : 'rgKind'}
-        label="Рубрика"
+        label={catalog ? "Тип места" : "Рубрика"}
         hidden={!kinds[m]}
-        placeholder={m === 'events' ? 'Все темы' : 'Все виды'}
+        placeholder={catalog ? 'Все типы мест' : m === 'events' ? 'Все темы' : 'Все виды'}
         value={s.k}
-        options={categories}
+        options={catalog ? counted(legacyKind ? [...categories, [s.k, s.k + ' (реестр)']] : categories, facets.kind, s.k) : categories}
         change={(k) => change({ k })}
       />
       {m === 'catalog' ? (
-        <ObjectFilter available={catalog.available} history={history} value={s.t} change={(t) => change({ t })} />
+        <ObjectFilter counts={facets.status} history={history} value={s.t} change={(t) => change({ t })} />
       ) : (
         <Select
           id={history ? 'hLast' : 'rgState'}
@@ -841,6 +895,29 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           value={s.t}
           change={(t) => change({ t })}
         />
+      )}
+      {showEpoch && !wide && (
+        <div className="pilotShortcuts" role="group" aria-label="Быстрые фильтры">
+          <button
+            id="lostPlaces"
+            aria-pressed={s.lost}
+            disabled={!s.lost && !facets.lost}
+            onClick={() => change({ lost: !s.lost })}
+          >
+            Утраченные · {fmt(facets.lost)}
+          </button>
+          {atlas && !expanded && !visibleStatus && shortcuts.map((filter) => (
+            <button
+              key={filter}
+              aria-pressed={s.t === filter}
+              disabled={!facets.status.has(filter) && s.t !== filter}
+              title={filter === archiveFilter ? 'Старые снимки в атласе и по ссылкам на архивы' : 'Фото в атласе'}
+              onClick={() => change({ t: s.t === filter ? '' : filter })}
+            >
+              {filter} · {fmt(facets.status.get(filter) || 0)}
+            </button>
+          ))}
+        </div>
       )}
       <div className={history ? 'hsummary' : 'rgMeta'}>
         <span id={history ? 'hCount' : 'rgTotal'} role="status">
@@ -855,7 +932,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           <button id="oldVoronezh" onClick={() => show('oldCity')}>Воронеж до 1917 года</button>
         )}
         {atlas && expanded && (
-          <button id="discoverPlaces" onClick={discover} aria-haspopup="dialog">Подборки</button>
+          <button id="discoverPlaces" onClick={discover} aria-haspopup="dialog">Архитекторы и семьи</button>
         )}
         {atlas && expanded && (
           <button id="allEvents" onClick={() => go('region', { section: 'events', a: target })}>
@@ -905,7 +982,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             <button
               className="searchFullCatalog"
               onClick={() => go('region', {
-                section: 'catalog', q: s.q, k: s.k, town: s.town, a: s.a, t: s.t, epoch: s.epoch,
+                section: 'catalog', q: s.q, k: s.k, town: s.town, a: s.a, t: s.t, lost: s.lost, epoch: s.epoch,
               })}
             >
               {s.q ? 'Искать во всём каталоге' : 'Открыть полный каталог'}
@@ -1110,22 +1187,6 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           )}
           <div id="rgTools">
             {tools}
-            {atlas && !expanded && !wide && shortcuts.length > 0 && (
-              <div className="pilotShortcuts">
-                <div role="group" aria-label="Фотографии в каталоге">
-                  {shortcuts.map((filter) => (
-                    <button
-                      key={filter}
-                      aria-pressed={s.t === filter}
-                      title={filter === archiveFilter ? 'Старые снимки в атласе и по ссылкам на архивы' : 'Фото в атласе'}
-                      onClick={() => change({ t: s.t === filter ? '' : filter })}
-                    >
-                      {filter}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
             {atlas &&
               !s.subset &&
               clear &&
@@ -1214,7 +1275,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             {atlas && group && group.ids.every((id) => idMap.get(id)?.pos) && (
               <p className="historicalNote"><b>{group.title}.</b> {group.note}</p>
             )}
-            {atlas && s.a === city && s.t === 'Утраченные' && (
+            {atlas && s.a === city && s.lost && (
               <p className="historicalNote">
                 Утраченный Воронеж · В каталоге эти объекты отмечены как утраченные.
               </p>

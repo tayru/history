@@ -1,0 +1,39 @@
+import { readFileSync, statSync } from 'node:fs';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import { resolve } from 'node:path';
+import { prepareCatalogue } from './src/catalogue.mjs';
+
+// The source includes a grave alongside the house, and conflicting burial numbers or war dates.
+const disputedPhotos = new Set(['4967-2', '4362-1', '4362-2', '4362-3', '4398-1', '4163-1']);
+
+// In-memory overlay only. No private images or altered archives in a build directory.
+export function regionalPreview(root) {
+  const read = (file) => readFileSync(resolve(root, file));
+  const html = read('index.html').toString();
+  const raw = html.split('id="data">')[1].split('</script>')[0];
+  const shell = JSON.parse(raw);
+  const archive = JSON.parse(gunzipSync(read('voronezh.gz')));
+  const manifest = JSON.parse(read('../../data/heritage.json'));
+  const files = new Map();
+  for (const [id, source] of Object.entries(archive.heritage)) {
+    if (archive.research.research.disputedArticles?.[id]?.id === source.id) continue;
+    const entry = manifest[id];
+    if (entry?.id !== source.id) throw Error('Пересоберите атлас · ' + id);
+    source.copies = entry.images.filter(([name]) => !disputedPhotos.has(name)).map(([name, date]) => {
+      if (!/^\d+-\d+$/.test(name) || !name.startsWith(source.id + '-')) throw Error(name);
+      const file = resolve(root, '../atlas-files/VrnHeritage', name + '.jpg');
+      if (!statSync(file).isFile()) throw Error(name);
+      const src = 'regional-review/' + name + '.jpg';
+      files.set('/' + src, file);
+      return [src, date];
+    });
+  }
+  archive.regionalReview = true;
+  const bytes = gzipSync(JSON.stringify(archive));
+  const { cat } = prepareCatalogue(archive, shell.images, true);
+  shell.pilotInfo.count = cat.length;
+  shell.pilotInfo.epochs = [...new Set(cat.flatMap(o => o.epochs))];
+  shell.archive = 'voronezh.gz?review=' + Date.now();
+  const page = Buffer.from(html.replace(raw, () => JSON.stringify(shell).replaceAll('<', '\\u003c')));
+  return { files, page, bytes, count: cat.length };
+}
