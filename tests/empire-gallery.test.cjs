@@ -110,6 +110,7 @@ const services = {
   Icon: empty,
   dateLabel: require('../src/dateMeaning.mjs').dateLabel,
   selectedEpoch: require('../src/period.mjs').selectedEpoch,
+  recordPeriods: (o) => [{ era: o.era, date: o.year }],
   RecordDates: empty,
   ProjectAuthor: empty,
   SupportFooter: empty,
