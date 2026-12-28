@@ -54,10 +54,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
             data-plan={y}
             title={y === 1989 ? 'Электротранспорт 1989 года' : undefined}
             aria-pressed={plan === y}
-            onClick={() => {
-              setPlan(y);
-              close();
-            }}
+            onClick={() => setPlan(y)}
           >
             {yearLabel(y)}
           </button>
@@ -287,7 +284,6 @@ export function City() {
       : first(p);
   const f = p.frames[i];
   function setPlan(year) {
-    setPanel(false);
     if (year && year === right) setRight(plan === 1989 ? 0 : plan);
     if (year && !alpha) setAlpha(defaultAlpha);
     if (year && (edge === 0 || edge === 100)) setEdge(defaultEdge);
@@ -369,7 +365,7 @@ export function City() {
         className={walking ? 'touring' : ''}
         ref={root}
         onPointerDown={(e) => {
-          if (!e.target.closest('#mapActions')) setPanel(false);
+          if (!e.target.closest('#mapActions, .planBar')) setPanel(false);
         }}
       >
         <div className="tileStatus cityStatus" role="status">

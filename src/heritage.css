@@ -1534,6 +1534,17 @@ span.viewerMessage {
   list-style: none;
   cursor: pointer;
 }
+.layerMenu summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.layerMenu[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
 .layerMenu summary::-webkit-details-marker {
   display: none;
 }
@@ -1546,7 +1557,7 @@ span.viewerMessage {
   right: 0;
   top: calc(100% + 6px);
   padding: 5px;
-  width: 192px;
+  width: min(226px, calc(100vw - 28px));
   max-height: min(260px, calc(100dvh - 180px));
   overflow: auto;
 }

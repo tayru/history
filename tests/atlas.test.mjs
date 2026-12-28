@@ -267,7 +267,8 @@ test('Автономный атлас в браузере', async (t) => {
   await close();
   await click('#scheme');
   await click('.sheetMode button');
-  assert.equal(await page.isVisible('#plans'), false);
+  assert.equal(await page.isVisible('#plans'), true);
+  await click('#planClose');
   await page.waitForSelector('.transportBy');
   const tram = page.locator('.tramSwitch button').first();
   assert.equal(await tram.getAttribute('aria-pressed'), 'true');
@@ -305,7 +306,11 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-stop="0"]');
   await click('#layers');
   await click('[data-plan="1871"]');
-  assert.equal(await page.isVisible('#plans'), false);
+  assert.equal(await page.isVisible('#plans'), true);
+  await click('[data-plan="1910"]');
+  assert.equal(await page.getAttribute('[data-plan="1910"]', 'aria-pressed'), 'true');
+  await click('[data-plan="1871"]');
+  await click('#planClose');
   assert.equal(await page.isVisible('#pins'), false);
   assert.equal(await page.isVisible('#walkBar'), false);
   for (const year of [1760, 1773, 1774, 1866, 1871, 1910]) {

@@ -15,7 +15,7 @@ import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
 const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
 const hiddenPlaces = new Map([
-  ['3600000390', ['approximate', 'photo']],
+  ['3600000390', ['photo']],
   ['3630171000', ['photo']],
   ['3630712000', ['coordinates', 'photo']],
   ['3630315000', ['approximate', 'photo']],
@@ -40,6 +40,8 @@ test('Скрытые карточки сохраняют датировки, о�
   assert.match(school.year, /2005/);
   assert.equal(new URL(school.story.url).hostname, 'vestivrn.ru');
   const grave = entries.get('3600000390');
+  assert.equal(grave.precise, 'yes');
+  assert.equal(grave.locationSource.reg, grave.reg);
   assert.equal(grave.story.url, grave.regionUrl);
   assert.match(grave.story.url, /q=4273$/);
   assert.match(grave.story.text, /мае 1919/);

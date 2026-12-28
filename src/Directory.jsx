@@ -89,9 +89,9 @@ function LayerMenu({ openMap, show, engine, streetNames }) {
   }, []);
   return (
     <details className="layerMenu" ref={menu}>
-      <summary>
+      <summary title="Старые названия, исторические планы и легенда">
         <Icon name="layers" />
-        Слои
+        Вид карты
       </summary>
       <div
         className="layerOptions"
@@ -117,7 +117,7 @@ function LayerMenu({ openMap, show, engine, streetNames }) {
         )}
         <button id="atlasPlans" onClick={() => openMap('plans')}>
           <Icon name="layers" />
-          Старые планы
+          Исторические карты
         </button>
         <button id="mapKey" onClick={() => show('legend', { title: 'Как читать карту' })}>
           <Icon name="map" />
