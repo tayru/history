@@ -45,7 +45,7 @@ import {
   PhotoCredit,
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
-import { RecordDates } from './Era';
+import { RecordDates, recordPeriods } from './Era';
 import sovietArms from './soviet-1956.png';
 import { arms, featured, eras } from './eras';
 export function Event({ x }) {
@@ -68,21 +68,86 @@ export function Event({ x }) {
     </article>
   );
 }
-function LocalNames({ rows }) {
-  if (!rows?.length) return null;
-  return (
-    <details className="formerNames">
-      <summary>Прежде · {rows.map((r) => r.before).join(' · ')}</summary>
-      {rows.map((row) => (
-        <p key={row.before}>
-          <strong>{[row.before, ...(row.aliases || [])].join(' · ')}</strong>
-          {row.date && ' · ' + row.date}
-          <br />
-          {row.note} <Link url={row.sources[0][1]}>Источник</Link>
-        </p>
-      ))}
+// Отделяем только совпавшее с полями каталога начало. Авторский текст оставляем целиком.
+function recordLocation(o, intro, national) {
+  if (national) {
+    return { address: !o.governmentAddress && !intro.includes(o.address) && o.address, text: intro };
+  }
+  const area = areaLabel(o.district);
+  const city = o.town || 'Воронеж';
+  const street = o.address || '';
+  const join = (...parts) => parts.filter(Boolean).join(', ');
+  const address = join(city, street);
+  const location = o.town ? join(area !== city && area, city) : join(city, area);
+  // Район уже указан над заголовком. Сохраняем уточнения вроде «Акатово».
+  const prefix = location + ', ';
+  if (street && intro.startsWith(prefix)) {
+    const suffix = ', ' + street + '.';
+    const end = intro.indexOf(suffix, location.length);
+    const extra = intro.slice(prefix.length, end);
+    if (end > prefix.length && !/[.!?]/.test(extra)) {
+      return { address: join(city, extra, street), text: intro.slice(end + suffix.length).trimStart() };
+    }
+  }
+  const variants = [
+    join(location, street),
+    address,
+    join(city, area),
+    join(location, street.split(', ')[0]),
+    location,
+  ];
+  for (const label of variants) {
+    if (intro.startsWith(label + '.')) {
+      return { address, text: intro.slice(label.length + 1).trimStart() };
+    }
+  }
+  // Встречаются и краткие ориентиры без улицы, например «Давыдовка, центр».
+  if (o.town && intro.startsWith(area + ', ')) {
+    const end = intro.indexOf('.');
+    const place = intro.slice(area.length + 2, end);
+    if (end > 0 && (place === 'хутор ' + city || place === city + ', центр')) {
+      return { address: join(place, street), text: intro.slice(end + 1).trimStart() };
+    }
+  }
+  return { address, text: intro };
+}
+
+function formerLabel(row, multiple, locality) {
+  if (row.kind === 'Исторический адрес') return row.kind;
+  if (locality) return 'Прежнее название населённого пункта';
+  if (row.kind === 'Участок улицы') return 'Прежнее название участка · ' + row.after;
+  if (multiple || row.scope === 'section') return 'Прежнее название · ' + row.after;
+  if (/площадь/i.test(row.after)) return 'Прежнее название площади';
+  if (/переулок/i.test(row.after)) return 'Прежнее название переулка';
+  if (/проспект/i.test(row.after)) return 'Прежнее название проспекта';
+  if (/съезд/i.test(row.after)) return 'Прежнее название съезда';
+  return 'Прежнее название улицы';
+}
+
+function FormerNames({ rows, onStreet, locality = false }) {
+  return rows?.map((row) => (
+    <details className="formerNames" key={row.before + row.after}>
+      <summary>
+        <span>{formerLabel(row, rows.length > 1, locality)}</span>
+        <strong>{row.before}</strong>
+        <Icon name="chevron-right" />
+      </summary>
+      <p>
+        {row.date && <>{row.date}<br /></>}
+        {row.aliases?.length > 0 && <>Другие названия · {row.aliases.join(' · ')}<br /></>}
+        {row.note} <Link url={row.sources?.[0]?.[1] || row.url}>Источник</Link>
+        {row.kind === 'Исторический адрес' && <><br />Современный адрес · {row.after}</>}
+        {!locality && (!row.scope || row.scope === 'street') && (
+          <small>Номера домов указаны по современной нумерации.</small>
+        )}
+        {!row.scope && onStreet && (
+          <button className="historicFilter" onClick={() => onStreet(row)}>
+            {row.before} · об улице <Icon name="chevron-right" />
+          </button>
+        )}
+      </p>
     </details>
-  );
+  ));
 }
 
 function LibrarySheet({ entry }) {
@@ -251,7 +316,7 @@ export function Row({
           {n} <span>{t}</span>
         </h3>
         <small>{[areaLabel(a), clarify(slug)].filter(Boolean).join(' · ')}</small>
-        <LocalNames rows={x.names} />
+        <FormerNames locality rows={x.names} />
         {info && (
           <div className="hFlag">
             {info[0]} <Link url={info[1]}>Закон</Link>
@@ -649,7 +714,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const { locate, replace, show, parentType } = useApp(),
     o = national || idMap.get(id);
   const streetIndex = national ? -1 : avenue.indexOf(o);
-  const badge = selectedEpoch(o, activeEra);
+  const periods = recordPeriods(o);
+  const badge = periods.length > 1 ? 'Несколько эпох' : selectedEpoch(o, activeEra);
   const order = sequence || (national ? [] : avenue);
   const position = order.indexOf(o);
   const next = position >= 0 ? order[position + 1] : null;
@@ -817,6 +883,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
     ? national.summary
     : descriptions[id]
         .slice(o.title.length + 3)
+        .replace(/В каталоге относится к комплексу «Комплекс ([^«»]+)»\./, 'Входит в комплекс $1.')
         .replace(/Прежнее название улицы по списку 1918 года — «[^»]+»\./, (m) =>
           o.former || o.address?.includes('Карла Маркса') ? '' : m
         );
@@ -827,6 +894,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
     )
     .trim();
   const [intro, ...details] = national ? summary.split('\n') : [summary];
+  const { address, text } = recordLocation(o, intro, national);
   const timeline = national ? [] : events.filter((x) => x.objectId === id);
   const hasHistory = !!(timeline.length || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || (startPhotos && hasMedia ? 'photos' : 'intro'));
@@ -956,10 +1024,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
               {o.kind && (!national || !intro.startsWith(o.kind)) && (o.placeType || o.kind) + ' · '}
               {national ? o.area : areaLabel(o.district)}
             </div>
-            <h2>{o.title}</h2>
+            <h2 data-length={o.title.length > 80 ? 'long' : o.title.length > 32 ? 'medium' : 'short'}>{o.title}</h2>
             {(o.year || dateInfo) && (
-              <div className="recordEra">
-                <RecordDates o={o} large activeEra={badge} />
+              <div className={o.dates.length > 1 && !o.transition?.label && !o.laterDate ? 'recordEra multiEra' : 'recordEra'}>
+                <RecordDates o={o} large periods={periods} />
                 {dateInfo && o.dates.length <= 1 ? (
                   <small>
                     {dateInfo.note} {dateInfo.url && <Link url={dateInfo.url}>Источник датировки</Link>}
@@ -990,6 +1058,29 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 )}
               </div>
             )}
+            {(address || o.former?.length > 0 || o.historicalCity) && (
+              <div className="recordLocation">
+                {address && (
+                  <div className={text ? 'recordAddress' : 'recordAddress description'}>
+                    <Icon name="map-pin" />
+                    <span>{address}</span>
+                  </div>
+                )}
+                <FormerNames
+                  rows={o.former}
+                  onStreet={!national && parentType !== 'oldStreet' ? (row) => show('oldStreet', { row }) : null}
+                />
+                <FormerNames locality rows={o.historicalCity?.names} />
+                {o.historicalCity && !o.historicalCity.names && (
+                  <div className="cityHistory">
+                    Прежнее название · {o.historicalCity.city}<br />
+                    <strong>{o.historicalCity.former}</strong>
+                    <br />
+                    <small>{o.historicalCity.period} · <Link url={o.historicalCity.url}>Источник</Link></small>
+                  </div>
+                )}
+              </div>
+            )}
             {o.episode && (
               <section className="pastStory">
                 <h3>К 1913 году</h3>
@@ -997,7 +1088,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 <Link url={o.episode.url}>{o.episode.source}</Link>
               </section>
             )}
-            {intro && <p className="description">{intro}</p>}
+            {text && <p className="description">{text}</p>}
             {(o.tourLink || o.pairLink) && (
               <div className="storyCrosslinks">
                 {o.pairLink && (
@@ -1020,36 +1111,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   Карточка в региональном архиве →
                 </a>
               </p>
-            )}
-            {o.address && !o.governmentAddress && !intro.includes(o.address) && <p className="recordAddress">{o.address}</p>}
-            <LocalNames rows={o.historicalCity?.names} />
-            {o.historicalCity && !o.historicalCity.names && (
-              <div className="cityHistory">
-                <strong>{o.historicalCity.former}</strong> · {o.historicalCity.city}
-                <br />
-                <small>
-                  Историческое название · {o.historicalCity.period} ·{' '}
-                  <Link url={o.historicalCity.url}>Источник</Link>
-                </small>
-              </div>
-            )}
-            {o.former?.length > 0 && (
-              <details className="formerNames">
-                <summary>Прежде · {o.former.map((v) => v.before).join(' · ')}</summary>
-                {o.former.map((row) => (
-                  <p key={row.before + row.after}>
-                    {row.scope && <><strong>{row.before} → {row.after}</strong><br /></>}
-                    {row.scope && row.aliases?.length > 0 && <>Другие названия · {row.aliases.join(' · ')}<br /></>}
-                    {row.note} <Link url={row.scope ? row.sources[0][1] : row.url}>Источник</Link>
-                    {!national && !row.scope && parentType !== 'oldStreet' && (
-                      <button className="historicFilter" onClick={() => show('oldStreet', { row })}>
-                        {row.before} · об улице <Icon name="chevron-right" />
-                      </button>
-                    )}
-                  </p>
-                ))}
-                <p>В атласе указаны современные номера домов. Раньше они могли отличаться.</p>
-              </details>
             )}
             {o.story && (
               <div className="recordStory">
@@ -1289,7 +1350,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
             {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
             {o.governmentAddress && (
               <p className="hsource">
-                {o.address} ·{' '}
+                Источник адреса ·{' '}
                 <Link url={o.governmentAddress.url}>
                   Областной перечень, № {o.governmentAddress.position}, стр. {o.governmentAddress.page}
                 </Link>

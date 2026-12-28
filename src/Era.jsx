@@ -1,4 +1,4 @@
-import { dateLabel } from './dateMeaning.mjs';
+import { dateLabel, phaseLabel } from './dateMeaning.mjs';
 import { atlasDates, atlasYear, epochOptions, preRevolution, since1917 } from './period.mjs';
 import { eras, arms } from './eras';
 import { symbols } from './eraSymbols';
@@ -65,7 +65,7 @@ export function EraBadge({ value }) {
     </span>
   );
 }
-export function RecordDates({ o, large = false }) {
+export function recordPeriods(o) {
   const items = [];
   const dates = atlasDates(o);
   const year = atlasYear(o);
@@ -79,20 +79,29 @@ export function RecordDates({ o, large = false }) {
       else items.push({ date, era });
     }
   } else items.push({ date: year, era: o.era });
-  if (large && o.laterDate) {
-    const { label, date } = o.laterDate;
-    items.push({ date: label ? label + ' · ' + date : date });
-  }
-  const info = !different && dateLabel(o);
-  return items.map(({ date, era }, i) => (
-    <span className="datedEra" key={i}>
-      {era && <EraBadge value={era} />}
-      <span>
-        {i === 0 && info?.label && info.label + ' · '}
-        {date?.replace(/(\d)-(\d)/g, '$1–$2') || 'Без датировки'}
+  return items;
+}
+
+export function RecordDates({ o, large = false, periods = recordPeriods(o) }) {
+  const separate = large && o.dates.length > 1 && !o.transition?.label && !o.laterDate;
+  const items = separate
+    ? atlasDates(o).map(({ date, era }) => ({ date, era: periods.length === 1 ? periods[0].era : era }))
+    : large && o.laterDate ? [...periods, o.laterDate] : periods;
+  const info = periods.length === 1 && dateLabel(o);
+  return items.map(({ date, era, label }, i) => {
+    const event = separate && phaseLabel(o, date);
+    const prefix = label || (i === 0 && info?.label);
+    return (
+      <span className="datedEra" key={i}>
+        {era && (!i || items[i - 1].era !== era) && <EraBadge value={era} />}
+        <span className="periodDate">
+          {prefix && prefix + ' · '}
+          {date?.replace(/(\d(?:-е)?)\s*-\s*(?=\d)/g, '$1–') || 'Без датировки'}
+          {event && <small>{event}</small>}
+        </span>
       </span>
-    </span>
-  ));
+    );
+  });
 }
 function EpochMark({ period }) {
   return (

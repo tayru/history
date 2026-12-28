@@ -38,25 +38,35 @@ test('Карта не теряет подписи после перерисов�
   assert.ok(tiles.size > before, 'При приближении нужны подробные тайлы');
 
   await page.setViewportSize({ width: 1440, height: 850 });
-  await page.goto('https://atlas.test/#voronezh');
+  await page.goto('https://atlas.test/#vrn=51.6672,39.2072,15&names=0');
   await canvas.waitFor();
   await page.evaluate(() => {
     const proto = CanvasRenderingContext2D.prototype;
     const fillText = proto.fillText;
     window.landmarks = [];
     proto.fillText = function (text, ...args) {
-      if (this.font.includes('Georgia') && this.font.includes('PT Serif')) window.landmarks.push(text);
+      if (this.font.includes('Georgia')) window.landmarks.push(text);
       return fillText.call(this, text, ...args);
     };
   });
-  // Repaint identical clusters twice without historical street labels.
-  for (let i = 0; i < 3; i++) {
-    await page.evaluate(async () => {
-      window.landmarks = [];
-      document.getElementById('streetNames').click();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  // The same view must retain its labels after the canvas changes size.
+  for (const width of [1400, 1440, 1400]) {
+    await page.evaluate(() => { window.landmarks = []; });
+    await page.setViewportSize({ width, height: 850 });
+    await page.waitForFunction(() =>
+      window.landmarks.includes('Каменный мост') && window.landmarks.includes('Большая Дворянская')
+    );
+  }
+  // The regional toolbar must work on one row even at the split-view breakpoint.
+  for (const width of [320, 390, 851, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    const fits = await page.evaluate(() => {
+      const [scene, scope, plans, key, zoom] = ['#rgScene', '.atlasScope', '#atlasPlans', '#mapKey', '.rgBtns']
+        .map((selector) => document.querySelector(selector).getBoundingClientRect());
+      return plans.width > 0 && key.width > 0 && scope.right < plans.left &&
+        plans.right <= key.left + 1 && key.right <= scene.right && Math.max(plans.bottom, key.bottom) < zoom.top;
     });
-    if (i !== 1) assert.ok(await page.evaluate(() => window.landmarks.length > 0));
+    assert.ok(fits, 'Кнопки карт и легенды при ширине ' + width);
   }
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 820 });

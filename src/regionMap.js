@@ -40,7 +40,6 @@ export function mountRegion(
     activeEra,
     oldCity,
     selectedStreet,
-    streetNames,
     picking,
     onPoint,
     drillInto,
@@ -51,6 +50,7 @@ export function mountRegion(
     centre: initialCentre,
   }
 ) {
+  const streetNames = atlas && !national;
   const markerEra = (o) => selectedEpoch(o, activeEra);
   const $ = (id) => region.querySelector('#' + id);
   const scene = $('rgScene'),
@@ -504,12 +504,12 @@ export function mountRegion(
         for (let i = 6; i < 9; i++) stroke(i, '#fffdf5', [4, 6, 8][i - 6] * k);
       },
       status,
-      oldCity || streetNames?.current,
+      oldCity || streetNames,
       3 // Until this scale neither building footprints nor old street names are drawn.
     );
     ctx.restore();
     if (!national) showStatus(status);
-    const pins = anchors(x, y, s, W, H, !!streetNames?.current);
+    const pins = anchors(x, y, s, W, H, streetNames);
     if (!streets) return null;
     const ordered = oldCity ? streets : anchoredStreets(streets, pins.modern);
     return { x, y, s, streets, ordered, ...pins };
@@ -651,7 +651,7 @@ export function mountRegion(
       if (scene.dataset.layer !== kind) scene.dataset.layer = kind;
     }
     if (!prepareFrame(d)) return;
-    const layout = [W, H, S, !!streetNames?.current].join('/');
+    const layout = [W, H, S].join('/');
     if (layout !== labelLayout) {
       centreOffsets.clear();
       objectOffsets.clear();
@@ -989,10 +989,10 @@ export function mountRegion(
     const showLandmarks = atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus;
     // At city scale the street pairs can occupy every available label slot.
     // Reserve room for two landmarks, then give streets priority at close zoom.
-    const earlyLabels = showLandmarks && streetNames?.current && S < 12;
+    const earlyLabels = showLandmarks && streetNames && S < 12;
     let landmarks = earlyLabels ? landmarkLabels(bubbles, used, small, 2) : null;
     const paired =
-      !oldCity && streetNames?.current && closeUp
+      !oldCity && streetNames && closeUp
         ? paintOldLabels(ctx, closeUp, used, W, H, true)
         : undefined;
     if (showLandmarks && !earlyLabels) landmarks = landmarkLabels(bubbles, used, small);
@@ -1497,7 +1497,7 @@ export function mountRegion(
     for (const b of bubbles) {
       const o = b.items[0];
       if (landmarks?.has(b)) continue;
-      const historical = national || (o.town && streetNames?.current);
+      const historical = national || (o.town && streetNames);
       const commonStreet =
         historical &&
         o.former?.find(

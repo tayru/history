@@ -33,8 +33,9 @@ try {
       assert.ok(data.ok() && (await data.body()).equals(readFileSync(resolve(root, 'voronezh.gz'))));
     }
     const hit = (selector) => mobile ? page.tap(selector) : page.click(selector);
-    assert.equal((await page.innerText('.layerMenu summary')).trim(), 'Вид карты');
-    await hit('.layerMenu summary');
+    await page.waitForSelector('#atlasPlans');
+    assert.ok(await page.isVisible('#mapKey'));
+    assert.equal(await page.locator('#streetNames, .layerMenu').count(), 0);
     await hit('#atlasPlans');
     for (const year of [1910, 1871]) {
       const choice = '#plans [data-plan="' + year + '"]';

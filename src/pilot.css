@@ -76,9 +76,6 @@
   #region.atlas:not(.national, .mapWide) #rgScene {
     height: clamp(211px, calc(100dvh - var(--head) - 260px), 300px);
   }
-  #region.atlas:not(.national, .mapWide) .layerOptions {
-    max-height: clamp(144px, calc(100dvh - var(--head) - 322px), 232px);
-  }
   #region.atlas:not(.national, .mapWide) .rgBtns {
     display: grid;
     grid-template-columns: repeat(2, 36px);

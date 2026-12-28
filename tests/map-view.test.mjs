@@ -150,17 +150,7 @@ test('Возврат из областного каталога сохраняе
   await page.click('#cityOnly');
   // This test compares persisted views. Do not snapshot a frame in mid-zoom.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.click('#rgZoomIn');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.locator('#rgRows').evaluate((rows) => (rows.scrollTop = 320));
-  await page.evaluate(() => new Promise(requestAnimationFrame));
-  const before = await persist();
-  const scroll = await offset();
-  assert.ok(before?.S > 0 && scroll > 0);
-  const count = await page.innerText('#rgTotal');
   const names = JSON.parse(readFileSync('data/old-streets.json', 'utf8')).map((row) => row.before);
-  await page.click('.layerMenu summary');
-  assert.equal(await page.isChecked('#streetNames'), true);
   await page.evaluate(() => {
     window.drawn = [];
     const fill = CanvasRenderingContext2D.prototype.fillText;
@@ -169,18 +159,16 @@ test('Возврат из областного каталога сохраняе
       return fill.call(this, text, ...params);
     };
   });
-  await page.uncheck('#streetNames');
-  await page.waitForFunction(() => window.drawn.length > 0);
-  assert.equal(
-    await page.evaluate((names) => names.some((n) => window.drawn.includes(n)), names),
-    false
-  );
-  await page.evaluate(() => {
-    window.drawn = [];
-  });
-  await page.check('#streetNames');
+  await page.click('#rgZoomIn');
   await page.waitForFunction((names) => names.some((n) => window.drawn.includes(n)), names);
-  await page.click('.layerMenu summary');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#rgRows').evaluate((rows) => (rows.scrollTop = 320));
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  const before = await persist();
+  const scroll = await offset();
+  assert.ok(before?.S > 0 && scroll > 0);
+  const count = await page.innerText('#rgTotal');
+  assert.equal(await page.locator('#streetNames, .layerMenu').count(), 0);
   assert.deepEqual(await persist(), before);
   assert.equal(await offset(), scroll);
   assert.equal(await page.innerText('#rgTotal'), count);
@@ -193,10 +181,11 @@ test('Возврат из областного каталога сохраняе
   assert.deepEqual(await persist(), before);
   assert.equal(await offset(), scroll);
 
-  await page.click('.layerMenu summary');
+  await page.click('#mapKey');
+  await page.waitForSelector('dialog .about');
   assert.equal(await page.locator('#locateUser').count(), 0);
   await page.keyboard.press('Escape');
-  await page.waitForSelector('.layerMenu[open]', { state: 'detached' });
+  await page.waitForSelector('dialog[open]', { state: 'detached' });
   assert.deepEqual(await persist(), before);
   await page.locator('.placePin').first().click();
   await page.click('#atlasBack');

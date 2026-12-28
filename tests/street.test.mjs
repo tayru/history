@@ -331,10 +331,8 @@ test('Подложка обновляется после задержки, пл�
   await page.waitForSelector('#onlyPairs');
   assert.equal(await page.isChecked('#onlyPairs'), false);
   await page.click('.streetTools button');
-  await page.click('.layerMenu summary');
-  assert.equal(await page.locator('#whatHere, #locateUser').count(), 0);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.layerMenu[open]').count(), 0);
+  assert.equal(await page.locator('#locateUser, #whatHere, #streetNames, .layerMenu').count(), 0);
+  assert.equal(await page.locator('#atlasPlans:visible, #mapKey:visible').count(), 2);
   for (const id of [...hiddenPlaces.keys(), '3640132000']) {
     await page.goto('https://atlas.test/#place=' + id);
     await page.waitForURL('https://atlas.test/#voronezh');

@@ -1,3 +1,4 @@
+import phaseLabels from './phaseLabels.json' with { type: 'json' };
 const smolensk = 'https://www.smoladmin.ru/o-smolenske/turizm/dostoprimechatelnosti/pamyatniki/';
 const kamchatka = 'https://www.piragis.ru/books/petropavlovsk-kamchatsky/-10.html';
 const verified = {
@@ -82,6 +83,12 @@ export function dateMeaning(id, title, year) {
     note: 'Назначение даты не уточнено. По ней нельзя установить год строительства.',
   };
 }
+// Each caption matches both the regional record and its exact catalogue date.
+// Evidence is in the record's dating note or linked historical account.
+export function phaseLabel(o, date) {
+  return phaseLabels[o.id]?.[date];
+}
+
 export function dateLabel(o) {
   // The record already renders this source and its specific explanation below the date.
   if (!o.facts && o.yearUrl && o.yearNote) return;

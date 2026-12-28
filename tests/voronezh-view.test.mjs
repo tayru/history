@@ -23,20 +23,22 @@ const view = { X: 3616.123456, Y: 7957.138, S: 18.168, W: 1400, H: 720 };
 
 test('Ссылка сохраняет географический центр с точностью до пикселя при любом размере окна', () => {
   for (const S of [0.001, 0.045, 3, 10.2, 36]) {
-    const hash = viewHash({ ...view, S }, {}, true);
+    const hash = viewHash({ ...view, S }, {});
     const { view: copy } = parse(hash);
     assert.ok(Math.abs(copy.S - S) < 0.000002);
     assert.ok(Math.hypot(copy.X - view.X, copy.Y - view.Y) * S < 0.1);
-    assert.equal(hash, viewHash({ ...copy, W: 380, H: 670 }, {}, true));
+    assert.equal(hash, viewHash({ ...copy, W: 380, H: 670 }, {}));
   }
-  assert.ok(parse(viewHash({ ...view, S: 0.035, overview: true }, {}, true)).view.overview);
+  assert.ok(parse(viewHash({ ...view, S: 0.035, overview: true }, {})).view.overview);
 });
 
 test('Старое название восстанавливается по паре улиц с сохранением фильтра и слоя', () => {
   for (const q of ['', street.before]) {
     const state = { street, oldCity: true, a: 'Воронеж', q, epoch: 'Имперский' };
-    const copy = parse(viewHash(view, state, false));
-    assert.equal(copy.names, false);
+    const hash = viewHash(view, state);
+    assert.doesNotMatch(hash, /names=/);
+    const copy = parse(hash + '&names=0');
+    assert.deepEqual(copy, parse(hash));
     assert.equal(copy.state.street, street);
     assert.deepEqual({ q: '', ...copy.state }, state);
   }
@@ -49,7 +51,7 @@ test('Режимы карты сохраняют фильтры, но не ли�
     { lost: true, t: 'Архивные фото' },
     { a: 'Центральный', k: 'Архитектура', town: 'Воронеж', focus: place },
   ]) {
-    const hash = viewHash({ ...view, userPoint: [4200, 8134] }, { ...state, q: 'private' }, true);
+    const hash = viewHash({ ...view, userPoint: [4200, 8134] }, { ...state, q: 'private' });
     assert.doesNotMatch(hash, /private|userPoint|4200|8134/);
     assert.deepEqual(parse(hash).state, state);
   }
@@ -73,7 +75,7 @@ test('Некорректные координаты и чужие ссылки �
     '#vrn=51,39,12&x=' + 'a'.repeat(4096),
   ])
     assert.equal(parse(hash), null);
-  assert.equal(viewHash({ ...view, S: 0 }, {}, true), '');
+  assert.equal(viewHash({ ...view, S: 0 }, {}), '');
   const hash =
     '#vrn=51.6672,39.2072,15&filter=constructor&area=bad&collection=missing&era=bad&focus=bad';
   assert.deepEqual(parse(hash).state, {});

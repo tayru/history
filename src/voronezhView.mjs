@@ -6,13 +6,12 @@ const zoomAtUnit = 12;
 const number = /^\d{1,3}(?:\.\d{1,8})?$/;
 const format = (n) => Number(n.toFixed(7));
 
-export function viewHash(view, state, names) {
+export function viewHash(view, state) {
   if (!view || ![view.X, view.Y, view.S].every(Number.isFinite) || view.S <= 0) return '';
   const { lat, lon } = geographicPoint(view.X, view.Y);
   const centre = [lat, lon, zoomAtUnit + Math.log2(view.S)].map(format).join(',');
   const params = new URLSearchParams();
   if (view.overview) params.set('fit', 'area');
-  if (!names) params.set('names', '0');
   if (state.oldCity) {
     params.set('old', '1');
     if (state.street) {
@@ -72,5 +71,5 @@ export function readView(hash, toPoint, options) {
   }
   const focus = options.places.get(params.get('focus'));
   if (focus?.pos) state.focus = focus;
-  return { view, state, names: params.get('names') !== '0' };
+  return { view, state };
 }

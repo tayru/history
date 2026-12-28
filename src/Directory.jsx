@@ -62,71 +62,6 @@ function CompareButton({ focus, items }) {
   );
 }
 
-function LayerMenu({ openMap, show, engine, streetNames }) {
-  const menu = useRef(null);
-  function closeMenu() {
-    menu.current.open = false;
-    menu.current.querySelector('summary').focus({ preventScroll: true });
-  }
-  useLayoutEffect(() => {
-    function outside(e) {
-      if (menu.current && !menu.current.contains(e.target)) menu.current.open = false;
-    }
-    function escape(e) {
-      if (e.key === 'Escape' && menu.current?.open) {
-        e.preventDefault();
-        closeMenu();
-      }
-    }
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('focusin', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('focusin', outside);
-      document.removeEventListener('keydown', escape);
-    };
-  }, []);
-  return (
-    <details className="layerMenu" ref={menu}>
-      <summary title="Старые названия, исторические планы и легенда">
-        <Icon name="layers" />
-        Вид карты
-      </summary>
-      <div
-        className="layerOptions"
-        onClickCapture={(e) => {
-          if (e.target.closest('button')) closeMenu();
-        }}
-      >
-        {streetNames && (
-          <label className="streetNames">
-            <input
-              id="streetNames"
-              type="checkbox"
-              defaultChecked={streetNames.current}
-              onChange={(e) => {
-                streetNames.current = e.target.checked;
-                engine.current?.redraw();
-              }}
-            />
-            <span>
-              Старые названия<small>улицы и поселения</small>
-            </span>
-          </label>
-        )}
-        <button id="atlasPlans" onClick={() => openMap('plans')}>
-          <Icon name="layers" />
-          Исторические карты
-        </button>
-        <button id="mapKey" onClick={() => show('legend', { title: 'Как читать карту' })}>
-          <Icon name="map" />
-          Легенда
-        </button>
-      </div>
-    </details>
-  );
-}
 const labels = {
   districts: 'Районы и округа',
   local: 'Города и сёла',
@@ -357,7 +292,6 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const parked = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
-  const streetNames = useRef(entry?.names ?? true);
   const [stack, setStack] = useState(null);
   const panelScroll = useRef(0);
   function toggleMap() {
@@ -685,7 +619,6 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       activeEra: s.epoch,
       oldCity: s.oldCity,
       selectedStreet: s.oldCity && s.street,
-      streetNames: atlas && streetNames,
       openHeritage: (x) => show('record', { id: x.id, activeEra: s.epoch }),
       drillInto: drill,
       onStack: setStack,
@@ -697,7 +630,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       shareMap.current = () => {
         const view = instance.sharePosition();
         return {
-          hash: viewHash(view, current.current, streetNames.current),
+          hash: viewHash(view, current.current),
           atUser: view.userPoint?.[0] === view.X && view.userPoint?.[1] === view.Y,
         };
       };
@@ -1365,7 +1298,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                   engine.current?.centre();
                 }}
               >
-                {s.oldCity ? 'До 1917 г.' : 'Только Воронеж'}
+                {s.oldCity ? 'До 1917 г.' : <span><span className="scopePrefix">Только </span>Воронеж</span>}
               </button>
               <button
                 id="whole"
@@ -1376,16 +1309,20 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                   engine.current?.fit(true);
                 }}
               >
-                Вся область
+                <span><span className="areaPrefix">Вся </span>область</span>
               </button>
             </div>
             {atlas && (
-              <LayerMenu
-                streetNames={!s.oldCity && streetNames}
-                openMap={openMap}
-                show={show}
-                engine={engine}
-              />
+              <div className="mapActions" role="group" aria-label="Карты и обозначения">
+                <button id="atlasPlans" aria-label="Исторические карты" onClick={() => openMap('plans')}>
+                  <Icon name="layers" />
+                  <span><span className="mapsPrefix">Исторические </span>карты</span>
+                </button>
+                <button id="mapKey" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
+                  <Icon name="map" />
+                  Легенда
+                </button>
+              </div>
             )}
           </div>
           <div className="rgBtns">

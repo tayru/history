@@ -328,16 +328,12 @@ header button:focus-visible {
 }
 
 /* Map controls keep their position and geometry when changing scale. */
-#region.atlas #rgScene :is(.rgBtns, .atlasScope, .baseChoice, .layerMenu summary),
+#region.atlas #rgScene :is(.rgBtns, .atlasScope, .baseChoice, .mapActions),
 #region.atlas #rgLegend {
   border-radius: 3px;
   box-shadow: var(--shadow);
   color: var(--ink);
   background: var(--paper);
-}
-#region.atlas #rgScene .layerMenu[open] summary {
-  background: var(--claret);
-  color: white;
 }
 #region.atlas #rgScene .rgBtns button,
 #region.atlas .atlasBar button {

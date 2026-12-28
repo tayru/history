@@ -30,8 +30,8 @@ test('Ссылка на карту после сдвига и зума откр�
   const start = file + '#vrn=51.6672,39.2072,15&names=0&collection=gardeniny';
   await page.goto(start);
   await page.waitForSelector('#rgCanvas');
-  assert.equal(await share(), start);
-  assert.equal(await page.isChecked('#streetNames'), false);
+  assert.equal(await share(), start.replace('&names=0', ''));
+  assert.equal(await page.locator('#streetNames').count(), 0);
   await page.click('#rgZoomIn');
   const box = await page.locator('#rgCanvas').boundingBox();
   await page.mouse.move(box.x + 250, box.y + 250);
@@ -58,7 +58,7 @@ test('Ссылка на карту после сдвига и зума откр�
   await page.waitForFunction(() => document.getElementById('rgQuery')?.value === 'Большая Дворянская');
   assert.equal(await share(), street);
   await page.goBack();
-  await page.waitForSelector('#streetNames', { state: 'attached' });
+  await page.waitForSelector('#atlasPlans');
   assert.equal(await share(), moved);
   assert.deepEqual(errors, []);
 });

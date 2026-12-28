@@ -103,5 +103,5 @@ test('Изваяния открываются в музее, старые ссы
   await page.goto(map + '#place=3610029002');
   await page.waitForSelector('.recordEra .eraBadge');
   assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
-  assert.match(await page.innerText('.recordEra'), /1712–1720.*1749–1755/);
+  assert.match(await page.innerText('.recordEra'), /1712–1720.*Строительство каменного храма.*1749–1755.*колокольни/s);
 });

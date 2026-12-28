@@ -187,9 +187,8 @@ test('Автономный атлас в браузере', async (t) => {
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
   assert.equal(await n(), visible.filter((o) => o.archive || o.regionArchive || o.imperialPhotos?.length).length);
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
-  await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 2);
-  assert.equal(await page.locator('.layerOptions #storyMap, .layerOptions #discoverPlaces').count(), 0);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('#atlasOptions');
   await click('#discoverPlaces');
   await click('.randomPlace');
@@ -207,7 +206,6 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await n(), visible.filter((o) => o.lost && o.pictureCount > 1).length);
   await click('#rgClear:visible, #clearCompact:visible');
   await click('#atlasOptions');
-  await click('.layerMenu summary');
   await click('#atlasPlans');
   assert.equal(await page.locator('#plans [data-plan]:visible').count(), 7);
   assert.equal(await page.locator('#plans .planDownload:visible').count(), 7);
@@ -440,9 +438,8 @@ test('Автономный атлас в браузере', async (t) => {
   await page.click('.epochPicker button[value="Дореволюционный"]');
   await click('.epochPicker button[value=""]');
   assert.equal(await n(), mappedIds.size);
-  await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 2);
-  assert.equal(await page.locator('.layerOptions #storyMap, .layerOptions #discoverPlaces').count(), 0);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('#mapKey');
   assert.equal(await page.innerText('dialog .about h2'), 'Как читать карту');
   assert.equal(await page.locator('dialog .keyLine .eraBadge:visible').count(), 6);
@@ -523,9 +520,8 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.searchFullCatalog').count(), 0);
   assert.equal(await page.locator('[data-rid="' + withoutPoint[0] + '"]').count(), 0);
   await click('#rgClear:visible, #clearCompact:visible');
-  await click('.layerMenu summary');
-  assert.equal(await page.locator('.layerOptions button:visible').count(), 2);
-  assert.equal(await page.locator('.layerOptions #storyMap, .layerOptions #discoverPlaces').count(), 0);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('nav [data-nav=photos]');
   await click('#storyMap');
   await click('[data-period="5"]');

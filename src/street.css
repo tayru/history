@@ -270,11 +270,53 @@
 }
 .formerNames {
   font-size: 14px;
-  margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 .formerNames summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   cursor: pointer;
-  padding: 7px 0;
+  list-style: none;
+  padding: 7px 10px;
+  background: #f6f2e9;
+  border-radius: 4px;
+  gap: 1px 10px;
+}
+.formerNames summary::-webkit-details-marker {
+  display: none;
+}
+.formerNames summary > span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #665d50;
+}
+.formerNames summary strong {
+  grid-column: 1;
+  color: var(--red);
+}
+.formerNames summary svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+}
+.formerNames[open] summary svg {
+  transform: rotate(90deg);
+}
+.formerNames summary:hover strong {
+  text-decoration: underline;
+}
+.formerNames + .formerNames {
+  margin-top: 4px;
+}
+.hdetail .formerNames p {
+  margin: 6px 10px 12px;
+  font-size: 14px;
+}
+.formerNames small {
+  display: block;
+  margin-top: 5px;
 }
 .historicalNote {
   font-size: 13px;
@@ -522,18 +564,6 @@
 }
 .historicDirectory article p {
   margin-top: 5px;
-}
-@media (min-height: 501px) {
-  .atlas .layerOptions {
-    width: min(224px, calc(100vw - 24px));
-    max-height: min(310px, calc(100dvh - 182px));
-  }
-}
-@media (max-width: 850px) and (min-height: 501px) {
-  .atlas .layerOptions button,
-  .atlas .layerOptions #mapKey {
-    min-height: 44px;
-  }
 }
 .atlas .mapReturn .oldListButton {
   max-width: min(45vw, 240px);
