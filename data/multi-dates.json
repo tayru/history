@@ -90,14 +90,6 @@
     "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5767",
     "note": "В 1837–1853 годах здесь жил Иван Крамской. В 1986–1987 годах дом реставрировали."
   },
-  "3632375000": {
-    "dates": [
-      "1910-е гг.",
-      "1932–1941 гг."
-    ],
-    "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3711",
-    "note": "Корпус предположительно построили в 1910-х годах. В 1932–1941 годах в нём размещался научно-исследовательский институт коллоидной химии."
-  },
   "3600308000": {
     "dates": [
       "1870–1906 гг.",
@@ -466,5 +458,13 @@
     ],
     "note": "Встречается также датировка 1912 годом. Этапы работ указаны по паспорту памятника 1989 года.",
     "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6010"
+  },
+  "3600542000": {
+    "dates": [
+      "1785 г.",
+      "нач. XIX в."
+    ],
+    "note": "1785 год относится к Покровской церкви, начало XIX века — к флигелю. Время основания усадьбы в перечне не указано.",
+    "url": "https://www.ostrogozhsk.ru/history/dvizhok/data/attach/243/perechen.pdf#page=83"
   }
 }

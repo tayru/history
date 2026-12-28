@@ -79,11 +79,11 @@ test('Изваяния открываются в музее, старые ссы
   for (const before of ['Царство', 'Имперский']) {
     await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent(before));
     assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
-    assert.equal(await page.innerText('#placeCount'), '779');
+    assert.equal(await page.innerText('#placeCount'), '783');
   }
   await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Революция'));
   assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'С 1917 года');
-  assert.equal(await page.innerText('#placeCount'), '144');
+  assert.equal(await page.innerText('#placeCount'), '149');
   for (const [id, filter] of [['3630029001', 'Дореволюционный'], ['3630258000', 'С 1917 года']]) {
     await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Современный') +
       '&focus=' + id);

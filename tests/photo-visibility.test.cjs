@@ -31,10 +31,10 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(cat.length, archiveData.catalog.length + regionData.catalog.length);
   assert.equal(cat.length, idMap.size);
   const { dataIndex, districts, photoObjects, settle, oldVoronezh, avenue } = m.exports;
-  assert.equal(fullCatalog.length, 4333);
-  assert.equal(cat.length, 901);
-  assert.equal(archiveData.catalog.length, 521);
-  assert.equal(regionData.catalog.length, 380);
+  assert.equal(fullCatalog.length, 4334);
+  assert.equal(cat.length, 909);
+  assert.equal(archiveData.catalog.length, 527);
+  assert.equal(regionData.catalog.length, 382);
   assert.equal(idMap.get('3630234011').year, '1910–1914 гг.');
   const stall = fullCatalog.find(o => o.id === '3630271001');
   assert.ok(stall.contextPhotos.some(v => v.file === '59066692' && v.context));
@@ -66,7 +66,7 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(forest.registerEntry, undefined);
   assert.equal(park.registerEntry.position, 125);
   assert.equal(park.registerEntry.page, 6);
-  assert.equal(cat.filter(o => o.registerEntry).length, 712);
+  assert.equal(cat.filter(o => o.registerEntry).length, 718);
   const station = cat.find(o => o.id === '3630290000');
   assert.equal(station.year, 'кон. XIX в.');
   assert.equal(station.catalogYear, 'нач. XX в.');
@@ -76,9 +76,19 @@ test('Объекты Воронежа и области доступны во в
   assert.ok(!cat.some(o => o.id === '3600000526' || o.id === '3630284000'));
   const raw = new Map(fullCatalog.map(o => [o.id, o]));
   assert.equal(raw.get('3631270000').address, 'улица 3-го Интернационала, 96');
-  for (const id of ['3631270000', '3631278000', '3600157000', '3600167000']) {
+  for (const id of ['3631270000', '3631278000', '3600167000']) {
     assert.equal(raw.get(id).year, 'нач. XX в.');
     assert.equal(idMap.has(id), false, id);
+  }
+  for (const [id, event] of [
+    ['3600157000', 'волостной исполком'],
+    ['3600297000', 'встреча с Маяковским'],
+    ['3640057000', 'открытие клуба'],
+    ['3632375000', 'работа института'],
+  ]) {
+    const place = idMap.get(id);
+    assert.ok(place.year.includes(event), id);
+    assert.ok(place.yearNote && place.epochs.length && place.hasPicture, id);
   }
   assert.equal(raw.get('3600166000').image, 'БПТ Ленина 23.jpg');
   assert.ok(!raw.get('3600167000').hasPicture);

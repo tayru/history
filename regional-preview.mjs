@@ -1,5 +1,6 @@
 import { readFileSync, statSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { prepareCatalogue } from './src/catalogue.mjs';
 
@@ -27,6 +28,21 @@ export function regionalPreview(root) {
       files.set('/' + src, file);
       return [src, date];
     });
+  }
+  // Reuse only individually identified shots. The parent may itself be hidden.
+  const parts = JSON.parse(read('../../data/regional-album-parts.json'));
+  for (const [id, { parent, article, subject, frames }] of Object.entries(parts)) {
+    const album = archive.heritage[parent];
+    if (album?.id !== article || !album.copies || archive.heritage[id] ||
+        archive.research.research.disputedArticles?.[id]) throw Error('Проверьте альбом ' + id);
+    const copies = frames.map(({ file, date, sha256, interior }) => {
+      const src = 'regional-review/' + file + '.jpg';
+      if (!album.copies.some(([path]) => path === src) ||
+          createHash('sha256').update(readFileSync(files.get('/' + src))).digest('hex') !== sha256)
+        throw Error('Проверьте привязку снимка ' + file);
+      return [src, date, interior || subject, !!interior];
+    });
+    archive.heritage[id] = { id: article, copies };
   }
   archive.regionalReview = true;
   const bytes = gzipSync(JSON.stringify(archive));

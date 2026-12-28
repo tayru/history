@@ -13,12 +13,12 @@ test('Ссылки, фотографии и записи согласованы'
   const all = [...data('history').catalog, ...data('region').catalog],
     images = data('image-index'),
     descriptions = data('descriptions');
-  assert.equal(all.length, 4333);
+  assert.equal(all.length, 4334);
   assert.equal(new Set(all.map((x) => x.id)).size, all.length);
   const { coordinates } = data('research');
   const located = (x) => Number.isFinite(x?.lat) && Number.isFinite(x?.lon);
-  assert.equal(all.filter(located).length, 1917);
-  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2265);
+  assert.equal(all.filter(located).length, 1918);
+  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2266);
   for (const id of ['3600000691', '3610065000', '3600385000', '3600148000']) {
     assert.ok(located(coordinates[id]) && coordinates[id].precise === 'yes', id);
     assert.ok(coordinates[id].url.startsWith('https://'), id);
@@ -168,7 +168,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#placePage'), '40');
   await click('#pageBack');
   await click('#allEvents');
-  assert.match(await page.innerText('#rgTotal'), /260/);
+  assert.match(await page.innerText('#rgTotal'), /293/);
   for (const tab of ['library', 'renames', 'events', 'districts', 'local', 'catalog'])
     await click('[data-rg=' + tab + ']');
   await page.fill('#rgQuery', 'Бобров');
@@ -198,7 +198,7 @@ test('Автономный атлас в браузере', async (t) => {
   assert.notEqual(page.url(), firstPlace);
   await close();
   await click('[data-collection="baranov"]');
-  assert.equal(await n(), 7);
+  assert.equal(await n(), 8);
   await click('#rgClear:visible, #clearCompact:visible');
   await click('#lostPlaces');
   assert.equal(await n(), visible.filter((o) => o.lost).length);
@@ -378,11 +378,11 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   assert.deepEqual(await page.locator('.epochPicker button').allTextContents(), [
-    'Все эпохи 901', 'До 1917 года 779', 'С 1917 года 144',
+    'Все эпохи 909', 'До 1917 года 783', 'С 1917 года 149',
   ]);
   for (const [value, total, period] of [
-    ['Дореволюционный', 779, 'Имперский'],
-    ['С 1917 года', 144, 'Советский'],
+    ['Дореволюционный', 783, 'Имперский'],
+    ['С 1917 года', 149, 'Советский'],
     ['', mappedIds.size],
   ]) {
     await page.click('.epochPicker button[value="' + value + '"]');
@@ -446,7 +446,7 @@ test('Автономный атлас в браузере', async (t) => {
     177
   );
   assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 6);
-  assert.match(await page.innerText('dialog .about'), /опубликовано 901 мест/);
+  assert.match(await page.innerText('dialog .about'), /опубликовано 909 мест/);
   await close();
   await click('#atlasOptions');
   for (const [label, total] of [

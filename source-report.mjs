@@ -39,6 +39,11 @@ const evidence = rows.map((line) => {
       ? Array.from(text.matchAll(/\{\{\s*(PD[^\n}|]{0,55})/gi), (m) => m[1])
       : [];
   const prior = previous.get(file);
+  // Commons reports one default licence even when the exact reviewed revision offers two.
+  if (file === 'collection/157357938.jpg' && prior?.responseSha256 === digest(raw) &&
+      prior.conversion?.copySha256 === hash && data.url === url && author === artist &&
+      license === prior.license && license === 'CC BY 3.0' && text.includes('{{cc-by-3.0|') &&
+      text.includes('{{cc-by-4.0|') && prior.originalSha1 === info.sha1) return prior;
   // A bulk review may be newer than the per-file response in dist.
   // Keep the entire verified entry together, including its response hash.
   if (prior && Date.parse(prior.checked) > Date.parse(data.checked)) {
@@ -85,7 +90,8 @@ const evidence = rows.map((line) => {
     ...(prior?.conversion && { conversion: prior.conversion }),
     license: label,
     artist,
-    note,
+    note: !note && prior?.responseSha256 === digest(raw) && prior.artist === artist &&
+      prior.license === license ? prior.note : note,
     pd,
     objectWarning: warning,
     responseSha256: digest(raw),

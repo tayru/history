@@ -250,3 +250,19 @@ test('Датировка стоянок Костёнок не меняет св�
     assert.match(sites.get(id).year, /ранний железный век/);
   }
 });
+
+test('События области ведут к объектам своего района с источниками', () => {
+  const { catalog, events } = data('region');
+  const places = new Map(catalog.map((o) => [o.id, o]));
+  const linked = events.filter((e) => e.objectId);
+  assert.ok(linked.length >= 25);
+  for (const e of linked) {
+    const o = places.get(e.objectId);
+    assert.ok(o && e.areas.includes(o.district), e.title);
+    assert.ok(e.sources.length && e.sources.every(([name, url]) =>
+      name && new URL(url).protocol === 'https:'), e.title);
+  }
+  const gym = linked.find((e) => e.objectId === '3630698000' && e.year === 1914);
+  assert.match(gym.text, /статус классической гимназии/);
+  assert.ok(linked.some((e) => e.objectId === '3610032000' && e.year === 1776 && e.flag.includes('1775')));
+});

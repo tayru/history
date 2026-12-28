@@ -46,6 +46,19 @@ test('Частный просмотр добавляет только снимк
   const dated = local.fullCatalog.find(o => o.id === '3600538000');
   assert.equal(dated.dates.length, 5);
   assert.ok(dated.dates.every(v => v.era === 'Имперский'));
+  const parts = JSON.parse(readFileSync('data/regional-album-parts.json', 'utf8'));
+  for (const [id, { article, frames }] of Object.entries(parts)) {
+    assert.ok(!published.has(id), id);
+    const item = shown.get(id);
+    assert.equal(item.inspection.length, frames.length);
+    assert.equal(new URL(item.regionUrl).searchParams.get('q'), String(article));
+    assert.deepEqual(item.inspection.map(v => v.src), frames.map(v => 'regional-review/' + v.file + '.jpg'));
+    assert.ok(item.inspection.every(v => v.regional && !v.author && !v.license));
+  }
+  assert.equal(shown.get('3630331002').preview.src, 'regional-review/3818-5.jpg');
+  assert.equal(shown.get('3630331003').preview.src, 'regional-review/3818-4.jpg');
+  assert.equal(shown.get('3631482002').views.find(v => v.interior).date, '2007');
+  assert.ok(!shown.has('3600360004'));
   const all = local.cat.flatMap(o => o.inspection || []);
   console.log({published:published.size, added:added.length, visible:count, photos:all.length,
     sources:local.cat.filter(o => o.inspection?.length).length, privateFiles:files.size});

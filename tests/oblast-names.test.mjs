@@ -276,3 +276,65 @@ test('Старые имена городов и местные названия 
   assert.ok(sections.some((r) => r.before === 'Калитва'));
   assert.ok(!catalog.some((o) => o.former?.some((n) => sections.includes(n))));
 });
+
+test('Богучар — второй адрес дома Бондаревских сохраняет свой номер', () => {
+  assert.ok(ids('Шолохова, 6').includes('3630583000'));
+  assert.ok(ids('Дворянская, 6').includes('3630583000'));
+  assert.ok(ids('Павших Стрелков, 11').includes('3630583000'));
+  assert.ok(!ids('Дворянская, 11').includes('3630583000'));
+});
+
+test('Воронеж — номера гимназий по адрес-календарю 1917 года', () => {
+  const places = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  const matches = (s) => [...find(s)].map((o) => o.id);
+  assert.deepEqual(matches('Малая Дворянская, 15'), ['3600091000']);
+  assert.ok(matches('Фридриха Энгельса, 15').includes('3630131000'));
+  assert.ok(matches('Тулиновская, 1').includes('3630071000'));
+});
+
+test('Воронеж — старые номера учебных заведений не подменяют современные', () => {
+  const places = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  for (const [number, id] of [[3, '3610023000'], [4, '3600532000'], [8, '3600531000'],
+    [14, '3600073000'], [15, '3600026000'], [32, 'vrn-gymnasium-2']]) {
+    assert.deepEqual([...find('Большая Дворянская, ' + number)].map((o) => o.id), [id]);
+  }
+  assert.ok([...find('Грузовая, 30')].some((o) => o.id === '3630121000'));
+});
+
+test('Воронеж — банки, больница и управа по справочнику 1917 года', () => {
+  const places = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  for (const [q, id] of [
+    ['Большая Дворянская, 2', '3600022000'],
+    ['Мясницкая, 6', '3600045000'],
+    ['Большая Московская, 43', '3630094000'],
+    ['Большая Девиченская, 43', '3630110000'],
+  ]) assert.deepEqual([...find(q)].map((o) => o.id), [id]);
+  const pharmacy = places.find((o) => o.id === '3600029000');
+  assert.match(pharmacy.streetAliases, /Вольная Дворянская аптека/);
+  assert.match(pharmacy.streetAliases, /Первая советская аптека/);
+});
+
+test('Адрес-календарь 1917 года — две школы на Грузовой, почта и полиция', () => {
+  const places = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  for (const [q, id] of [
+    ['Грузовая, 14', '3640052000'], ['Грузовая, 30', '3630121000'],
+    ['Большая Дворянская, 11', '3630025000'], ['Попов рынок, 9', '3630112000'],
+  ]) assert.deepEqual([...find(q)].map((o) => o.id), [id]);
+});
+
+test('Воронеж — адреса из справочника 1917 года с исторической нумерацией', () => {
+  const places = data('history').catalog.map((o) => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  for (const [q, id] of [
+    ['Большая Дворянская, 7', '3610024000'], ['Большая Дворянская, 9', '3600071000'],
+    ['Большая Дворянская, 21', '3600027000'], ['Большая Московская, 28', '3600335000'],
+    ['Большая Садовая, 15', '3600050000'], ['Малая Дворянская, 16', '3632369000'],
+    ['Малая Дворянская, 8', '3630002000'], ['Мещанская, 15', '3630053000'],
+    ['Большая Девицкая, 13', '3630130000'],
+  ]) assert.deepEqual([...find(q)].map((o) => o.id), [id], q);
+  assert.ok(![...(find('Большая Дворянская, 28') || [])].some((o) => o.id === '3600024000'));
+});

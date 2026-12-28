@@ -1,5 +1,5 @@
 {
- "creditsSha256": "4e310c02bb942ca200de993a296bed0b285b7e9f016e9173012d918514f64bcc",
+ "creditsSha256": "87645579dd7f2f5a23a9b67192b274b4aae71d58bc3e3e66df1802bc454aae83",
  "evidence": [
   {
    "file": "0.jpg",
@@ -2847,16 +2847,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=991395429",
    "originalSha1": "31e420d50fb123c47241a7d0dba348724ec34644",
    "sourceTitle": "7474. Novokhopyorsk. Lenin Street, 37",
+   "conversion": {
+    "copySha256": "f55e8e41413ff7717433c3c0cf575f7247d57af51f5b0db75fbf120bfe95625b",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "GAlexandrova",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "8d255c97147e4acc183f3c525d6cea8678519066ea2a710be30fd07bd20a439e",
-   "conversion": {
-    "copySha256": "f55e8e41413ff7717433c3c0cf575f7247d57af51f5b0db75fbf120bfe95625b",
-    "resized": true
-   }
+   "responseSha256": "8d255c97147e4acc183f3c525d6cea8678519066ea2a710be30fd07bd20a439e"
   },
   {
    "file": "collection/116531779.jpg",
@@ -3459,16 +3459,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289501975",
    "originalSha1": "f1f2b24d0bd454f66abc9b958f7cbaa013437275",
    "sourceTitle": "Введенская Церковь",
+   "conversion": {
+    "copySha256": "e89863154a1ccccb0ed190ab49a625f8ea465142d37c47bfed19cca80d23435e",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "OEliseeva",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "7a2355cd444134d41fcb5fb358650e161291d502b1e5965bf28284502b9c0ce2",
-   "conversion": {
-    "copySha256": "e89863154a1ccccb0ed190ab49a625f8ea465142d37c47bfed19cca80d23435e",
-    "resized": true
-   }
+   "responseSha256": "7a2355cd444134d41fcb5fb358650e161291d502b1e5965bf28284502b9c0ce2"
   },
   {
    "file": "collection/123022616.jpg",
@@ -3554,16 +3554,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1111123128",
    "originalSha1": "dfb31d6701699e6c3c73b6507ab777fd433efa44",
    "sourceTitle": "Pavlovsk. Teachers College P7220750 2575",
+   "conversion": {
+    "copySha256": "0439158bd8d955bc5a2a3ec17f82e50a58d7d8851f686286dbe0a209942f89ff",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Alexxx1979",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "dbbfb5c22c838c3a9884cae19bb153988bdacfd17dff72ad2cb69081369bb048",
-   "conversion": {
-    "copySha256": "0439158bd8d955bc5a2a3ec17f82e50a58d7d8851f686286dbe0a209942f89ff",
-    "resized": true
-   }
+   "responseSha256": "dbbfb5c22c838c3a9884cae19bb153988bdacfd17dff72ad2cb69081369bb048"
   },
   {
    "file": "collection/126942573.jpg",
@@ -3571,16 +3571,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=770514726",
    "originalSha1": "13a2e27bc4086515a0c1304cf799f35c5b850042",
    "sourceTitle": "Voronezh 20221214 110404",
+   "conversion": {
+    "copySha256": "29ed0199d2b171615f1a35f2c6c4e2cd67d15c3d0f368d8b7a2827e85faea1ce",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Bogdanov-62",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "52065a39d49eb201d88e901966eb506833485a2c3b588fefe31142f705d77dfa",
-   "conversion": {
-    "copySha256": "29ed0199d2b171615f1a35f2c6c4e2cd67d15c3d0f368d8b7a2827e85faea1ce",
-    "resized": true
-   }
+   "responseSha256": "52065a39d49eb201d88e901966eb506833485a2c3b588fefe31142f705d77dfa"
   },
   {
    "file": "collection/126942578.jpg",
@@ -3588,16 +3588,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1154416965",
    "originalSha1": "d9a5762675beba9c1c407a5b3b83d45b2c0c7fc9",
    "sourceTitle": "Voronezh 20221214 110250",
+   "conversion": {
+    "copySha256": "a6a75f8eea4ea5eb3bdacb27cb9143b994aeaf9537c1593be77d541ea0e0cf11",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Bogdanov-62",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "eb5b93c39c87d2a14b08094a5eddb782c6cf8ed85a117d4da252a2f6f6edb83c",
-   "conversion": {
-    "copySha256": "a6a75f8eea4ea5eb3bdacb27cb9143b994aeaf9537c1593be77d541ea0e0cf11",
-    "resized": true
-   }
+   "responseSha256": "eb5b93c39c87d2a14b08094a5eddb782c6cf8ed85a117d4da252a2f6f6edb83c"
   },
   {
    "file": "collection/126966517.jpg",
@@ -4753,16 +4753,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1045049136",
    "originalSha1": "6743e3d4a3f1dc98b6077b313091268d78cc0c8e",
    "sourceTitle": "2J7A4210",
+   "conversion": {
+    "copySha256": "590ba36370be0ef98900d809edfb473503f83f6494158f0f5aaab6e99aefeb5d",
+    "resized": false
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Spb600100",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "14860875797f16edbbe50c10b478653b74640421f007df611228eb15a0925741",
-   "conversion": {
-    "copySha256": "590ba36370be0ef98900d809edfb473503f83f6494158f0f5aaab6e99aefeb5d",
-    "resized": false
-   }
+   "responseSha256": "14860875797f16edbbe50c10b478653b74640421f007df611228eb15a0925741"
   },
   {
    "file": "collection/142986775.jpg",
@@ -5949,16 +5949,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1247385370",
    "originalSha1": "836e1d0fb461607a55272d8ca803ad89936cfd06",
    "sourceTitle": "Никольская церковь 15.05.2007",
+   "conversion": {
+    "copySha256": "c08c7d75bd645c3c31c35651ce246dfa8685afb1266bb0eaf2366dc49cf0215b",
+    "resized": true
+   },
    "license": "CC BY-SA 3.0",
    "artist": "Шалин",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "085d9262444b1cb08d72795162c8dcf7253db40c98b2390ec35212516a66e4ad",
-   "conversion": {
-    "copySha256": "c08c7d75bd645c3c31c35651ce246dfa8685afb1266bb0eaf2366dc49cf0215b",
-    "resized": true
-   }
+   "responseSha256": "085d9262444b1cb08d72795162c8dcf7253db40c98b2390ec35212516a66e4ad"
   },
   {
    "file": "collection/21214521.jpg",
@@ -6949,16 +6949,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289501926",
    "originalSha1": "cf941918783b5507342e193fa1312606557d655f",
    "sourceTitle": "Введенский храм - вид со двора",
+   "conversion": {
+    "copySha256": "9414a2a20eb257392b3039215ecf064b19d1eba69f11ee146b86e13a0a14cb7e",
+    "resized": true
+   },
    "license": "CC BY-SA 3.0",
    "artist": "Елена Смольянинова",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "aafdab26f79e82809a1dbf0a8cbb380fe139922d17fda525a6063b3f435629f9",
-   "conversion": {
-    "copySha256": "9414a2a20eb257392b3039215ecf064b19d1eba69f11ee146b86e13a0a14cb7e",
-    "resized": true
-   }
+   "responseSha256": "aafdab26f79e82809a1dbf0a8cbb380fe139922d17fda525a6063b3f435629f9"
   },
   {
    "file": "collection/21711592.jpg",
@@ -8439,16 +8439,29 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1216251537",
    "originalSha1": "f1e208dcd3234ee3fd45fa3fca74988dc7c138c6",
    "sourceTitle": "Дендропарк посёлка Анна.",
+   "conversion": {
+    "copySha256": "c5d13f7c620ae43d2dab352aa3d70f7ab3bcd040e4a54cf6885c96eb880939d8",
+    "resized": true
+   },
    "license": "CC BY-SA 3.0",
    "artist": "Wand666",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "bcb5b17500696c22499777ca47e99ae4b5ee0c83fe8b3769920c8963120bdf5d",
-   "conversion": {
-    "copySha256": "c5d13f7c620ae43d2dab352aa3d70f7ab3bcd040e4a54cf6885c96eb880939d8",
-    "resized": true
-   }
+   "responseSha256": "bcb5b17500696c22499777ca47e99ae4b5ee0c83fe8b3769920c8963120bdf5d"
+  },
+  {
+   "file": "collection/27863765.jpg",
+   "checked": "2026-12-27T21:02:18Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1294346149",
+   "originalSha1": "52582f801d62de6cd85dde2506d15b96526de227",
+   "sourceTitle": "Voronezh State Puppet Theatre",
+   "license": "CC BY-SA 3.0",
+   "artist": "Fraxinus Croat",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "5b9170ffa27b02ce5ed2aeb09a371cdc2143385eb4295daf8c7109d001b0cfca"
   },
   {
    "file": "collection/28069496.jpg",
@@ -11198,16 +11211,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1322259202",
    "originalSha1": "2261fe26378b5cf7219f6e144b87db781fd5732e",
    "sourceTitle": "Павловская гимназия",
+   "conversion": {
+    "copySha256": "4981f72240e815dadeab0b7ff5ceb256aacd8dd42aa05c426c92f0b90ba6558e",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Город моего детства",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "3c9ec035a0110eef46392a28b09cfa7ed22196338f5d658ba9d4155955feb04b",
-   "conversion": {
-    "copySha256": "4981f72240e815dadeab0b7ff5ceb256aacd8dd42aa05c426c92f0b90ba6558e",
-    "resized": true
-   }
+   "responseSha256": "3c9ec035a0110eef46392a28b09cfa7ed22196338f5d658ba9d4155955feb04b"
   },
   {
    "file": "collection/36478351.jpg",
@@ -12272,16 +12285,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1058498505",
    "originalSha1": "71bf841653b683c437f952ad4196e06e0758c943",
    "sourceTitle": "Картинная галерея им. Петра Шолохова в Борисоглебске",
+   "conversion": {
+    "copySha256": "d2cc9181bc5b2b61eae0b8ac19132f09960c9e846776f2d28dcc8b0ffcae84d6",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Ivan Kotousov",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "42bcd34ceae436aaec94cce27295dd846a51f060abca3964bfb842711cb93446",
-   "conversion": {
-    "copySha256": "d2cc9181bc5b2b61eae0b8ac19132f09960c9e846776f2d28dcc8b0ffcae84d6",
-    "resized": true
-   }
+   "responseSha256": "42bcd34ceae436aaec94cce27295dd846a51f060abca3964bfb842711cb93446"
   },
   {
    "file": "collection/39289648.jpg",
@@ -14233,16 +14246,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289501940",
    "originalSha1": "3e327a40020000dc800b155e25298d9fe9fcf975",
    "sourceTitle": "Введенская церковь. улица Освобождения Труда",
+   "conversion": {
+    "copySha256": "b08ef8fc92b6faa9f18f82caf6dcf3c8c73ae219728d13743ed81e4570944405",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Insider",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "7ffb935c4c8085222aa6435c5e6bddacb53c0191a15f0ec83fe12b920c00e0d2",
-   "conversion": {
-    "copySha256": "b08ef8fc92b6faa9f18f82caf6dcf3c8c73ae219728d13743ed81e4570944405",
-    "resized": true
-   }
+   "responseSha256": "7ffb935c4c8085222aa6435c5e6bddacb53c0191a15f0ec83fe12b920c00e0d2"
   },
   {
    "file": "collection/43771674.jpg",
@@ -15677,16 +15690,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246795899",
    "originalSha1": "bfa11855db3179d4d950d61d6b4ac4be307616fb",
    "sourceTitle": "Усадьба Н. А. Глущенко",
+   "conversion": {
+    "copySha256": "2971552f029c2191f7a5fa04343b36037b8166804dc7c75d3ca16307c5dd25ab",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Insider",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "e85c62b437c2abb7ab34d8742d0ced186854a9b20a61ed0a1f1724dfb3e8c6e3",
-   "conversion": {
-    "copySha256": "2971552f029c2191f7a5fa04343b36037b8166804dc7c75d3ca16307c5dd25ab",
-    "resized": true
-   }
+   "responseSha256": "e85c62b437c2abb7ab34d8742d0ced186854a9b20a61ed0a1f1724dfb3e8c6e3"
   },
   {
    "file": "collection/43778496.jpg",
@@ -17825,16 +17838,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289501950",
    "originalSha1": "e4c697af00fabff41b0f621d88540d1eede76b7f",
    "sourceTitle": "Введенская церковь улица",
+   "conversion": {
+    "copySha256": "5a485b63f2dd3e237a100e272c8eab18bb53ff80e9cbb7de96f9365f73c8f41c",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Nikamart",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "9a275bd9a11c6dcdaa15d0af123f822d17e899650de931f3fdfd1818fe330abd",
-   "conversion": {
-    "copySha256": "5a485b63f2dd3e237a100e272c8eab18bb53ff80e9cbb7de96f9365f73c8f41c",
-    "resized": true
-   }
+   "responseSha256": "9a275bd9a11c6dcdaa15d0af123f822d17e899650de931f3fdfd1818fe330abd"
   },
   {
    "file": "collection/43858866.jpg",
@@ -20090,16 +20103,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1165584958",
    "originalSha1": "efc455ce130a8d6a5688b00050ed0661dbf7deb7",
    "sourceTitle": "Каменный мост 3",
+   "conversion": {
+    "copySha256": "0086ea4cf6b588ec184ac51a12fc0175c1bfdbba3963e2d0aeee6c3cb5195c13",
+    "resized": true
+   },
    "license": "CC BY-SA 3.0",
    "artist": "Insider",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "2302247ec68adc89379541dde9579916f442e4166dd3314b8b1f9aa118f31b68",
-   "conversion": {
-    "copySha256": "0086ea4cf6b588ec184ac51a12fc0175c1bfdbba3963e2d0aeee6c3cb5195c13",
-    "resized": true
-   }
+   "responseSha256": "2302247ec68adc89379541dde9579916f442e4166dd3314b8b1f9aa118f31b68"
   },
   {
    "file": "collection/4928639.jpg",
@@ -21069,16 +21082,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1029863371",
    "originalSha1": "a30c451d52f84590d6a1d71cf0fd90cd93d4979c",
    "sourceTitle": "Казанская церковь Павловск",
+   "conversion": {
+    "copySha256": "4c5ef39470dd3fdde34c5fe66b4ec518673b445f323e3eaa2a038a3b871a0a41",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Danvintius Bookix",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "df546858e23f7acda1177128c1d358a5089c8465aa17e6902dec7d0a3d58e0c5",
-   "conversion": {
-    "copySha256": "4c5ef39470dd3fdde34c5fe66b4ec518673b445f323e3eaa2a038a3b871a0a41",
-    "resized": true
-   }
+   "responseSha256": "df546858e23f7acda1177128c1d358a5089c8465aa17e6902dec7d0a3d58e0c5"
   },
   {
    "file": "collection/51634885.jpg",
@@ -22529,16 +22542,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1234499840",
    "originalSha1": "80b20e7305c867eda570e7758cfed87d71a9703f",
    "sourceTitle": "Novokhopyorsk, Voronezh Oblast, Russia - panoramio",
+   "conversion": {
+    "copySha256": "8baa9cf7adfd8778b12f6c807a7835fecfaaf51aa7ab5d39cf52ad6e5e068901",
+    "resized": true
+   },
    "license": "CC BY 3.0",
    "artist": "Анатолий Таранцов",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "b55a0f76ff282b33bbb247b8edc6cfca26b1369f8f14a04a80aaba48f2b5741a",
-   "conversion": {
-    "copySha256": "8baa9cf7adfd8778b12f6c807a7835fecfaaf51aa7ab5d39cf52ad6e5e068901",
-    "resized": true
-   }
+   "responseSha256": "b55a0f76ff282b33bbb247b8edc6cfca26b1369f8f14a04a80aaba48f2b5741a"
   },
   {
    "file": "collection/53074152.jpg",
@@ -22598,16 +22611,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1150984159",
    "originalSha1": "96ab36269b5a1846cd5460f8cf06ddf68765e850",
    "sourceTitle": "Каменный мост - panoramio (1)",
+   "conversion": {
+    "copySha256": "d5f830a8381f810b0fcef1c5a94bc751e35c58ef5fdc71e42a540b2cca7e2e7f",
+    "resized": true
+   },
    "license": "CC BY 3.0",
    "artist": "Наталья Филатова",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "9221efc52ea1bbb6ac99f8bf1ec00881bd7ede7e687c36025f26b413527e7f0f",
-   "conversion": {
-    "copySha256": "d5f830a8381f810b0fcef1c5a94bc751e35c58ef5fdc71e42a540b2cca7e2e7f",
-    "resized": true
-   }
+   "responseSha256": "9221efc52ea1bbb6ac99f8bf1ec00881bd7ede7e687c36025f26b413527e7f0f"
   },
   {
    "file": "collection/53716981.jpg",
@@ -22615,16 +22628,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=779551179",
    "originalSha1": "e3a79c04311d54f9606b42e798d48c2c67ef4ec6",
    "sourceTitle": "Abandoned church - panoramio (1)",
+   "conversion": {
+    "copySha256": "0e8bc791a0de8b3987a10cde1de3a6f54e25abd0d63886748b9666cdc89d34c2",
+    "resized": true
+   },
    "license": "CC BY 3.0",
    "artist": "Igor Togidnyy",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "3c1ea640d76606eccad44d09e32c89cae84cedba544c8b7dfc7627dea69b4070",
-   "conversion": {
-    "copySha256": "0e8bc791a0de8b3987a10cde1de3a6f54e25abd0d63886748b9666cdc89d34c2",
-    "resized": true
-   }
+   "responseSha256": "3c1ea640d76606eccad44d09e32c89cae84cedba544c8b7dfc7627dea69b4070"
   },
   {
    "file": "collection/53889138.jpg",
@@ -22632,16 +22645,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230638",
    "originalSha1": "f379418f67d5f40e58b531bb592c255ca7ced4d8",
    "sourceTitle": "Спасо-Преображенский собор - panoramio",
+   "conversion": {
+    "copySha256": "8444ceeb1d1e85606c7e74eeabee97f1d479b322a63adf02671642971dab8c82",
+    "resized": false
+   },
    "license": "CC BY 3.0",
    "artist": "daserna",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "1298d01179812087ae488e390037e91f48c9baff1d4b17d191909d3e3fb00cd0",
-   "conversion": {
-    "copySha256": "8444ceeb1d1e85606c7e74eeabee97f1d479b322a63adf02671642971dab8c82",
-    "resized": false
-   }
+   "responseSha256": "1298d01179812087ae488e390037e91f48c9baff1d4b17d191909d3e3fb00cd0"
   },
   {
    "file": "collection/53889169.jpg",
@@ -22649,16 +22662,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230636",
    "originalSha1": "89ca7cc41bf4e389fe6627637fbee77ec7bfae75",
    "sourceTitle": "Спасо-Преображенский собор - panoramio (1)",
+   "conversion": {
+    "copySha256": "17fbf32aa0e58d60c7ecbb4f282c37126a292f937378544118eae52f15c6b7b1",
+    "resized": false
+   },
    "license": "CC BY 3.0",
    "artist": "daserna",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "0bccdba02b7a8ff6a31fd825f7342e23196cf6277b9f71d46f2235797345b134",
-   "conversion": {
-    "copySha256": "17fbf32aa0e58d60c7ecbb4f282c37126a292f937378544118eae52f15c6b7b1",
-    "resized": false
-   }
+   "responseSha256": "0bccdba02b7a8ff6a31fd825f7342e23196cf6277b9f71d46f2235797345b134"
   },
   {
    "file": "collection/53889191.jpg",
@@ -22666,16 +22679,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1262230634",
    "originalSha1": "b301a81ac2a5363faf73861caf9d501ca1b1ad11",
    "sourceTitle": "Спасо-Преображенский собор - panoramio (2)",
+   "conversion": {
+    "copySha256": "6bed0cb4343b7efe5c0a8c84a87c0ca55e9e375ec13a5420f3720ad8d0de2621",
+    "resized": false
+   },
    "license": "CC BY 3.0",
    "artist": "daserna",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "95aab5918351973ad96c900a9ef43a1a2c647de3a9312157a8925991112368bd",
-   "conversion": {
-    "copySha256": "6bed0cb4343b7efe5c0a8c84a87c0ca55e9e375ec13a5420f3720ad8d0de2621",
-    "resized": false
-   }
+   "responseSha256": "95aab5918351973ad96c900a9ef43a1a2c647de3a9312157a8925991112368bd"
   },
   {
    "file": "collection/53889207.jpg",
@@ -22683,16 +22696,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1122195426",
    "originalSha1": "0d0e2a102ff487e4dcea1451e05d3541ce29e1b9",
    "sourceTitle": "Спасо-Преображенский собор - panoramio (3)",
+   "conversion": {
+    "copySha256": "eeb4266464365bdbebcce0caf79d2a0638ed277a99eed6ee6190d79391d4fc0c",
+    "resized": false
+   },
    "license": "CC BY 3.0",
    "artist": "daserna",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "a53f8dd4a5123470c9409ec11c1efa0ac45ba383976dd4c51a41fd37be6bdef3",
-   "conversion": {
-    "copySha256": "eeb4266464365bdbebcce0caf79d2a0638ed277a99eed6ee6190d79391d4fc0c",
-    "resized": false
-   }
+   "responseSha256": "a53f8dd4a5123470c9409ec11c1efa0ac45ba383976dd4c51a41fd37be6bdef3"
   },
   {
    "file": "collection/55026738.jpg",
@@ -22882,16 +22895,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1217214948",
    "originalSha1": "c155dfd4bcb750a0a727f19e4d14b83fb675c509",
    "sourceTitle": "Novokhopyorsk, Voronezh Oblast, Russia - panoramio (9)",
+   "conversion": {
+    "copySha256": "5fea0d950714bce0d1e66ad7b685a11978ff489b6962921f87e1f4fc8cf96cc7",
+    "resized": true
+   },
    "license": "CC BY 3.0",
    "artist": "Анатолий Таранцов",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "0e966ce43e2adedd405c2753e08e4b6c504e21a3ccf3e1b8fa3751b6c9542352",
-   "conversion": {
-    "copySha256": "5fea0d950714bce0d1e66ad7b685a11978ff489b6962921f87e1f4fc8cf96cc7",
-    "resized": true
-   }
+   "responseSha256": "0e966ce43e2adedd405c2753e08e4b6c504e21a3ccf3e1b8fa3751b6c9542352"
   },
   {
    "file": "collection/60313727.jpg",
@@ -23068,16 +23081,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=734583749",
    "originalSha1": "a21114fb5cbf82aaf0a82c70ece29352ede8cad5",
    "sourceTitle": "Церковка - panoramio (2)",
+   "conversion": {
+    "copySha256": "8ccfc17b3dc4a872111d6cef1955b341f18e84a440e09d9f1281dcab84d4c5b9",
+    "resized": true
+   },
    "license": "CC BY 3.0",
    "artist": "Сергей Аксёнов",
    "note": "Лицензия на момент переноса с Panoramio подтверждена в описании файла.",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "74003ea494bbb9598714bfa95d06e58219dc1c8de8e81f4f72ff78745cafbd3e",
-   "conversion": {
-    "copySha256": "8ccfc17b3dc4a872111d6cef1955b341f18e84a440e09d9f1281dcab84d4c5b9",
-    "resized": true
-   }
+   "responseSha256": "74003ea494bbb9598714bfa95d06e58219dc1c8de8e81f4f72ff78745cafbd3e"
   },
   {
    "file": "collection/61161192.jpg",
@@ -24537,16 +24550,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289501959",
    "originalSha1": "c9a6194057d25de9961a1adc3633f682a7bab4f3",
    "sourceTitle": "Колокольня Введенской церкви, Воронеж",
+   "conversion": {
+    "copySha256": "19e0449d26da7cc7d3034b37a40cb402b37335b52e38a06632e53afeb50d290e",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Софья Новикова",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "d6678a66b558586ce0f92e0b538525e81a0573b8ffe02bd11cd68c1e5b6108d5",
-   "conversion": {
-    "copySha256": "19e0449d26da7cc7d3034b37a40cb402b37335b52e38a06632e53afeb50d290e",
-    "resized": true
-   }
+   "responseSha256": "d6678a66b558586ce0f92e0b538525e81a0573b8ffe02bd11cd68c1e5b6108d5"
   },
   {
    "file": "collection/72437101.jpg",
@@ -25412,16 +25425,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1002458195",
    "originalSha1": "657acccabd723f8f680fb931dddef22c51e4f837",
    "sourceTitle": "Сквер Школьный, Воронеж 02",
+   "conversion": {
+    "copySha256": "f7f90a042a9c3d6e0786309d8398c08027fb3337e2cdd31f7e44e1a9b12ccfd7",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "Kemal KOZBAEV",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "033ab9e317af8384c2be9eefb225bc0cc41d0c26a21e26e3dbbea9b6594b0636",
-   "conversion": {
-    "copySha256": "f7f90a042a9c3d6e0786309d8398c08027fb3337e2cdd31f7e44e1a9b12ccfd7",
-    "resized": true
-   }
+   "responseSha256": "033ab9e317af8384c2be9eefb225bc0cc41d0c26a21e26e3dbbea9b6594b0636"
   },
   {
    "file": "collection/81813366.jpg",
@@ -27132,16 +27145,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=883821957",
    "originalSha1": "cc12212b53c87973c367a5f1c8783c33a61586c6",
    "sourceTitle": "3981. Novokhopyorsk. Parish House and Sunday School",
+   "conversion": {
+    "copySha256": "330f5167a6bb4fd5a461c734df133f8a1951680c0d1c341aad2abd931ee4a808",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "GAlexandrova",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "0aa5665bbe9a8f151f5e40bd0068108ca9018a38a9de57a044e7c84b7af90180",
-   "conversion": {
-    "copySha256": "330f5167a6bb4fd5a461c734df133f8a1951680c0d1c341aad2abd931ee4a808",
-    "resized": true
-   }
+   "responseSha256": "0aa5665bbe9a8f151f5e40bd0068108ca9018a38a9de57a044e7c84b7af90180"
   },
   {
    "file": "collection/88909844.jpg",
@@ -27149,16 +27162,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=883824672",
    "originalSha1": "cdc3663e3281e83d2d76c9ec87a9ab4af7c68da3",
    "sourceTitle": "4391. Новохопёрск. Крестовоздвиженская церковь",
+   "conversion": {
+    "copySha256": "7ea5bf3905b809da265c5e9551bf522bdaccbcb93f25ffb6aa84b6d7a1361c4a",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "GAlexandrova",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "11528d6afd68a132753f2fa2f95ebd9e76f00ccfe0b5eed9013de0d7c660515f",
-   "conversion": {
-    "copySha256": "7ea5bf3905b809da265c5e9551bf522bdaccbcb93f25ffb6aa84b6d7a1361c4a",
-    "resized": true
-   }
+   "responseSha256": "11528d6afd68a132753f2fa2f95ebd9e76f00ccfe0b5eed9013de0d7c660515f"
   },
   {
    "file": "collection/88910332.jpg",
@@ -27192,16 +27205,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1207666490",
    "originalSha1": "844f78f751c81f341e2ca75c5ed47579b7f02e2a",
    "sourceTitle": "Церковь Параскевы Пятницы в с. Кривоносово",
+   "conversion": {
+    "copySha256": "63b7c850359937ada29b2353bb188ac2943820d7b69e0f61a89b52b861e2829e",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "SergKalashnikov",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "1b9d927bfeb802321c9b2e16944f84ba8001b981ac6252a807d7027946e5065c",
-   "conversion": {
-    "copySha256": "63b7c850359937ada29b2353bb188ac2943820d7b69e0f61a89b52b861e2829e",
-    "resized": true
-   }
+   "responseSha256": "1b9d927bfeb802321c9b2e16944f84ba8001b981ac6252a807d7027946e5065c"
   },
   {
    "file": "collection/89477476.jpg",
@@ -27209,16 +27222,16 @@
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=909809083",
    "originalSha1": "52b932872e8dc79a0575debfc27a74028b1c7749",
    "sourceTitle": "Nativity of Christ Church, Anna 001",
+   "conversion": {
+    "copySha256": "6f31a32e6461bbb8e773bc8b4e94514c09594581fb3001b8c8b21e951f494a2e",
+    "resized": true
+   },
    "license": "CC BY-SA 4.0",
    "artist": "P.Fisxo",
    "note": "",
    "pd": [],
    "objectWarning": false,
-   "responseSha256": "f32129bfbffb1590042a234dbf1411ac02ff847cca532a72b32e5a1b9b933705",
-   "conversion": {
-    "copySha256": "6f31a32e6461bbb8e773bc8b4e94514c09594581fb3001b8c8b21e951f494a2e",
-    "resized": true
-   }
+   "responseSha256": "f32129bfbffb1590042a234dbf1411ac02ff847cca532a72b32e5a1b9b933705"
   },
   {
    "file": "collection/9006758.jpg",

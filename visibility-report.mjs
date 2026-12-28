@@ -5,11 +5,17 @@ import { prepareCatalogue } from './src/catalogue.mjs';
 import { publicationGaps } from './src/catalogVisibility.mjs';
 import { hasPhotoSource } from './src/photoSources.mjs';
 
-const root = 'dist/voronezh/';
+// Pass the directory printed by regional-photos.mjs to audit the actual release.
+const edition = process.argv[2];
+if (edition && !/^regional-site-[a-zA-Z0-9_-]+$/.test(edition))
+  throw Error('Укажите имя папки regional-site-… из dist');
+const root = 'dist/' + (edition || 'voronezh') + '/';
 const html = readFileSync(root + 'index.html', 'utf8');
 const shell = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
 const archive = JSON.parse(gunzipSync(readFileSync(root + 'voronezh.gz')));
 const { fullCatalog, cat } = prepareCatalogue(archive, shell.images);
+if (edition && archive.regionalPhotos !== true) throw Error('В сборке нет областного фотоархива');
+const visible = new Set(cat.map(o => o.id));
 const exhibits = new Map(cat.flatMap((host) => (host.exhibits || []).map((e) => [e.id, host.id])));
 if (cat.length !== shell.pilotInfo.count) throw Error('Пересоберите региональный атлас перед выгрузкой');
 
@@ -40,7 +46,7 @@ function quote(value) {
   return '"' + (/^[=+@-]/.test(text) ? "'" : '') + text.replaceAll('"', '""') + '"';
 }
 const table = [fields, ...rows.map(({ o, gaps, area }) => [
-  exhibits.has(o.id) ? 'В карточке музея' : gaps.length || o.exhibitAt ? 'Скрыт' : 'Показан',
+  exhibits.has(o.id) ? 'В карточке музея' : visible.has(o.id) ? 'Показан' : 'Скрыт',
   gaps.length, gaps.map((k) => labels[k]).join(' · '),
   o.id, o.title, area, o.town ?? 'Воронеж', o.address, o.year,
   o.dates.filter((d) => !d.era).map((d) => d.date).join(', '), o.lat, o.lon,
@@ -50,7 +56,7 @@ const table = [fields, ...rows.map(({ o, gaps, area }) => [
 ])];
 function writeTable(name, entries) {
   const csv = entries.map((row) => row.map(quote).join(';')).join('\r\n');
-  writeFileSync('dist/' + name + '.csv', '\uFEFF' + csv + '\r\n');
+  writeFileSync('dist/' + (edition ? 'regional-' : '') + name + '.csv', '\uFEFF' + csv + '\r\n');
 }
 writeTable('atlas-visibility', table);
 
@@ -72,6 +78,7 @@ function leads(o) {
 const pending = rows.filter(({ o, gaps }) =>
   !o.exhibitAt && gaps.length === 1 && gaps[0] === 'photo'
 ).map(({ o, area }) => ({ o, area, links: leads(o) }));
+console.log('Только без фотографии', pending.length, '· со ссылками', pending.filter(p => p.links.length).length);
 const maxLinks = Math.max(0, ...pending.map(({ links }) => links.length));
 writeTable('atlas-photo-queue', [
   ['ID атласа', 'Название', 'Территория', 'Населённый пункт', 'Адрес', 'Датировка', 'Номер ЕГРОКН',

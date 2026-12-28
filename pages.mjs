@@ -228,7 +228,7 @@ export function readingPages({ history, region }, { voronezhOnly = false, places
   for (const o of history.catalog) {
     const timeline = history.events.filter((x) => x.objectId === o.id && x.sources?.length);
     if (!timeline.length || o.kind === 'Археология') continue;
-    if (!/^\d+$/.test(o.id)) throw Error('Некорректный номер места');
+    if (!/^(?:\d+|vrn-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(o.id)) throw Error('Некорректный номер места');
     const path = 'places/' + (o.id === '3600047000' ? 'kamenny-most' : o.id) + '/';
     const info = history.editions[o.src];
     const title = o.title + ' · Воронеж';
@@ -253,11 +253,10 @@ export function readingPages({ history, region }, { voronezhOnly = false, places
             '</article>'
         )
         .join('') +
-      '<p><small>' +
-      link(info[1] + '#' + o.id, 'Викигид · ' + info[0]) +
-      ' · ' +
-      link(history.terms, 'CC BY-SA 4.0') +
-      '</small></p>' +
+      (info
+        ? '<p><small>' + link(info[1] + '#' + o.id, 'Викигид · ' + info[0]) +
+          ' · ' + link(history.terms, 'CC BY-SA 4.0') + '</small></p>'
+        : refs(o.sources || [])) +
       (street.includes(o)
         ? '<p><a href="../../' + streetPath + '">Все дома на проспекте Революции</a></p>'
         : '');
@@ -297,10 +296,10 @@ export function readingPages({ history, region }, { voronezhOnly = false, places
               '</a></li>'
           )
           .join('') +
-        '</ul><small>Адреса по материалам Викигида · ' +
+        '</ul><small>Адреса из Викигида · ' +
         link(history.terms, 'CC BY-SA 4.0') +
         '</small>' +
-        refs([...new Set(street.map((o) => history.editions[o.src]))]),
+        refs([...new Set(street.flatMap((o) => history.editions[o.src] ? [history.editions[o.src]] : o.sources || []))]),
       voronezhOnly
     )
   );

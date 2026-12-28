@@ -121,11 +121,12 @@ export function addressIndex(catalog, renames, city, older) {
   const regional = new Map();
   const landmarks = new Map();
   const prefixes = new Set([clean(city)]);
-  function indexHouse(names, number, object) {
+  const documented = new Map();
+  function indexHouse(names, number, object, index = streets) {
     const key = houseKey(number);
     for (const name of names) {
-      if (!streets.has(name)) streets.set(name, new Map());
-      const houses = streets.get(name);
+      if (!index.has(name)) index.set(name, new Map());
+      const houses = index.get(name);
       if (!houses.has(key)) houses.set(key, new Set());
       houses.get(key).add(object);
     }
@@ -167,13 +168,13 @@ export function addressIndex(catalog, renames, city, older) {
         const [street, number] = row.before.split(',').map(clean);
         if (street && number && house.test(number)) {
           prefixes.add(clean(row.place));
-          indexHouse(streetKey(street), number, o);
+          indexHouse(streetKey(street), number, o, documented);
         }
       }
     }
     if (!o.address) continue;
     let names = [];
-    for (const part of o.address.split(/,|\s+\/\s+/)) {
+    for (const part of o.address.split(/[,;]|\s+\/\s+/)) {
       const text = clean(part);
       if (!text) continue;
       if (!house.test(text)) {
@@ -215,7 +216,19 @@ export function addressIndex(catalog, renames, city, older) {
     if (town) value = value.slice(town.length + 1);
     const match = withHouse.exec(value);
     if (!match) return null;
-    const houses = streets.get(streetKey(match[1])[0]);
+    const key = streetKey(match[1])[0];
+    const number = houseKey(match[2]);
+    const exact = documented.get(key)?.get(number);
+    const houses = streets.get(key);
+    // Historical numbers can differ from modern ones. Resolve conflicts within each town.
+    if (exact) {
+      const covered = new Set([...exact].map((o) => clean(o.town || city)));
+      const results = new Set(exact);
+      for (const o of houses?.get(number) || []) {
+        if (!covered.has(clean(o.town || city))) results.add(o);
+      }
+      return town ? new Set([...results].filter((o) => clean(o.town || city) === town)) : results;
+    }
     if (!houses) return null;
     const hits = houses.get(houseKey(match[2])) || new Set();
     return town ? new Set([...hits].filter((o) => clean(o.town || city) === town)) : hits;

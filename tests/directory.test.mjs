@@ -30,7 +30,7 @@ test('Карта и каталог показывают только полны�
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   const count = async () => Number((await page.innerText('#rgTotal')).replace(/\s/g, '').match(/\d+/)[0]);
   async function checkDirectory(atlas) {
-    assert.equal(await count(), 901);
+    assert.equal(await count(), 909);
     const filters = await page.locator('#rgState option').evaluateAll((options) =>
       options.map((o) => o.textContent.split(' · ')[0]));
     assert.deepEqual(filters, [

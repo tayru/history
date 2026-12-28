@@ -196,7 +196,10 @@ test('Публичная папка содержит только материа
   assert.doesNotMatch(pages.get('sitemap.xml'), /places\/3640133000/);
   assert.doesNotMatch(pages.get('streets/bolshaya-dvoryanskaya/index.html'), /3640133000|3600097000/);
   assert.ok(pages.has('places/kamenny-most/index.html') && pages.has('sitemap.xml'));
-  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 40);
+  assert.equal(pages.get('streets/bolshaya-dvoryanskaya/index.html').match(/<li>/g).length, 41);
+  const gymnasium = pages.get('places/vrn-gymnasium-2/index.html');
+  assert.match(gymnasium, /puppet-shut\.ru/);
+  assert.doesNotMatch(gymnasium, /#vrn-gymnasium-2|undefined/);
   for (const [path, content] of pages) {
     assert.doesNotMatch(content, /<(img|script|iframe)\b/i);
     assert.equal(readFileSync('dist/web/' + path, 'utf8'), content);

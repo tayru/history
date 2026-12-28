@@ -50,7 +50,8 @@ for (const p of places)
     photoObjects.get(p.id)?.streetAliases || ''
   );
 for (const { f } of extraFrames) add('photos', f, f[3], f[2], [f[4], f[6], material(f)].join(' '));
-for (const x of renames)
+// For equal search ranks, show the whole street before individual house numbers.
+for (const x of [...renames].sort((a, b) => Number(!!a.byObject) - Number(!!b.byObject)))
   add(
     'renames',
     x,

@@ -9,7 +9,7 @@ import { streetNumber } from './street.mjs';
 import { satellite1964 } from './satellite';
 import { useArticle, RegionalGallery } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
-import { useState, useLayoutEffect, useRef } from 'react';
+import { Fragment, useState, useLayoutEffect, useRef } from 'react';
 import {
   archiveData,
   avenue,
@@ -596,7 +596,7 @@ function Collection({ items, open, initialLimit, heading = 'Снимки' }) {
               />
             </button>
             <Link url={v.url}>
-              {v.date || 'Дата неизвестна'} · {v.regional ? 'Областной каталог' : v.title}
+              {v.date || 'Дата неизвестна'} · {v.regional ? (v.interior ? v.title + ' · Областной каталог' : 'Областной каталог') : v.title}
             </Link>
             {v.regional && <figcaption>Права на публикацию не подтверждены</figcaption>}
             {!v.regional && (
@@ -939,7 +939,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   date={cover.date || cover.frame?.[2]}
                   url={cover.url}
                 />
-                {((cover.src === img && o.imageCaption) || cover.part) && cover.title && (
+                {((cover.src === img && o.imageCaption) || cover.part || (cover.url?.startsWith('https://vrn-heritage.ru/') && cover.title !== o.title)) && cover.title && (
                   <p className="hsource">{cover.title}</p>
                 )}
                 <PhotoNote item={cover} />
@@ -1061,6 +1061,15 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                           ? 'Источник и фотографии в областном каталоге'
                           : o.story.source}
                   </Link>}
+                  {o.story.additionalSource && (
+                    <> · <Link url={o.story.additionalSource.url}>{o.story.additionalSource.label}</Link></>
+                  )}
+                  {o.story.secondSource && (
+                    <> · <Link url={o.story.secondSource.url}>{o.story.secondSource.label}</Link></>
+                  )}
+                  {o.story.sources?.map(({ url, label }) => (
+                    <Fragment key={url}> · <Link url={url}>{label}</Link></Fragment>
+                  ))}
                   {o.story.photoReport && (
                     <> · <Link url={o.story.photoReport.url}>{o.story.photoReport.label}</Link></>
                   )}

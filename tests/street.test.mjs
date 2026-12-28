@@ -81,7 +81,7 @@ test('Номер дома учитывает литеры и старые наз
   assert.deepEqual(ids('Павловск, проспект Революции 12'), ['3600000523']);
   for (const q of ['1918', 'проспект Революции 1918', '3630023000', 'Каменный мост'])
     assert.equal(search(q), null);
-  assert.equal(streetRecords(catalog).length, 45);
+  assert.equal(streetRecords(catalog).length, 46);
   for (const e of events.filter((e) => e.objectId)) {
     assert.ok(
       catalog.some((o) => o.id === e.objectId),
@@ -305,7 +305,8 @@ test('Подложка обновляется после задержки, пл�
   ]);
   const avenue = streetRecords(data('history').catalog).map((o) => o.id);
   const published = avenue.filter((id) => !hiddenAvenue.has(id));
-  assert.equal(published.length, 40);
+  assert.equal(published.length, 41);
+  assert.ok(published.includes('vrn-gymnasium-2'));
   assert.deepEqual(
     await page.locator('.streetRow .placeDetails').evaluateAll((rows) => rows.map((r) => r.dataset.rid)),
     published
@@ -388,7 +389,7 @@ test('Подложка обновляется после задержки, пл�
   await page.keyboard.press('Escape');
   await page.waitForSelector('.oldViews');
   await page.click('[data-old-tab="events"]');
-  assert.equal(await page.locator('.imperialEvent').count(), 46);
+  assert.equal(await page.locator('.imperialEvent').count(), 68);
   await page.click('[data-old-tab="streets"]');
   await page.fill('#oldQuery', 'Большая Девицкая');
   const directory = page.locator('.historicDirectory');

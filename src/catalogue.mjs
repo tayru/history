@@ -181,11 +181,12 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
       if (source.permissions?.length)
         o.article = { id: source.id, url: o.regionUrl, title: o.title, permissions: source.permissions };
       o.inspection =
-        source.copies?.map(([src, date]) => ({
+        source.copies?.map(([src, date, title, interior]) => ({
           src,
           date,
           url: o.regionUrl,
-          title: o.title,
+          title: title || o.title,
+          interior: !!interior,
           author: '',
           regional: true,
         })) || [];

@@ -2,7 +2,7 @@
   "name": "atlas-react",
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test --test-concurrency=2",
+    "test": "node --test --test-concurrency=2 \"tests/*.test.*\"",
     "preview": "node preview.mjs",
     "preview:regional": "node preview.mjs --regional-review",
     "audit:sources": "node audit-sources.mjs --refresh && node source-report.mjs",

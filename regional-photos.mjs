@@ -20,12 +20,12 @@ archive.regionalPhotos = true;
 for (const [id, item] of Object.entries(archive.heritage)) {
   if (!visible.has(id)) delete item.copies;
   if (!item.copies) continue;
-  item.copies = item.copies.map(([src, date]) => {
+  item.copies = item.copies.map(([src, ...metadata]) => {
     assert.ok(files.has('/' + src));
     const dest = src.replace(/^regional-review[/]/, 'heritage-photos/');
     assert.match(dest, /^heritage-photos[/]\d+-\d+\.jpg$/);
-    photos.set(dest, files.get('/' + src));
-    return [dest, date];
+    if (!photos.has(dest)) photos.set(dest, files.get('/' + src));
+    return [dest, ...metadata];
   });
 }
 const output = gzipSync(JSON.stringify(archive));
