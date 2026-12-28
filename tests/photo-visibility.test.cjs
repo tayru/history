@@ -32,9 +32,9 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(cat.length, idMap.size);
   const { dataIndex, districts, photoObjects, settle, oldVoronezh, avenue } = m.exports;
   assert.equal(fullCatalog.length, 4334);
-  assert.equal(cat.length, 909);
-  assert.equal(archiveData.catalog.length, 527);
-  assert.equal(regionData.catalog.length, 382);
+  assert.equal(cat.length, 955);
+  assert.equal(archiveData.catalog.length, 543);
+  assert.equal(regionData.catalog.length, 412);
   assert.equal(idMap.get('3630234011').year, '1910–1914 гг.');
   const stall = fullCatalog.find(o => o.id === '3630271001');
   assert.ok(stall.contextPhotos.some(v => v.file === '59066692' && v.context));
@@ -66,14 +66,14 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(forest.registerEntry, undefined);
   assert.equal(park.registerEntry.position, 125);
   assert.equal(park.registerEntry.page, 6);
-  assert.equal(cat.filter(o => o.registerEntry).length, 718);
+  assert.equal(cat.filter(o => o.registerEntry).length, 754);
   const station = cat.find(o => o.id === '3630290000');
   assert.equal(station.year, 'кон. XIX в.');
   assert.equal(station.catalogYear, 'нач. XX в.');
   assert.ok(station.views.some(v => v.file === '197513307' && v.date === 'не позднее 1900 года'));
   assert.ok(!station.imperialPhotos?.some(v => v.url.endsWith('197513307')));
   assert.equal(station.registerEntry.position, 1730);
-  assert.ok(!cat.some(o => o.id === '3600000526' || o.id === '3630284000'));
+  assert.ok(!cat.some(o => o.id === '3600000526'));
   const raw = new Map(fullCatalog.map(o => [o.id, o]));
   assert.equal(raw.get('3631270000').address, 'улица 3-го Интернационала, 96');
   for (const id of ['3631270000', '3631278000', '3600167000']) {
@@ -107,8 +107,8 @@ test('Объекты Воронежа и области доступны во в
   assert.equal([...settle.values()].reduce((a, b) => a + b, 0), cat.length);
   assert.equal(districts.reduce((sum, d) => sum + d.count, 0), cat.length);
   for (const o of fullCatalog) {
-    const ready = Boolean(!o.exhibitAt && o.pos && o.precise === 'yes' && o.year && o.epochs.length &&
-      o.dates.every((date) => date.era) && o.hasPicture && o.story?.text && o.story.url);
+    const ready = Boolean(!o.exhibitAt && o.pos && o.precise === 'yes' && o.year && o.year !== 'Датировка под вопросом' && o.dates.length &&
+      o.dates.every((date) => date.date) && o.hasPicture && o.story?.text && o.story.url);
     assert.equal(idMap.has(o.id), ready, o.id);
     assert.equal(dataIndex.has(o), ready, o.id);
     if (ready) assert.equal(idMap.get(o.id), o);

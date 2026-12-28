@@ -43,7 +43,16 @@ test('Частный просмотр добавляет только снимк
   }
   assert.equal(shown.get('3630723000').year, 'нач. XX в. (не позднее 1902 г.)');
   assert.equal(shown.get('3630949000').year, '1943 г.');
+  for (const [id, source] of [['3631359000', '10135'], ['3631409000', '5320']]) {
+    assert.equal(shown.get(id)?.locationSource.url, 'https://pomnim.1sept.ru/' + source);
+    assert.equal(shown.get(id).precise, 'yes');
+  }
+  for (const id of ['3630311000', '3630316000']) assert.ok(!shown.has(id));
   const dated = local.fullCatalog.find(o => o.id === '3600538000');
+  assert.equal(shown.get('3600526000').locationSource.url, 'https://www.openstreetmap.org/way/209992411');
+  assert.equal(shown.get('3600538000').locationSource.url, 'https://www.openstreetmap.org/way/260100132');
+  assert.ok(!shown.has('3600538001'));
+  assert.ok(!shown.has('3600223001'));
   assert.equal(dated.dates.length, 5);
   assert.ok(dated.dates.every(v => v.era === 'Имперский'));
   const parts = JSON.parse(readFileSync('data/regional-album-parts.json', 'utf8'));
@@ -58,7 +67,12 @@ test('Частный просмотр добавляет только снимк
   assert.equal(shown.get('3630331002').preview.src, 'regional-review/3818-5.jpg');
   assert.equal(shown.get('3630331003').preview.src, 'regional-review/3818-4.jpg');
   assert.equal(shown.get('3631482002').views.find(v => v.interior).date, '2007');
-  assert.ok(!shown.has('3600360004'));
+  assert.equal(shown.get('3600360004').preview.src, 'regional-review/4014-5.jpg');
+  assert.ok(!shown.has('3600360003'));
+  assert.equal(shown.get('3631608001').preview.src, 'regional-review/9963-2.jpg');
+  assert.equal(shown.get('3631608002').preview.src, 'regional-review/9963-3.jpg');
+  assert.ok(!shown.has('3631587002'));
+  assert.ok(!shown.has('3630271001'));
   const all = local.cat.flatMap(o => o.inspection || []);
   console.log({published:published.size, added:added.length, visible:count, photos:all.length,
     sources:local.cat.filter(o => o.inspection?.length).length, privateFiles:files.size});

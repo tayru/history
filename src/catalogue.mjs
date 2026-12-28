@@ -36,6 +36,11 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
     'https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=' + id;
   // Additional dating only when the original register has no date.
   const dating = {
+    3600334002: [
+      '1998 г. (замена ворот копией)',
+      'https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3679',
+      'Дата относится к существующим воротам',
+    ],
     3600024000: [
       '1780 г.',
       'https://museum-vrn.ru/muzej/dom-gubernatora/istoriya-dom-gubernatora/',

@@ -49,7 +49,7 @@ export function period(value = '') {
     if (/^(?:кон\. XIX - нач\. XX вв\.|нач\. XX в\.) \(до революции 1917 года\)$/i.test(first))
       return 'Имперский';
     // A dated photograph sets an upper bound, not a construction year.
-    const limit = /^нач(?:\.|ало)\s+XX\s*в\.\s*\(не позднее (19\d\d) г\.\)$/i.exec(first);
+    const limit = /^(?:кон\. XIX - нач\. XX вв\.|нач(?:\.|ало)\s+XX\s*в\.)\s*\(не позднее (19\d\d) г\.\)$/i.exec(first);
     if (limit) return Number(limit[1]) >= 1901 ? band(1901, Number(limit[1])) : '';
     // The full 1720s cross the 1721 boundary. Their middle years fall after it.
     if (/^(?:с середины|середина)\s+1720-х\s+(?:гг\.|годов)$/i.test(first)) return 'Имперский';
@@ -133,6 +133,7 @@ export function filterEpoch(key) {
   return key === 'Царство' || key === 'Имперский' ? preRevolution : key;
 }
 export function filterEpochs(o) {
+  if (o.dates?.some((d) => !d.era)) return [];
   return [...new Set(epochKeys(o).map(filterEpoch))];
 }
 export function selectedEpoch(o, filter) {

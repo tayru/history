@@ -41,6 +41,8 @@ test('Границы эпох и пропуск датировки дают ра
   for (const year of ['1547 г.', '1721 г.', '1991 г.', 'нач. XX в.', '1910–1930 гг.'])
     assert.deepEqual(keys(year), ['uncertain']);
   assert.deepEqual(keys('1916 г.'), ['Имперский']);
+  assert.deepEqual(keys('кон. XIX – нач. XX вв. (не позднее 1903 г.)'), ['Имперский']);
+  assert.deepEqual(keys('кон. XIX – нач. XX вв. (не позднее 1918 г.)'), ['uncertain']);
   assert.deepEqual(keys('1917 г.'), ['Революция']);
   assert.deepEqual(keys('1923 г.'), ['Советский']);
   assert.deepEqual(keys('1992 г.'), ['Современный']);
@@ -56,6 +58,11 @@ test('Ранние эпохи остаются в карточках, в фил�
   assert.equal(selectedEpoch(site, 'Дореволюционный'), 'Древность');
   assert.equal(selectedEpoch(site, 'С 1917 года'), 'Советский');
   assert.equal(selectedEpoch({ epochs: ['Средневековье'] }, 'Дореволюционный'), 'Средневековье');
+});
+
+test('Спорная датировка исключает объект из обоих фильтров даже при наличии второй даты', () => {
+  const dates = recordDates('нач. XX в., 1943 г.');
+  assert.deepEqual(filterEpochs({ dates, epochs: ['Советский'] }), []);
 });
 
 test('Основные периоды остаются на месте даже при пустом поиске', () => {

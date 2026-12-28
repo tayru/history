@@ -14,7 +14,6 @@ test('Карта и каталог показывают только полны�
     approximate: '3600000412',
     precision: '3640016001',
     date: '3630244003',
-    period: '3630028000',
     photo: '3630378000',
     story: '3600242000',
   };
@@ -30,7 +29,7 @@ test('Карта и каталог показывают только полны�
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   const count = async () => Number((await page.innerText('#rgTotal')).replace(/\s/g, '').match(/\d+/)[0]);
   async function checkDirectory(atlas) {
-    assert.equal(await count(), 909);
+    assert.equal(await count(), 955);
     const filters = await page.locator('#rgState option').evaluateAll((options) =>
       options.map((o) => o.textContent.split(' · ')[0]));
     assert.deepEqual(filters, [
@@ -46,6 +45,15 @@ test('Карта и каталог показывают только полны�
     assert.equal(await count(), 0);
     await page.click('#rgClear');
     assert.equal(await page.locator('.epochPicker button:is([value="uncertain"],[value="undated"])').count(), 0);
+    await page.fill('#rgQuery', '3630028000');
+    assert.equal(await count(), 1);
+    for (const value of ['Дореволюционный', 'С 1917 года']) {
+      await page.fill('#rgQuery', '');
+      await page.click('.epochPicker button[value="' + value + '"]');
+      await page.fill('#rgQuery', '3630028000');
+      assert.equal(await count(), 0);
+      await page.click('.epochPicker button[value=""]');
+    }
     for (const [gap, key] of Object.entries(hidden)) {
       await page.fill('#rgQuery', key);
       assert.equal(await count(), 0, gap);
@@ -120,6 +128,7 @@ test('Карта и каталог показывают только полны�
   await page.fill('#rgQuery', 'Нижнеплощадная улица');
   const street = page.locator('[data-former="Нижнеплощадная улица"]');
   const expectedStreetIds = [
+    '3632417000', '3632423000', '3632424000', '3632425000',
     '3630692000', '3632419000', '3632420000', '3630694000', '3630695000',
     '3630696000', '3600000681', '3630698000', '3630699000', '3630700000',
     '3632426000', '3632427000', '3600151000',
@@ -132,7 +141,7 @@ test('Карта и каталог показывают только полны�
   const ids = await page.locator('#rgList [data-rid]').evaluateAll((els) => els.map(el => el.dataset.rid));
   assert.deepEqual(ids.sort(), expectedStreetIds.sort());
   assert.match(await page.innerText('#rgList'), /Дубровинская улица, 65/);
-  assert.equal(await page.locator('[data-rid="' + hidden.period + '"]').count(), 0);
+  assert.equal(await page.locator('[data-rid="' + '3630028000' + '"]').count(), 0);
   await page.click('#rgClear');
   await page.click('[data-rg=local]');
   await page.selectOption('#rgArea', 'Лискинский');

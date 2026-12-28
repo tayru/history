@@ -89,7 +89,7 @@ test('Уточнения геометок сохраняют проверенн�
   const records = new Map([...data('history').catalog, ...data('region').catalog].map((x) => [x.id, x]));
   for (const [id, fix] of Object.entries(reviewedCoordinates)) {
     const record = records.get(id);
-    const point = Number.isFinite(record.lat) ? record : coordinates[id];
+    const point = Number.isFinite(record.lat) ? record : coordinates[id] ?? record;
     assert.equal(fix.reg, record.reg, id);
     assert.deepEqual(fix.previous, { lat: point.lat, lon: point.lon, precise: point.precise }, id);
     if (fix.correctsPoint) {

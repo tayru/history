@@ -8,8 +8,8 @@ export function publicationGaps(o) {
   } else if (o.precise !== 'yes') {
     gaps.push(o.precise === 'no' ? 'approximate' : 'precision');
   }
-  if (!o.year?.trim()) gaps.push('date');
-  else if (!o.epochs?.length || !o.dates?.length || o.dates.some((d) => !d.era))
+  if (!o.year?.trim() || o.year.trim() === 'Датировка под вопросом') gaps.push('date');
+  else if (!o.dates?.length || o.dates.some((d) => !d.date?.trim()))
     gaps.push('period');
   // indexEvidence excludes nearby views, unpublished copies and external photo links.
   if (!o.hasPicture || !o.preview?.src || !o.pictureCount) gaps.push('photo');

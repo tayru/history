@@ -378,11 +378,11 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   assert.deepEqual(await page.locator('.epochPicker button').allTextContents(), [
-    'Все эпохи 909', 'До 1917 года 783', 'С 1917 года 149',
+    'Все эпохи 955', 'До 1917 года 784', 'С 1917 года 150',
   ]);
   for (const [value, total, period] of [
-    ['Дореволюционный', 783, 'Имперский'],
-    ['С 1917 года', 149, 'Советский'],
+    ['Дореволюционный', 784, 'Имперский'],
+    ['С 1917 года', 150, 'Советский'],
     ['', mappedIds.size],
   ]) {
     await page.click('.epochPicker button[value="' + value + '"]');
@@ -446,7 +446,7 @@ test('Автономный атлас в браузере', async (t) => {
     177
   );
   assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 6);
-  assert.match(await page.innerText('dialog .about'), /опубликовано 909 мест/);
+  assert.match(await page.innerText('dialog .about'), /опубликовано 955 мест/);
   await close();
   await click('#atlasOptions');
   for (const [label, total] of [

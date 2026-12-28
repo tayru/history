@@ -144,7 +144,11 @@ test('Уточнения дат постройки привязаны к исх�
     assert.equal(construction.catalogYear, places.get(id).year);
     assert.equal(new URL(url).hostname, 'vrn-heritage.ru');
     const normalized = text.replace(/концом XIX века/g, 'кон. XIX в.').replace(/1880-м годам/g, '1880-е гг.');
-    if (['кон. XIX в.', '1880-е гг.'].includes(construction.year))
+    if (construction.year.startsWith('кон. XIX – нач. XX вв.')) {
+      const limit = construction.year.match(/не позднее (\d{4})/);
+      if (limit) assert.ok(text.includes(limit[1]), id);
+      else assert.ok(text.includes('концом XIX века') && text.includes('началом XX века'), id);
+    } else if (['кон. XIX в.', '1880-е гг.'].includes(construction.year))
       assert.ok(normalized.includes(construction.year), id);
     else assert.ok(text.includes(construction.year.split(' ')[0]), id);
   }
