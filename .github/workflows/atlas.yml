@@ -1,0 +1,21 @@
+name: Atlas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build:web
+      - run: npm run build:voronezh
+      - run: node --test tests/catalog-visibility.test.mjs tests/coordinate-corrections.test.mjs tests/research.test.mjs tests/atlas-sources.test.mjs tests/epoch-options.test.mjs tests/photo-visibility.test.cjs

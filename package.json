@@ -19,7 +19,7 @@
     "build:voronezh": "node build.mjs --web --voronezh",
     "build:web": "node build.mjs --web"
   },
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "description": "Исторический атлас России с подробным разделом о Воронеже и области",
   "dependencies": {
     "esbuild": "^0.25.12",
