@@ -63,6 +63,17 @@ test('Публичная папка содержит только материа
     'osm-points.json',
     ...Object.values(built.geo.blocks),
   ]);
+  const verifiedPlans = load('data/source-audit').evidence;
+  for (const year of [1760, 1773, 1774, 1866, 1871, 1910, 1989]) {
+    const picture = built.pictures[year];
+    const path = picture.original || picture.url;
+    const source = verifiedPlans.find((v) => v.file === year + '.jpg');
+    assert.ok(path === year + '.jpg' || path === 'plan-originals/' + year + '.jpg');
+    const scan = readFileSync('dist/web/' + path);
+    assert.equal(createHash('sha1').update(scan).digest('hex'), source.originalSha1);
+    assert.equal(scan.length, picture.originalBytes);
+    expected.add(path);
+  }
   const proofs = load('data/city-plans-evidence');
   for (const plan of load('data/city-plans')) {
     const proof = proofs[plan.region];

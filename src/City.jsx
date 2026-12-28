@@ -11,7 +11,8 @@ import { ShareLink } from './ShareLink';
 import { ComparisonSlider } from './ComparisonSlider';
 import './city-plans.css';
 
-import { mapArchive, planChoices, yearLabel, planNote } from './mapArchive';
+import { overlayPlans, planChoices, yearLabel, planNote } from './mapArchive';
+import { PlanDownload } from './PlanDownload';
 const defaultAlpha = 72;
 const defaultEdge = 50;
 
@@ -33,11 +34,12 @@ function planSettings(year) {
 function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
-  const [last, setLast] = useState(null);
   useLayoutEffect(() => {
     if (open) {
       menu.current.scrollTop = 0;
-      menu.current.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+      const active = menu.current.querySelector('[aria-pressed=true]') || menu.current.querySelector('[data-plan]');
+      active?.focus({ preventScroll: true });
+      active?.scrollIntoView({ block: 'nearest' });
     }
   }, [open]);
   useLayoutEffect(() => {
@@ -60,21 +62,22 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
         <h3>Исторические карты</h3>
         <Button id="planClose" name="x" label="Закрыть панель" onClick={close} />
       </div>
-      <strong className="planGroupLabel">Наложить на современную карту</strong>
-      <div className="planChoices">
-        {planChoices.map((y) => (
-          <button
-            key={y}
-            data-plan={y}
-            title={y === 1989 ? 'Электротранспорт 1989 года' : undefined}
-            aria-pressed={plan === y}
-            onClick={() => setPlan(y)}
-          >
-            {yearLabel(y)}
-          </button>
+      <div className="planList">
+        {overlayPlans.map(({ year, title }) => (
+          <div className="planRow" key={year}>
+            <button
+              type="button"
+              data-plan={year}
+              aria-pressed={plan === year}
+              onClick={() => setPlan(year)}
+            >
+              <b>{yearLabel(year)}</b>
+              <span>{title}</span>
+            </button>
+            <PlanDownload year={year} />
+          </div>
         ))}
       </div>
-      <small className="transportHint">1760-е и 1774 — проекты улиц. 1989 — электротранспорт.</small>
       <label id="pinSwitch">
         <input
           type="checkbox"
@@ -84,37 +87,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
         />
         {walking ? 'Скрыть маршрут и фото' : 'Скрыть фото и метки'}
       </label>
-      <div className="archiveSheets">
-        <strong>Карты и снимки · {mapArchive.length}</strong>
-        <p className="archiveKey">Листы и RetroMap открываются отдельно.</p>
-        {mapArchive.map(({ year, code, title, overlay }) => (
-          <button
-            key={year}
-            id={year === 1989 ? 'scheme' : undefined}
-            data-sheet={!code && year !== 1989 ? year : undefined}
-            data-retro={code}
-            aria-haspopup="dialog"
-            aria-current={last === year ? 'true' : undefined}
-            onClick={() =>
-              show('sheet', {
-                year,
-                onSelect: setLast,
-                center: engine.current?.center(),
-                onCompare: setPlan,
-              })
-            }
-          >
-            <span>{title}</span>
-            <small className={overlay ? 'overlayTag' : ''}>
-              {overlay ? 'Наложение' : code ? 'RetroMap' : 'Лист'}
-            </small>
-          </button>
-        ))}
-      </div>
-      <p id="sheetNote">
-        Для RetroMap нужен интернет. Планы совмещены по улицам центра. У реки и на окраинах возможны
-        смещения.
-      </p>
+      <p id="sheetNote">Планы совмещены по улицам центра. У реки и на окраинах возможны смещения.</p>
       {!!plan && !hidden && (
         <button
           id="sheetFull"

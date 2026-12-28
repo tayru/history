@@ -2,6 +2,7 @@ import { totalPlaces, regionCount } from './mapRoute.mjs';
 import { voronezhOnly } from './edition.mjs';
 import { PhotoComparison } from './ComparisonSlider';
 import { mapArchive, planNote } from './mapArchive';
+import { PlanDownload } from './PlanDownload';
 import { satellite1964 } from './satellite';
 import { completeGeometry } from './geometry';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
@@ -453,7 +454,7 @@ function Walk({ done }) {
     </div>
   );
 }
-function ArchiveViewer({ year, onSelect, onCompare, center }) {
+function ArchiveViewer({ year, onCompare, center }) {
   const [useCenter, setUseCenter] = useState(false);
   const position = useCenter && center ? center : null;
   const { close } = useApp();
@@ -465,9 +466,6 @@ function ArchiveViewer({ year, onSelect, onCompare, center }) {
         ['3610010000', 'Успенский храм'],
       ].filter(([id]) => idMap?.has(id))
     : [];
-  useLayoutEffect(() => {
-    onSelect?.(current.year);
-  }, [current, onSelect]);
   return (
     <div className="archiveViewer">
       <div className="archiveNav">
@@ -678,6 +676,7 @@ function Sheet({ year }) {
       </div>
       <div className="sheetBottom">
         <div className="sheetTools">
+          {planSheets[year].m && <PlanDownload year={year} />}
           <button disabled={scale === 1} onClick={() => zoom(scale / 2)} aria-label="Уменьшить план">
             <Icon name="minus" />
           </button>
@@ -1347,7 +1346,6 @@ export function Overlay({ item }) {
         <ArchiveViewer
           center={item.center}
           year={item.year}
-          onSelect={item.onSelect}
           onCompare={item.onCompare}
         />
       )}

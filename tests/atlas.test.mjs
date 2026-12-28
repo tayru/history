@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { deflateRawSync, gunzipSync } from 'node:zlib';
 import { transformSync } from 'esbuild';
 import * as fflate from 'fflate';
@@ -208,15 +209,31 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#atlasOptions');
   await click('.layerMenu summary');
   await click('#atlasPlans');
-  assert.equal(await page.locator('#plans [data-sheet]:visible').count(), 7);
-  assert.equal(await page.locator('.retroViewer iframe').count(), 0);
-  const maps = page.locator('.archiveSheets [data-retro]:visible');
-  assert.equal(await maps.count(), 8);
-  await maps.first().click();
+  assert.equal(await page.locator('#plans [data-plan]:visible').count(), 7);
+  assert.equal(await page.locator('#plans .planDownload:visible').count(), 7);
+  const proof = JSON.parse(readFileSync('data/source-audit.json')).evidence;
+  for (const year of [1760, 1773, 1774, 1866, 1871, 1910, 1989]) {
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      click('[data-plan="' + year + '"] + .planDownload'),
+    ]);
+    try {
+      const file = readFileSync(await download.path());
+      assert.equal(createHash('sha1').update(file).digest('hex'),
+        proof.find((item) => item.file === year + '.jpg').originalSha1);
+      assert.equal(await page.inputValue('.planBar .planChoices select'), '1871');
+      assert.ok(await page.isVisible('#plans'));
+    } finally {
+      await download.delete();
+    }
+  }
+  assert.equal(await page.locator('#plans [data-retro], .retroViewer iframe').count(), 0);
+  await click('.viewSheet');
+  await page.selectOption('.archiveNav select', '4');
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
   assert.match(await page.innerText('.retroViewer'), /нужен интернет/);
   await click('.sheetDialog .close');
-  assert.equal(await maps.count(), 8);
+  assert.equal(await page.isVisible('#plans'), true);
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
   await click('#storyMap');
@@ -251,8 +268,11 @@ test('Автономный атлас в браузере', async (t) => {
   await click('#pairRead');
   await click('[data-action=locate]');
   await click('#layers');
-  for (const year of [1694, 1760, 1773, 1774, 1866]) {
-    await click('[data-sheet="' + year + '"]');
+  for (const year of [1760, 1773, 1774, 1866]) {
+    await click('[data-plan="' + year + '"]');
+    assert.equal(await page.inputValue('.planBar .planChoices select'), String(year));
+    assert.equal(await page.locator('.sheetDialog').count(), 0);
+    await click('.viewSheet');
     await page.locator('.sheetFull img').evaluate((img) => img.decode());
     await click('#enlargePlan');
     assert.ok(
@@ -262,10 +282,9 @@ test('Автономный атлас в браузере', async (t) => {
     );
     await close();
   }
-  await click('#scheme');
+  await click('[data-plan="1989"]');
+  await click('.viewSheet');
   await click('#schemeZoom');
-  await close();
-  await click('#scheme');
   await click('.sheetMode button');
   assert.equal(await page.isVisible('#plans'), true);
   await click('#planClose');
@@ -623,10 +642,9 @@ test('Карты RetroMap загружаются по одной только п
   );
   await page.goto(new URL('../dist/Voronezh.html?plans=all', import.meta.url).href);
   const click = (selector) => page.locator(selector).click();
-  const maps = page.locator('.archiveSheets [data-retro]:visible');
   assert.equal(await page.locator('iframe').count(), 0);
-  assert.equal(await page.locator('.overlayTag').count(), 7);
-  await maps.first().click();
+  assert.equal(await page.locator('#plans [data-plan]').count(), 7);
+  await click('.viewSheet');
   for (let i = 0; i < 16; i++) {
     await page.selectOption('.archiveNav select', String(i));
     if (i === 0)
@@ -667,7 +685,7 @@ test('Карты RetroMap загружаются по одной только п
   await page.locator('.retroViewer iframe').waitFor();
   await click('.sheetDialog .close');
   assert.equal(await page.locator('.retroViewer iframe').count(), 0);
-  assert.equal(await maps.count(), 8);
+  assert.equal(await page.locator('#plans [data-plan]:visible').count(), 7);
 });
 
 test('Подпись фото и публичный раздел прав на телефоне', async (t) => {

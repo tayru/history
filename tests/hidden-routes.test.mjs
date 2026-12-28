@@ -38,7 +38,8 @@ test('Устаревшая ссылка не открывает скрытую �
   await page.waitForSelector('.placeDetails');
   assert.equal(await page.locator('.selectedTitle, .recordSheet').count(), 0);
   await page.goto('https://atlas.test/?plans=all');
-  await page.locator('.archiveSheets [data-sheet="1694"]:visible').first().click();
+  await page.click('.viewSheet');
+  await page.selectOption('.archiveNav select', '0');
   await page.waitForSelector('.sketchLinks');
   assert.deepEqual(
     await page.locator('.sketchLinks a').evaluateAll((links) => links.map((link) => link.hash)),

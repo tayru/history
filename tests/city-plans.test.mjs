@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 async function openAtlas(t) {
   const browser = await chromium.launch(
@@ -84,6 +86,40 @@ test('Прямая ссылка на план Воронежа сохраняе�
   assert.equal(await page.evaluate(() => document.activeElement.dataset.plan), '1871');
   await page.keyboard.press('Escape');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'layers');
+});
+
+test('Семь карт включаются сразу, полные оригиналы доступны без предварительной загрузки', async (t) => {
+  const page = await openAtlas(t);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const scans = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/plan-originals/')) scans.push(request.url());
+  });
+  const { evidence } = JSON.parse(readFileSync('data/source-audit.json', 'utf8'));
+  const years = [1760, 1773, 1774, 1866, 1871, 1910, 1989];
+  await page.goto('https://atlas.test/?plans=all');
+  await page.waitForSelector('#plans [data-plan]');
+  assert.deepEqual(await page.locator('#plans [data-plan]').evaluateAll(
+    (rows) => rows.map((button) => Number(button.dataset.plan))
+  ), years);
+  const selected = page.getByLabel('Год наложения');
+  for (const year of years) {
+    await page.click('[data-plan="' + year + '"]');
+    assert.equal(await selected.inputValue(), String(year));
+    assert.equal(await page.locator('.sheetDialog, iframe').count(), 0);
+    await page.waitForSelector('#home:enabled');
+  }
+  assert.deepEqual(scans, []);
+  for (const year of years) {
+    const row = page.locator('.planRow').filter({ has: page.locator('[data-plan="' + year + '"]') });
+    const link = row.locator('a.planDownload[download]');
+    assert.match(await link.getAttribute('download'), new RegExp('^voronezh-' + year));
+    const file = await link.getAttribute('href');
+    assert.match(file, /^(plan-originals\/)?[0-9]{4}\.jpg$/);
+    const bytes = readFileSync('dist/web/' + file);
+    const proof = evidence.find((item) => item.file === year + '.jpg');
+    assert.equal(createHash('sha1').update(bytes).digest('hex'), proof.originalSha1);
+  }
 });
 
 test('Список карт оставляет место для сравнения и остаётся открыт при смене года', async (t) => {

@@ -1,3 +1,64 @@
+#plans .planRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.planRow [data-plan] {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 5px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.planRow [data-plan] b {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.planDownload {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 42px;
+  min-height: 44px;
+  color: var(--claret);
+  border-radius: 4px;
+  text-decoration: none;
+  padding: 0;
+}
+.planDownload small {
+  white-space: nowrap;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.planDownload:hover, .planRow [data-plan]:hover {
+  background: #e8f1f5;
+  color: #075e80;
+}
+.planRow [data-plan][aria-pressed='true'] {
+  background: var(--navy, #20282f);
+  color: white;
+}
+.planRow [data-plan][aria-pressed='true'] b {
+  color: #f7d996;
+}
+.sheetTools .planDownload {
+  color: inherit;
+}
+.sheetTools .planDownload small {
+  display: none;
+}
+#plans [data-plan] {
+  scroll-margin-top: 60px;
+}
 #mapActions .actionBar .compactShare {
   margin: 0;
   min-width: 38px;

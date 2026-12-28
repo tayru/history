@@ -1878,17 +1878,6 @@ span.viewerMessage {
 #plans {
   width: 350px;
 }
-#plans .planChoices {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  font-size: 13px;
-
-  margin-top: 5px;
-}
-#plans .planGroupLabel {
-  display: block;
-  margin-top: 8px;
-}
 .transportBy {
   position: absolute;
   left: var(--gap);
@@ -1920,45 +1909,12 @@ span.viewerMessage {
   color: inherit;
   text-decoration: underline;
 }
-.transportHint {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-}
 #plans #pinSwitch {
   display: flex;
   align-items: center;
   margin-top: 12px;
   cursor: pointer;
 }
-.archiveSheets {
-  border-top: 1px solid var(--line);
-  margin-top: 14px;
-  padding-top: 12px;
-}
-.planGroupLabel,
-.archiveSheets > strong {
-  display: block;
-  color: var(--claret);
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-#plans .archiveSheets a,
-#plans .archiveSheets button {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
-  border: 0;
-  margin: 0;
-  padding: 7px 0;
-  min-height: 38px;
-}
-
 #plans > .row {
   position: sticky;
   top: -16px;
@@ -1966,13 +1922,6 @@ span.viewerMessage {
   background: var(--paper);
   padding: 12px 0;
   margin-top: -12px;
-}
-#plans .archiveSheets button[aria-current] {
-  color: var(--claret);
-  background: #f5ebd9;
-}
-#plans .archiveSheets button > span {
-  min-width: 0;
 }
 .sheetDialog .sheetTools button {
   min-width: 42px;
@@ -2091,32 +2040,6 @@ dialog.sheetDialog {
   white-space: nowrap;
   border-radius: 4px;
   font-weight: 700;
-}
-.archiveKey {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 4px 0 8px;
-}
-.archiveSheets small.overlayTag {
-  color: var(--claret);
-  font-weight: 700;
-}
-.archiveSheets small {
-  color: var(--muted);
-  font-size: 11px;
-}
-#plans .archiveSheets button {
-  align-items: center;
-  min-height: 42px;
-  border-bottom: 1px solid var(--line);
-}
-.archiveSheets svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-#plans .archiveSheets button:hover {
-  color: var(--red);
 }
 #timebar.planBar {
   width: min(820px, calc(100% - 2 * var(--gap)));

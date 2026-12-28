@@ -462,6 +462,30 @@ for (const [file, record] of reviewed)
   if (record.mode === 'В атласе' && !file.startsWith('embedded/') && !expected.has(file))
     throw Error('Файл из реестра не вошёл в сборку · ' + file);
 const audit = json('source-audit');
+// Only four scans differ from the map-sized JPEGs. Match every download
+// to the original in the existing source register, including the tram sheet.
+const embeddedPlans = new Map();
+for (const year of [1760, 1773, 1774, 1866, 1871, 1910, 1989]) {
+  const picture = data.pictures[year];
+  const evidence = audit.evidence.find((e) => e.file === year + '.jpg');
+  const full = 'plan-originals/' + year + '.jpg';
+  const separate = existsSync('data/' + full);
+  const bytes = read('data/' + (separate ? full : evidence.file));
+  if (createHash('sha1').update(bytes).digest('hex') !== evidence.originalSha1)
+    throw Error('Исходник не совпадает с реестром · ' + year);
+  picture.originalBytes = bytes.length;
+  if (!separate) continue;
+  if (web || local) {
+    const dir = web ? webDir : 'dist/atlas-files/';
+    mkdirSync(dir + 'plan-originals', { recursive: true });
+    write(dir + full, bytes);
+    if (web) expected.add(full);
+    picture.original = (web ? '' : 'atlas-files/') + full;
+  } else {
+    // Don't parse full scans into React state in the single-file edition.
+    embeddedPlans.set(year, bytes);
+  }
+}
 if (!local) {
   checkPublicDomain(reviewed, audit.evidence);
   for (const [source, entry] of checkedSources(reviewed, audit.evidence)) {
@@ -753,6 +777,11 @@ function writePage(path, prefix, suffix) {
         size += row.length + 1;
       }
       flush();
+    }
+    for (const [year, bytes] of embeddedPlans) {
+      write(fd, '<script type="application/octet-stream" id="plan-file-' + year + '">');
+      write(fd, bytes.toString('base64'));
+      write(fd, '</script>');
     }
     write(fd, suffix);
   } finally {

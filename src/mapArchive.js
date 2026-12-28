@@ -20,7 +20,19 @@ export const mapArchive = [
   ...online.map(([code, title]) => ({ code, title, year: Number(title.slice(0, 4)) })),
 ].sort((a, b) => a.year - b.year);
 
-export const overlayYears = mapArchive.filter((m) => m.overlay).map((m) => m.year);
+const layerNames = {
+  1760: 'Проект улиц М. Еремковского',
+  1773: 'Город после пожара',
+  1774: 'Проект планировки',
+  1866: 'План губернского правления',
+  1871: 'План А. А. Ильина',
+  1910: 'План Воронежа',
+  1989: 'Электротранспорт',
+};
+export const overlayPlans = mapArchive.filter((m) => m.overlay).map(({ year }) => ({
+  year, title: layerNames[year],
+}));
+export const overlayYears = overlayPlans.map((m) => m.year);
 export const planChoices = [...overlayYears, 0];
 export const yearLabel = (y) => (y === 1760 ? '1760-е' : y || 'Сегодня');
 export function planNote(year) {
