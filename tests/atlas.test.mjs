@@ -297,7 +297,7 @@ test('Автономный атлас в браузере', async (t) => {
   for (let i = 0; i < 6; i++) await click('#minus');
   assert.ok(await page.isEnabled('#minus'));
   await click('#plus');
-  await click('#layers');
+  assert.equal(await page.isVisible('#plans'), true);
   await click('#hidePins');
   await click('#hidePins');
   await click('#planClose');
@@ -369,10 +369,7 @@ test('Автономный атлас в браузере', async (t) => {
   await page.fill('#fdQuery', 'Каменный мост');
   await page.selectOption('#fdFilters', 'catalog');
   await click('.fdRow');
-  const sat = new URL(await page.getAttribute('dialog a[href*="map-voronezh_sputnik-1964"]', 'href'));
-  const osm = new URL(await page.getAttribute('dialog a[href*="mlat="]', 'href'));
-  assert.equal(sat.searchParams.get('y'), osm.searchParams.get('mlat'));
-  assert.equal(sat.searchParams.get('x'), osm.searchParams.get('mlon'));
+  assert.equal(await page.locator('dialog a[href*="map-voronezh_sputnik-1964"], dialog a[href*="mlat="], #histMap').count(), 0);
   await click('dialog [data-showpoint]');
   assert.equal(await page.inputValue('#rgQuery'), '');
   assert.equal(await n(), mappedIds.size);
@@ -403,8 +400,9 @@ test('Автономный атлас в браузере', async (t) => {
     assert.equal(await badge.getAttribute('viewBox'), '0 0 64 64');
     assert.equal(await badge.locator(period === 'Имперский' ? 'image' : 'g path').count(), 1);
     const arms = page.locator('.recordArms img');
-    assert.equal(await arms.count(), period === 'Имперский' ? 1 : 0);
-    if (period === 'Имперский') await arms.evaluate((img) => img.decode());
+    assert.equal(await arms.count(), 1);
+    assert.match(await arms.getAttribute('alt'), period === 'Имперский' ? /Российской империи/ : /СССР/);
+    await arms.evaluate((img) => img.decode());
     await close();
     if (period === 'Советский') {
       await page.fill('#rgQuery', '3630256000');

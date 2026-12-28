@@ -40,6 +40,20 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
       menu.current.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
     }
   }, [open]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const panel = menu.current;
+    const bar = document.getElementById('timebar');
+    const fit = () => {
+      const room = bar.getBoundingClientRect().top - panel.getBoundingClientRect().top - 10;
+      panel.style.maxHeight = Math.max(100, room) + 'px';
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(bar);
+    observer.observe(panel.closest('#mapView'));
+    return () => observer.disconnect();
+  }, [open, hidden]);
   return (
     <div id="plans" ref={menu} hidden={!open}>
       <div className="row">
@@ -60,10 +74,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
           </button>
         ))}
       </div>
-      <small className="transportHint">
-        1760-е и 1774 — проекты улиц. 1989 — электротранспорт. «Видимость» меняет прозрачность, «Контуры»
-        убирают светлый фон. «Шторку» можно двигать прямо по карте.
-      </small>
+      <small className="transportHint">1760-е и 1774 — проекты улиц. 1989 — электротранспорт.</small>
       <label id="pinSwitch">
         <input
           type="checkbox"
@@ -75,7 +86,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
       </label>
       <div className="archiveSheets">
         <strong>Карты и снимки · {mapArchive.length}</strong>
-        <p className="archiveKey">«Лист» и RetroMap — отдельный просмотр без наложения.</p>
+        <p className="archiveKey">Листы и RetroMap открываются отдельно.</p>
         {mapArchive.map(({ year, code, title, overlay }) => (
           <button
             key={year}
@@ -104,7 +115,7 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
         Для RetroMap нужен интернет. Планы совмещены по улицам центра. У реки и на окраинах возможны
         смещения.
       </p>
-      {!!plan && (
+      {!!plan && !hidden && (
         <button
           id="sheetFull"
           onClick={() =>
@@ -234,9 +245,11 @@ function PlanBar({
         <Icon name="maximize-2" />
         <span>Оригинал</span>
       </button>
-      <button className="leavePlan" onClick={exit}>
-        {walking ? 'К прогулке' : 'К фото'}
-      </button>
+      {exit && (
+        <button className="leavePlan" onClick={exit}>
+          {walking ? 'К прогулке' : 'К фото'}
+        </button>
+      )}
     </div>
   );
 }
@@ -290,6 +303,10 @@ export function City() {
     if (year) setLastPlan(year);
     changePlan(year);
     setHidden(true);
+  }
+  function closePanel() {
+    setPanel(false);
+    root.current.querySelector('#layers')?.focus({ preventScroll: true });
   }
   function exitPlan() {
     changePlan(0);
@@ -345,10 +362,8 @@ export function City() {
     function keys(e) {
       if (stack.length || e.ctrlKey || e.altKey) return;
       if (e.key === 'Escape') {
-        if (panel) {
-          setPanel(false);
-          root.current.querySelector('#layers')?.focus({ preventScroll: true });
-        } else if (hidden) exitPlan();
+        if (panel) closePanel();
+        else if (hidden) exitPlan();
         return;
       }
       if (hidden || panel || e.target.matches('input,select,textarea,canvas')) return;
@@ -360,14 +375,7 @@ export function City() {
   });
   return (
     <>
-      <section
-        id="mapView"
-        className={walking ? 'touring' : ''}
-        ref={root}
-        onPointerDown={(e) => {
-          if (!e.target.closest('#mapActions, .planBar')) setPanel(false);
-        }}
-      >
+      <section id="mapView" className={walking ? 'touring' : ''} ref={root}>
         <div className="tileStatus cityStatus" role="status">
           <span id="cityBusy" hidden>
             Загружаем карту…
@@ -385,7 +393,7 @@ export function City() {
           <ComparisonSlider map value={edge} onChange={setEdge} left={yearLabel(plan)} right={yearLabel(right)} />
         )}
         <div id="pins" hidden={hidden}>
-          {list.map((x, j) => (
+          {!hidden && list.map((x, j) => (
             <button
               className="pin"
               data-era={photoObjects.get(x.id)?.era}
@@ -443,7 +451,7 @@ export function City() {
           </div>
           <Plans
             open={panel}
-            close={() => setPanel(false)}
+            close={closePanel}
             {...{ engine, plan, setPlan, hidden, setHidden, walking }}
           />
         </div>
@@ -462,7 +470,7 @@ export function City() {
         <aside id="card" hidden={hidden || folded} aria-label="Выбранная история">
           <div className={'hero ' + ([75, 77, 78].includes(f[0]) ? 'art' : '')}>
             <button data-action="expand" onClick={() => show('full', { f })}>
-              <Picture f={f} />
+              {!hidden && <Picture f={f} />}
             </button>
             <Button
               className="round close"
@@ -603,7 +611,7 @@ export function City() {
             right,
             setRight,
           }}
-          exit={exitPlan}
+          exit={startPlans && !walking ? null : exitPlan}
         />
       ) : (
         <Timeline>

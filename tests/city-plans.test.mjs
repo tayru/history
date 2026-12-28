@@ -86,6 +86,98 @@ test('Прямая ссылка на план Воронежа сохраняе�
   assert.equal(await page.evaluate(() => document.activeElement.id), 'layers');
 });
 
+test('Список карт оставляет место для сравнения и остаётся открыт при смене года', async (t) => {
+  const page = await openAtlas(t);
+  await page.goto('https://atlas.test/?plans=1871');
+  await page.click('#layers');
+  for (const width of [320, 390, 880, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 620 });
+    await page.click(width % 3 ? '[data-plan="1910"]' : '[data-plan="1871"]');
+    await page.waitForFunction(() => {
+      const menu = document.querySelector('#plans').getBoundingClientRect();
+      return menu.height > 0 && menu.bottom < document.querySelector('#timebar').getBoundingClientRect().top;
+    });
+    assert.equal(await page.locator('#pins img').count(), 0);
+    assert.equal(await page.locator('#sheetFull').count(), 0);
+  }
+  await page.click('#hidePins');
+  await page.waitForSelector('#pins img');
+  await page.click('#hidePins');
+  await page.waitForSelector('.planBar');
+});
+
+test('Панель планов закрывается только явно или при выходе из карт', async (t) => {
+  const page = await openAtlas(t);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('https://atlas.test/?plans=1871&blend=split');
+  await page.waitForSelector('#home:enabled');
+  await page.click('#layers');
+  const panel = page.locator('#plans');
+  const toggle = page.locator('#layers');
+  const stillOpen = async () => {
+    assert.equal(await panel.isVisible(), true);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  };
+  await page.mouse.move(420, 350);
+  await page.mouse.down();
+  await page.mouse.move(290, 420, { steps: 6 });
+  await page.mouse.up();
+  await stillOpen();
+  await page.mouse.wheel(0, -120);
+  await page.click('#plus');
+  await page.click('#home');
+  await stillOpen();
+  const grip = await page.locator('.curtain span').boundingBox();
+  await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(380, grip.y + grip.height / 2, { steps: 4 });
+  await page.mouse.up();
+  assert.ok(Number(await page.inputValue('#opacity')) < 40);
+  await stillOpen();
+  await page.click('#planClose');
+  assert.equal(await panel.isVisible(), false);
+  await toggle.click();
+  await toggle.click();
+  assert.equal(await panel.isVisible(), false);
+  await toggle.click();
+  await page.click('.backAtlas');
+  await panel.waitFor({ state: 'hidden' });
+});
+
+test('Шторка использует готовую основу до изменения положения карты', async (t) => {
+  const page = await openAtlas(t);
+  await page.goto('https://atlas.test/?plans=1871&blend=split');
+  await page.waitForSelector('#home:enabled');
+  // The sheet enables Home before the last base tiles arrive. A tile arrival
+  // legitimately invalidates the backdrop, unlike a slider-only change.
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => {
+    const ctx = document.querySelector('#canvas').getContext('2d');
+    const stroke = ctx.stroke.bind(ctx);
+    window.lines = 0;
+    ctx.stroke = (...args) => {
+      window.lines++;
+      return stroke(...args);
+    };
+  });
+  const slider = page.locator('#opacity');
+  const paint = () => page.evaluate(() =>
+    new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.lines))))
+  );
+  await slider.fill('35');
+  assert.ok((await paint()) > 0);
+  const first = await page.locator('#canvas').evaluate((cv) => cv.toDataURL());
+  await page.evaluate(() => (window.lines = 0));
+  await slider.fill('80');
+  assert.equal(await paint(), 0);
+  assert.ok(await page.locator('#canvas').evaluate((cv, before) => cv.toDataURL() !== before, first));
+  await page.locator('#canvas').press('ArrowRight');
+  assert.ok((await paint()) > 0);
+  await slider.fill('35');
+  await paint();
+  assert.ok(await page.locator('#canvas').evaluate((cv, before) => cv.toDataURL() !== before, first));
+});
+
 test('Шторка доступна только для проверенных кадров и сохраняет подписи', async (t) => {
   const page = await openAtlas(t);
   await page.goto('https://atlas.test/#place=3600075000');

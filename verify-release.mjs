@@ -42,6 +42,16 @@ try {
       assert.ok(await page.isVisible('#plans'));
       assert.equal(await page.getAttribute(choice, 'aria-pressed'), 'true');
     }
+    if (!mobile) {
+      await page.waitForSelector('#home:enabled');
+      await page.mouse.move(550, 350);
+      await page.mouse.down();
+      await page.mouse.move(420, 400, { steps: 6 });
+      await page.mouse.up();
+      assert.ok(await page.isVisible('#plans'));
+      await hit('#plus');
+      assert.ok(await page.isVisible('#plans'));
+    }
     await hit('#planClose');
     assert.ok(!(await page.isVisible('#plans')));
     assert.deepEqual(errors, []);

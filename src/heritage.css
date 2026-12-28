@@ -1190,27 +1190,45 @@ span.viewerMessage {
   height: 48px;
   padding: 0;
 }
+.recordSheet[data-period='Советский'] .recordNav {
+  background: #802827;
+  border-bottom: 3px solid #cb4536;
+}
+.recordSheet[data-period='Советский'] .recordNav button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px #ffd984;
+}
 .recordSheet[data-period='Имперский'] .recordNav {
   background: #272727;
   border-bottom: 3px solid #f8c332;
 }
-.recordSheet[data-period='Имперский'] .recordNav button {
+.recordSheet:is([data-period='Имперский'], [data-period='Советский']) .recordNav button {
   color: #f5f3f2;
 }
-.recordSheet[data-period='Имперский'] .recordNav button:is(:hover, :focus-visible) {
+.recordSheet:is([data-period='Имперский'], [data-period='Советский']) .recordNav button:is(:hover, :focus-visible) {
   color: #ffda69;
   box-shadow: inset 0 -2px #ffda69;
 }
-.recordSheet[data-period='Имперский'] .etop {
+.recordSheet:is([data-period='Имперский'], [data-period='Советский']) .etop {
   font-size: 11px;
   letter-spacing: 0.085em;
   text-transform: uppercase;
   line-height: 1.55;
 }
-.recordSheet[data-period='Имперский'] #recordIntro h2 {
+.recordSheet:is([data-period='Имперский'], [data-period='Советский']) #recordIntro h2 {
   font-size: clamp(26px, 2.4vw, 36px);
   line-height: 1.08;
   margin: 9px 0 14px;
+}
+.recordEra .eraBadge[data-era='Советский'] .eraSymbol path {
+  fill: #ffda69;
+}
+.recordEra .eraBadge[data-era='Советский'] {
+  background: #802827;
+  color: #fffaf0;
+  box-shadow: none;
+  padding: 5px 10px 5px 6px;
+  gap: 9px;
+  font-size: 13px;
 }
 .recordEra .eraBadge[data-era='Имперский'] {
   background: #272727;
@@ -1230,7 +1248,7 @@ span.viewerMessage {
   width: clamp(54px, 6vw, 80px);
   height: auto;
 }
-.recordSheet[data-period='Имперский'] .recordEra {
+.recordSheet:is([data-period='Имперский'], [data-period='Советский']) .recordEra {
   clear: both;
 }
 .pin[data-era='Имперский']:after {
@@ -1621,10 +1639,61 @@ span.viewerMessage {
   grid-template-rows: auto auto 1fr;
 }
 .coverFigure {
-  grid-row: 1/4;
+  grid-row: 1;
   grid-column: 1;
   min-width: 0;
   margin: 0;
+}
+@media (min-width: 801px) {
+  .recordGrid[data-media='true'] #recordIntro {
+    grid-row: 1 / 4;
+  }
+  .recordGrid[data-media='true'] .recordMore,
+  .recordGrid[data-media='true'] #recordRefs {
+    grid-column: 1;
+  }
+}
+.coverStage {
+  position: relative;
+}
+.coverStage[data-multiple='true'] .recordCover {
+  touch-action: pan-y pinch-zoom;
+}
+.coverStage[data-multiple='true'] .recordCover img {
+  aspect-ratio: 4 / 3;
+}
+.coverStage :is(.coverPrev, .coverNext, .coverCount) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #201c19df;
+  color: white;
+  padding: 0;
+  box-shadow: 0 1px 5px #0002;
+}
+.coverStage :is(.coverPrev, .coverNext) {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.coverStage :is(.coverPrev, .coverNext):hover {
+  background: var(--charcoal);
+}
+.coverStage :is(.coverPrev, .coverCount) {
+  left: 12px;
+}
+.coverNext {
+  right: 12px;
+}
+.coverStage .coverCount {
+  bottom: 12px;
+  font: 700 13px Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 12px;
+  border-radius: 5px;
+  pointer-events: none;
 }
 .coverFigure .hsource {
   margin: 7px 0 0;

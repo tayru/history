@@ -80,8 +80,22 @@ export function mountCity(
     Y += (y - clamp(y, my, 2 * originY - my)) / S;
     draw();
   }
+  // Only slider changes may reuse the backdrop. A tile, resize or camera
+  // update always wins, even when it arrives in the same animation frame.
+  let backdrop = null, overlayOnly = false;
+  // Don't synchronously unpack the entire city centre on the first wheel
+  // tick across the overview boundary. Keep an existing detail view intact.
+  let overview = false, detailTimer;
+  const detailScale = 2.1;
   function draw() {
+    overlayOnly = false;
+    backdrop = null;
     if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function drawOverlay() {
+    if (frame) return;
+    overlayOnly = true;
+    frame = requestAnimationFrame(paint);
   }
   function paint() {
     frame = 0;
@@ -92,6 +106,19 @@ export function mountCity(
     if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
     if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    const cacheBase = overlayOnly && hidden && sheet?.im?.naturalWidth && !checkBounds &&
+      !fitOnLoad && cv.width * cv.height <= 5_000_000;
+    overlayOnly = false;
+    if (cacheBase && backdrop?.canvas.width === cv.width &&
+      backdrop.canvas.height === cv.height && backdrop.scale === d) {
+      ctx.save();
+      ctx.resetTransform();
+      ctx.drawImage(backdrop.canvas, 0, 0);
+      ctx.restore();
+      paintPlans();
+      return;
+    }
+    backdrop = null;
     if (checkBounds && sheet?.im?.naturalWidth) {
       checkBounds = false;
       // Keep the focus across years unless the centre lies outside the new sheet.
@@ -111,7 +138,7 @@ export function mountCity(
     }
     if (fitOnLoad && sheet.im?.naturalWidth) {
       fitOnLoad = false;
-      fitSheet();
+      fitSheet(false);
     }
     S = clamp(S, minS, 0.66);
     $('minus').disabled = S <= minS;
@@ -126,6 +153,11 @@ export function mountCity(
     Y = clamp(Y, -40940 - extraY + (originY - 58) / S, 40940 + extraY - (safeBottom - originY) / S);
     ctx.fillStyle = '#eee8d8';
     ctx.fillRect(0, 0, W, H);
+    if (detailTimer != null && S >= 0.075) {
+      clearTimeout(detailTimer);
+      detailTimer = undefined;
+    }
+    overview = S * 64 < detailScale || detailTimer != null;
     const status = {};
     const streets =
       paintTiles(
@@ -149,7 +181,7 @@ export function mountCity(
           fill(1, '#c7ceaa');
           fill(2, '#adc9cc');
           fill(3, '#dbd3bf');
-          stroke(3, '#d0c6b0', 0.48);
+          if (!hidden || S >= 0.06) stroke(3, '#d0c6b0', 0.48);
           const k = clamp(S / 0.108, 0.75, 2.1);
           stroke(4, '#aaa28f', 2.4 * k);
           ctx.setLineDash([5 / S, 5 / S]);
@@ -160,7 +192,9 @@ export function mountCity(
           for (let i = 6; i < 9; i++)
             stroke(i, i === 8 ? '#fff5d9' : '#fffdf5', [0, 0, 0, 0, 0, 0, 5, 7, 9][i] * k);
         },
-        status
+        status,
+        false,
+        overview ? Infinity : detailScale
       ) || [];
     const failed = (plan && sheet.failed) || second?.failed;
     const busy = $('cityBusy');
@@ -212,7 +246,7 @@ export function mountCity(
       [-1810, 4800, 'Л Е Н И Н С К И Й'],
       [7560, 3800, 'Л Е В О Б Е Р Е Ж Н Ы Й'],
     ])
-      if (S < 0.19 && sx(x) > 75 && sx(x) < W - 75)
+      if (!plan && S < 0.19 && sx(x) > 75 && sx(x) < W - 75)
         label(sx(x), sy(y), t, 0, '600 12px Manrope', '#8f826b', '#eee8d8', 10);
     const { modern } = anchors(sx(0), sy(0), S, W, H);
     for (const r of anchoredStreets(streets, modern)) {
@@ -240,8 +274,17 @@ export function mountCity(
       );
       if (used.has(r.name)) modern.set(r.name, r);
     }
-    paintSheet(sheet, plan, vector);
-    if (second) paintSheet(second, right, false, true);
+    if (cacheBase) {
+      const copy = document.createElement('canvas');
+      copy.width = cv.width;
+      copy.height = cv.height;
+      const buffer = copy.getContext('2d');
+      if (buffer) {
+        buffer.drawImage(cv, 0, 0);
+        backdrop = { canvas: copy, scale: d };
+      }
+    }
+    paintPlans();
     if (hidden) return;
     paintWalk();
     const toolbarRect = toolbar.getBoundingClientRect(),
@@ -309,6 +352,13 @@ export function mountCity(
     X += (x - originX) * (1 / S - 1 / s);
     Y += (y - originY) * (1 / S - 1 / s);
     S = s;
+    if (hidden && overview && S * 64 >= detailScale && S < 0.075) {
+      clearTimeout(detailTimer);
+      detailTimer = setTimeout(() => {
+        detailTimer = undefined;
+        if (overview && S * 64 >= detailScale) draw();
+      }, 110);
+    }
     draw();
   }
   function tramInset() {
@@ -324,7 +374,7 @@ export function mountCity(
       ((2 * originY - 184 - tramInset()) * 0.12) / (1000 * Math.abs(b) + h * Math.abs(d))
     );
   }
-  function fitSheet() {
+  function fitSheet(redraw = true) {
     const im = sheet?.im;
     if (!im?.naturalWidth) return;
     const [a, b, c, d, e, f] = sheet.m;
@@ -335,9 +385,9 @@ export function mountCity(
     fitted = true;
     S = fitScale();
     if (S > 0) Y -= tramInset() / (2 * S);
-    draw();
+    if (redraw) draw();
   }
-  $('home').onclick = hidden && plan ? fitSheet : () => home(true);
+  $('home').onclick = hidden && plan ? () => fitSheet() : () => home(true);
   $('plus').onclick = () => zoom(1.38);
   $('minus').onclick = () => zoom(1 / 1.38);
   const cv = $('canvas'),
@@ -444,6 +494,10 @@ export function mountCity(
     if (second?.failed) loadSheet(second, right);
     retryTiles();
   };
+  function paintPlans() {
+    if (split == null ? alpha > 0 : split > 0) paintSheet(sheet, plan, vector);
+    if (second && split < 1) paintSheet(second, right, false, true);
+  }
   function paintSheet(sheet, plan, vector, onRight = false) {
     if (!sheet?.im?.naturalWidth) return;
     const [a, b, c, d, e, f] = sheet.m;
@@ -525,6 +579,7 @@ export function mountCity(
   });
   observer.observe(root);
   function dispose() {
+    clearTimeout(detailTimer);
     clearTimeout(busyTimer);
     $('cityBusy').hidden = true;
     $('cityRetry').hidden = true;
@@ -541,6 +596,7 @@ export function mountCity(
           null;
     }
     cancelAnimationFrame(frame);
+    backdrop = null;
     for (const layer of [vector ? null : sheet, second]) {
       if (!layer?.im) continue;
       layer.im.onload = layer.im.onerror = null;
@@ -557,10 +613,11 @@ export function mountCity(
     return { lat, lon };
   };
   dispose.setAlpha = (value, position, multiply) => {
+    if (alpha === value && split === position && ink === multiply) return;
     ink = multiply;
     alpha = value;
     split = position;
-    draw();
+    drawOverlay();
   };
   return dispose;
 }

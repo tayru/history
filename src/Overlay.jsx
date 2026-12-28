@@ -854,7 +854,11 @@ function About() {
           <Link url="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg">
             малый герб Российской империи
           </Link>
-          . Изображение отмечено на Викискладе как общественное достояние.
+          , для советской —{' '}
+          <Link url="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Soviet_Union_(1956%E2%80%931991).svg">
+            герб СССР образца 1956–1991 годов
+          </Link>{' '}
+          (C records). На Викискладе оба изображения отмечены как общественное достояние.
         </p>
         <p>
           Дополнительные фотографии и сведения о зданиях —{' '}

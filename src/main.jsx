@@ -344,6 +344,7 @@ function App() {
           ...parent,
           snapshot: {
             section: el.dataset.section,
+            slide: Number(el.dataset.slide),
             scroll: el.scrollTop,
             details: Array.from(el.querySelectorAll('details'), (d) => d.open),
             limit: el.querySelectorAll('.morePictures figure').length,

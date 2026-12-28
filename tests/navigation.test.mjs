@@ -104,10 +104,13 @@ test('Переходы между разделами, карточками и и
   const title = page.locator('#recordIntro h2');
   await title.waitFor();
   assert.match(page.url(), /#place=3600047000$/);
-  await page.click('dialog [data-read]');
-  await page.waitForSelector('.storyPage');
-  await page.goBack();
-  await title.waitFor();
+  assert.equal(await page.locator('dialog [data-read], #histMap, #recordIntro .streetLink').count(), 0);
+  const cover = page.locator('.recordCover img');
+  const firstSrc = await cover.getAttribute('src');
+  await page.click('.coverNext');
+  assert.notEqual(await cover.getAttribute('src'), firstSrc);
+  await page.keyboard.press('ArrowLeft');
+  assert.ok(await cover.getAttribute('src') === firstSrc);
   assert.equal(await title.innerText(), 'Каменный мост');
   // The bridge's only related place is incomplete. It must not leave an empty group.
   assert.equal(await page.locator('.linked [data-openobj]').count(), 0);
@@ -119,22 +122,10 @@ test('Переходы между разделами, карточками и и
   await page.reload();
   assert.equal(await title.innerText(), 'Каменный мост');
 
-  // The station has a mixture of public and incomplete buildings.
   await page.goto(url + '#place=3640015000');
-  await page.click('.linked:has([data-openobj]) summary');
-  assert.deepEqual(
-    await page.locator('.linked [data-openobj]').evaluateAll((buttons) => buttons.map((b) => b.dataset.openobj)),
-    ['3630246000']
-  );
-  const related = page.locator('.linked [data-openobj]').first();
-  await related.scrollIntoViewIfNeeded();
-  const y = await page.locator('.recordScroll').evaluate((el) => el.scrollTop);
-  await related.click();
-  await page.waitForURL((u) => u.hash === '#place=3630246000');
-  await page.click('dialog .close');
-  await page.waitForURL((u) => u.hash === '#place=3640015000');
-  await related.waitFor();
-  assert.ok(Math.abs((await page.locator('.recordScroll').evaluate((el) => el.scrollTop)) - y) < 3);
+  await page.waitForSelector('#recordIntro [data-showpoint="3640015000"]');
+  assert.equal(await page.locator('.recordSheet .linked, #histMap').count(), 0);
+  assert.doesNotMatch(await page.innerText('.recordSheet'), /снимки поблизости|Карта OSM/);
   await page.goto(url + '#place=3640015001');
   await page.waitForSelector('.recordSheet', { state: 'detached' });
   assert.equal(new URL(page.url()).hash, '#voronezh');
@@ -197,4 +188,34 @@ test('Два места в группе и доступ к общей запис
       await page.waitForSelector('.mapStack', { state: 'detached' });
       await page.close();
     }
+});
+
+test('Свайп обложки, увеличение и возврат к выбранному кадру', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 800 }, offline: true, isMobile: true, hasTouch: true,
+  });
+  await page.goto(new URL('../dist/Voronezh.html#place=3610022000', import.meta.url).href);
+  const cover = page.locator('.recordCover img');
+  await cover.evaluate((img) => img.decode());
+  const { x, y, width, height } = await cover.boundingBox();
+  const client = await page.context().newCDPSession(page);
+  for (const [type, offset] of [['touchStart', .8], ['touchMove', .5], ['touchMove', .2], ['touchEnd', 0]]) {
+    await client.send('Input.dispatchTouchEvent', {
+      type, touchPoints: offset ? [{ x: x + width * offset, y: y + height / 2 }] : [],
+    });
+  }
+  await page.waitForSelector('.coverCount:text-matches("^2 из")');
+  assert.equal(await page.locator('#photoViewer').count(), 0);
+  await page.tap('.recordCover');
+  await page.waitForSelector('#photoViewer[open]');
+  assert.match(await page.innerText('.viewerBar'), /^2 из/);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  assert.match(await page.innerText('.coverCount'), /^3 из/);
+  assert.equal(await page.locator('.recordSheet .streetLink, .recordSheet [data-read]').count(), 0);
 });

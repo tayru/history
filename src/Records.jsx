@@ -4,9 +4,7 @@ import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
 import { selectedEpoch } from './period.mjs';
 import { isOverview } from './sharedHouses.mjs';
-import { StreetLink } from './StreetLink';
 import { streetNumber } from './street.mjs';
-import { satellite1964 } from './satellite';
 import { useArticle, RegionalGallery } from './Regional';
 import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { Fragment, useState, useLayoutEffect, useRef } from 'react';
@@ -30,7 +28,6 @@ import {
   catalogueImages,
   catalogueSource,
   supplement,
-  related,
   events,
   cat,
   lite,
@@ -46,12 +43,11 @@ import {
   StoryLink,
   ObjectLink,
   PhotoCredit,
-  MapCredit,
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
 import { RecordDates } from './Era';
-import { arms, eagle, mark, featured, eras } from './eras';
-import { paintTiles, covered, watchTiles } from './geometry';
+import sovietArms from './soviet-1956.png';
+import { arms, featured, eras } from './eras';
 export function Event({ x }) {
   return (
     <article className="evt">
@@ -332,57 +328,6 @@ export function Row({
     </article>
   );
 }
-function MiniMap({ o, era }) {
-  const ref = useRef();
-  useLayoutEffect(() => {
-    if (!ref.current) return;
-    const g = ref.current.getContext('2d'),
-      [x, y] = o.pos;
-    function draw() {
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.fillStyle = '#eee8d8';
-      g.fillRect(0, 0, 1200, 460);
-      paintTiles(
-        g,
-        600 - (x - 3584) * 64 * 0.72,
-        230 - (y - 7936) * 64 * 0.72,
-        0.72,
-        1200,
-        460,
-        (paths) => {
-          for (let i = 1; i <= 3; i++) {
-            g.fillStyle = ['', '#c7ceaa', '#adc9cc', '#d7cdb8'][i];
-            g.fill(paths[i]);
-          }
-          for (let i = 4; i < 9; i++) {
-            g.lineWidth = [2, 6, 16, 24, 30][i - 4];
-            g.strokeStyle = i === 4 ? '#b4a694' : '#fffcf3';
-            g.stroke(paths[i]);
-          }
-        }
-      );
-      mark(g, era, 600, 230, 25);
-    }
-    draw();
-    const unwatch = watchTiles(draw);
-    eagle.addEventListener('load', draw);
-    return () => {
-      unwatch();
-      eagle.removeEventListener('load', draw);
-    };
-  }, [o, era]);
-  const [x, y] = o.pos;
-  if (!covered(x, y)) return null;
-  return (
-    <>
-      <canvas id="histMap" width="1200" height="460" ref={ref} aria-label="Расположение объекта" />
-      <small>
-        <MapCredit />
-      </small>
-    </>
-  );
-}
-
 function PhotoNote({ item }) {
   return (
     <>
@@ -685,15 +630,18 @@ export function RecordNav({ hasMedia, hasHistory, count, section, jump }) {
     </nav>
   );
 }
-export function RecordArms() {
+export function RecordArms({ soviet = false }) {
+  const title = soviet ? 'Герб СССР образца 1956–1991 годов' : 'Малый герб Российской империи 1883 года';
   return (
     <a
       className="recordArms"
-      href="https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg"
+      href={soviet
+        ? 'https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Soviet_Union_(1956%E2%80%931991).svg'
+        : 'https://commons.wikimedia.org/wiki/File:Lesser_coat_of_arms_of_the_Russian_Empire.svg'}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img src={arms} alt="Малый герб Российской империи 1883 года на Викискладе" />
+      <img src={soviet ? sovietArms : arms} alt={title + ' на Викискладе'} />
     </a>
   );
 }
@@ -709,7 +657,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const step = (record) => replace('record', { id: record.id, sequence: order, activeEra });
   const [name, url] = national ? [] : archiveData.editions[o.src] || regionData.editions[o.src] || [];
   const inPair = (src) => o.comparison?.some((v) => v.src === src);
-  const satellite = satellite1964(o);
   const [article, retryArticle] = useArticle(o.article);
   const own = o.views.filter((v) => !inPair(v.src));
   const exhibitImages = (o.exhibits || []).map((item) => item.image);
@@ -883,9 +830,33 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const timeline = national ? [] : events.filter((x) => x.objectId === id);
   const hasHistory = !!(timeline.length || o.note || o.registryHistory);
   const [section, setSection] = useState(snapshot?.section || (startPhotos && hasMedia ? 'photos' : 'intro'));
-  const cover = pictures.find((v) => !v.remote && !v.context) || pictures.find((v) => !v.context);
-  const [failedCover, failCover] = useState(null);
-  const preview = cover && failedCover !== cover.src;
+  const [coverSrc, setCoverSrc] = useState(null);
+  const [failed, setFailed] = useState(() => new Set());
+  const slides = pictures.filter((v) => !v.context && !failed.has(v.src));
+  const cover = slides.find((v) => v.src === coverSrc) ||
+    slides[snapshot?.slide] || slides.find((v) => !v.remote) || slides[0];
+  const slide = slides.indexOf(cover);
+  const preview = !!cover;
+  const swipe = useRef(null);
+  function stepPhoto(by) {
+    if (slides.length > 1) setCoverSrc(slides[(slide + by + slides.length) % slides.length].src);
+  }
+  function finishSwipe(e) {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || e.touches.length || slides.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    // A fast swipe can suppress the browser-generated click on the next tap.
+    if (Math.hypot(dx, dy) < 9 && e.timeStamp - start.time < 500 && e.cancelable) {
+      e.preventDefault();
+      open(cover.src);
+      return;
+    }
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    e.preventDefault();
+    stepPhoto(dx < 0 ? 1 : -1);
+  }
   const scroll = useRef(null);
   useLayoutEffect(() => {
     if (!snapshot) return;
@@ -908,32 +879,65 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   return (
     <section className="hdetail recordSheet" data-period={badge} data-has-media={hasMedia}>
       <RecordNav {...{ hasMedia, hasHistory, section, jump }} count={pictures.length} />
-      <div className="recordScroll" ref={scroll} data-section={section}>
+      <div className="recordScroll" ref={scroll} data-section={section} data-slide={slide}>
         <div className="recordGrid" data-media={!!preview && section === 'intro'}>
           {section === 'intro' && preview && (
             <figure className="coverFigure">
-              <button
-                className="recordCover"
-                onClick={() => open(cover.src)}
-                aria-label="Увеличить фотографию"
+              <div
+                className="coverStage"
+                data-multiple={slides.length > 1}
+                role="group"
+                aria-label="Фотографии объекта"
+                onKeyDown={(e) => {
+                  if (slides.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+                  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepPhoto(e.key === 'ArrowLeft' ? -1 : 1);
+                  }
+                }}
               >
-                <img
-                  key={cover.src}
-                  src={cover.src}
-                  fetchPriority="high"
-                  decoding="async"
-                  data-loading="true"
-                  onLoad={(e) => e.currentTarget.removeAttribute('data-loading')}
-                  alt={cover.title || o.title}
-                  referrerPolicy="no-referrer"
-                  onError={(e) => fallbackPreview(e, cover, () => failCover(cover.src))}
-                />
-                <span>
-                  <Icon name="images" />
-                  Увеличить
-                </span>
-              </button>
-              <figcaption className="hsource">
+                <button
+                  onTouchStart={(e) => {
+                    const first = e.touches[0];
+                    swipe.current = e.touches.length === 1 ? { x: first.clientX, y: first.clientY, time: e.timeStamp } : null;
+                  }}
+                  onTouchEnd={finishSwipe}
+                  onTouchCancel={() => { swipe.current = null; }}
+                  className="recordCover"
+                  onClick={() => open(cover.src)}
+                  aria-label="Увеличить фотографию"
+                >
+                  <img
+                    key={cover.src}
+                    src={cover.src}
+                    fetchPriority="high"
+                    decoding="async"
+                    data-loading="true"
+                    onLoad={(e) => e.currentTarget.removeAttribute('data-loading')}
+                    alt={cover.title || o.title}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => fallbackPreview(e, cover, () => setFailed((prev) => new Set(prev).add(cover.src)))}
+                  />
+                  <span>
+                    <Icon name="images" />
+                    Увеличить
+                  </span>
+                </button>
+                {slides.length > 1 && (
+                  <>
+                    <button type="button" className="coverPrev" aria-label="Предыдущее фото" onClick={() => stepPhoto(-1)}>
+                      <Icon name="chevron-left" />
+                    </button>
+                    <button type="button" className="coverNext" aria-label="Следующее фото" onClick={() => stepPhoto(1)}>
+                      <Icon name="chevron-right" />
+                    </button>
+                    <span className="coverCount" aria-live="polite" aria-atomic="true">
+                      {slide + 1} из {slides.length}
+                    </span>
+                  </>
+                )}
+              </div>
+              <figcaption className="hsource" key={slide}>
                 <PhotoCredit
                   credit={cover.credit}
                   date={cover.date || cover.frame?.[2]}
@@ -947,7 +951,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
             </figure>
           )}
           <div tabIndex={-1} id="recordIntro" hidden={section !== 'intro'}>
-            {badge === 'Имперский' && <RecordArms />}
+            {(badge === 'Имперский' || badge === 'Советский') && <RecordArms soviet={badge === 'Советский'} />}
             <div className="etop">
               {o.kind && (!national || !intro.startsWith(o.kind)) && (o.placeType || o.kind) + ' · '}
               {national ? o.area : areaLabel(o.district)}
@@ -1097,49 +1101,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 </p>
               </section>
             ))}
-            {o.regionArchive && o.regionUrl !== o.story?.url && (
-              <p className="regionalLink">
-                <Link url={o.regionUrl}>Архивные фото в областном каталоге</Link>
-              </p>
-            )}
-            {!hasMedia && references}
-            {!!o.imperialPhotos?.length && (
-              <div className="templeLinks imperialLinks">
-                <strong>Архивные фотографии</strong>
-                {o.imperialPhotos.slice(0, 3).map(({ title, url }) => (
-                  <Link key={url} url={url}>
-                    {title}
-                  </Link>
-                ))}
-                {o.imperialPhotos.length > 3 && (
-                  <details key={id} className="archiveMore">
-                    <summary>Ещё в архиве · {o.imperialPhotos.length - 3}</summary>
-                    {o.imperialPhotos.slice(3).map(({ title, url }) => (
-                      <Link key={url} url={url}>{title}</Link>
-                    ))}
-                  </details>
-                )}
-              </div>
-            )}
-            {o.templeLinks?.length > 0 && (
-              <div className="templeLinks">
-                {o.templeLinks.map(({ title, url }) => (
-                  <Link key={url} url={url}>
-                    {title}
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
-            {o.governmentAddress && (
-              <p className="hsource">
-                {o.address} ·{' '}
-                <Link url={o.governmentAddress.url}>
-                  Областной перечень, № {o.governmentAddress.position}, стр. {o.governmentAddress.page}
-                </Link>
-              </p>
-            )}
             <div className="hphotos">
               {o.pos && (
                 <button data-showpoint={id} onClick={onLocate || (() => locate(o))}>
@@ -1147,9 +1108,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   На карте
                 </button>
               )}
-              {o.photo != null && <StoryLink id={o.photo} label="Фотоистория" />}
             </div>
-            {streetIndex >= 0 && <StreetLink compact />}
             {(next || previous) && (
               <div className="streetSteps">
                 <button
@@ -1266,11 +1225,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   </Link>
                 </>
               )}
-              {o.photo != null && (
-                <div className="hphotos">
-                  <StoryLink id={o.photo} label="Фотоистория" />
-                </div>
-              )}
               {id === '3630023000' && (
                 <p className="hFlag">
                   В каталоге указан период 1930–1950 гг. В хронике отдельно приведены даты строительства
@@ -1298,69 +1252,50 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   : 'В атласе пока нет изображений этого объекта.'}
               </p>
             )}
-            {o.neighbours.length > 0 && (
-              <details className="linked">
-                <summary>PastVu · снимки поблизости ({o.neighbours.length})</summary>
-                <p>
-                  Точки съёмки в радиусе 100 м по координатам каталога. Объект может не попадать в кадр.
-                </p>
-                {o.neighbours.map(([cid, d]) => (
-                  <PastLink key={cid} cid={cid} meters={d} />
+            {o.regionArchive && o.regionUrl !== o.story?.url && (
+              <p className="regionalLink">
+                <Link url={o.regionUrl}>Архивные фото в областном каталоге</Link>
+              </p>
+            )}
+            {!hasMedia && references}
+            {!!o.imperialPhotos?.length && (
+              <div className="templeLinks imperialLinks">
+                <strong>Архивные фотографии</strong>
+                {o.imperialPhotos.slice(0, 3).map(({ title, url }) => (
+                  <Link key={url} url={url}>
+                    {title}
+                  </Link>
                 ))}
-              </details>
-            )}
-            {!national && related[id]?.length > 0 && (
-              <details className="linked">
-                <summary>Связанные объекты · {related[id].length}</summary>
-                <div className="hphotos">
-                  {related[id].map((k) => (
-                    <ObjectLink id={k} key={k}>
-                      {idMap.get(k).title}
-                    </ObjectLink>
-                  ))}
-                </div>
-              </details>
-            )}
-            {o.pos ? (
-              <>
-                <MiniMap o={o} era={badge} />
-                {satellite && (
-                  <p>
-                    <Link url={satellite}>Это место на снимке 27 сентября 1964 года</Link>
-                  </p>
+                {o.imperialPhotos.length > 3 && (
+                  <details key={id} className="archiveMore">
+                    <summary>Ещё в архиве · {o.imperialPhotos.length - 3}</summary>
+                    {o.imperialPhotos.slice(3).map(({ title, url }) => (
+                      <Link key={url} url={url}>{title}</Link>
+                    ))}
+                  </details>
                 )}
-                <p>
-                  <Link
-                    url={
-                      'https://www.openstreetmap.org/?mlat=' +
-                      o.lat +
-                      '&mlon=' +
-                      o.lon +
-                      '#map=17/' +
-                      o.lat +
-                      '/' +
-                      o.lon
-                    }
-                  >
-                    Карта OSM · {o.lat}, {o.lon}
-                  </Link>{' '}
-                  ·{' '}
-                  {o.coordinateNote ||
-                    (o.precise === 'no'
-                      ? 'Приблизительно'
-                      : o.locationSource
-                        ? 'По данным источника'
-                        : o.precise === 'yes'
-                          ? 'По данным каталога'
-                          : 'Точность не указана')}
-                </p>
-                {o.locationSource && (
-                  <p className="hsource">
-                    {o.locationSource.note} <Link url={o.locationSource.url}>Источник координат</Link>
-                  </p>
-                )}
-              </>
-            ) : o.landmark ? (
+              </div>
+            )}
+            {o.templeLinks?.length > 0 && (
+              <div className="templeLinks">
+                {o.templeLinks.map(({ title, url }) => (
+                  <Link key={url} url={url}>
+                    {title}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
+            {o.governmentAddress && (
+              <p className="hsource">
+                {o.address} ·{' '}
+                <Link url={o.governmentAddress.url}>
+                  Областной перечень, № {o.governmentAddress.position}, стр. {o.governmentAddress.page}
+                </Link>
+              </p>
+            )}
+            {!o.pos && (o.landmark ? (
               <p>
                 {o.landmark.note}{' '}
                 <Link
@@ -1386,13 +1321,18 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   </Link>
                 )}
               </p>
-            )}
+            ))}
           </div>
           <details id="recordRefs">
             <summary>{details.length ? 'Подробности и источники' : 'Источники'}</summary>
             {details.map((text) => (
               <p key={text}>{text}</p>
             ))}
+            {o.pos && o.locationSource && (
+              <p className="hsource">
+                {o.locationSource.note} <Link url={o.locationSource.url}>Источник координат</Link>
+              </p>
+            )}
             {o.references}
             {o.registerEntry && !o.governmentAddress && (
               <p>
@@ -1438,7 +1378,10 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
         <PhotoViewer
           items={pictures}
           index={pictures.indexOf(selected)}
-          select={select}
+          select={(index) => {
+            if (!pictures[index].context) setCoverSrc(pictures[index].src);
+            select(index);
+          }}
           close={() => history.back()}
         />
       )}
