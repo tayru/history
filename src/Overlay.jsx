@@ -788,9 +788,12 @@ function About() {
         У каждого есть фотография, историческая справка с источником и датировка с указанием эпохи.
         На карту попадают только места, координаты которых источник отмечает как точные.
       </p>
-      <p>
+      <p style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px' }}>
         <a href="#rights" target="_blank" rel="noopener noreferrer">
           Источники и права ↗
+        </a>
+        <a href="https://github.com/tayru/history" target="_blank" rel="noopener noreferrer">
+          Исходный код на GitHub ↗
         </a>
       </p>
       <details className="rightsNotice">
