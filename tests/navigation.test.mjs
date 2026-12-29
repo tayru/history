@@ -219,3 +219,54 @@ test('Свайп обложки, увеличение и возврат к вы�
   assert.match(await page.innerText('.coverCount'), /^3 из/);
   assert.equal(await page.locator('.recordSheet .streetLink, .recordSheet [data-read]').count(), 0);
 });
+
+test('Листание мышью и перетаскивание увеличенной фотографии работают раздельно', async (t) => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1400, height: 800 }, offline: true });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(new URL('../dist/Voronezh.html#place=3600047000', import.meta.url).href);
+  const drag = async (target, dx, dy = 0) => {
+    const rect = await page.locator(target).boundingBox();
+    const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 6 });
+    await page.mouse.up();
+  };
+  await page.waitForSelector('.recordCover img');
+  await drag('.recordCover', -120);
+  assert.match(await page.innerText('.coverCount'), /^2 из /);
+  assert.equal(await page.locator('#photoViewer').count(), 0);
+  await page.click('.recordCover');
+  await page.waitForSelector('.viewerZoom:enabled');
+  const zoom = page.locator('.viewerZoom');
+  const stage = page.locator('.viewerStage');
+  await stage.click({ position: { x: 4, y: 4 } });
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'false');
+  assert.notEqual(await page.locator('.viewerImage img').evaluate(el => getComputedStyle(el).cursor), 'zoom-in');
+  await drag('.viewerStage', 100);
+  assert.match(await page.innerText('.viewerPosition'), /^1 из /);
+  await page.waitForSelector('.viewerZoom:enabled');
+  await page.keyboard.press('+');
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'true');
+  const scroll = () => stage.evaluate(el => [el.scrollLeft, el.scrollTop]);
+  const start = await scroll();
+  await drag('.viewerStage', -80, -45);
+  const moved = await scroll();
+  assert.ok(moved[0] > start[0] && moved[1] > start[1]);
+  assert.match(await page.innerText('.viewerPosition'), /^1 из /);
+  await page.keyboard.press('0');
+  assert.deepEqual(await scroll(), [0, 0]);
+  await page.click('.viewerPrev');
+  const [last, count] = (await page.innerText('.viewerPosition')).split(' из ');
+  assert.equal(last, count);
+  await page.click('.viewerNext');
+  assert.match(await page.innerText('.viewerPosition'), /^1 из /);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  assert.deepEqual(errors, []);
+});

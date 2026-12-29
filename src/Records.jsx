@@ -405,67 +405,111 @@ function PhotoNote({ item }) {
 function fallbackPreview(event, item, fail) {
   if (!tryNextImage(event.currentTarget, item.src, item.thumb)) fail?.();
 }
-function PhotoViewer({ items, index, select, close, closeLabel = 'К карточке' }) {
+// A drag on a fitted photo changes frames. Only a magnified photo can be panned.
+function usePhotoDrag(move, multiple, pan) {
+  const drag = useRef(null);
+  return {
+    onPointerDown(e) {
+      drag.current = null;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || (!multiple && !pan)) return;
+      const el = pan?.current;
+      drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, left: el?.scrollLeft, top: el?.scrollTop };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+    onPointerMove(e) {
+      const d = drag.current;
+      if (d?.id !== e.pointerId || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.hypot(dx, dy) > 5) d.moved = true;
+      if (d.moved && pan) pan.current.scrollTo(d.left - dx, d.top - dy);
+    },
+    onPointerUp(e) {
+      const d = drag.current;
+      if (d?.id !== e.pointerId || pan) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.hypot(dx, dy) > 5) d.moved = true;
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    },
+    onPointerCancel() { drag.current = null; },
+    onClickCapture(e) {
+      if (e.detail && drag.current?.moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      drag.current = null;
+    },
+  };
+}
+
+function markAvailable(failed, key) {
+  if (!failed.has(key)) return failed;
+  const next = new Set(failed);
+  next.delete(key);
+  return next;
+}
+
+function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К карточке' }) {
   const [zoom, setZoom] = useState(false);
   const [attempt, retry] = useState(0);
+  const [failedThumbs, setFailedThumbs] = useState(() => new Set());
   const [status, setStatus] = useState('loading');
   const swipe = usePhotoSwipe(move, !zoom && items.length > 1);
-  const viewport = useRef(null),
-    anchor = useRef(null),
-    drag = useRef(null);
+  const viewport = useRef(null);
   const photo = items[index];
+  const multiple = items.length > 1;
+  // Keep the number of simultaneous previews bounded, even for long albums.
+  const firstThumb = Math.max(0, Math.min(index - 2, items.length - 5));
+  const drag = usePhotoDrag(move, multiple, zoom ? viewport : null);
   function move(delta) {
-    if (items.length < 2) return;
+    if (!multiple) return;
     setZoom(false);
     setStatus('loading');
-    drag.current = null;
     select((index + delta + items.length) % items.length);
   }
-  function toggle(e) {
-    if (status !== 'ready') return;
-    if (e.detail && drag.current?.moved && e.currentTarget.classList.contains('viewerImage')) return;
-    const rect = viewport.current.getBoundingClientRect();
-    anchor.current =
-      e.detail && e.currentTarget.classList.contains('viewerImage')
-        ? [(e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height]
-        : [0.5, 0.5];
-    setZoom(!zoom);
-  }
+  useLayoutEffect(() => {
+    if (status !== 'loading') return;
+    const timeout = setTimeout(() => setStatus('failed'), 30000);
+    return () => clearTimeout(timeout);
+  }, [status, photo.src, attempt]);
   useLayoutEffect(() => {
     function keys(e) {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (['+', '=', '-', '0'].includes(e.key) && status === 'ready') {
         e.preventDefault();
-        const direction = e.key === 'ArrowRight' ? 1 : -1;
-        if (zoom) viewport.current.scrollBy(direction * 80, 0);
-        else move(direction);
+        setZoom(e.key === '+' || e.key === '=');
+        return;
+      }
+      const dx = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const dy = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (zoom && (dx || dy) && !e.target.closest('.viewerFoot')) {
+        e.preventDefault();
+        viewport.current.scrollBy(dx * 80, dy * 80);
+      } else if (!zoom && dx && multiple) {
+        e.preventDefault();
+        move(dx);
       }
     }
     window.addEventListener('keydown', keys);
     return () => window.removeEventListener('keydown', keys);
-  }, [zoom, index, items.length]);
+  }, [zoom, index, items.length, status]);
   useLayoutEffect(() => {
     const el = viewport.current;
-    const button = el.querySelector('.viewerImage');
-    if (!button) return;
+    const image = el.querySelector('.viewerImage');
+    if (!image) return;
     if (!zoom) {
-      button.style.width = button.style.height = '';
+      image.style.width = image.style.height = '';
       el.scrollTo(0, 0);
       return;
     }
-    // Zoom the fitted photograph, excluding empty bands around it.
     function fit() {
-      const img = button.firstElementChild;
-      const w = el.clientWidth,
-        h = el.clientHeight;
+      const img = image.firstElementChild;
+      const w = el.clientWidth, h = el.clientHeight;
       if (!img.naturalWidth || !w || !h) return;
       const scale = 2 * Math.min(w / img.naturalWidth, h / img.naturalHeight);
-      const width = img.naturalWidth * scale,
-        height = img.naturalHeight * scale;
-      button.style.width = Math.max(w, width) + 'px';
-      button.style.height = Math.max(h, height) + 'px';
-      const [x, y] = anchor.current;
-      el.scrollTo((width - w) / 2 + (x - 0.5) * 2 * w, (height - h) / 2 + (y - 0.5) * 2 * h);
+      const width = img.naturalWidth * scale, height = img.naturalHeight * scale;
+      image.style.width = Math.max(w, width) + 'px';
+      image.style.height = Math.max(h, height) + 'px';
+      el.scrollTo((width - w) / 2, (height - h) / 2);
     }
     fit();
     const observer = new ResizeObserver(fit);
@@ -475,18 +519,22 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
   return (
     <Dialog id="photoViewer" label="Просмотр снимков" css="photoViewer" close={close}>
       <div className="viewerBar">
-        <span aria-live="polite">
-          {index + 1} из {items.length}
+        <span className="viewerPosition" aria-live="polite" aria-atomic="true">
+          {multiple ? <><b>{index + 1}</b> из {items.length}</> : 'Фотография'}
         </span>
-        <Button
-          name={zoom ? 'minus' : 'plus'}
-          label={zoom ? 'Уместить снимок' : 'Увеличить вдвое'}
-          disabled={status !== 'ready'}
-          onClick={toggle}
-        />
+        <button type="button" className="viewerZoom" aria-pressed={zoom}
+          aria-label={zoom ? 'Уместить снимок' : 'Увеличить вдвое'}
+          title={zoom ? 'Уместить снимок (−)' : 'Увеличить вдвое (+)'}
+          disabled={status !== 'ready'} onClick={() => setZoom(!zoom)}>
+          <Icon name={zoom ? 'minus' : 'plus'} />
+          {zoom ? 'Уместить' : 'Увеличить'}
+        </button>
         <Button name="x" label={closeLabel} onClick={close} />
       </div>
-      <div className="viewerStage" ref={viewport}>
+      {multiple && (
+        <Button className="viewerPrev" name="chevron-left" label="Предыдущий снимок" onClick={() => move(-1)} />
+      )}
+      <div className="viewerStage" data-zoom={zoom} ref={viewport}>
         {status === 'failed' ? (
           <div className="viewerMessage" role="status">
             Не удалось загрузить снимок
@@ -506,51 +554,60 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
                 Загружаем снимок…
               </span>
             )}
-            <button
-              className="viewerImage"
-              {...swipe}
-              aria-pressed={zoom}
-              aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
-              onPointerDown={(e) => {
-                drag.current = null;
-                if (!zoom || e.pointerType !== 'mouse' || e.button !== 0) return;
-                const el = viewport.current;
-                drag.current = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop };
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }}
-              onPointerMove={(e) => {
-                const d = drag.current;
-                if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                const dx = e.clientX - d.x,
-                  dy = e.clientY - d.y;
-                if (Math.hypot(dx, dy) > 4) d.moved = true;
-                if (d.moved) viewport.current.scrollTo(d.left - dx, d.top - dy);
-              }}
-              onClick={toggle}
-            >
+            <div className="viewerImage" {...swipe} {...drag}>
               <img
-                key={photo.src + attempt}
+                key={index + ':' + attempt}
                 draggable={false}
                 referrerPolicy="no-referrer"
                 src={photo.src}
                 alt={photo.title}
-                onLoad={() => setStatus('ready')}
+                onLoad={() => {
+                  setStatus('ready');
+                  setFailedThumbs(prev => markAvailable(prev, index));
+                  onReady?.(photo);
+                }}
                 onError={(e) => fallbackPreview(e, photo, () => setStatus('failed'))}
               />
-            </button>
+            </div>
           </>
         )}
       </div>
-      <div className="viewerFoot">
-        {items.length > 1 && (
-          <Button name="chevron-left" label="Предыдущий снимок" onClick={() => move(-1)} />
-        )}
+      {multiple && (
+        <Button className="viewerNext" name="chevron-right" label="Следующий снимок" onClick={() => move(1)} />
+      )}
+      {multiple && !zoom && (
+        <div className="viewerThumbs" role="group" aria-label="Выбор снимка">
+          {items.slice(firstThumb, firstThumb + 5).map((item, offset) => {
+            const number = firstThumb + offset;
+            return (
+              <button
+                type="button"
+                key={number}
+                aria-label={['Снимок ' + (number + 1), item.date || item.frame?.[2], item.title].filter(Boolean).join(' · ')}
+                aria-current={number === index ? 'true' : undefined}
+                onClick={() => number !== index && move(number - index)}
+              >
+                {failedThumbs.has(number) ? <span aria-hidden="true">{number + 1}</span> : (
+                  <img src={item.thumb || item.src} alt="" draggable={false} loading="lazy"
+                    decoding="async" fetchPriority="low" referrerPolicy="no-referrer"
+                    onError={e => {
+                      const el = e.currentTarget;
+                      if (el.getAttribute('src') !== item.src) el.src = item.src;
+                      else setFailedThumbs(prev => new Set(prev).add(number));
+                    }} />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="viewerFoot" key={index}>
         <div>
           {photo.frame ? (
             <Credit f={photo.frame} />
           ) : (
             <>
-              <b>{photo.date}</b> {photo.title}
+              {photo.date && <><b>{photo.date}</b> · </>}{photo.title}
               <small>
                 <PhotoCredit credit={photo.credit} url={photo.url} />
                 <PhotoNote item={photo} />
@@ -558,9 +615,6 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
             </>
           )}
         </div>
-        {items.length > 1 && (
-          <Button name="chevron-right" label="Следующий снимок" onClick={() => move(1)} />
-        )}
       </div>
     </Dialog>
   );
@@ -892,6 +946,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const slide = slides.indexOf(cover);
   const preview = !!cover;
   const swipe = usePhotoSwipe(stepPhoto, slides.length > 1);
+  const slideDrag = usePhotoDrag(stepPhoto, slides.length > 1);
   function stepPhoto(by) {
     if (slides.length > 1) setCoverSrc(slides[(slide + by + slides.length) % slides.length].src);
   }
@@ -937,11 +992,14 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
               >
                 <button
                   className="recordCover"
+                  {...slideDrag}
+                  aria-haspopup="dialog"
                   onClick={() => open(cover.src)}
-                  aria-label="Увеличить фотографию"
+                  aria-label="Открыть фотографию на весь экран"
                 >
                   <img
                     key={cover.src}
+                    draggable={false}
                     src={cover.src}
                     fetchPriority="high"
                     decoding="async"
@@ -952,8 +1010,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                     onError={(e) => fallbackPreview(e, cover, () => setFailed((prev) => new Set(prev).add(cover.src)))}
                   />
                   <span>
-                    <Icon name="images" />
-                    Увеличить
+                    <Icon name="maximize-2" />
+                    Во весь экран
                   </span>
                 </button>
                 {slides.length > 1 && (
@@ -1404,6 +1462,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
         <PhotoViewer
           items={pictures}
           index={pictures.indexOf(selected)}
+          onReady={item => setFailed(prev => markAvailable(prev, item.src))}
           select={(index) => {
             if (!pictures[index].context) setCoverSrc(pictures[index].src);
             select(index);

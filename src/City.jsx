@@ -281,6 +281,13 @@ export function City() {
   const frames = p.frames.map((_, index) => index)
     .filter(index => walking || !period || p.frames[index][1] === period);
   const framePos = frames.indexOf(i);
+  const paged = !walking && list.length > 1;
+  const frameDate = (
+    <span className="tag">
+      {f[2]}
+      {[72, 75, 77, 78].includes(f[0]) ? ', ' + material(f) : ''}
+    </span>
+  );
   function shiftPhoto(delta) {
     select(p, frames[(framePos + delta + frames.length) % frames.length]);
   }
@@ -311,7 +318,7 @@ export function City() {
     const card = root.current.querySelector('#card');
     card.scrollTop = 0;
     card.querySelector('.copy').scrollTop = 0;
-  }, [p, period]);
+  }, [p, i, period]);
   const step = (d) =>
     choose(
       list[
@@ -464,7 +471,7 @@ export function City() {
             label={hidden && plan ? 'Вписать план в карту' : 'Показать все места'}
           />
         </div>
-        <aside id="card" hidden={hidden || folded} aria-label="Выбранная история">
+        <aside id="card" className={paged ? 'paged' : undefined} hidden={hidden || folded} aria-label="Выбранная история">
           <div className={'hero ' + ([75, 77, 78].includes(f[0]) ? 'art' : '')}>
             <button {...swipe} aria-label="Увеличить фотографию" data-action="expand" onClick={() => show('full', {
               start: framePos,
@@ -477,7 +484,7 @@ export function City() {
             {!walking && frames.length > 1 && (
               <div className="storyFrames" {...swipe}>
                 <Button name="chevron-left" label="Предыдущий снимок" onClick={() => shiftPhoto(-1)} />
-                <span aria-live="polite">{framePos + 1} / {frames.length}</span>
+                <span aria-live="polite">{framePos + 1}/{frames.length}</span>
                 <Button name="chevron-right" label="Следующий снимок" onClick={() => shiftPhoto(1)} />
               </div>
             )}
@@ -489,11 +496,9 @@ export function City() {
               onClick={() => setFolded(true)}
             />
           </div>
+          {paged && frameDate}
           <div className="copy">
-            <span className="tag">
-              {f[2]}
-              {[72, 75, 77, 78].includes(f[0]) ? ', ' + material(f) : ''}
-            </span>
+            {!paged && frameDate}
             <h2>{p.title}</h2>
             {p.record && f[4].regional && (
               <small className="storySource">
@@ -527,10 +532,10 @@ export function City() {
               )}
             </div>
           </div>
-          {!walking && list.length > 1 && (
+          {paged && (
             <div className="foot">
-              <span>
-                {pos + 1} из {list.length}
+              <span aria-live="polite" aria-atomic="true">
+                <span className="stepLabel">Место </span>{pos + 1} из {list.length}
               </span>
               <div className="steps">
                 <Button

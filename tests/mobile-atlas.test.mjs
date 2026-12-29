@@ -111,6 +111,40 @@ test('Свайп по снимку сохраняет кадр, при пово�
   }
 });
 
+test('Стрелки фотоисторий остаются под пальцем при смене места и прокрутке текста', async (t) => {
+  const page = await mobile(t);
+  await page.tap('#atlasStories');
+  const frame = page.locator('#card .storyFrames button:last-child');
+  const counter = page.locator('#card .foot > span');
+  const center = async (control) => {
+    const { x, y, width, height } = await control.boundingBox();
+    return [x + width / 2, y + height / 2].map(Math.round);
+  };
+  const total = Number((await counter.innerText()).split(' из ')[1]);
+  await page.addStyleTag({ content: '* { -webkit-text-size-adjust: 125% !important }' });
+  let position = 1;
+  for (const [width, height] of [[1920, 920], [320, 568], [568, 320], [320, 480]]) {
+    await page.setViewportSize({ width, height });
+    const forward = position === 1;
+    const arrow = page.locator(forward ? '#card [data-action=next]' : '#card [data-action=prev]');
+    const target = await center(arrow);
+    let frameTarget;
+    for (let i = 0; i < 13; i++) {
+      if (await frame.isVisible()) {
+        frameTarget ??= await center(frame);
+        assert.deepEqual(await center(frame), frameTarget);
+      }
+      await page.locator('#card .copy').evaluate(el => { el.scrollTop = el.scrollHeight; });
+      assert.deepEqual(await center(arrow), target);
+      // A locator click would follow a moving button and mask this regression.
+      await page.touchscreen.tap(...target);
+      position = (position - 1 + (forward ? 1 : -1) + total) % total + 1;
+      assert.match(await counter.innerText(), new RegExp('(?:^| )' + position + ' из ' + total + '$'));
+      assert.equal(await page.locator('#card .copy').evaluate(el => el.scrollTop), 0);
+    }
+  }
+});
+
 test('Панель планов, сравнение и подпись карты помещаются между вырезом и нижней границей', async (t) => {
   const page = await mobile(t);
   await page.setViewportSize({ width: 844, height: 390 });
@@ -179,4 +213,80 @@ test('Ошибка архивного снимка сохраняет подпи
   assert.equal(await page.innerText('.oldReaderNav [aria-live]'), '1 из 6');
   await page.tap('.oldReader [aria-label="Следующий вид"]');
   assert.equal(await page.innerText('.oldReaderNav [aria-live]'), '2 из 6');
+});
+
+test('Просмотр фотографий отделяет свайп от масштаба и сохраняет выбранную обложку', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/#place=3600047000');
+  await page.tap('.recordCover');
+  const current = page.locator('.viewerPosition');
+  const stage = page.locator('.viewerStage');
+  const zoom = page.locator('.viewerZoom');
+  const thumbs = page.locator('.viewerThumbs button');
+  await page.waitForSelector('.viewerZoom:enabled');
+  assert.equal(await thumbs.count(), 5);
+  await thumbs.nth(1).tap();
+  assert.match(await current.innerText(), /^2 из /);
+  await stage.tap();
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'false');
+  const client = await page.context().newCDPSession(page);
+  const swipe = async () => {
+    const { x, y, width, height } = await stage.boundingBox();
+    for (let i = 0; i <= 6; i++) {
+      await client.send('Input.dispatchTouchEvent', {
+        type: i === 0 ? 'touchStart' : 'touchMove',
+        touchPoints: [{ x: x + width * (0.8 - i / 10), y: y + height / 2 }],
+      });
+    }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await swipe();
+  await page.waitForFunction(() => document.querySelector('.viewerPosition').innerText.startsWith('3 из'));
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'false');
+  await zoom.tap();
+  await page.waitForFunction(() => document.querySelector('.viewerStage').scrollLeft > 0);
+  const start = await stage.evaluate(el => el.scrollLeft);
+  await swipe();
+  await page.waitForFunction(x => document.querySelector('.viewerStage').scrollLeft > x, start);
+  assert.match(await current.innerText(), /^3 из /);
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'true');
+  await zoom.tap();
+  for (const [width, height] of [[320, 568], [375, 740], [844, 390], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    const fits = await page.evaluate(() => {
+      const dialog = document.querySelector('#photoViewer');
+      const controls = [...dialog.querySelectorAll('button')].filter(el => el.offsetHeight > 0);
+      return dialog.scrollWidth <= innerWidth && dialog.scrollHeight <= innerHeight + 1 &&
+        controls.every(el => {
+          const {x, y, right, bottom} = el.getBoundingClientRect();
+          return x >= 0 && y >= 0 && right <= innerWidth + 1 && bottom <= innerHeight + 1;
+        });
+    });
+    assert.ok(fits, 'Кнопки за пределами экрана на ширине ' + width);
+  }
+  await page.tap('.viewerBar [aria-label="К карточке"]');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  assert.match(await page.innerText('.coverCount'), /^3 из /);
+});
+
+test('После повтора восстанавливаются снимок, миниатюра и номер обложки', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/#place=3600047000');
+  await page.waitForSelector('.coverCount');
+  const total = (await page.innerText('.coverCount')).split(' из ')[1];
+  const photo = '**/domophoto/240721.jpg';
+  await page.route(photo, route => route.abort());
+  await page.tap('.recordCover');
+  await page.tap('.viewerNext');
+  await page.waitForSelector('.viewerMessage button');
+  assert.ok(await page.isDisabled('.viewerZoom'));
+  await page.waitForSelector('.viewerThumbs [aria-current] span');
+  await page.unroute(photo);
+  await page.tap('.viewerMessage button');
+  await page.waitForSelector('.viewerZoom:enabled');
+  await page.waitForFunction(() => document.querySelector('.viewerThumbs [aria-current] img')?.naturalWidth > 0);
+  await page.tap('.viewerBar [aria-label="К карточке"]');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  assert.equal(await page.innerText('.coverCount'), '2 из ' + total);
+  assert.match(await page.getAttribute('.recordCover img', 'src'), /240721[.]jpg$/);
 });

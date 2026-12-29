@@ -943,62 +943,159 @@ dialog.recordDialog {
   cursor: zoom-in;
 }
 dialog.photoViewer {
+  --side: clamp(68px, 6vw, 104px);
   width: 100vw;
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   border-radius: 0;
-  background: #19191b;
-  color: white;
+  background: #17191c;
+  color: #fffdf8;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
 }
-.viewerBar,
-.viewerFoot {
+.viewerBar {
+  grid-area: 1 / 1 / 2 / -1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 6px 16px;
-  gap: 10px;
+  padding: 8px clamp(10px, 2vw, 28px);
+  gap: 12px;
   font-size: 14px;
 }
-.viewerBar button,
-.viewerFoot button {
+.viewerPosition {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+  color: #ceced1;
+}
+.viewerPosition b {
   color: white;
-  min-width: 44px;
+  font-size: 17px;
+}
+.viewerBar button,
+.viewerPrev,
+.viewerNext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  width: 44px;
   height: 44px;
+  border: 1px solid #ffffff20;
   border-radius: 50%;
-  background: #ffffff1a;
+  background: #ffffff10;
+  transition: background-color 120ms ease-out;
 }
-.viewerBar button:hover,
-.viewerFoot button:hover {
-  background: #ffffff30;
+.viewerBar .viewerZoom {
+  width: auto;
+  min-width: 128px;
+  gap: 6px;
+  padding-inline: 12px;
+  border-radius: 24px;
 }
-.viewerBar svg,
-.viewerFoot svg {
-  width: 22px;
+.viewerZoom[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--charcoal);
 }
+.viewerBar button:disabled {
+  opacity: .5;
+}
+.viewerPrev,
+.viewerNext {
+  grid-row: 2;
+  place-self: center;
+  width: 48px;
+  height: 48px;
+}
+.viewerPrev { grid-column: 1; }
+.viewerNext { grid-column: 3; }
+@media (hover: hover) {
+  .viewerBar button:not([aria-pressed='true']):enabled:hover,
+  .viewerPrev:hover,
+  .viewerNext:hover {
+    background-color: #ffffff29;
+  }
+}
+.viewerBar svg, .viewerPrev svg, .viewerNext svg { width: 22px; }
+.photoViewer :is(button, a):focus-visible {
+  outline-color: var(--gold);
+}
+.photoViewer :is(.viewerNext, .viewerPrev):hover { color: white; }
+.viewerThumbs {
+  grid-area: 3 / 2 / 4 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 12px;
+}
+.viewerThumbs button {
+  position: relative;
+  padding: 2px;
+  width: 66px;
+  height: 48px;
+  min-width: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: #fff;
+  background: #ffffff10;
+  overflow: hidden;
+}
+.viewerThumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  opacity: .7;
+  transition: opacity 120ms ease-out;
+}
+.viewerThumbs button[aria-current] { border-color: var(--gold); }
+.viewerThumbs :is(button[aria-current], button:hover, button:focus-visible) img { opacity: 1; }
+.viewerThumbs button:focus-visible { outline-offset: 1px; }
 .viewerFoot {
-  padding-block: 12px;
-}
-.viewerFoot div {
-  flex: 1;
+  grid-area: 4 / 1 / 5 / -1;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
   text-align: center;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 0;
+}
+.viewerFoot > div {
+  max-width: 880px;
   max-height: 22dvh;
   overflow: auto;
-  line-height: 1.55;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 .viewerFoot small {
   display: block;
-  color: #ddd;
+  color: #d7d6d3;
 }
-.viewerFoot a {
-  color: var(--gold);
+.viewerFoot a { color: var(--gold); }
+.viewerFoot .photoTerms > button {
+  text-align: center;
+}
+.viewerFoot .photoDisclosure {
+  max-height: none;
+  overflow: visible;
 }
 .viewerStage {
+  grid-area: 2 / 1 / 3 / -1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.viewerPrev + .viewerStage { grid-column: 2; }
+.viewerStage[data-zoom='false'] {
+  touch-action: pan-y pinch-zoom;
 }
 .viewerImage,
 .viewerImage img {
@@ -1007,34 +1104,13 @@ dialog.photoViewer {
   height: 100%;
   object-fit: contain;
   max-width: none;
-  cursor: zoom-in;
-}
-.viewerBar span {
-  margin-right: auto;
-}
-.viewerBar button:disabled {
-  opacity: 0.5;
-}
-.viewerStage {
-  position: relative;
-  min-width: 0;
-  scrollbar-width: thin;
-}
-.viewerImage {
-  padding: 0;
-  background: transparent;
-  border: none;
   user-select: none;
+  -webkit-user-drag: none;
 }
-.viewerImage:active {
-  scale: 1;
-}
-.viewerImage[aria-pressed='true'] img {
-  cursor: grab;
-}
-.viewerImage[aria-pressed='true']:active img {
-  cursor: grabbing;
-}
+.viewerPrev + .viewerStage .viewerImage,
+.viewerStage[data-zoom='true'] .viewerImage { cursor: grab; }
+.viewerPrev + .viewerStage .viewerImage:active,
+.viewerStage[data-zoom='true'] .viewerImage:active { cursor: grabbing; }
 .viewerMessage {
   position: absolute;
   inset: 0;
@@ -1069,23 +1145,38 @@ span.viewerMessage {
   padding: 12px 20px;
   border-radius: 6px;
 }
-.viewerFoot div {
-  min-width: 0;
-  overflow-wrap: anywhere;
+@media (max-width: 700px) and (orientation: portrait) {
+  dialog.photoViewer { --side: 56px; }
+  .viewerPrev + .viewerStage { grid-column: 1 / -1; }
+  .viewerPrev, .viewerNext {
+    grid-row: 4;
+    width: 44px;
+    height: 44px;
+  }
+  .viewerThumbs { padding-top: 8px; gap: 4px; }
+  .viewerThumbs button { width: 54px; height: 44px; }
+  .photoViewer:has(.viewerPrev) .viewerFoot { grid-column: 2; }
 }
-.viewerFoot button,
-.viewerBar button {
-  flex-shrink: 0;
+@media (max-width: 700px) and (orientation: portrait) and (min-height: 550px) {
+  .photoViewer:has(.viewerThumbs) :is(.viewerPrev, .viewerNext) {
+    grid-row: 3;
+    margin-top: 8px;
+  }
+  .photoViewer:has(.viewerThumbs) .viewerFoot {
+    grid-column: 1 / -1;
+    min-height: clamp(102px, 15dvh, 118px);
+  }
+}
+@media (max-height: 549px) {
+  .viewerThumbs { display: none; }
 }
 @media (max-height: 450px) {
-  .viewerBar,
-  .viewerFoot {
+  dialog.photoViewer { --side: 56px; }
+  .viewerBar, .viewerFoot {
     padding-block: 2px;
     font-size: 12px;
   }
-  .viewerFoot div {
-    max-height: 16dvh;
-  }
+  .viewerFoot > div { max-height: 18dvh; }
 }
 @media (max-width: 800px) {
   dialog.recordDialog {
@@ -1122,9 +1213,6 @@ span.viewerMessage {
 .viewerFoot .src {
   color: inherit;
   margin: 0;
-}
-.viewerStage:has([aria-pressed='false']) {
-  touch-action: pan-y pinch-zoom;
 }
 .eraBadge {
   padding: 0 7px 0 0;
@@ -1695,6 +1783,8 @@ span.viewerMessage {
 }
 .coverStage {
   position: relative;
+  isolation: isolate;
+  user-select: none;
 }
 .coverStage[data-multiple='true'] .recordCover {
   touch-action: pan-y pinch-zoom;
@@ -1706,7 +1796,7 @@ span.viewerMessage {
   position: absolute;
   display: grid;
   place-items: center;
-  background: #201c19df;
+  background: #17191cca;
   color: white;
   padding: 0;
   box-shadow: 0 1px 5px #0002;
@@ -1714,10 +1804,12 @@ span.viewerMessage {
 .coverStage :is(.coverPrev, .coverNext) {
   top: 50%;
   transform: translateY(-50%);
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
+  border: 1px solid #ffffff40;
 }
+.coverStage :is(.coverPrev, .coverNext) svg { width: 21px; }
 .coverStage :is(.coverPrev, .coverNext):hover {
   background: var(--charcoal);
 }
@@ -1760,7 +1852,7 @@ span.viewerMessage {
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background: #1f1b18e8;
+  background: #17191cca;
   color: #fff;
   display: flex;
   align-items: center;
@@ -1773,6 +1865,22 @@ span.viewerMessage {
 }
 .recordCover svg {
   width: 16px;
+}
+.recordCover:active { scale: 1; }
+.coverStage[data-multiple=true] .recordCover:active { cursor: grabbing; }
+.coverStage .coverCount, .recordCover span {
+  min-height: 34px;
+  border-radius: 6px;
+}
+@media (max-width: 480px), (max-height: 500px) {
+  .coverStage :is(.coverPrev, .coverCount) { left: 8px; }
+  .coverStage .coverNext, .recordCover span { right: 8px; }
+  .coverStage .coverCount, .recordCover span {
+    bottom: 8px;
+    padding: 6px 9px;
+    min-height: 30px;
+    font-size: 12px;
+  }
 }
 .recordGrid #recordMedia,
 .recordGrid #recordHistory {

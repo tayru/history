@@ -498,9 +498,11 @@ test('Автономный атлас в браузере', async (t) => {
   await page.keyboard.press('ArrowRight');
   assert.match(await page.innerText('.viewerBar'), /^2 из 6/);
   await click('.viewerImage');
-  assert.equal(await page.getAttribute('.viewerImage', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('.viewerZoom', 'aria-pressed'), 'false');
+  await click('#photoViewer [aria-label="Увеличить вдвое"]');
+  assert.equal(await page.getAttribute('.viewerZoom', 'aria-pressed'), 'true');
   await click('#photoViewer [aria-label="Уместить снимок"]');
-  assert.equal(await page.getAttribute('.viewerImage', 'aria-pressed'), 'false');
+  assert.equal(await page.getAttribute('.viewerZoom', 'aria-pressed'), 'false');
   await page.goBack();
   await page.waitForSelector('#photoViewer', { state: 'detached' });
   assert.equal(await page.isVisible('.recordDialog'), true);
