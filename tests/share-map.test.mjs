@@ -60,5 +60,18 @@ test('Ссылка на карту после сдвига и зума откр�
   await page.goBack();
   await page.waitForSelector('#atlasPlans');
   assert.equal(await share(), moved);
+  await page.goto(file + '#voronezh');
+  await page.waitForSelector('#atlasPlans');
+  const total = await page.innerText('#placeCount');
+  await page.goto(start);
+  await page.waitForFunction(n => document.getElementById('placeCount').innerText !== n, total);
+  await page.goBack();
+  await page.waitForFunction(n => document.getElementById('placeCount').innerText === n, total);
+  await page.goForward();
+  await page.click('nav [data-nav=photos]');
+  await page.click('#info');
+  await page.keyboard.press('Escape');
+  await page.waitForURL(start);
+  assert.ok(await page.isVisible('#gallery'));
   assert.deepEqual(errors, []);
 });

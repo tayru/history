@@ -4,6 +4,14 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { prepareCatalogue } from './src/catalogue.mjs';
 
+// Keep the preload and the actual fetch on the same cache key for both editions.
+export function regionalPage(html, raw, shell, archive) {
+  const preload = '<link rel="preload" href="' + shell.archive + '"';
+  return html
+    .replace(preload, '<link rel="preload" href="' + archive + '"')
+    .replace(raw, () => JSON.stringify({ ...shell, archive }).replaceAll('<', '\\u003c'));
+}
+
 // The source includes a grave alongside the house, and conflicting burial numbers or war dates.
 const disputedPhotos = new Set(['4967-2', '4362-1', '4362-2', '4362-3', '4398-1', '4163-1']);
 
@@ -49,7 +57,6 @@ export function regionalPreview(root) {
   const { cat } = prepareCatalogue(archive, shell.images, true);
   shell.pilotInfo.count = cat.length;
   shell.pilotInfo.epochs = [...new Set(cat.flatMap(o => o.epochs))];
-  shell.archive = 'voronezh.gz?review=' + Date.now();
-  const page = Buffer.from(html.replace(raw, () => JSON.stringify(shell).replaceAll('<', '\\u003c')));
+  const page = Buffer.from(regionalPage(html, raw, shell, 'voronezh.gz?review=' + Date.now()));
   return { files, page, bytes, count: cat.length };
 }

@@ -94,8 +94,8 @@ const searches = {
   local: 'Название поселения или район',
   catalog: 'Название, адрес или год',
   events: 'Событие, место или год',
-  renames: 'Старое или современное название',
-  library: 'Название, организация или период',
+  renames: 'Старое или новое название',
+  library: 'Название или организация',
 };
 const filters = {
   [photoFilter]: hasObjectPhoto,
@@ -292,6 +292,43 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const parked = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
+  const [pastMap, setPastMap] = useState(false);
+  const beforeFilters = useRef(0);
+  const savedList = useRef(null);
+  const isStacked = () => matchMedia('(max-width: 850px)').matches;
+  function showList() {
+    const el = root.current;
+    if (!el || !isStacked()) return;
+    const panel = el.querySelector('#rgPanel');
+    if (panel) el.scrollTop += panel.getBoundingClientRect().top - el.getBoundingClientRect().top;
+  }
+  function jumpToList() {
+    const saved = savedList.current;
+    savedList.current = null;
+    if (saved && saved.state === s && !expanded) root.current.scrollTop = saved.offset;
+    else showList();
+  }
+  function jumpToMap() {
+    savedList.current = expanded ? null : { state: s, offset: root.current.scrollTop };
+    setExpanded(false);
+    root.current.scrollTop = 0;
+  }
+  useLayoutEffect(() => {
+    if (!atlas || wide) return;
+    const el = root.current;
+    const scene = el.querySelector('#rgScene');
+    function sync() {
+      setPastMap(isStacked() && el.scrollTop > scene.offsetHeight * 0.6);
+    }
+    const observer = new ResizeObserver(sync);
+    observer.observe(scene);
+    el.addEventListener('scroll', sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', sync);
+    };
+  }, [atlas, wide]);
   const [stack, setStack] = useState(null);
   const panelScroll = useRef(0);
   function toggleMap() {
@@ -309,7 +346,8 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   function trackScroll(part, offset) {
     const current = mapScroll.current;
     current[part] = offset;
-    setListScrolled(current.scroll + current.outer > 150);
+    const mapHeight = isStacked() ? root.current.querySelector('#rgScene')?.offsetHeight || 0 : 0;
+    setListScrolled(current.scroll + current.outer > mapHeight + 150);
   }
   const pageMode = useRef(paged);
   pageMode.current = paged;
@@ -359,7 +397,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       fromFilter: hasFilters,
     });
   }
-  function drill(items) {
+  function drill(items, source) {
     setWide(false);
     if (s.subset?.size === items.length && items.every((item) => s.subset.has(item))) {
       rows.current.querySelector('button')?.focus();
@@ -376,6 +414,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     if (atlas) explore(group);
     else update(group);
     root.current.scrollTop = 0;
+    if (source === 'viewport' && atlas && isStacked()) requestAnimationFrame(showList);
   }
   function back() {
     setWide(false);
@@ -756,20 +795,13 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const extraFilters = [s.k, s.a, visibleStatus].filter(Boolean).length;
   function toggleFilters() {
     setExpanded(!expanded);
-    if (expanded || !matchMedia('(max-width: 850px)').matches) return;
+    if (!isStacked()) return;
+    if (!expanded) beforeFilters.current = pastMap ? null : root.current.scrollTop;
     requestAnimationFrame(() => {
       const el = root.current;
-      const panel = el?.querySelector('#rgPanel');
-      if (!panel || !el.classList.contains('moreFilters')) return;
-      const bounds = el.getBoundingClientRect();
-      const footer = panel.querySelector('#atlasPages')?.getBoundingClientRect();
-      const bottom = Math.min(bounds.bottom, footer?.top ?? bounds.bottom);
-      const clipped = panel.querySelector('#rgTools').getBoundingClientRect().bottom - bottom;
-      // Keep the map in view when the controls already fit above the sticky footer.
-      if (clipped > 0) {
-        const top = panel.getBoundingClientRect().top - bounds.top;
-        el.scrollTop += Math.min(Math.max(0, top), clipped + 4);
-      }
+      if (!el?.classList.contains('atlas')) return;
+      if (expanded && beforeFilters.current != null) el.scrollTop = beforeFilters.current;
+      else showList();
     });
   }
   function showAllHere() {
@@ -783,8 +815,10 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   function pageTo(page) {
     setStates((prev) => ({ ...prev, [key]: { ...s, page } }));
     rows.current.scrollTop = 0;
-    if (root.current.scrollTop > 0)
-      root.current.scrollTop = root.current.querySelector('#rgPanel').offsetTop;
+    if (root.current.scrollTop > 0) {
+      if (isStacked()) showList();
+      else root.current.scrollTop = 0;
+    }
     requestAnimationFrame(() => rows.current?.querySelector('button')?.focus({ preventScroll: true }));
   }
   const tools = (
@@ -792,6 +826,16 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       <SearchBox
         id={history ? 'hFind' : 'rgQuery'}
         label={searches[m]}
+        onFocus={() => {
+          if (atlas && isStacked()) requestAnimationFrame(showList);
+        }}
+        onSubmit={() => {
+          const el = root.current;
+          if (!el || !isStacked()) return;
+          const header = el.querySelector('.atlasTitle');
+          const y = rows.current.getBoundingClientRect().top - el.getBoundingClientRect().top;
+          el.scrollTop += y - (header?.offsetHeight || 0);
+        }}
         value={s.q}
         change={(q) => change({ q })}
       />
@@ -1090,6 +1134,14 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           {atlas && (
             <div className="atlasTitle atlasOnly">
               <h2>Места на карте</h2>
+              <button
+                className="mobileJump"
+                aria-controls={pastMap ? 'rgScene' : 'rgRows'}
+                onClick={pastMap ? jumpToMap : jumpToList}
+              >
+                <Icon name={pastMap ? 'map' : 'list-ordered'} />
+                {pastMap ? 'К карте' : 'Список'} · {fmt(n)}
+              </button>
               <span id="placeCount" className="sr" role="status" aria-label="Количество мест">
                 {fmt(n)}
               </span>
@@ -1113,7 +1165,8 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                   <circle cx="8.5" cy="7" r="2.5" />
                   <circle cx="15.5" cy="17" r="2.5" />
                 </svg>
-                Фильтры
+                <span className="filterTitle">Фильтры</span>
+                {expanded && <span className="filterDone">Готово</span>}
                 {extraFilters ? ' · ' + extraFilters : ''}
               </button>
             </div>
@@ -1314,11 +1367,15 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             </div>
             {atlas && (
               <div className="mapActions" role="group" aria-label="Карты и обозначения">
+                <button id="atlasStories" aria-label="Фотоистории Воронежа" onClick={() => openMap()}>
+                  <Icon name="images" />
+                  <span>Фото<span className="storySuffix">истории</span></span>
+                </button>
                 <button id="atlasPlans" aria-label="Исторические карты" onClick={() => openMap('plans')}>
                   <Icon name="layers" />
                   <span><span className="mapsPrefix">Исторические </span>карты</span>
                 </button>
-                <button id="mapKey" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
+                <button id="mapKey" aria-label="Легенда" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
                   <Icon name="map" />
                   Легенда
                 </button>
@@ -1347,7 +1404,10 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
           <div id="rgLegend" className={atlas && n > 0 && !clear ? 'quietLegend' : undefined} />
           {atlas && wide && (
             <div className="pilotMapActions">
-              <button id="listReturn" onClick={toggleMap}>
+              <button id="listReturn" onClick={() => {
+                toggleMap();
+                requestAnimationFrame(jumpToList);
+              }}>
                 <Icon name="list-ordered" />К списку · {fmt(n)}
               </button>
               {!groupList && <CompareButton focus={s.focus} items={listItems} />}

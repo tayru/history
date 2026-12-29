@@ -106,7 +106,7 @@ export function mountRegion(
   }
   here.onclick = () => {
     const items = visiblePlaces();
-    if (items.length) drillInto(items);
+    if (items.length) drillInto(items, 'viewport');
   };
   let stackPending = atlas && subset && !focus;
   function dismissStack() {
@@ -973,13 +973,14 @@ export function mountRegion(
       if (legend.textContent !== caption) legend.textContent = caption;
     }
     if (atlas && !moving && !motion) {
-      const n =
+      const visible =
         userAdjusted && !subset && !focus && walkStep === null && nodes.length > 1
-          ? visiblePlaces().length
-          : 0;
-      here.hidden = !n || n === nodes.length;
+          ? visiblePlaces()
+          : null;
+      here.hidden = !visible?.length || visible.length === nodes.length;
       if (!here.hidden) {
-        const label = 'Показать в списке · ' + fmt(n);
+        // Count a complex only once when its buildings are already in the list.
+        const label = (national ? 'Показать в списке · ' : 'Места на экране · ') + fmt(placesFor(visible).length);
         if (here.textContent !== label) here.textContent = label;
         here.title = 'Показать эти места списком';
       }

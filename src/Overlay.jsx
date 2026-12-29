@@ -9,6 +9,7 @@ import { ProjectAuthor, SupportFooter } from './SupportFooter';
 import { useState, useRef, useMemo, useLayoutEffect } from 'react';
 import { eras, arms } from './eras';
 import { EraBadge, RecordDates } from './Era';
+import { storyView } from './storyAlbum';
 import { search, labels } from './search';
 import { StreetLink } from './StreetLink';
 import { streetPlaces, streetQuery, streetName } from './street.mjs';
@@ -61,6 +62,7 @@ import {
   ObjectLink,
   Refs,
   Select,
+  usePhotoSwipe,
 } from './ui';
 import { Row, Record } from './Records';
 import { Reading } from './Gallery';
@@ -120,10 +122,16 @@ function Finder() {
       const terms = lite(q).split(' ');
       const score = (f) =>
         terms.filter((t) =>
-          lite([f[2], f[3], credits[f[0]]?.[0], periods[f[1]], material(f)].join(' ')).includes(t)
+          lite([f[2], f[3], x.record ? f[4].author : credits[f[0]]?.[0], periods[f[1]], material(f)].join(' ')).includes(t)
         ).length;
       const best = x.frames.slice().sort((a, b) => score(b) - score(a))[0];
-      return show('story', { p: x, i: x.frames.indexOf(best) });
+      const i = x.frames.indexOf(best);
+      if (x.record) return show('full', {
+        title: x.title,
+        start: i,
+        views: x.frames.map((_, index) => storyView(x, index)),
+      });
+      return show('story', { p: x, i });
     }
     show('found', { m, x, title });
   }
@@ -1008,16 +1016,41 @@ function ViewCaption({ view }) {
   const { date, url, author, license, terms } = view.photo;
   return (
     <span className="src">
-      {view.title} · {date}
+      {view.title} · {date}<br />
       <PhotoCredit credit={[author, license, terms]} url={url} />
     </span>
   );
 }
 
-function OldViewReader({ views, start }) {
+function ArchiveImage({ src, title, swipe }) {
+  const [status, setStatus] = useState('loading');
+  useLayoutEffect(() => {
+    if (status !== 'loading') return;
+    const timeout = setTimeout(() => setStatus('failed'), 30000);
+    return () => clearTimeout(timeout);
+  }, [status]);
+  if (status === 'failed') return (
+    <div className="viewerMessage" role="status">
+      Не удалось загрузить снимок
+      <button onClick={() => setStatus('loading')}>Повторить</button>
+    </div>
+  );
+  return (
+    <img {...swipe} src={src} alt={title} draggable={false} aria-busy={status === 'loading'}
+      onLoad={() => setStatus('ready')} onError={() => setStatus('failed')} />
+  );
+}
+
+function OldViewReader({ views, start, onFrame }) {
   const [index, setIndex] = useState(start);
   const view = views[index];
+  const previous = useRef(start);
+  useLayoutEffect(() => {
+    if (previous.current !== index) onFrame?.(index);
+    previous.current = index;
+  }, [index, onFrame]);
   const move = (step) => setIndex((i) => (i + step + views.length) % views.length);
+  const swipe = usePhotoSwipe(move, views.length > 1);
   useLayoutEffect(() => {
     function onKey(e) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
@@ -1030,12 +1063,12 @@ function OldViewReader({ views, start }) {
   }, [views]);
   return (
     <section className="oldReader">
-      <div className="oldReaderNav">
+      <div className="oldReaderNav" hidden={views.length < 2}>
         <Button name="chevron-left" label="Предыдущий вид" onClick={() => move(-1)} />
         <span aria-live="polite">{index + 1} из {views.length}</span>
         <Button name="chevron-right" label="Следующий вид" onClick={() => move(1)} />
       </div>
-      <img key={view.key} src={view.src} alt={view.title} draggable={false} />
+      <ArchiveImage key={view.key} src={view.src} title={view.title} swipe={swipe} />
       <ViewCaption key={'credit-' + view.key} view={view} />
     </section>
   );
@@ -1317,10 +1350,10 @@ export function Overlay({ item }) {
       )}
       {type === 'story' && <Story {...item} />}
       {type === 'compare' && <Comparison {...item} />}
-      {type === 'full' && item.views && <OldViewReader views={item.views} start={item.start} />}
+      {type === 'full' && item.views && <OldViewReader views={item.views} start={item.start} onFrame={item.onFrame} />}
       {type === 'full' && !item.views && (
         <>
-          <Picture f={f} />
+          <ArchiveImage key={f[0]} src={photos[f[0]].url} title={f[3]} />
           <Credit f={f} />
         </>
       )}

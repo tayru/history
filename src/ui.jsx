@@ -1,4 +1,4 @@
-import { useState, createContext, useContext, useLayoutEffect, useRef } from 'react';
+import { useState, createContext, useContext, useLayoutEffect, useRef, useCallback } from 'react';
 import { icons, places, photos, credits, cardNotes } from './data';
 import { archiveCredit, displayAuthor, editionNote, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
@@ -231,12 +231,57 @@ export function ObjectLink({ id, children }) {
     </button>
   );
 }
-export function SearchBox({ id, label, value, change, placeholder = label }) {
+// Only claim horizontal swipes. Leave vertical scrolling and pinch zoom to the browser.
+export function usePhotoSwipe(move, enabled) {
+  const start = useRef(null);
+  // Chrome can consume the next tap to stop an inertial scroll. React's touch
+  // listeners are passive, so cancel only the horizontal drag on the photo.
+  const bind = useCallback((el) => {
+    if (!el) return;
+    function drag(e) {
+      const first = start.current;
+      if (!first || e.touches.length !== 1 || !e.cancelable) return;
+      const dx = Math.abs(e.touches[0].clientX - first.clientX);
+      const dy = Math.abs(e.touches[0].clientY - first.clientY);
+      if (dx > 8 && dx > dy * 1.5) e.preventDefault();
+    }
+    el.addEventListener('touchmove', drag, { passive: false });
+    return () => el.removeEventListener('touchmove', drag);
+  }, []);
+  return {
+    ref: enabled ? bind : null,
+    onTouchStart(e) {
+      start.current = enabled && e.touches.length === 1 ? e.touches[0] : null;
+    },
+    onTouchCancel() {
+      start.current = null;
+    },
+    onTouchEnd(e) {
+      const first = start.current;
+      start.current = null;
+      if (!first || e.touches.length || !enabled) return;
+      const dx = e.changedTouches[0].clientX - first.clientX;
+      const dy = e.changedTouches[0].clientY - first.clientY;
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        move(dx < 0 ? 1 : -1);
+      }
+    },
+  };
+}
+
+export function SearchBox({ id, label, value, change, placeholder = label, onFocus, onSubmit }) {
   return (
     <label>
       <Icon name="search" />
       <input
         type="search"
+        enterKeyHint="search"
+        onFocus={onFocus}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing || !matchMedia('(pointer: coarse)').matches) return;
+          event.currentTarget.blur();
+          onSubmit?.();
+        }}
         autoComplete="off"
         id={id}
         aria-label={label}

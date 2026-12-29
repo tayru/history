@@ -6,9 +6,7 @@ import {
   onPilot,
   fmt,
   areaLabel,
-  allFrames,
   extraFrames,
-  places,
   credits,
   outside,
   archiveUrl,
@@ -19,9 +17,10 @@ import {
   dataIndex,
   photoObjects,
 } from './data';
+import { stories, storyFrames, storyView, counts } from './storyAlbum';
 import { EraBadge } from './Era';
 import { useApp, Button, Select, Link, Picture, SearchBox, PhotoCredit, Icon } from './ui';
-export function Timeline({ children }) {
+export function Timeline({ children, counts }) {
   const { period, setPeriod } = useApp();
   const ref = useRef(),
     [scroll, setScroll] = useState({});
@@ -41,19 +40,23 @@ export function Timeline({ children }) {
         r.scrollLeft += e.deltaY;
       }
     }
-    const observer = new ResizeObserver(update);
+    const el = r.querySelector(`[data-period="${period}"]`);
+    function centerPeriod() {
+      if (el) r.scrollLeft = el.offsetLeft - r.offsetLeft - (r.clientWidth - el.offsetWidth) / 2;
+      update();
+    }
+    const observer = new ResizeObserver(centerPeriod);
     observer.observe(r);
     r.addEventListener('scroll', update);
     r.addEventListener('wheel', wheel, { passive: false });
-    const el = r.children[period - 1];
-    r.scrollLeft = el ? el.offsetLeft - r.offsetLeft - (r.clientWidth - el.offsetWidth) / 2 : 0;
-    update();
+    if (!el) r.scrollLeft = 0;
+    centerPeriod();
     return () => {
       observer.disconnect();
       r.removeEventListener('scroll', update);
       r.removeEventListener('wheel', wheel);
     };
-  }, [period, !!children]);
+  }, [period, !!children, counts]);
   function move(d) {
     ref.current.scrollBy({ left: d * ref.current.clientWidth * 0.77 });
   }
@@ -78,14 +81,16 @@ export function Timeline({ children }) {
             onClick={() => move(-1)}
           />
           <div id="rail" ref={ref}>
-            {periods.slice(1).map((text, i) => (
+            {periods.slice(1).map((text, i) => counts && !counts[i + 1] ? null : (
               <button
                 key={text}
                 data-period={i + 1}
+                title={counts ? text + ' · Снимков ' + counts[i + 1] : undefined}
                 aria-pressed={i + 1 === period}
                 onClick={() => setPeriod(i + 1)}
               >
                 {text}
+                {counts && <small className="storyCount">{counts[i + 1]}</small>}
               </button>
             ))}
           </div>
@@ -207,6 +212,9 @@ export function Gallery() {
   const { period, setPeriod, show, gallery, setGallery, openMap } = useApp();
   const { tab = 'frames', pairsOnly = false, sort = 'asc', area = '', kind = '' } = gallery;
   const q = gallery.query || '';
+  useLayoutEffect(() => {
+    document.getElementById('gallery').scrollTop = 0;
+  }, [period]);
   const isWiki = tab === 'wiki',
     frames = tab === 'frames';
   function set(patch) {
@@ -229,7 +237,7 @@ export function Gallery() {
                 : o.district === area)) &&
           match(dataIndex.get(o) + ' ' + lite([o.image, o.streetAliases].join(' ')))
       )
-    : (frames ? allFrames.concat(extraFrames) : allFrames).filter(({ p, f }) => {
+    : (frames ? storyFrames.concat(extraFrames) : storyFrames).filter(({ p, f }) => {
         if ((period && f[1] !== period) || (!frames && seen.has(p.id))) return false;
         if (
           !match(
@@ -242,7 +250,7 @@ export function Gallery() {
                 f[3],
                 f[6],
                 material(f),
-                credits[f[0]]?.[0],
+                p.record ? f[4].author : credits[f[0]]?.[0],
                 periods[f[1]],
               ].join(' ')
             )
@@ -253,7 +261,20 @@ export function Gallery() {
         return true;
       });
   if (frames) rows.sort((a, b) => (yearKey(a.f) - yearKey(b.f)) * (sort === 'asc' ? 1 : -1));
-  const total = isWiki ? wiki.length : frames ? allFrames.length + extraFrames.length : places.length;
+  const total = isWiki ? wiki.length : frames ? storyFrames.length + extraFrames.length : stories.length;
+  const firstStory = !isWiki && rows.find(row => !row.extra);
+  function openTile(p, f, i, extra) {
+    if (extra) return show('extra', { f });
+    if (!p.record) return show('story', { p, i });
+    if (!frames) return openMap('', p, i);
+    const indices = p.frames.map((_, index) => index)
+      .filter(index => !period || p.frames[index][1] === period);
+    show('full', {
+      title: p.title,
+      start: indices.indexOf(i),
+      views: indices.map(index => storyView(p, index)),
+    });
+  }
   function reset() {
     set({ pairsOnly: false, query: '', area: '', kind: '' });
     setPeriod(0);
@@ -264,8 +285,8 @@ export function Gallery() {
         <div className="wrap">
           <div className="heading">
             <h2 id="heading">Фотоархив</h2>
-            {!isWiki && (
-              <button id="storyMap" onClick={() => openMap()}>
+            {firstStory && (
+              <button id="storyMap" onClick={() => q ? openMap('', firstStory.p, firstStory.i) : openMap()}>
                 <Icon name="map" /> Фотоистории на карте
               </button>
             )}
@@ -288,7 +309,10 @@ export function Gallery() {
                   id={id === 'wiki' ? 'wikiTab' : undefined}
                   data-catalog={id}
                   aria-pressed={tab === id}
-                  onClick={() => set({ tab: id })}
+                  onClick={() => {
+                    if (id === 'places' && period && !counts[period]) setPeriod(0);
+                    set({ tab: id });
+                  }}
                 >
                   {t}
                   {id === 'wiki' && <span>{fmt(wiki.length)}</span>}
@@ -329,18 +353,20 @@ export function Gallery() {
             <div id="grid">
               {rows.map(({ p, f, i, extra }) => (
                 <article
-                  key={f[0]}
+                  key={extra ? "extra-" + f[0] : p.id + ":" + i}
                   className={'tile ' + (extra || [75, 77, 78].includes(f[0]) ? 'art' : '')}
                 >
                   <button
                     data-read={p.id}
                     data-extra={extra ? f[0] : undefined}
-                    onClick={() => (extra ? show('extra', { f }) : show('story', { p, i }))}
+                    onClick={() => openTile(p, f, i, extra)}
                   >
-                    <Picture f={f} />
+                    {p.record
+                      ? <img loading="lazy" decoding="async" src={f[0]} alt={f[3]} />
+                      : <Picture f={f} />}
                     <span className="tag">{f[2]}</span>
                     <h3>{p.title}</h3>
-                    {!frames && <EraBadge value={photoObjects.get(p.id)?.era} />}
+                    {!frames && <EraBadge value={(p.record || photoObjects.get(p.id))?.era} />}
                     <span className="caption">{frames ? (extra ? f[4] : f[3]) : p.address}</span>
                   </button>
                 </article>
@@ -362,7 +388,7 @@ export function Gallery() {
           )}
         </div>
       </section>
-      {!isWiki && <Timeline />}
+      {!isWiki && <Timeline counts={frames ? undefined : counts} />}
     </>
   );
 }

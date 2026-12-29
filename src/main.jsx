@@ -27,6 +27,7 @@ import './adaptive.css';
 import './street.css';
 import './edition.css';
 import './atlas-ui.css';
+import './voronezh-mobile.css';
 
 // Offline and local previews keep both catalogues in a single document.
 const separateVoronezh =
@@ -107,6 +108,12 @@ function Booking({ failed, retry, cancel }) {
     </div>
   );
 }
+function clearPlanParams() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('plans')) return;
+  for (const key of ['plans', 'blend', 'amount', 'right', 'tram']) url.searchParams.delete(key);
+  history.replaceState(history.state, '', url);
+}
 function App() {
   const [pilotLoad, setPilotLoad] = useState(null);
   const requestId = useRef(0);
@@ -140,6 +147,8 @@ function App() {
   const [sharedMap, setSharedMap] = useState(() =>
     window.location.hash.startsWith('#vrn=') ? window.location.hash : ''
   );
+  const activeSharedMap = useRef(sharedMap);
+  activeSharedMap.current = sharedMap;
   const [mode, setMode] = useState(startPlans ? 'map' : 'atlas'),
     [directory, setDirectory] = useState('atlas'),
     [request, send] = useState(null);
@@ -185,18 +194,21 @@ function App() {
         return;
       const hash = window.location.hash;
       if (hash.startsWith('#vrn=')) {
-        preferredMap.current = false;
-        setEmpire(false);
-        setMode('atlas');
-        setDirectory('atlas');
-        setSharedMap(hash);
-        send(null);
+        // Closing a dialog on the same shared view must not eject the user from the gallery.
+        if (hash !== activeSharedMap.current || wasNational.current) {
+          preferredMap.current = false;
+          setEmpire(false);
+          setMode('atlas');
+          setDirectory('atlas');
+          setSharedMap(hash);
+          send(null);
+        }
       } else if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
         const national = !voronezhOnly && (!hash || hash.startsWith('#region='));
         preferredMap.current = national;
         setEmpire(national);
         if (national) setRoute(readRoute(hash));
-        if (national || wasNational.current) {
+        if (national || wasNational.current || (activeSharedMap.current && !linked.length)) {
           setSharedMap('');
           setMode('atlas');
           setDirectory('atlas');
@@ -274,11 +286,7 @@ function App() {
     setMode('atlas');
     setDirectory('atlas');
     send(null);
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('plans')) {
-      url.searchParams.delete('plans');
-      history.replaceState(history.state, '', url);
-    }
+    clearPlanParams();
     if (national) changeRoute(readRoute(mapLink({ id: code, view })));
     else if (window.location.hash !== '#voronezh') history.pushState(null, '', '#voronezh');
   }
@@ -298,13 +306,7 @@ function App() {
   function go(mode, params) {
     if (mode === 'atlas' && params) preferredMap.current = false;
     setEmpire(mode === 'atlas' && preferredMap.current);
-    if (startPlans) {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get('plans') === requestedPlan) {
-        url.searchParams.delete('plans');
-        history.replaceState(history.state, '', url);
-      }
-    }
+    if (startPlans) clearPlanParams();
     clearOverlays();
     setMode(mode);
     if (['atlas', 'region', 'history'].includes(mode)) {
@@ -426,12 +428,15 @@ function App() {
   function locate(point, togglePin = false) {
     go('atlas', { point, togglePin });
   }
-  function select(p, i) {
+  function select(p, i, keepViewer = false) {
     setLocation({ p, i });
-    clearOverlays();
+    if (!keepViewer) clearOverlays();
   }
-  function openMap(action = '', p = location.p || places[0], i = location.i) {
-    if (period && p.frames[i][1] !== period) setPeriod(0);
+  function openMap(action = '', story, index = 0) {
+    const p = story || location.p || places[0];
+    const i = story ? index : location.i;
+    // A selected image takes precedence. Opening the gallery map keeps its decade.
+    if (story && period && p.frames[i]?.[1] !== period) setPeriod(0);
     setLocation({ action, p, i });
     go('map');
     if (action === 'walk') show('walk');
@@ -484,7 +489,10 @@ function App() {
         setSearchState,
       }}
     >
-      <a className="skip" href="#content">
+      <a className="skip" href="#content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById('content').focus();
+      }}>
         Перейти к содержанию
       </a>
       <header className={empire ? 'nationHead' : 'pilotHead'}>

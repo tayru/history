@@ -3,7 +3,7 @@ import { cpSync, copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'nod
 import { resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { regionalPreview } from './regional-preview.mjs';
+import { regionalPage, regionalPreview } from './regional-preview.mjs';
 import { prepareCatalogue } from './src/catalogue.mjs';
 
 const root = resolve('dist/voronezh');
@@ -33,13 +33,13 @@ const { cat } = prepareCatalogue(archive, shell.images);
 assert.deepEqual(cat.map(o => o.id), [...visible]);
 assert.deepEqual(new Set(cat.flatMap(o => (o.inspection || []).map(v => v.src))), new Set(photos.keys()));
 assert.ok(!gunzipSync(output).includes('regional-review/'));
-shell.archive = 'voronezh.gz?v=' + createHash('sha256').update(output).digest('hex').slice(0, 16);
+const archiveUrl = 'voronezh.gz?v=' + createHash('sha256').update(output).digest('hex').slice(0, 16);
 shell.pilotInfo.regionalPhotos = true;
 const dir = mkdtempSync(resolve('dist/regional-site-'));
 cpSync(root, dir, {recursive:true});
 mkdirSync(resolve(dir,'heritage-photos'));
 for (const [file, path] of photos) copyFileSync(path, resolve(dir,file));
 writeFileSync(resolve(dir,'voronezh.gz'), output);
-writeFileSync(resolve(dir,'index.html'), html.replace(raw, () => JSON.stringify(shell).replaceAll('<', '\\u003c')));
+writeFileSync(resolve(dir,'index.html'), regionalPage(html, raw, shell, archiveUrl));
 writeFileSync('dist/regional-site-path.txt', dir);
 console.log({dir, places: cat.length, photos: photos.size});

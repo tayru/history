@@ -119,6 +119,7 @@ const services = {
   arms: 'eagle.svg',
   Dialog: ({ children }) => children,
   Button: empty,
+  usePhotoSwipe: () => ({}),
 };
 const mod = {};
 const history = { state: {} };

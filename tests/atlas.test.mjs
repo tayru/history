@@ -187,7 +187,7 @@ test('Автономный атлас в браузере', async (t) => {
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
   assert.equal(await n(), visible.filter((o) => o.archive || o.regionArchive || o.imperialPhotos?.length).length);
   await page.locator('.pilotShortcuts button').filter({ hasText: 'Архивные фото' }).click();
-  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 3);
   assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('#atlasOptions');
   await click('#discoverPlaces');
@@ -235,7 +235,9 @@ test('Автономный атлас в браузере', async (t) => {
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
   await click('#storyMap');
-  assert.equal(await page.locator('.pin').count(), 25);
+  // The offline build adds the dated monastery view to the 25 curated stories.
+  assert.equal(await page.locator('.pin').count(), 26);
+  assert.equal(await page.locator('.pin[aria-label*="Митрофановский монастырь"]').count(), 1);
   const photoPin = page.locator('.pin:not(.dot):not([aria-pressed=true]) img').first();
   await photoPin.hover();
   const initial = await photoPin.boundingBox();
@@ -342,7 +344,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-action=endwalk]');
   await click('.backAtlas');
   await click('nav [data-nav=photos]');
-  assert.equal(await page.locator('.tile').count(), 68);
+  assert.equal(await page.locator('.tile').count(), 71);
   assert.equal(await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count(), 21);
   await click('#rail [data-period="6"]');
   assert.ok((await page.locator('#external a[href^="https://commons.wikimedia.org/"]').count()) > 0);
@@ -351,7 +353,7 @@ test('Автономный атлас в браузере', async (t) => {
   await click('dialog [data-openobj]');
   await close();
   await click('[data-catalog=places]');
-  assert.equal(await page.locator('.tile').count(), 25);
+  assert.equal(await page.locator('.tile').count(), 26);
   await click('#wikiTab');
   await click('#paired');
   assert.match(await page.innerText('#matchCount'), new RegExp('15 из ' + mappedIds.size + '$'));
@@ -438,7 +440,7 @@ test('Автономный атлас в браузере', async (t) => {
   await page.click('.epochPicker button[value="Дореволюционный"]');
   await click('.epochPicker button[value=""]');
   assert.equal(await n(), mappedIds.size);
-  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 3);
   assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('#mapKey');
   assert.equal(await page.innerText('dialog .about h2'), 'Как читать карту');
@@ -520,12 +522,16 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.locator('.searchFullCatalog').count(), 0);
   assert.equal(await page.locator('[data-rid="' + withoutPoint[0] + '"]').count(), 0);
   await click('#rgClear:visible, #clearCompact:visible');
-  assert.equal(await page.locator('.mapActions button:visible').count(), 2);
+  assert.equal(await page.locator('.mapActions button:visible').count(), 3);
   assert.equal(await page.locator('.layerMenu, #streetNames').count(), 0);
   await click('nav [data-nav=photos]');
   await click('#storyMap');
-  await click('[data-period="5"]');
+  // Only periods with photos are selectable. The offline edition has no 1940s previews.
+  assert.equal(await page.locator('#rail [data-period="5"]').count(), 0);
+  await click('#rail [data-period="1"]');
+  assert.equal(await page.locator('.pin').count(), 1);
   await click('#all');
+  assert.equal(await page.locator('.pin').count(), 26);
   await click('.backAtlas');
   assert.deepEqual(errors, []);
 });

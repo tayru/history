@@ -1,10 +1,10 @@
-import {onPilot} from './data';
+import { stories } from './storyAlbum';
 import { atlasYear } from './period.mjs';
 import {
   lite,
   renames,
   events,
-  places,
+  onPilot,
   credits,
   periods,
   material,
@@ -35,7 +35,7 @@ function add(m, x, title, sub, extra = '', alias = '') {
   entries.push({ m, x, title, sub, index, head: lite(title), alias: lite(alias), id: entries.length });
 }
 onPilot(() => {
-for (const p of places)
+for (const p of stories)
   add(
     'photos',
     p,
@@ -45,9 +45,9 @@ for (const p of places)
       p.lead,
       p.p1,
       p.p2,
-      ...p.frames.flatMap((f) => [f[2], f[3], material(f), credits[f[0]]?.[0], periods[f[1]]]),
+      ...p.frames.flatMap((f) => [f[2], f[3], material(f), p.record ? f[4].author : credits[f[0]]?.[0], periods[f[1]]]),
     ].join(' '),
-    photoObjects.get(p.id)?.streetAliases || ''
+    (p.record || photoObjects.get(p.id))?.streetAliases || ''
   );
 for (const { f } of extraFrames) add('photos', f, f[3], f[2], [f[4], f[6], material(f)].join(' '));
 // For equal search ranks, show the whole street before individual house numbers.

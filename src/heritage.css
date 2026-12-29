@@ -1046,6 +1046,11 @@ dialog.photoViewer {
   color: #fff;
   text-align: center;
 }
+dialog.full .viewerMessage {
+  position: static;
+  min-height: max(160px, 48dvh);
+  padding: 48px 20px 20px;
+}
 span.viewerMessage {
   pointer-events: none;
   animation: viewerDelay 0.35s step-end;
@@ -2386,3 +2391,43 @@ dialog.sheetDialog .sheetFull img {
  }
  @keyframes atlasLoading {from{opacity:.55}to{opacity:1}}
 }
+
+@container (max-width: 720px) {
+  .atlas .mapActions .mapsPrefix, .atlasScope .scopePrefix, .atlasScope .areaPrefix { display: none; }
+  .atlas .mapActions #atlasPlans > span::first-letter, .atlasScope #whole > span::first-letter { text-transform: uppercase; }
+  .atlas .atlasBar button { padding-inline: 6px; }
+}
+@container (max-width: 420px) {
+  #region.atlas .atlasBar .mapActions #mapKey { font-size: 0; gap: 0; }
+  .atlas .mapActions #mapKey svg { display: block; }
+}
+#card .storyFrames {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: #182129e6;
+  color: white;
+  border-radius: 5px;
+  white-space: nowrap;
+  font: 600 12px/1.2 system-ui;
+}
+#card .storyFrames button { width: 36px; height: 36px; color: inherit; justify-content: center; }
+#card .storyFrames button:hover { background: #ffffff24; }
+#card .storyFrames svg { width: 17px; }
+#card .actions { flex-wrap: wrap; }
+#rail .storyCount { margin-left: 4px; font-size: 11px; opacity: .8; }
+#rail button:has(.storyCount) { min-width: max-content; padding-inline: 8px; }
+@media (max-width: 480px) {
+  #card .storyFrames button { width: 28px; }
+  #card .storyFrames { font-size: 10px; }
+}
+
+@container (max-width: 325px) {
+  #region.atlas .atlasBar button { padding-inline: 3px; }
+}
+
+#card .storySource { display: block; font-size: 11px; line-height: 1.3; color: #705432; }
+#card .storySource a { text-decoration: underline; }

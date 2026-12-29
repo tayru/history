@@ -18,6 +18,7 @@ export function mountCity(
   let W,
     H,
     mobile,
+    pinWidth, pinHeight,
     S = 0,
     X,
     Y,
@@ -38,7 +39,10 @@ export function mountCity(
     const m = $('mapView');
     W = m.clientWidth;
     H = m.clientHeight;
-    mobile = W <= 900;
+    const sideCard = getComputedStyle($('card')).getPropertyValue('--side-card') === '1';
+    mobile = W <= 900 && !sideCard;
+    pinWidth = sideCard || W <= 700 ? 50 : mobile ? 58 : 76;
+    pinHeight = sideCard || W <= 700 ? 39 : mobile ? 46 : 58;
     const b = $('timebar').offsetTop - (mobile && !$('card').hidden ? $('card').offsetHeight + 10 : 0);
     originX = mobile ? W * 0.49 : (W + ($('card').hidden ? 0 : $('card').offsetWidth)) / 2;
     originY = (b + 76) / 2;
@@ -80,22 +84,20 @@ export function mountCity(
     Y += (y - clamp(y, my, 2 * originY - my)) / S;
     draw();
   }
-  // Only slider changes may reuse the backdrop. A tile, resize or camera
-  // update always wins, even when it arrives in the same animation frame.
-  let backdrop = null, overlayOnly = false;
+  // Only a slider change requests a cached base. Invalidating the old image
+  // must not discard that request when two updates share one animation frame.
+  let backdrop = null, cacheRequested = false;
   // Don't synchronously unpack the entire city centre on the first wheel
   // tick across the overview boundary. Keep an existing detail view intact.
   let overview = false, detailTimer;
   const detailScale = 2.1;
   function draw() {
-    overlayOnly = false;
     backdrop = null;
     if (!frame) frame = requestAnimationFrame(paint);
   }
   function drawOverlay() {
-    if (frame) return;
-    overlayOnly = true;
-    frame = requestAnimationFrame(paint);
+    cacheRequested = true;
+    if (!frame) frame = requestAnimationFrame(paint);
   }
   function paint() {
     frame = 0;
@@ -106,9 +108,9 @@ export function mountCity(
     if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
     if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const cacheBase = overlayOnly && hidden && sheet?.im?.naturalWidth && !checkBounds &&
+    const cacheBase = cacheRequested && hidden && sheet?.im?.naturalWidth && !checkBounds &&
       !fitOnLoad && cv.width * cv.height <= 5_000_000;
-    overlayOnly = false;
+    cacheRequested = false;
     if (cacheBase && backdrop?.canvas.width === cv.width &&
       backdrop.canvas.height === cv.height && backdrop.scale === d) {
       ctx.save();
@@ -130,7 +132,7 @@ export function mountCity(
         v = (y * a - x * b) / det;
       // A city-wide view can shrink an earlier plan to a thumbnail.
       fitOnLoad =
-        S < fitScale() * 0.45 ||
+        S < fitScale() * (H < 480 ? 0.85 : 0.45) ||
         u < 0 ||
         u > 1000 ||
         v < 0 ||
@@ -288,7 +290,7 @@ export function mountCity(
     if (hidden) return;
     paintWalk();
     const toolbarRect = toolbar.getBoundingClientRect(),
-      top = cv.getBoundingClientRect().top;
+      { top, left } = cv.getBoundingClientRect();
     const placed = [];
     const layout = [W, H, S].join('/');
     if (layout !== pinLayout) {
@@ -299,8 +301,8 @@ export function mountCity(
       const p = el.p,
         x = sx(p.x),
         y = sy(p.y),
-        w = mobile ? (W <= 700 ? 50 : 58) : 76,
-        h = mobile ? (W <= 700 ? 39 : 46) : 58;
+        w = pinWidth,
+        h = pinHeight;
       const candidates = [
         [0, 0],
         [-0.65, -4],
@@ -318,8 +320,8 @@ export function mountCity(
         if (cy < h / 2 + 6 || cx < w / 2 + 6 || cx > W - w / 2 - 6) return false;
         if (
           cy - h / 2 < toolbarRect.bottom - top + 6 &&
-          cx + w / 2 > toolbarRect.left - 8 &&
-          cx - w / 2 < toolbarRect.right + 8
+          cx + w / 2 > toolbarRect.left - left - 8 &&
+          cx - w / 2 < toolbarRect.right - left + 8
         )
           return false;
         if (placed.some(([a, b]) => Math.abs(a - cx) < w + 12 && Math.abs(b - cy) < h + 10))
@@ -474,17 +476,31 @@ export function mountCity(
     if (['+', '='].includes(e.key)) zoom(1.38);
     if (e.key === '-') zoom(1 / 1.38);
   };
-  const unsubscribe = watchTiles(draw);
+  const unsubscribe = watchTiles(() => {
+    // When a delayed tile arrives mid-comparison, refresh the snapshot too.
+    if (backdrop) cacheRequested = true;
+    draw();
+  });
+  const sheetTimers = new Set();
   function loadSheet(sheet, plan) {
     if (!sheet || sheet.im?.naturalWidth) return;
     const im = sheet.failed || !sheet.im ? new Image() : sheet.im;
     sheet.failed = false;
     sheet.im = im;
-    im.onload = draw;
-    im.onerror = () => {
-      sheet.failed = true;
+    const finish = (failed) => {
+      clearTimeout(timer);
+      sheetTimers.delete(timer);
+      im.onload = im.onerror = null;
+      sheet.failed = failed;
       draw();
     };
+    const timer = setTimeout(() => {
+      finish(true);
+      im.removeAttribute('src');
+    }, 30000);
+    sheetTimers.add(timer);
+    im.onload = () => finish(false);
+    im.onerror = () => finish(true);
     if (!im.src) im.src = photos[plan].url;
   }
   loadSheet(sheet, plan);
@@ -573,12 +589,12 @@ export function mountCity(
     }
     reveal(current);
   }
-  const observer = new ResizeObserver(() => {
-    if (root.clientWidth === W && root.clientHeight === H) return;
-    resize(false);
-  });
+  const observer = new ResizeObserver(() => resize(false));
   observer.observe(root);
+  observer.observe($('card'));
+  observer.observe($('timebar'));
   function dispose() {
+    for (const timer of sheetTimers) clearTimeout(timer);
     clearTimeout(detailTimer);
     clearTimeout(busyTimer);
     $('cityBusy').hidden = true;

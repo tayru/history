@@ -215,8 +215,11 @@ function install(input) {
 let pending;
 export function loadPilot() {
   if (pilotReady) return Promise.resolve();
-  if (!pending)
-    pending = fetch(archive)
+  if (!pending) {
+    // Limit both connection time and stalled response bodies, including on mobile.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+    pending = fetch(archive, { signal: controller.signal, cache: 'no-cache' })
       .then(async (response) => {
         if (!response.ok) throw Error('HTTP ' + response.status);
         const bytes = new Uint8Array(await response.arrayBuffer());
@@ -228,13 +231,19 @@ export function loadPilot() {
               ).text()
             : strFromU8(zipped ? gunzipSync(bytes) : bytes);
         const input = JSON.parse(content);
-        if (!input.history?.catalog || !input.region?.catalog || !input.research?.dates)
-          throw Error('Некорректный архив Воронежа');
+        if (
+          !Array.isArray(input?.history?.catalog) || !Array.isArray(input.region?.catalog) ||
+          !input.research?.dates || !input.geo?.blocks || !input.pictures ||
+          !Array.isArray(input.photos?.places) || !input.photos.places.length ||
+          input.photos.places.some(p => !Array.isArray(p?.frames) || !p.frames.length)
+        ) throw Error('Некорректный архив Воронежа');
         install(input);
       })
       .finally(() => {
+        clearTimeout(timeout);
         pending = undefined;
       });
+  }
   return pending;
 }
 if (!archive) {

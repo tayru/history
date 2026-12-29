@@ -43,6 +43,7 @@ import {
   StoryLink,
   ObjectLink,
   PhotoCredit,
+  usePhotoSwipe,
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
 import { RecordDates, recordPeriods } from './Era';
@@ -408,8 +409,8 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
   const [zoom, setZoom] = useState(false);
   const [attempt, retry] = useState(0);
   const [status, setStatus] = useState('loading');
-  const touch = useRef(null),
-    viewport = useRef(null),
+  const swipe = usePhotoSwipe(move, !zoom && items.length > 1);
+  const viewport = useRef(null),
     anchor = useRef(null),
     drag = useRef(null);
   const photo = items[index];
@@ -485,23 +486,7 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
         />
         <Button name="x" label={closeLabel} onClick={close} />
       </div>
-      <div
-        className="viewerStage"
-        ref={viewport}
-        onTouchStart={(e) => {
-          touch.current = e.touches.length === 1 ? e.touches[0] : null;
-        }}
-        onTouchCancel={() => {
-          touch.current = null;
-        }}
-        onTouchEnd={(e) => {
-          if (!touch.current || zoom) return;
-          const dx = e.changedTouches[0].clientX - touch.current.clientX;
-          const dy = e.changedTouches[0].clientY - touch.current.clientY;
-          touch.current = null;
-          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) move(dx < 0 ? 1 : -1);
-        }}
-      >
+      <div className="viewerStage" ref={viewport}>
         {status === 'failed' ? (
           <div className="viewerMessage" role="status">
             Не удалось загрузить снимок
@@ -523,6 +508,7 @@ function PhotoViewer({ items, index, select, close, closeLabel = 'К карто�
             )}
             <button
               className="viewerImage"
+              {...swipe}
               aria-pressed={zoom}
               aria-label={zoom ? 'Уменьшить' : 'Увеличить'}
               onPointerDown={(e) => {
@@ -905,25 +891,9 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
     slides[snapshot?.slide] || slides.find((v) => !v.remote) || slides[0];
   const slide = slides.indexOf(cover);
   const preview = !!cover;
-  const swipe = useRef(null);
+  const swipe = usePhotoSwipe(stepPhoto, slides.length > 1);
   function stepPhoto(by) {
     if (slides.length > 1) setCoverSrc(slides[(slide + by + slides.length) % slides.length].src);
-  }
-  function finishSwipe(e) {
-    const start = swipe.current;
-    swipe.current = null;
-    if (!start || e.touches.length || slides.length < 2) return;
-    const dx = e.changedTouches[0].clientX - start.x;
-    const dy = e.changedTouches[0].clientY - start.y;
-    // A fast swipe can suppress the browser-generated click on the next tap.
-    if (Math.hypot(dx, dy) < 9 && e.timeStamp - start.time < 500 && e.cancelable) {
-      e.preventDefault();
-      open(cover.src);
-      return;
-    }
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    e.preventDefault();
-    stepPhoto(dx < 0 ? 1 : -1);
   }
   const scroll = useRef(null);
   useLayoutEffect(() => {
@@ -956,6 +926,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 data-multiple={slides.length > 1}
                 role="group"
                 aria-label="Фотографии объекта"
+                {...swipe}
                 onKeyDown={(e) => {
                   if (slides.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
                   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -965,12 +936,6 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                 }}
               >
                 <button
-                  onTouchStart={(e) => {
-                    const first = e.touches[0];
-                    swipe.current = e.touches.length === 1 ? { x: first.clientX, y: first.clientY, time: e.timeStamp } : null;
-                  }}
-                  onTouchEnd={finishSwipe}
-                  onTouchCancel={() => { swipe.current = null; }}
                   className="recordCover"
                   onClick={() => open(cover.src)}
                   aria-label="Увеличить фотографию"

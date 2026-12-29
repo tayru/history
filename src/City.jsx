@@ -1,9 +1,10 @@
 import { eras } from './eras';
 import { EraSymbol } from './Era';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { places, photoObjects, routeHints, routeStops, pairs, details, material } from './data';
+import { stories, counts, storyView } from './storyAlbum';
+import { photoObjects, routeHints, routeStops, pairs, details, material } from './data';
 import { mountCity } from './cityMap';
-import { useApp, Icon, Picture, Button, MapCredit } from './ui';
+import { useApp, Icon, Picture, Button, MapCredit, usePhotoSwipe } from './ui';
 import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
@@ -21,10 +22,12 @@ function planSettings(year) {
   const mode = search.get('blend');
   const comparison = mode === 'ink' || mode === 'split' ? mode : 'fade';
   const raw = search.get('amount');
+  const tram = search.get('tram');
   const other = Number(search.get('right'));
   const amount = /^\d{1,3}$/.test(raw) && Number(raw) <= 100 ? Number(raw) : null;
   return {
     comparison,
+    tram: year === 1989 && ['tram', 'trolley', 'scan'].includes(tram) ? tram : 'both',
     right: comparison === 'split' && other !== year && other !== 1989 && planChoices.includes(other) ? other : 0,
     alpha: comparison !== 'split' && amount !== null ? amount : defaultAlpha,
     edge: comparison === 'split' && amount !== null ? amount : defaultEdge,
@@ -226,6 +229,11 @@ function PlanBar({
     </div>
   );
 }
+function StoryImage({ frame }) {
+  return typeof frame[0] === 'string'
+    ? <img src={frame[0]} alt={frame[3]} draggable={false} />
+    : <Picture f={frame} />;
+}
 export function City() {
   const { go, period, setPeriod, show, location, select, walk, stack } = useApp();
   const engine = useRef();
@@ -238,7 +246,7 @@ export function City() {
   const [panel, setPanel] = useState(startPlans && !location.initialYear),
     [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
     [alpha, setAlpha] = useState(settings.alpha),
-    [tram, setTram] = useState('both'),
+    [tram, setTram] = useState(settings.tram),
     [comparison, setComparison] = useState(settings.comparison),
     [otherPlan, setRight] = useState(settings.right),
     [lastPlan, setLastPlan] = useState(location.initialYear || 1871),
@@ -251,9 +259,9 @@ export function City() {
   const right = split != null && plan !== 1989 && otherPlan !== plan ? otherPlan : 0;
   const filtered = walking
     ? routeStops
-    : places.filter((p) => !period || p.frames.some((f) => f[1] === period));
+    : stories.filter((p) => !period || p.frames.some((f) => f[1] === period));
   // Some periods in the gallery have links only and no map previews.
-  const list = filtered.length ? filtered : places;
+  const list = filtered.length ? filtered : stories;
   useLayoutEffect(() => {
     if (!filtered.length && period) setPeriod(0);
   }, [filtered.length, period, setPeriod]);
@@ -269,6 +277,14 @@ export function City() {
       ? location.i
       : first(p);
   const f = p.frames[i];
+  const record = p.record || photoObjects.get(p.id);
+  const frames = p.frames.map((_, index) => index)
+    .filter(index => walking || !period || p.frames[index][1] === period);
+  const framePos = frames.indexOf(i);
+  function shiftPhoto(delta) {
+    select(p, frames[(framePos + delta + frames.length) % frames.length]);
+  }
+  const swipe = usePhotoSwipe(shiftPhoto, !walking && frames.length > 1);
   function setPlan(year) {
     if (year && year === right) setRight(plan === 1989 ? 0 : plan);
     if (year && !alpha) setAlpha(defaultAlpha);
@@ -291,6 +307,11 @@ export function City() {
     setFolded(false);
     walking ? walk(routeStops.indexOf(x)) : select(x, first(x));
   }
+  useLayoutEffect(() => {
+    const card = root.current.querySelector('#card');
+    card.scrollTop = 0;
+    card.querySelector('.copy').scrollTop = 0;
+  }, [p, period]);
   const step = (d) =>
     choose(
       list[
@@ -323,14 +344,16 @@ export function City() {
       engine.current = null;
       view.current = dispose();
     };
-  }, [p, i, period, walking, plan, folded, hidden, tram, right]);
+  }, [p, period, walking, plan, folded, hidden, tram, right]);
   useLayoutEffect(() => {
     engine.current?.setAlpha(alpha / 100, split, ink);
   }, [alpha, split, ink]);
   useEffect(() => {
-    if (location.action !== 'plans') exitPlan();
     setFolded(false);
   }, [location, period]);
+  useEffect(() => {
+    if (walking) exitPlan();
+  }, [walking]);
   useEffect(() => {
     function keys(e) {
       if (stack.length || e.ctrlKey || e.altKey) return;
@@ -369,19 +392,19 @@ export function City() {
           {!hidden && list.map((x, j) => (
             <button
               className="pin"
-              data-era={photoObjects.get(x.id)?.era}
+              data-era={(x.record || photoObjects.get(x.id))?.era}
               key={x.id}
-              aria-label={[x.title, photoObjects.get(x.id)?.era && eras[photoObjects.get(x.id).era].name]
+              aria-label={[x.title, (x.record || photoObjects.get(x.id))?.era && eras[(x.record || photoObjects.get(x.id)).era].name]
                 .filter(Boolean)
                 .join(' · ')}
               aria-pressed={x === p}
               onClick={() => choose(x)}
             >
-              <Picture f={x === p ? f : x.frames[first(x)]} />
-              <EraSymbol value={photoObjects.get(x.id)?.era} />
+              <StoryImage frame={x === p ? f : x.frames[first(x)]} />
+              <EraSymbol value={(x.record || photoObjects.get(x.id))?.era} />
               <span>
                 {x.title}
-                {photoObjects.get(x.id)?.era && ' · ' + eras[photoObjects.get(x.id).era].name}
+                {(x.record || photoObjects.get(x.id))?.era && ' · ' + eras[(x.record || photoObjects.get(x.id)).era].name}
               </span>
               {walking && <em>{j + 1}</em>}
             </button>
@@ -406,11 +429,12 @@ export function City() {
             {hidden && !!plan && (
               <ShareLink
                 compact
-                href={`?plans=${plan}&blend=${comparison}&amount=${split == null ? alpha : edge}${right ? '&right=' + right : ''}`}
+                href={`?plans=${plan}&blend=${comparison}&amount=${split == null ? alpha : edge}${right ? '&right=' + right : ''}${plan === 1989 && tram !== 'both' ? '&tram=' + tram : ''}`}
               />
             )}
             <button
               id="walk"
+              aria-label={walking ? 'Остановки' : 'Прогулка'}
               hidden={hidden}
               className={walking ? 'on' : ''}
               onClick={() => {
@@ -442,9 +466,21 @@ export function City() {
         </div>
         <aside id="card" hidden={hidden || folded} aria-label="Выбранная история">
           <div className={'hero ' + ([75, 77, 78].includes(f[0]) ? 'art' : '')}>
-            <button data-action="expand" onClick={() => show('full', { f })}>
-              {!hidden && <Picture f={f} />}
+            <button {...swipe} aria-label="Увеличить фотографию" data-action="expand" onClick={() => show('full', {
+              start: framePos,
+              title: p.title,
+              onFrame: walking ? undefined : (next) => select(p, frames[next], true),
+              views: frames.map(index => storyView(p, index)),
+            })}>
+              {!hidden && <StoryImage frame={f} />}
             </button>
+            {!walking && frames.length > 1 && (
+              <div className="storyFrames" {...swipe}>
+                <Button name="chevron-left" label="Предыдущий снимок" onClick={() => shiftPhoto(-1)} />
+                <span aria-live="polite">{framePos + 1} / {frames.length}</span>
+                <Button name="chevron-right" label="Следующий снимок" onClick={() => shiftPhoto(1)} />
+              </div>
+            )}
             <Button
               className="round close"
               name="x"
@@ -459,15 +495,26 @@ export function City() {
               {[72, 75, 77, 78].includes(f[0]) ? ', ' + material(f) : ''}
             </span>
             <h2>{p.title}</h2>
-            {photoObjects.get(p.id)?.era && <EraBadge value={photoObjects.get(p.id).era} />}
+            {p.record && f[4].regional && (
+              <small className="storySource">
+                <a href={f[4].url} target="_blank" rel="noopener noreferrer">Областной каталог ↗</a>
+                {' · '}Права на публикацию не подтверждены
+              </small>
+            )}
+            {record?.era && <EraBadge value={record.era} />}
             {p.title !== p.address && <span className="loc">{p.address}</span>}
             <p>
               {walking && innerWidth <= 900 ? routeHints[pos] : i === 0 ? p.lead : details[f[0]] || f[3]}
             </p>
             <div className="actions">
-              <button className="openStory" data-action="read" onClick={() => show('story', { p, i })}>
+              {!p.record && <button className="openStory" data-action="read" onClick={() => show('story', { p, i })}>
                 История <Icon name="arrow-right" />
-              </button>
+              </button>}
+              {record && !walking && (
+                <button className="openStory" onClick={() => show('record', { id: record.id })}>
+                  Об объекте
+                </button>
+              )}
               {pairs[p.id] && (
                 <button
                   className="cardCompare"
@@ -587,7 +634,7 @@ export function City() {
           exit={startPlans && !walking ? null : exitPlan}
         />
       ) : (
-        <Timeline>
+        <Timeline counts={counts}>
           {walking && (
             <div id="walkBar">
               <button id="walkList" onClick={() => show('walk')}>

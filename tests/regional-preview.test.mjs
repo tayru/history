@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { regionalPreview } from '../regional-preview.mjs';
+import { regionalPage, regionalPreview } from '../regional-preview.mjs';
 import { prepareCatalogue } from '../src/catalogue.mjs';
 import { publicationGaps } from '../src/catalogVisibility.mjs';
 
@@ -13,6 +13,11 @@ test('Частный просмотр добавляет только снимк
   const original = readFileSync(root + 'voronezh.gz');
   const { page, bytes, files, count } = regionalPreview(root);
   const shell = JSON.parse(page.toString().split('id="data">')[1].split('</script>')[0]);
+  assert.ok(page.toString().includes('rel="preload" href="' + shell.archive + '"'));
+  const publishedHtml = regionalPage(page.toString(), page.toString().split('id="data">')[1].split('</script>')[0],
+    shell, 'voronezh.gz?v=release');
+  assert.ok(publishedHtml.includes('rel="preload" href="voronezh.gz?v=release"'));
+  assert.ok(!publishedHtml.includes('voronezh.gz?review='));
   const unpack = data => JSON.parse(gunzipSync(data));
   const live = prepareCatalogue(unpack(original), shell.images);
   const local = prepareCatalogue(unpack(bytes), shell.images, true);

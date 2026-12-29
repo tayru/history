@@ -207,6 +207,22 @@ test('Шторка использует готовую основу до изм�
   await slider.fill('80');
   assert.equal(await paint(), 0);
   assert.ok(await page.locator('#canvas').evaluate((cv, before) => cv.toDataURL() !== before, first));
+  // A tile refresh and a slider input can occur before the very same paint.
+  // Exercise both callback orders. The next slider-only frame must use the new base.
+  for (const refreshFirst of [true, false]) {
+    await slider.evaluate((el, first) => {
+      window.lines = 0;
+      const refresh = () => window.dispatchEvent(new Event('online'));
+      if (first) refresh();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, first ? '42' : '48');
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      if (!first) queueMicrotask(refresh);
+    }, refreshFirst);
+    assert.ok((await paint()) > 0);
+    await page.evaluate(() => (window.lines = 0));
+    await slider.fill('80');
+    assert.equal(await paint(), 0);
+  }
   await page.locator('#canvas').press('ArrowRight');
   assert.ok((await paint()) > 0);
   await slider.fill('35');
@@ -232,4 +248,69 @@ test('Шторка доступна только для проверенных �
   await page.click('.recordNav [data-section=photos]');
   await page.waitForSelector('.thenNow');
   assert.equal(await page.locator('.photoWipe').count(), 0);
+});
+
+test('Ссылка на электротранспорт сохраняет выбранную сеть, выход убирает только параметры плана', async (t) => {
+  const page = await openAtlas(t);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async url => { window.copiedPlan = url; } },
+  }));
+  await page.goto('https://atlas.test/?plans=1989&tram=invalid');
+  const buttons = page.locator('.tramSwitch button');
+  await buttons.first().waitFor();
+  assert.equal(await page.locator('.tramSwitch [aria-pressed=true]').count(), 2);
+  await buttons.first().click();
+  await page.click('#mapActions .shareLink');
+  const url = await page.evaluate(() => window.copiedPlan);
+  assert.equal(new URL(url).searchParams.get('tram'), 'trolley');
+  await page.goto(url + '&from=post');
+  await buttons.first().waitFor();
+  assert.deepEqual(await page.locator('.tramSwitch [aria-pressed=true]').allTextContents(), ['Троллейбус']);
+  await page.click('.backAtlas');
+  await page.waitForURL('https://atlas.test/?from=post');
+});
+
+test('Выбор фото и десятилетия поверх плана сохраняет наложение', async (t) => {
+  const page = await openAtlas(t);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('https://atlas.test/#voronezh');
+  await page.click('#atlasStories');
+  await page.click('#layers');
+  await page.click('[data-plan="1910"]');
+  await page.click('#hidePins');
+  await page.click('#rail [data-period="1"]');
+  await page.waitForSelector('.pin:visible');
+  assert.equal(await page.innerText('#planLabel'), 'План 1910');
+  assert.ok(await page.isVisible('#plans'));
+  await page.click('#hidePins');
+  assert.equal(await page.inputValue('.planChoices select'), '1910');
+});
+
+test('Зависшая загрузка каталога и повреждённый архив допускают повторный запрос', async (t) => {
+  const page = await openAtlas(t);
+  await page.addInitScript(() => {
+    const schedule = window.setTimeout;
+    window.setTimeout = (fn, delay, ...args) =>
+      schedule(fn, delay === 45000 && !sessionStorage.failed ? 150 : delay, ...args);
+    const load = window.fetch;
+    window.fetch = (url, opts) => {
+      if (!String(url).includes('voronezh.gz')) return load(url, opts);
+      if (!sessionStorage.failed) {
+        sessionStorage.failed = 'timeout';
+        return new Promise((_, reject) => opts.signal.addEventListener('abort', () => reject(opts.signal.reason)));
+      }
+      if (sessionStorage.failed === 'timeout') {
+        sessionStorage.failed = 'corrupt';
+        return Promise.resolve(new Response('{"history":{"catalog":[]},"region":{"catalog":[]},"research":{"dates":{}}}'));
+      }
+      return load(url, opts);
+    };
+  });
+  await page.goto('https://atlas.test/#voronezh');
+  const retry = page.getByRole('button', { name: 'Повторить', exact: true });
+  await retry.click();
+  await page.waitForFunction(() => sessionStorage.failed === 'corrupt');
+  await retry.click();
+  await page.waitForSelector('.placeRow');
+  assert.equal(await page.locator('.pilotLoading').count(), 0);
 });
