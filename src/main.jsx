@@ -57,6 +57,7 @@ function normalizePlaceLink() {
     history.replaceState(null, '', pathname + search + (voronezhOnly ? '' : '#voronezh'));
 }
 function linkedOverlay() {
+  if (history.state?.atlasFinder) return [{ type: 'search' }];
   const params = new URLSearchParams(window.location.hash.slice(1));
   if (params.has('old-street')) {
     const id = params.get('old-street');
@@ -93,11 +94,26 @@ function redirectLocalBookmark() {
   return true;
 }
 function Booking({ failed, retry, cancel }) {
+  const [offline, setOffline] = useState(() => !navigator.onLine);
+  useEffect(() => {
+    const disconnected = () => setOffline(true);
+    const connected = () => {
+      setOffline(false);
+      if (failed) retry();
+    };
+    window.addEventListener('offline', disconnected);
+    window.addEventListener('online', connected);
+    return () => {
+      window.removeEventListener('offline', disconnected);
+      window.removeEventListener('online', connected);
+    };
+  }, [failed, retry]);
   return (
     <div className="pilotLoading" role="status">
       {failed ? (
         <>
-          Не удалось загрузить каталог Воронежа. <button onClick={retry}>Повторить</button>
+          {offline ? 'Нет сети. Повторим загрузку, когда связь восстановится.' : 'Не удалось загрузить каталог Воронежа.'}
+          <button onClick={retry}>Повторить</button>
         </>
       ) : (
         <>
@@ -158,6 +174,10 @@ function App() {
   const [stack, renderStack] = useState(linkedOverlay);
   // Canvas callbacks can outlive a render. Keep their navigation state current.
   const overlays = useRef(stack);
+  // Photo dialogs may carry large objects. History only stores an opaque key.
+  // Retain at most the current result and its expanded image for Forward.
+  const transient = useRef(new Map());
+  const nextDialog = useRef(0);
   function setStack(next) {
     const value = typeof next === 'function' ? next(overlays.current) : next;
     overlays.current = value;
@@ -169,6 +189,9 @@ function App() {
       overlays.current.some((x) => ['record', 'street', 'oldCity', 'oldStreet'].includes(x.type))
     )
       history.replaceState(null, '', locationWithoutHash());
+    if (history.state?.atlasFinder || history.state?.atlasResult)
+      history.replaceState(null, '', window.location.href);
+    transient.current.clear();
     setStack([]);
   }
   function locationWithoutHash() {
@@ -184,6 +207,8 @@ function App() {
       cancelPilot();
       if (!pilotReady && pilotAddress()) return openPilot(navigate);
       normalizePlaceLink();
+      const saved = transient.current.get(history.state?.atlasResult);
+      if (saved) return setStack(saved);
       const linked = linkedOverlay();
       const current = overlays.current;
       if (
@@ -218,13 +243,14 @@ function App() {
       const index = current.findLastIndex((x) => x.type === linked[0]?.type && x.id === linked[0]?.id);
       if (index >= 0) setStack([...current.slice(0, index + 1), ...linked.slice(1)]);
       else if (linked.length) setStack(linked);
-      else setStack(current.filter((x) => ['search', 'nearby', 'discover'].includes(x.type)));
+      else setStack(current.filter((x) => ['nearby', 'discover'].includes(x.type)));
     }
     window.addEventListener('popstate', navigate);
     return () => window.removeEventListener('popstate', navigate);
   }, []);
   const [period, setPeriod] = useState(0),
     [gallery, setGallery] = useState({});
+  const galleryPosition = useRef(null);
   const [location, setLocation] = useState({
     p: places?.[0],
     i: 0,
@@ -291,7 +317,12 @@ function App() {
     else if (window.location.hash !== '#voronezh') history.pushState(null, '', '#voronezh');
   }
   function find() {
-    if (!empire) return show('search');
+    if (!empire) {
+      // Keep the search text in memory, never in the shared URL.
+      if (!overlays.current.length && !history.state?.atlasFinder)
+        history.pushState({ atlasFinder: true }, '', window.location.href);
+      return show('search');
+    }
     // Focus inside the original user gesture, including on mobile keyboards.
     if (route.view === 'walks' || route.view === 'compare') {
       flushSync(() => changeRoute(readRoute(mapLink({ id: route.id }))));
@@ -354,6 +385,18 @@ function App() {
           },
         };
     }
+    const result = parent?.type === 'search' && history.state?.atlasFinder;
+    const photo = ['story', 'compare', 'extra', 'full'].includes(type);
+    const child = type === 'full' && transient.current.has(history.state?.atlasResult);
+    if ((result && (photo || type === 'found')) || (!parent && photo && !empire) || child) {
+      const key = ++nextDialog.current;
+      const previous = history.state?.atlasResult;
+      for (const id of transient.current.keys()) {
+        if (!child || id !== previous) transient.current.delete(id);
+      }
+      transient.current.set(key, [...base, { type, ...options }]);
+      history.pushState({ ...history.state, atlasResult: key }, '', window.location.href);
+    }
     if (type === 'story' && parent?.type === 'record')
       history.pushState({ atlasStory: parent.id }, '', window.location.href);
     if (type === 'info' && !parent && window.location.hash !== '#about')
@@ -374,11 +417,19 @@ function App() {
       history.pushState({ atlasStreet: true }, '', streetHash);
     if (type === 'record') {
       const hash = '#place=' + encodeURIComponent(options.id);
-      if (window.location.hash !== hash) history.pushState({ atlasRecord: true }, '', hash);
+      // A linked place replaces a standalone photo. Closing it should return
+      // to the gallery or search, without reopening the discarded photo.
+      if (!keep && transient.current.has(history.state?.atlasResult)) {
+        transient.current.delete(history.state.atlasResult);
+        history.replaceState({ atlasRecord: true }, '', hash);
+      } else if (window.location.hash !== hash) history.pushState({ atlasRecord: true }, '', hash);
     }
     setStack([...base, { type, ...options }]);
   }
   function close() {
+    const saved = transient.current.get(history.state?.atlasResult);
+    if (saved?.length === overlays.current.length ||
+        (overlays.current.at(-1)?.type === 'search' && history.state?.atlasFinder)) return history.back();
     if (overlays.current.at(-1)?.type === 'empire') {
       if (history.state?.atlasEmpire) return history.back();
       changeRoute({ ...readRoute(window.location.hash), object: '' }, true);
@@ -423,7 +474,10 @@ function App() {
         '#place=' + encodeURIComponent(options.id)
       );
     }
-    setStack((s) => [...s.slice(0, -1), { type, ...options }]);
+    const next = [...overlays.current.slice(0, -1), { type, ...options }];
+    const key = history.state?.atlasResult;
+    if (transient.current.has(key)) transient.current.set(key, next);
+    setStack(next);
   }
   function locate(point, togglePin = false) {
     go('atlas', { point, togglePin });
@@ -583,7 +637,7 @@ function App() {
           )}
         </div>
         {mode === 'map' && <City />}
-        {mode === 'photos' && <Gallery />}
+        {mode === 'photos' && <Gallery position={galleryPosition} />}
       </main>
       {pilotLoad && (
         <Booking

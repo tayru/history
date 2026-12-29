@@ -1,6 +1,23 @@
+import { useLayoutEffect, useRef } from 'react';
+
 export function Brand({ scope }) {
+  const brand = useRef(null);
+  useLayoutEffect(() => {
+    const el = brand.current;
+    const root = el.closest('#root');
+    if (!root) return;
+    // Text zoom can wrap the title independently of the viewport width.
+    const observer = new ResizeObserver(([entry]) => {
+      root.style.setProperty('--brand-height', Math.ceil(entry.contentRect.height) + 'px');
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--brand-height');
+    };
+  }, []);
   return (
-    <div className="brand">
+    <div className="brand" ref={brand}>
       <h1>
         Исторический атлас
         <span className="brandPoint" aria-hidden="true">

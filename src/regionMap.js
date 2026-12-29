@@ -1230,6 +1230,8 @@ export function mountRegion(
     }
     const previous = motion && (motion.target - S) * (f - 1) > 0 ? motion.target : S;
     const target = Math.max(base, Math.min(atlas ? 36 : 12, previous * f));
+    // At a zoom limit extra wheel ticks must not restart the same animation.
+    if (motion?.target === target || (!motion && target === S)) return;
     if (ring && target !== S) ring.hidden = true;
     motion = target === S ? null : { start: performance.now(), from: S, target, x, y };
     redraw();
@@ -1345,7 +1347,7 @@ export function mountRegion(
     if (!p) {
       if (previewing || pointers.size || e.pointerType === 'touch') return;
       const h = locate(x, y);
-      if (h && hovered === h) return;
+      if (hovered === h && (h || (!cv.title && cv.style.cursor === 'grab'))) return;
       hovered = h;
       cv.style.cursor = h ? 'pointer' : 'grab';
       if (national && h?.items?.length > 1) {
@@ -1379,8 +1381,8 @@ export function mountRegion(
     interact();
     hovered = null;
     previousTap = null;
-    cv.title = '';
-    cv.style.cursor = 'grabbing';
+    if (cv.title) cv.title = '';
+    if (cv.style.cursor !== 'grabbing') cv.style.cursor = 'grabbing';
     const other = [...pointers.values()].find((v) => v !== p);
     if (other) {
       // Zoom around the previous midpoint, then translate by its movement.
@@ -1420,7 +1422,7 @@ export function mountRegion(
   cv.onwheel = (e) => {
     if (!e.deltaY) return;
     interact();
-    cv.title = '';
+    if (cv.title) cv.title = '';
     hovered = null;
     e.preventDefault();
     previousTap = null;

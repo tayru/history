@@ -1,7 +1,9 @@
-import routes from '../data/city-walks.json' with { type: 'json' };
-import pairs from '../data/city-pairs.json' with { type: 'json' };
+import nationalRoutes from '../data/city-walks.json' with { type: 'json' };
+import nationalPairs from '../data/city-pairs.json' with { type: 'json' };
 
-export { routes, pairs };
+// Keep walkMarkers available to the regional map without shipping the country catalogue.
+export const routes = typeof __VORONEZH_ONLY__ !== 'undefined' && __VORONEZH_ONLY__ ? [] : nationalRoutes;
+export const pairs = typeof __VORONEZH_ONLY__ !== 'undefined' && __VORONEZH_ONLY__ ? [] : nationalPairs;
 export const forRegion = (list, id) => list.filter((item) => id === 'all' || item.region === id);
 export function distance(a, b) {
   const rad = Math.PI / 180;

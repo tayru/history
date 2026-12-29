@@ -684,6 +684,31 @@ if (web) {
       walkPreview: [], empireMedia: {}, formerIndex: [], cityPairs: [], bridge: [],
     });
   }
+  if (voronezhOnly) {
+    // Only downsample public photos already admitted by image(). Never include plans or private copies.
+    const { default: sharp } = await import('sharp');
+    const originals = [...expected].filter(file => /^(?:images\/)?\d+\.jpg$/.test(file)
+      && !/^(?:1694|1760|1773|1774|1866|1871|1910|1989)\.jpg$/.test(file) && reviewed.has(file) && !linked[file]);
+    mkdirSync(webDir + 'previews/images', { recursive: true });
+    const previews = [];
+    async function worker() {
+      while (originals.length) {
+        const file = originals.pop();
+        const original = read(webDir + file);
+        if (original.length < 16000) continue;
+        const small = await sharp(original).rotate()
+          .resize(256, 256, { fit: 'inside', withoutEnlargement: true })
+          .keepXmp().jpeg({ quality: 80 }).toBuffer();
+        if (small.length >= original.length) continue;
+        const path = 'previews/' + file;
+        write(webDir + path, small);
+        expected.add(path);
+        previews.push(file);
+      }
+    }
+    await Promise.all(Array.from({ length: 4 }, worker));
+    shell.previews = previews.sort();
+  }
   expected.add(archive);
   write(webDir + archive, bytes);
   checkWebTree(webDir.slice(0, -1), expected);
@@ -740,7 +765,9 @@ const head =
       }</script>`
     : '');
 const bodyStart =
-  '</head><body><div id="root"></div>' +
+  '</head><body><div id="root">' +
+  (voronezhOnly ? '<div class="pilotLoading" role="status"><span aria-hidden="true"></span>Загружаем Воронеж и область…</div>' : '') +
+  '</div>' +
   (web
     ? '<noscript>' + (voronezhOnly ? '' : '<a href="regions/">Регионы</a> · ') + '<a href="streets/bolshaya-dvoryanskaya/">Большая Дворянская и проспект Революции</a></noscript>'
     : '') +

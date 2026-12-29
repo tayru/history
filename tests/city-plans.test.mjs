@@ -314,3 +314,29 @@ test('Зависшая загрузка каталога и повреждённ
   await page.waitForSelector('.placeRow');
   assert.equal(await page.locator('.pilotLoading').count(), 0);
 });
+
+test('При восстановлении сети атлас повторяет запрос и сохраняет выбранный план', async t => {
+  const page = await openAtlas(t);
+  await page.addInitScript(() => {
+    const load = window.fetch;
+    window.catalogueAttempts = 0;
+    window.fetch = (url, opts) => {
+      if (String(url).includes('voronezh.gz') && ++window.catalogueAttempts === 1) {
+        Object.defineProperty(navigator, 'onLine', { value: false, configurable: true });
+        window.dispatchEvent(new Event('offline'));
+        return Promise.reject(new TypeError('offline'));
+      }
+      return load(url, opts);
+    };
+  });
+  await page.goto('https://atlas.test/?plans=1910');
+  await page.getByText('Нет сети.', { exact: false }).waitFor();
+  await page.evaluate(() => {
+    delete navigator.onLine;
+    window.dispatchEvent(new Event('online'));
+  });
+  const year = page.locator('.planBar .planChoices select');
+  assert.equal(await year.inputValue(), '1910');
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  assert.equal(await page.evaluate(() => window.catalogueAttempts), 2);
+});

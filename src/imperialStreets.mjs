@@ -1,6 +1,7 @@
 import { cityAddress } from './cityNames.mjs';
 import { streetKeyForMap, modernSpelling } from './address.mjs';
-import streets from '../data/imperial-streets.json' with { type: 'json' };
+import nationalStreets from '../data/imperial-streets.json' with { type: 'json' };
+const streets = typeof __VORONEZH_ONLY__ !== 'undefined' && __VORONEZH_ONLY__ ? [] : nationalStreets;
 const cities = new Map();
 const key = (s) => modernSpelling(s).trim().replace(/\s+/g, ' ');
 const streetKey = (s) =>

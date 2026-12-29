@@ -289,50 +289,63 @@ export function mountCity(
     paintPlans();
     if (hidden) return;
     paintWalk();
-    const toolbarRect = toolbar.getBoundingClientRect(),
-      { top, left } = cv.getBoundingClientRect();
+    const { top, left } = cv.getBoundingClientRect();
+    const blocked = [toolbar, root.querySelector('.tools'), $('card'), $('reopen'), $('timebar')]
+      .filter(el => el && !el.hidden)
+      .map(el => el.getBoundingClientRect());
     const placed = [];
+    // Project once per frame, before testing alternate positions for every photo.
+    const visible = [];
+    for (const el of objects) {
+      const x = sx(el.p.x), y = sy(el.p.y);
+      if (x < 0 || y < 0 || x > W || y > H) {
+        pinOffsets.delete(el.p);
+        // A visibility:hidden image still intersects and starts a network request.
+        if (!el.hidden) el.hidden = true;
+        continue;
+      }
+      visible.push({ el, x, y });
+    }
     const layout = [W, H, S].join('/');
     if (layout !== pinLayout) {
       pinOffsets.clear();
       pinLayout = layout;
     }
-    for (let el of [...objects].sort((a, b) => (b.p === current) - (a.p === current))) {
-      const p = el.p,
-        x = sx(p.x),
-        y = sy(p.y),
-        w = pinWidth,
-        h = pinHeight;
-      const candidates = [
-        [0, 0],
-        [-0.65, -4],
-        [0.65, -4],
-        [-1, -10],
-        [1, -10],
-        [0, -h * 0.8],
-        [-1.35, -4],
-        [1.35, -4],
-      ];
+    visible.sort((a, b) => (b.el.p === current) - (a.el.p === current));
+    const w = pinWidth, h = pinHeight;
+    const candidates = [
+      [0, 0],
+      [-0.65, -4],
+      [0.65, -4],
+      [-1, -10],
+      [1, -10],
+      [0, -h * 0.8],
+      [-1.35, -4],
+      [1.35, -4],
+    ];
+    // In a narrow viewport the toolbar can cover every position above the pin.
+    const activeOptions = [...candidates, [-1, h / 2 + 11], [1, h / 2 + 11], [0, h + 22],
+      [-1, h + 22], [1, h + 22]];
+    for (const { el, x, y } of visible) {
+      const p = el.p;
       const saved = pinOffsets.get(p);
-      const offset = (saved ? [saved] : candidates).find(([unit, dy]) => {
+      const choices = p === current ? activeOptions : candidates;
+      const options = !saved ? choices : p === current ? [saved, ...choices] : [saved];
+      const offset = options.find(([unit, dy]) => {
         const cx = x + w * unit,
           cy = y - h / 2 - 11 + dy;
-        if (cy < h / 2 + 6 || cx < w / 2 + 6 || cx > W - w / 2 - 6) return false;
-        if (
-          cy - h / 2 < toolbarRect.bottom - top + 6 &&
-          cx + w / 2 > toolbarRect.left - left - 8 &&
-          cx - w / 2 < toolbarRect.right - left + 8
-        )
-          return false;
+        if (cy < h / 2 + 6 || cy > H - h / 2 - 6 || cx < w / 2 + 6 || cx > W - w / 2 - 6) return false;
+        if (blocked.some(rect =>
+          cx + left + w / 2 + 8 > rect.left && cx + left - w / 2 - 8 < rect.right &&
+          cy + top + h / 2 + 6 > rect.top && cy + top - h / 2 - 6 < rect.bottom
+        )) return false;
         if (placed.some(([a, b]) => Math.abs(a - cx) < w + 12 && Math.abs(b - cy) < h + 10))
           return false;
-        return !objects.some(
-          (o) =>
-            o !== el && Math.abs(sx(o.p.x) - cx) < w / 2 + 11 && Math.abs(sy(o.p.y) - cy) < h / 2 + 11
+        return !visible.some(
+          o => o.el !== el && Math.abs(o.x - cx) < w / 2 + 11 && Math.abs(o.y - cy) < h / 2 + 11
         );
       });
       if (offset) pinOffsets.set(p, offset);
-      if (x < 0 || y < 0 || x > W || y > H) pinOffsets.delete(p);
       const dot = !offset && p !== current;
       const [unit, dy] = offset || saved || [0, 0],
         dx = unit * w;
@@ -344,7 +357,7 @@ export function mountCity(
       el.classList.toggle('dot', dot);
       el.style.left = x - (dot ? 11 : w / 2) + 'px';
       el.style.top = y - (dot ? 11 : h + 11) + 'px';
-      el.style.visibility = x < 0 || y < 0 || x > W || y > H ? 'hidden' : '';
+      if (el.hidden) el.hidden = false;
     }
   }
   function zoom(f, x = originX, y = originY) {
@@ -576,18 +589,22 @@ export function mountCity(
     Y = view.Y;
     S = view.S;
   }
+  function focusPlace() {
+    if (walking) {
+      X = current.x;
+      Y = current.y;
+      S = clamp(Math.max(normal * 1.9, mobile ? 0.18 : 0.26), minS, 0.42);
+      draw();
+    } else reveal(current);
+  }
   if (hidden) draw();
   else if (fitAll) home(true);
-  else if (walking) {
-    X = current.x;
-    Y = current.y;
-    S = clamp(Math.max(normal * 1.9, mobile ? 0.18 : 0.26), minS, 0.42);
-  } else {
+  else {
     if (!view && current.id >= 21) {
       X = current.x;
       Y = current.y;
     }
-    reveal(current);
+    focusPlace();
   }
   const observer = new ResizeObserver(() => resize(false));
   observer.observe(root);
@@ -627,6 +644,14 @@ export function mountCity(
     const lon = ((9976 + X / 4096) / 16384) * 360 - 180;
     const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (5436 + Y / 4096)) / 16384))) * 180) / Math.PI;
     return { lat, lon };
+  };
+  // Story navigation keeps the same pin list, observers and tile subscription.
+  dispose.setCurrent = (next) => {
+    if (current === next || hidden) return;
+    current = next;
+    pinOffsets.clear();
+    resize(false);
+    focusPlace();
   };
   dispose.setAlpha = (value, position, multiply) => {
     if (alpha === value && split === position && ink === multiply) return;

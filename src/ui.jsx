@@ -1,5 +1,5 @@
 import { useState, createContext, useContext, useLayoutEffect, useRef, useCallback } from 'react';
-import { icons, places, photos, credits, cardNotes } from './data';
+import { icons, places, photos, credits, cardNotes, smallPhotos } from './data';
 import { archiveCredit, displayAuthor, editionNote, licenseName } from './photoCredits.mjs';
 export const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
@@ -60,6 +60,62 @@ export function Refs({ items = [] }) {
     </div>
   );
 }
+// Native lazy loading fetches many screens ahead in a long, image-heavy list.
+let nearScreen;
+const pendingPreviews = new WeakMap();
+function cancelPreview(img) {
+  clearTimeout(pendingPreviews.get(img));
+  pendingPreviews.delete(img);
+}
+function watchPreview(img) {
+  if (!img) return;
+  if (!window.IntersectionObserver) {
+    img.src = img.dataset.preview;
+    return;
+  }
+  nearScreen ??= new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      cancelPreview(target);
+      if (!isIntersecting || !target.isConnected) continue;
+      const load = () => {
+        pendingPreviews.delete(target);
+        nearScreen.unobserve(target);
+        if (target.isConnected) target.src = target.dataset.preview;
+      };
+      // Skip transient tiles while flinging the archive. Load the first screen immediately.
+      const gallery = target.closest('#gallery');
+      if (!gallery?.scrollTop) {
+        load();
+        continue;
+      }
+      let previous = gallery.scrollTop;
+      function settle() {
+        const y = gallery.scrollTop;
+        if (Math.abs(y - previous) < 120) return load();
+        previous = y;
+        pendingPreviews.set(target, setTimeout(settle, 70));
+      }
+      pendingPreviews.set(target, setTimeout(settle, 70));
+    }
+  }, { rootMargin: '200px 0px', scrollMargin: '160px 0px' });
+  nearScreen.observe(img);
+  return () => {
+    nearScreen.unobserve(img);
+    cancelPreview(img);
+  };
+}
+
+export function ListPhoto({ src, alt = '', compact = false }) {
+  const preview = compact && smallPhotos.has(src) ? 'previews/' + src : src;
+  return (
+    <img key={preview} ref={watchPreview} data-preview={preview} decoding="async" alt={alt} draggable={false}
+      onError={preview === src ? undefined : e => {
+        const img = e.currentTarget;
+        if (img.getAttribute('src') === preview) img.src = src;
+      }} />
+  );
+}
+
 export function Picture({ f }) {
   return <img src={photos[f[0]].url} alt={f[3]} draggable={false} />;
 }

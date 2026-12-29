@@ -105,3 +105,35 @@ test('Изваяния открываются в музее, старые ссы
   assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
   assert.match(await page.innerText('.recordEra'), /1712–1720.*Строительство каменного храма.*1749–1755.*колокольни/s);
 });
+
+test('Маленькие фото не заменяют оригинал в карточке, недоступная миниатюра восстанавливается', async t => {
+  const browser = await chromium.launch(
+    process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }
+  );
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 740 }, isMobile: true });
+  page.setDefaultTimeout(7500);
+  let rejected, failed = 0;
+  await page.route('**/*', route => {
+    const { origin, pathname } = new URL(route.request().url());
+    if (origin !== 'https://atlas.test') return route.abort();
+    if (pathname.startsWith('/previews/')) rejected ??= pathname;
+    if (pathname === rejected) {
+      failed++;
+      return route.abort();
+    }
+    return route.fulfill({ path: 'dist/voronezh/' + (pathname.slice(1) || 'index.html') });
+  });
+  await page.goto('https://atlas.test/');
+  const thumb = page.locator('.placeDetails img[src^="previews/"]').first();
+  await thumb.waitFor();
+  await page.waitForFunction(() => [...document.querySelectorAll('.placeDetails img')].some(img =>
+    img.dataset.preview?.startsWith('previews/') && img.getAttribute('src') === img.dataset.preview.slice(9) && img.naturalWidth
+  ));
+  assert.equal(failed, 1);
+  await thumb.evaluate(img => img.decode());
+  assert.ok(await thumb.evaluate(img => Math.max(img.naturalWidth, img.naturalHeight) <= 256));
+  await thumb.click();
+  await page.waitForFunction(() => document.querySelector('.recordCover img')?.naturalWidth > 256);
+  assert.ok(!(await page.locator('.recordCover img').first().getAttribute('src')).startsWith('previews/'));
+});

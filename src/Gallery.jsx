@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import {
   periods,
+  photos,
   cat,
   city,
   onPilot,
@@ -19,7 +20,7 @@ import {
 } from './data';
 import { stories, storyFrames, storyView, counts } from './storyAlbum';
 import { EraBadge } from './Era';
-import { useApp, Button, Select, Link, Picture, SearchBox, PhotoCredit, Icon } from './ui';
+import { useApp, Button, Select, Link, ListPhoto, SearchBox, PhotoCredit, Icon } from './ui';
 export function Timeline({ children, counts }) {
   const { period, setPeriod } = useApp();
   const ref = useRef(),
@@ -28,11 +29,11 @@ export function Timeline({ children, counts }) {
     const r = ref.current;
     if (!r) return;
     function update() {
-      setScroll({
-        compact: r.scrollWidth > r.clientWidth + 1 || innerWidth < 1240,
-        start: r.scrollLeft < 2,
-        end: r.scrollLeft + r.clientWidth >= r.scrollWidth - 2,
-      });
+      const compact = r.scrollWidth > r.clientWidth + 1 || innerWidth < 1240;
+      const start = r.scrollLeft < 2;
+      const end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+      setScroll(old => old.compact === compact && old.start === start && old.end === end
+        ? old : { compact, start, end });
     }
     function wheel(e) {
       if (r.scrollWidth > r.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -58,7 +59,23 @@ export function Timeline({ children, counts }) {
     };
   }, [period, !!children, counts]);
   function move(d) {
-    ref.current.scrollBy({ left: d * ref.current.clientWidth * 0.77 });
+    const rail = ref.current;
+    const bounds = rail.getBoundingClientRect();
+    const buttons = Array.from(rail.children);
+    if (d < 0) buttons.reverse();
+    // Start the next group with the first partly visible label.
+    for (const button of buttons) {
+      const rect = button.getBoundingClientRect();
+      if (d > 0 && rect.right > bounds.right + 1 && rect.left > bounds.left + 1) {
+        rail.scrollLeft += rect.left - bounds.left;
+        return;
+      }
+      if (d < 0 && rect.left < bounds.left - 1 && rect.right < bounds.right - 1) {
+        rail.scrollLeft += rect.right - bounds.right;
+        return;
+      }
+    }
+    rail.scrollLeft += d * rail.clientWidth;
   }
   return (
     <div
@@ -128,13 +145,9 @@ let wiki;
 onPilot(() => {
   wiki = cat.filter((o) => o.hasPicture);
 });
-function Wiki({ items, area, kind, pairsOnly, set }) {
-  const { show } = useApp(),
-    [offset, page] = useState(0);
-  const move = (i) => {
-    page(i);
-    document.getElementById('gallery').scrollTop = 0;
-  };
+function Wiki({ items, area, kind, pairsOnly, set, offset }) {
+  const { show } = useApp();
+  const move = offset => set({ offset });
   return (
     <section id="wikiIndex">
       <div className="wikiFilters">
@@ -172,7 +185,7 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
               data-openobj={o.id}
               onClick={() => show('record', { id: o.id, startPhotos: pairsOnly })}
             >
-              <img loading="lazy" decoding="async" src={o.preview.src} alt="" />
+              <ListPhoto src={o.preview.src} />
               <strong>{o.title}</strong>
               {o.exhibitLabel && <span>{o.exhibitLabel}</span>}
               <span>
@@ -208,17 +221,57 @@ function Wiki({ items, area, kind, pairsOnly, set }) {
     </section>
   );
 }
-export function Gallery() {
+function ArchiveTop() {
+  const [visible, setVisible] = useState(false);
+  const button = useRef(null);
+  useLayoutEffect(() => {
+    const el = button.current;
+    const gallery = el.closest('#gallery');
+    const sync = () => {
+      setVisible(gallery.scrollTop >= gallery.clientHeight);
+    };
+    sync();
+    gallery.addEventListener('scroll', sync, { passive: true });
+    return () => gallery.removeEventListener('scroll', sync);
+  }, []);
+  return (
+    <button className="archiveTop" ref={button} hidden={!visible} aria-label="К началу фотоархива"
+      onClick={e => {
+        e.currentTarget.closest('#gallery').scrollTop = 0;
+        document.getElementById('heading').focus({ preventScroll: true });
+      }}>
+      <Icon name="chevron-left" />
+    </button>
+  );
+}
+
+export function Gallery({ position }) {
   const { period, setPeriod, show, gallery, setGallery, openMap } = useApp();
   const { tab = 'frames', pairsOnly = false, sort = 'asc', area = '', kind = '' } = gallery;
   const q = gallery.query || '';
   useLayoutEffect(() => {
-    document.getElementById('gallery').scrollTop = 0;
-  }, [period]);
+    const el = document.getElementById('gallery');
+    const saved = position.current;
+    // Restore the same item even if the grid changed columns while away.
+    if (saved?.gallery === gallery && saved.period === period) {
+      const item = el.querySelectorAll('#grid article, #wikiRows article')[saved.index];
+      el.scrollTop = item ? item.getBoundingClientRect().top - el.getBoundingClientRect().top - saved.y : saved.top;
+    } else el.scrollTop = 0;
+    return () => {
+      const top = el.scrollTop;
+      position.current = null;
+      if (!top) return;
+      const edge = el.getBoundingClientRect().top;
+      const items = el.querySelectorAll('#grid article, #wikiRows article');
+      const index = Array.from(items).findIndex(item => item.getBoundingClientRect().bottom > edge);
+      const y = index < 0 ? 0 : items[index].getBoundingClientRect().top - edge;
+      position.current = { gallery, period, top, index, y };
+    };
+  }, [position, period, gallery]);
   const isWiki = tab === 'wiki',
     frames = tab === 'frames';
   function set(patch) {
-    setGallery((old) => ({ ...old, ...patch }));
+    setGallery((old) => ({ ...old, offset: 0, ...patch }));
     document.getElementById('gallery').scrollTop = 0;
   }
   const words = lite(q).split(' '),
@@ -284,7 +337,7 @@ export function Gallery() {
       <section id="gallery" className={isWiki ? 'wikiMode' : ''}>
         <div className="wrap">
           <div className="heading">
-            <h2 id="heading">Фотоархив</h2>
+            <h2 id="heading" tabIndex={-1}>Фотоархив</h2>
             {firstStory && (
               <button id="storyMap" onClick={() => q ? openMap('', firstStory.p, firstStory.i) : openMap()}>
                 <Icon name="map" /> Фотоистории на карте
@@ -342,7 +395,7 @@ export function Gallery() {
           </div>
           {isWiki ? (
             <Wiki
-              key={JSON.stringify([q, area, kind, pairsOnly])}
+              offset={gallery.offset || 0}
               pairsOnly={pairsOnly}
               items={rows}
               area={area}
@@ -361,9 +414,7 @@ export function Gallery() {
                     data-extra={extra ? f[0] : undefined}
                     onClick={() => openTile(p, f, i, extra)}
                   >
-                    {p.record
-                      ? <img loading="lazy" decoding="async" src={f[0]} alt={f[3]} />
-                      : <Picture f={f} />}
+                    <ListPhoto src={p.record ? f[0] : photos[f[0]].url} alt={f[3]} />
                     <span className="tag">{f[2]}</span>
                     <h3>{p.title}</h3>
                     {!frames && <EraBadge value={(p.record || photoObjects.get(p.id))?.era} />}
@@ -387,6 +438,7 @@ export function Gallery() {
             </div>
           )}
         </div>
+        <ArchiveTop />
       </section>
       {!isWiki && <Timeline counts={frames ? undefined : counts} />}
     </>

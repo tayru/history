@@ -1789,7 +1789,8 @@ span.viewerMessage {
 .coverStage[data-multiple='true'] .recordCover {
   touch-action: pan-y pinch-zoom;
 }
-.coverStage[data-multiple='true'] .recordCover img {
+/* Reserve the same space before and after a single photo decodes, too. */
+.coverStage .recordCover img {
   aspect-ratio: 4 / 3;
 }
 .coverStage :is(.coverPrev, .coverNext, .coverCount) {

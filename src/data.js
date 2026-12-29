@@ -32,6 +32,7 @@ export const {
   images: catalogueImages,
   licenses,
 } = base;
+export const smallPhotos = new Set(base.previews);
 const archive = base.archive;
 const hasObjectPhoto = (o) => !!(o.hasPicture || o.article?.permissions?.length);
 const normalize = (s) => modernSpelling(s).trim();

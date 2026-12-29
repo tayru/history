@@ -44,6 +44,7 @@ import {
   ObjectLink,
   PhotoCredit,
   usePhotoSwipe,
+  ListPhoto,
 } from './ui';
 import { archiveCredit } from './photoCredits.mjs';
 import { RecordDates, recordPeriods } from './Era';
@@ -209,7 +210,7 @@ export function Row({
           data-era={selectedEpoch(x, activeEra)}
         >
           <button className="placeDetails" data-rid={x.id} onClick={detail}>
-            {preview || (img && <img loading="lazy" decoding="async" src={img} alt="" />)}
+            {preview || (img && <ListPhoto compact src={img} />)}
             <span>
               <strong>
                 {lead?.title || (x.facts ? x.title.replace(/"([^"]+)"/g, '«$1»') : x.title)}
@@ -455,6 +456,7 @@ function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К к
   const [status, setStatus] = useState('loading');
   const swipe = usePhotoSwipe(move, !zoom && items.length > 1);
   const viewport = useRef(null);
+  const followThumb = useRef(false);
   const photo = items[index];
   const multiple = items.length > 1;
   // Keep the number of simultaneous previews bounded, even for long albums.
@@ -464,8 +466,15 @@ function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К к
     if (!multiple) return;
     setZoom(false);
     setStatus('loading');
+    followThumb.current = !!document.activeElement?.closest('.viewerThumbs');
     select((index + delta + items.length) % items.length);
   }
+  useLayoutEffect(() => {
+    if (followThumb.current) {
+      followThumb.current = false;
+      viewport.current.closest('dialog').querySelector('.viewerThumbs [aria-current]')?.focus({ preventScroll: true });
+    }
+  }, [index]);
   useLayoutEffect(() => {
     if (status !== 'loading') return;
     const timeout = setTimeout(() => setStatus('failed'), 30000);
@@ -476,6 +485,9 @@ function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К к
       if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
       if (['+', '=', '-', '0'].includes(e.key) && status === 'ready') {
         e.preventDefault();
+        if (e.target.closest('.viewerThumbs') && (e.key === '+' || e.key === '=')) {
+          e.target.closest('dialog').querySelector('.viewerZoom').focus({ preventScroll: true });
+        }
         setZoom(e.key === '+' || e.key === '=');
         return;
       }
@@ -501,6 +513,13 @@ function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К к
       el.scrollTo(0, 0);
       return;
     }
+    // Retain the inspected area even when rotation temporarily removes one scroll axis.
+    let x = 0.5, y = 0.5, lastW, lastH;
+    function remember() {
+      if (el.clientWidth !== lastW || el.clientHeight !== lastH) return;
+      if (el.scrollWidth > lastW) x = el.scrollLeft / (el.scrollWidth - lastW);
+      if (el.scrollHeight > lastH) y = el.scrollTop / (el.scrollHeight - lastH);
+    }
     function fit() {
       const img = image.firstElementChild;
       const w = el.clientWidth, h = el.clientHeight;
@@ -509,12 +528,18 @@ function PhotoViewer({ items, index, select, close, onReady, closeLabel = 'К к
       const width = img.naturalWidth * scale, height = img.naturalHeight * scale;
       image.style.width = Math.max(w, width) + 'px';
       image.style.height = Math.max(h, height) + 'px';
-      el.scrollTo((width - w) / 2, (height - h) / 2);
+      lastW = w;
+      lastH = h;
+      el.scrollTo(Math.max(0, width - w) * x, Math.max(0, height - h) * y);
     }
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(el);
-    return () => observer.disconnect();
+    el.addEventListener('scroll', remember, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', remember);
+    };
   }, [zoom]);
   return (
     <Dialog id="photoViewer" label="Просмотр снимков" css="photoViewer" close={close}>

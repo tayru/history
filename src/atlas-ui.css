@@ -1,6 +1,6 @@
 .pilotLoading {
   position: fixed;
-  inset: auto 0 24px;
+  inset: auto 0 calc(24px + env(safe-area-inset-bottom, 0px));
   margin: auto;
   width: fit-content;
   max-width: 92vw;
@@ -14,7 +14,12 @@
   color: white;
   box-shadow: 0 3px 20px #0001;
 }
+@media (scripting: none) {
+  .pilotLoading { display: none; }
+}
 .pilotLoading button {
+  min-height: 44px;
+  padding: 0 8px;
   color: white;
   text-decoration: underline;
   text-underline-offset: 4px;

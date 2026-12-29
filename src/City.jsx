@@ -2,9 +2,9 @@ import { eras } from './eras';
 import { EraSymbol } from './Era';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { stories, counts, storyView } from './storyAlbum';
-import { photoObjects, routeHints, routeStops, pairs, details, material } from './data';
+import { photos, photoObjects, routeHints, routeStops, pairs, details, material } from './data';
 import { mountCity } from './cityMap';
-import { useApp, Icon, Picture, Button, MapCredit, usePhotoSwipe } from './ui';
+import { useApp, Icon, Picture, ListPhoto, Button, MapCredit, usePhotoSwipe } from './ui';
 import { EraBadge } from './Era';
 import { Compass } from './Brand';
 import { Timeline } from './Gallery';
@@ -229,7 +229,8 @@ function PlanBar({
     </div>
   );
 }
-function StoryImage({ frame }) {
+function StoryImage({ frame, pin }) {
+  if (pin) return <ListPhoto compact src={typeof frame[0] === 'string' ? frame[0] : photos[frame[0]].url} alt={frame[3]} />;
   return typeof frame[0] === 'string'
     ? <img src={frame[0]} alt={frame[3]} draggable={false} />
     : <Picture f={frame} />;
@@ -351,7 +352,10 @@ export function City() {
       engine.current = null;
       view.current = dispose();
     };
-  }, [p, period, walking, plan, folded, hidden, tram, right]);
+  }, [period, walking, plan, folded, hidden, tram, right]);
+  useLayoutEffect(() => {
+    engine.current?.setCurrent(p);
+  }, [p]);
   useLayoutEffect(() => {
     engine.current?.setAlpha(alpha / 100, split, ink);
   }, [alpha, split, ink]);
@@ -407,7 +411,7 @@ export function City() {
               aria-pressed={x === p}
               onClick={() => choose(x)}
             >
-              <StoryImage frame={x === p ? f : x.frames[first(x)]} />
+              <StoryImage pin frame={x === p ? f : x.frames[first(x)]} />
               <EraSymbol value={(x.record || photoObjects.get(x.id))?.era} />
               <span>
                 {x.title}

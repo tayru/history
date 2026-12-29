@@ -3,9 +3,10 @@
 import { inflateSync, strFromU8 } from 'fflate';
 import packed from './natural-earth.json';
 import country from '../data/country.json';
-export const countryBounds = country[0];
+export const countryBounds = __VORONEZH_ONLY__ ? null : country[0];
 let earth;
 export function overview(ctx, w, h, scale, left, top) {
+  if (__VORONEZH_ONLY__) return;
   if (!earth) {
     const [paths, towns, boundaries] = JSON.parse(
       strFromU8(inflateSync(Uint8Array.from(atob(packed), (c) => c.charCodeAt(0))))

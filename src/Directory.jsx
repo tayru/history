@@ -290,6 +290,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   }, [mode]);
   const mapScroll = useRef({ scroll: 0, outer: 0 });
   const parked = useRef(null);
+  const lastMapView = useRef(null);
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
   const [pastMap, setPastMap] = useState(false);
@@ -662,7 +663,8 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
       drillInto: drill,
       onStack: setStack,
       view:
-        prev?.view || (atlas && !s.focus && !s.subset && !hasSavedView.current ? savedMapView() : null),
+        prev?.view || (atlas && !filtered.length && lastMapView.current) ||
+        (atlas && !s.focus && !s.subset && !hasSavedView.current ? savedMapView() : null),
     });
     engine.current = instance;
     if (atlas && shareMap)
@@ -680,6 +682,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
     }
     return () => {
       if (atlas && shareMap) shareMap.current = null;
+      if (atlas) lastMapView.current = instance.position();
       instance.destroy();
       engine.current = null;
     };
@@ -965,6 +968,18 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
               {s.q ? 'Искать во всём каталоге' : 'Открыть полный каталог'}
             </button>
           </div>
+        ) : atlas ? (
+          <div className="noPlaces" role="status">
+            <strong>Совпадений нет</strong>
+            <span>{s.q ? 'Проверьте название или попробуйте другой адрес.' : 'Попробуйте изменить фильтры.'}</span>
+            {s.q ? (
+              <button type="button" onClick={() => {
+                const input = root.current.querySelector('#rgQuery');
+                input.focus();
+                input.select();
+              }}>Изменить запрос</button>
+            ) : <button type="button" onClick={resetList}>Показать все места</button>}
+          </div>
         ) : <p className="hNone">Совпадений нет. Измените запрос или сбросьте фильтры.</p>)}
       </div>
       <button
@@ -1140,7 +1155,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                 onClick={pastMap ? jumpToMap : jumpToList}
               >
                 <Icon name={pastMap ? 'map' : 'list-ordered'} />
-                {pastMap ? 'К карте' : 'Список'} · {fmt(n)}
+                {pastMap ? 'К карте' : 'Список'}{n > 0 && ' · ' + fmt(n)}
               </button>
               <span id="placeCount" className="sr" role="status" aria-label="Количество мест">
                 {fmt(n)}
