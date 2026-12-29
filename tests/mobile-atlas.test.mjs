@@ -460,7 +460,14 @@ test('Шкала фотоархива прокручивается кнопка�
     for (let i = 0; i < 16 && await arrow.isEnabled(); i++) {
       const before = await page.locator('#rail').evaluate(el => el.scrollLeft);
       await arrow.tap();
-      await page.waitForFunction(x => document.querySelector('#rail').scrollLeft !== x, before);
+      // Scroll position changes before React commits the disabled state at either end.
+      await page.waitForFunction(({ before, id }) => {
+        const rail = document.querySelector('#rail');
+        const edge = id === 'railNext'
+          ? rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2
+          : rail.scrollLeft < 2;
+        return rail.scrollLeft !== before && document.getElementById(id).disabled === edge;
+      }, { before, id });
     }
     assert.ok(await arrow.isDisabled());
   }
