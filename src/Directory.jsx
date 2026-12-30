@@ -1536,26 +1536,28 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
                   <span><span className="areaPrefix">Вся </span>область</span>
                 </button>
               </div>}
-              {atlas && formerPlaces.length > 0 && (
-                <FormerFilter value={former} counts={mapCounts} choose={kind => former
-                  ? change({ former: kind })
-                  : go('atlas', { section: 'catalog', former: kind })} />
-              )}
             </div>
             {atlas && (
-              <div className="mapActions" role="group" aria-label="Карты и обозначения">
-                <button id="atlasStories" title="Фотоистории Воронежа" aria-label="Фотоистории Воронежа" onClick={() => openMap()}>
-                  <Icon name="images" />
-                  <span>Фото<span className="storySuffix">истории</span></span>
-                </button>
-                <button id="atlasPlans" title="Исторические карты" aria-label="Исторические карты" onClick={() => openMap('plans')}>
-                  <Icon name="layers" />
-                  <span><span className="mapsPrefix">Исторические </span>карты</span>
-                </button>
-                <button id="mapKey" title="Легенда" aria-label="Легенда" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
-                  <Icon name="map" />
-                  Легенда
-                </button>
+              <div className="mapTools" role="group" aria-label="Слои, карты и обозначения">
+                {formerPlaces.length > 0 && (
+                  <FormerFilter value={former} counts={mapCounts} choose={kind => former
+                    ? change({ former: kind })
+                    : go('atlas', { section: 'catalog', former: kind })} />
+                )}
+                <div className="mapActions">
+                  <button id="atlasStories" title="Фотоистории Воронежа" aria-label="Фотоистории Воронежа" onClick={() => openMap()}>
+                    <Icon name="images" />
+                    <span>Фото<span className="storySuffix">истории</span></span>
+                  </button>
+                  <button id="atlasPlans" title="Исторические карты" aria-label="Исторические карты" onClick={() => openMap('plans')}>
+                    <Icon name="layers" />
+                    <span><span className="mapsPrefix">Исторические </span>карты</span>
+                  </button>
+                  <button id="mapKey" title="Легенда" aria-label="Легенда" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
+                    <Icon name="map" />
+                    Легенда
+                  </button>
+                </div>
               </div>
             )}
           </div>

@@ -139,7 +139,7 @@
   padding: 12px 0;
 }
 
-/* Scope and the former settlements layer share a surface. Size the controls
+/* Group former settlements with the map tools. Size the controls
    against the scene, which can be much narrower than the desktop window. */
 #region.atlas #rgScene .regionToolbar {
   gap: 6px;
@@ -152,10 +152,12 @@
 }
 .regionToolbar .formerControl {
   position: relative;
-  padding-left: 4px;
-  margin-left: 4px;
+  padding-right: 4px;
+  margin-right: 4px;
 }
-.formerControl::before {
+.regionToolbar .mapActions { display: flex; }
+.formerControl:has(+ .mapActions)::after {
+  right: 0;
   content: '';
   position: absolute;
   height: 22px;
@@ -222,7 +224,8 @@
 }
 @container regionTools (max-width: 695px) {
   #region .regionToolbar .formerControl { position: static; }
-  #region .regionToolbar #settlementChoices { left: min(110px, 100% - min(300px,100cqw)); }
+  #region .regionToolbar .formerControl::after { display: none; }
+  #region .regionToolbar #settlementChoices { left: auto; right: 0; }
   #region.atlas .regionToolbar .mapActions button,
   #region.atlas .regionToolbar .mapSelection .backToRussia {
     width: 42px;
@@ -241,9 +244,8 @@
   #region.atlas .regionToolbar .atlasScope button:not(.backToRussia) { padding-inline: 5px; font-size: 12px; }
   #region .regionToolbar #settlementFilter { font-size: 12px; padding: 0 5px; gap: 2px; }
   #region.atlas:not(.formerAtlas) .regionToolbar #settlementFilter .lucide-map-pin { display: none; }
-  #region .regionToolbar .formerControl { margin-left: 2px; padding-left: 2px; }
-  #region .regionToolbar .formerControl::before { margin-left: -2px; }
-  #region .regionToolbar #settlementChoices { left: 0; }
+  #region .regionToolbar .formerControl { margin-right: 2px; padding-right: 2px; }
+
 }
 @container regionTools (max-width: 431px) {
   #region:not(.formerAtlas) .regionToolbar .formerLabel { max-width: 6.2em; }
@@ -267,11 +269,11 @@
 @container regionTools (max-width: 324px) {
   #region.atlas .regionToolbar:has(.backToRussia) .mapActions button { width: 30px; }
   #region.atlas .regionToolbar .mapSelection .backToRussia { width: 25px; }
-  #region.atlas .regionToolbar .mapSelection #settlementFilter { padding-inline: 0; gap: 0; }
+  #region.atlas .regionToolbar .mapTools #settlementFilter { padding-inline: 0; gap: 0; }
 }
 @container regionTools (min-width: 346px) and (max-width: 360px) {
   #region.atlas .regionToolbar .atlasScope:not(:has(.backToRussia)) button,
-  #region.atlas .regionToolbar .mapSelection:not(:has(.backToRussia)) #settlementFilter { font-size: 12px; }
+  #region.atlas .regionToolbar:not(:has(.backToRussia)) #settlementFilter { font-size: 12px; }
 }
 @media (max-width: 850px) {
   #region.atlas #rgScene .regionToolbar button { min-height: 42px; }

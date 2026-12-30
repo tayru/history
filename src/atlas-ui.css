@@ -333,7 +333,7 @@ header button:focus-visible {
 }
 
 /* Map controls keep their position and geometry when changing scale. */
-#region.atlas #rgScene :is(.rgBtns, .atlasScope, .baseChoice, .mapActions),
+#region.atlas #rgScene :is(.rgBtns, .baseChoice, .atlasBar > div),
 #region.atlas #rgLegend {
   border-radius: 3px;
   box-shadow: var(--shadow);

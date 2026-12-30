@@ -63,11 +63,17 @@ test('Карта не теряет подписи после перерисов�
     const fits = await page.evaluate(() => {
       const [scene, scope, former, stories, plans, key, zoom] = ['#rgScene', '.atlasScope', '#settlementFilter', '#atlasStories', '#atlasPlans', '#mapKey', '.rgBtns']
         .map((selector) => document.querySelector(selector).getBoundingClientRect());
-      return former.width > 0 && scope.right <= former.left && former.right < stories.left &&
+      return document.querySelector('.mapTools #settlementFilter') &&
+        former.width > 0 && scope.right < former.left && former.right < stories.left && stories.left - former.right <= 12 &&
         Math.abs(former.top - stories.top) < 3 && plans.width > 0 && key.width > 0 && scope.right < plans.left &&
         plans.right <= key.left + 1 && key.right <= scene.right && Math.max(plans.bottom, key.bottom) < zoom.top;
     });
     assert.ok(fits, 'Кнопки карт и легенды при ширине ' + width);
+    await page.click('#settlementFilter');
+    const menu = await page.locator('#settlementChoices').boundingBox();
+    const map = await page.locator('#rgScene').boundingBox();
+    assert.ok(menu.x >= map.x && menu.x + menu.width <= map.x + map.width, 'Меню поселений при ширине ' + width);
+    await page.keyboard.press('Escape');
   }
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 820 });
