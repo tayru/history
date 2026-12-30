@@ -14,6 +14,8 @@ import { hasPhotoSource } from '../src/photoSources.mjs';
 import { placesNear, geographicPoint } from '../src/nearby.mjs';
 
 const data = (key) => JSON.parse(readFileSync('data/' + key + '.json', 'utf8'));
+const regional = process.env.ATLAS_TEST_REGION === '1';
+const webRoot = regional ? 'dist/voronezh/' : 'dist/web/';
 const hiddenPlaces = new Map([
   ['3600000390', ['photo']],
   ['3630171000', ['photo']],
@@ -21,9 +23,9 @@ const hiddenPlaces = new Map([
   ['3630315000', ['approximate', 'photo']],
 ]);
 test('Скрытые карточки сохраняют датировки, описания и ссылки в архиве', () => {
-  const html = readFileSync('dist/web/index.html', 'utf8');
+  const html = readFileSync(webRoot + 'index.html', 'utf8');
   const { images } = JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
-  const archive = JSON.parse(gunzipSync(readFileSync('dist/web/voronezh.gz')));
+  const archive = JSON.parse(gunzipSync(readFileSync(webRoot + 'voronezh.gz')));
   const { fullCatalog, cat } = prepareCatalogue(archive, images);
   const entries = new Map(fullCatalog.map((o) => [o.id, o]));
   for (const [id, gaps] of hiddenPlaces) {
@@ -257,7 +259,7 @@ test('Подложка обновляется после задержки, пл�
     const path = url.pathname.slice(1) || 'index.html';
     if (path.startsWith('tiles/')) await gate;
     if (path === '1871.jpg' && fail) return r.abort();
-    return r.fulfill({ path: 'dist/web/' + path });
+    return r.fulfill({ path: webRoot + path });
   });
   await page.goto('https://atlas.test/?plans=all', { waitUntil: 'domcontentloaded' });
   await page.click('#planClose');
@@ -335,7 +337,7 @@ test('Подложка обновляется после задержки, пл�
   assert.equal(await page.locator('#atlasPlans:visible, #mapKey:visible').count(), 2);
   for (const id of [...hiddenPlaces.keys(), '3640132000']) {
     await page.goto('https://atlas.test/#place=' + id);
-    await page.waitForURL('https://atlas.test/#voronezh');
+    await page.waitForURL(regional ? 'https://atlas.test/' : 'https://atlas.test/#voronezh');
     assert.equal(await page.locator('.recordSheet, [data-rid="' + id + '"]').count(), 0, id);
   }
   await page.goto('https://atlas.test/#place=3630200000');

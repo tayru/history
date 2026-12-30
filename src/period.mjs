@@ -132,9 +132,21 @@ export function filterEpoch(key) {
   if (key === 'Революция' || key === 'Советский' || key === 'Современный') return since1917;
   return key === 'Царство' || key === 'Имперский' ? preRevolution : key;
 }
+// A span can cross a regime boundary while still falling entirely before 1917.
+// Only accept complete century expressions, not an arbitrary year in a caption.
+function before1917(date) {
+  const label = date.trim().replace(/[–—−]/g, '-').replace(/Х/g, 'X');
+  const span = /^(?:славянский период и древнерусское время|ранний железный век) \(([^()]+)\)$/i.exec(label);
+  const match = /^([IVX]+)(?:\s*(в\.\s*до н\.э\.)?\s*-\s*([IVX]+))?\s*вв?\.(?:\s*н\.э\.)?$/.exec(span?.[1] || label);
+  if (!match) return false;
+  const first = centuries.indexOf(match[1]);
+  const last = centuries.indexOf(match[3] || match[1]);
+  return first >= 0 && last >= 0 && last < 19 && (!!match[2] || first <= last);
+}
 export function filterEpochs(o) {
-  if (o.dates?.some((d) => !d.era)) return [];
-  return [...new Set(epochKeys(o).map(filterEpoch))];
+  if (!o.dates?.some(d => !d.era)) return [...new Set(epochKeys(o).map(filterEpoch))];
+  if (!o.dates.every(d => d.era || (d.date && before1917(d.date)))) return [];
+  return [...new Set(o.dates.map(d => d.era ? filterEpoch(d.era) : preRevolution))];
 }
 export function selectedEpoch(o, filter) {
   return (filter && o.epochs?.find((key) => filterEpoch(key) === filterEpoch(filter))) || o.era;

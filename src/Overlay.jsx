@@ -1,3 +1,4 @@
+import { FormerDetails } from './FormerLocality';
 import { totalPlaces, regionCount } from './mapRoute.mjs';
 import { voronezhOnly } from './edition.mjs';
 import { PhotoComparison } from './ComparisonSlider';
@@ -1386,6 +1387,7 @@ export function Overlay({ item }) {
         />
       )}
 
+      {type === 'former' && <FormerDetails {...item} />}
       {type === 'rights' && <Rights />}
       {type === 'legend' && (
         <div className="article about">

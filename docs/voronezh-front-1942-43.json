@@ -1,0 +1,4758 @@
+{
+  "status": "research_only",
+  "region": "Воронеж и область",
+  "rules": [
+    "Не соединять ориентиры прямыми. Геометрия и права на сканы не проверены.",
+    "Различать позиции сторон, ход атаки и итог операции. Не переносить позиции на соседние дни.",
+    "Сверить русло, дамбу, завод и переименованные улицы с довоенным планом. Оставлять пробелы между подтверждёнными участками."
+  ],
+  "sources": {
+    "rossoshBell": "https://roseparhia.ru/eprakhiya/the-deanery-eparchy/informatsiya-o-rossoshanskom-blagochinii/khramy-rossoshanskogo-blagochiniya/khram-vo-imya-svyatogo-blagovernogo-velikogo-knyazya-aleksandra-nevskogo-g-rossosh/",
+    "rossoshStop2": "https://putosvobozhdeniya.ru/osvobozhdenie/2-tyurma-mestnoj-politsii-yanvar-1943-goda/",
+    "rossoshStop3": "https://putosvobozhdeniya.ru/osvobozhdenie/3-italyanskij-shtab/",
+    "rossoshStop4": "https://putosvobozhdeniya.ru/osvobozhdenie/4-obstrel-krestovozdvizhenskoj-tserkvi/",
+    "rossoshStop5": "https://putosvobozhdeniya.ru/osvobozhdenie/5-italyanskaya-kazarma/",
+    "rossoshStop6": "https://putosvobozhdeniya.ru/osvobozhdenie/6-pereprava-tankov-cherez-reku-suhaya-rossosh/",
+    "rossoshStop12": "https://putosvobozhdeniya.ru/osvobozhdenie/12-bitva-za-zheleznodorozhnyj-vokzal/",
+    "jan1943day11": "https://moe-online.ru/pro/pomnim/article/305",
+    "jan1943day12": "https://moe-online.ru/pro/pomnim/article/306",
+    "jan1943day13": "https://moe-online.ru/pro/pomnim/article/307",
+    "rossoshRoute": "https://putosvobozhdeniya.ru/osvobozhdenie/",
+    "jan1943day14": "https://moe-online.ru/pro/pomnim/article/308",
+    "jan1943day15": "https://moe-online.ru/pro/pomnim/article/309",
+    "jan1943day17": "https://moe-online.ru/pro/pomnim/article/311",
+    "jan1943day20": "https://moe-online.ru/pro/pomnim/article/314",
+    "july232": "https://sibvo1941-1945.ru/232-ja-strelkovaja-divizija-2-go-formirovani-2/",
+    "august232": "https://sibvo1941-1945.ru/232-ja-strelkovaja-divizija-2-go-formirovani-3/",
+    "september232": "https://sibvo1941-1945.ru/232-ja-strelkovaja-divizija-2-go-formirovani-4/",
+    "journal232": "https://sibvo1941-1945.ru/232-ja-strelkovaja-divizija-2-go-formirovani-5/",
+    "oldSemiluki": "https://vrnency.ru/vol-1/ve-1-s/a-00192-s",
+    "semilukiStation": "https://www.openstreetmap.org/node/455444710",
+    "tank180": "https://communa.ru/obshchestvo/suvorov_iz_180-y_tankovoy_brigady/",
+    "grove": "https://uprvo.ru/news/?ELEMENT_ID=53458",
+    "grovePoint": "https://likengo.ru/voronezh/guide/roshcha-figurnaya-2200.html",
+    "army60": "https://www.gramota.net/article/hss20110855/pdf#page=4",
+    "cadets": "https://nashahistory.ru/node/5081",
+    "estuarySheet": "https://maps.lib.utexas.edu/maps/ams/eastern_europe/txu-oclc-6519747-nm37-2.jpg",
+    "aug": "https://www.arsvo.ru/images/publikacii/vestnik_vypusk_18_knizh_palata.pdf",
+    "sep": "https://www.gramota.net/article/hss20141751/pdf",
+    "end": "https://voronezharts.ru/news/2025/01/25/den-osvobozhdeniya-voronezha",
+    "july6": "https://arsvo.ru/images/cms/data/01_Files/voronvestarh_vypusk_13.pdf",
+    "july8": "https://museum-vrn.ru/8-iyulya-1942-g/",
+    "crossing": "https://uprvo.ru/news/?ELEMENT_ID=44381",
+    "bridgePhoto": "https://museum-vrn.ru/eksponats/eksponat-56930/",
+    "river": "https://commons.wikimedia.org/wiki/File:Voronezh_plan_1910_2.jpg",
+    "chiz": "https://bibl.vgltu.ru/ru/storage/download/167278#page=173",
+    "militia": "https://moe-online.ru/pro/pomnim/article/182",
+    "gro": "https://www.vrngrad.ru/news/2025/05/27/ulicy-voronezha-kak-revolyuciya-monastyri-i-podzemnye-ruchi-zapechatlelis-v",
+    "jan24": "https://podiemvrn.ru/wp-content/uploads/2016/04/%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%83-425-%D0%BB%D0%B5%D1%82-%E2%84%96-9_2011.pdf#page=150",
+    "memoir": "https://arsvo.ru/files/documents/kuvo_gavo/vestnik_vypusk_21_dlya_interneta_pdf-a.pdf",
+    "flag": "https://communa.ru/obshchestvo/kak-osvobozhdali-voronezh-ot-fashistov-istorii-generala-chernikhovskogo-/",
+    "jan24Chronicle": "https://moe-online.ru/pro/pomnim/article/318",
+    "october": "https://bibl.vgltu.ru/ru/storage/download/167278#page=174",
+    "shilovo": "https://tv-gubernia.ru/novosti/obwestvo/voronezhskij-turisticheskij-alfavit-shilovskij-placzdarm-i-selo-s-samymi-shirokimi-uliczami/",
+    "division206": "https://www.rkkawwii.ru/division/206sdf2",
+    "julyReports": "https://don1942.ru/istochniki/item/opersvodki",
+    "vsau": "https://news.vsau.ru/2023/01/24/%D0%BA-80-%D0%BB%D0%B5%D1%82%D0%B8%D1%8E-%D0%BE%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D0%B0-%D0%BE%D1%82-%D0%BD%D0%B5%D0%BC%D0%B5/",
+    "rotunda": "https://school33museum.ucoz.net/index/mesta_voinskoj_slavy_voronezha/0-16",
+    "augReports": "https://www.don1942.ru/istochniki/item/zaharin-opersvodki-avgust",
+    "sepReports": "https://www.don1942.ru/istochniki/item/zaharin-opersvodki-sentabr",
+    "trushkino": "https://ru.wikipedia.org/wiki/Трушкино_(Воронежская_область)",
+    "cinema": "https://www.culture.ru/institutes/62945/kinoteatr-yunost-g-voronezha",
+    "bridgehead": "https://bibl.vgltu.ru/ru/nauka/publications/conference_article/6a9c16bd32807fdbab879686/text",
+    "rossoshStop1": "https://putosvobozhdeniya.ru/osvobozhdenie/1-nachalo-nastupleniya-106-j-tankovoj-brigady-polkovnika-i-e-alekseeva/",
+    "rossoshStop7": "https://putosvobozhdeniya.ru/osvobozhdenie/7-kontslager-dlya-voennoplennyh-na-territorii-kolhoza-put-lenina/",
+    "rossoshStop14": "https://putosvobozhdeniya.ru/osvobozhdenie/14-nemetskij-aerodrom-na-hutore-krasnyj-pahar/",
+    "rossoshGraves": "https://nsportal.ru/ap/library/drugoe/2014/10/23/pamyatnye-mesta-voinskoy-slavy-grossosh",
+    "rossoshMemoir": "https://podiemvrn.ru/wp-content/uploads/2016/05/%D0%A0%D0%BE%D1%81%D1%81%D0%BE%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D1%80%D0%B0%D0%B9%D0%BE%D0%BD-%E2%84%966_2015.pdf#page=150",
+    "moskalenko40": "https://militera.lib.ru/memo/russian/moskalenko-1/12.html",
+    "saturnBog": "https://boguchar-pamyat.ru/articles/473-operacija-malyi-saturn-na-bogucharskoi-zemle.html",
+    "saturnPod": "https://podiemvrn.ru/operaciya-malyj-saturn",
+    "gaduchye": "https://vrnency.ru/vol-1/ve-1-s/a-00032-s",
+    "prokatov": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4382",
+    "skiBrigades": "https://www.boguchar-pamyat.ru/articles/559-po-sledam-6-i-lyzhnoi-brigady-chast-4-edem-na-front.html",
+    "novopostoyalovka": "https://imwerden.de/pdf/velikaya_otechestvennaya_vojna_1943_god_2013__ocr.pdf#page=140",
+    "westOstrogozhsk": "https://nashahistory.ru/node/3418",
+    "jan1943day19": "https://moe-online.ru/pro/pomnim/article/313",
+    "podiemKh": "https://podiemvrn.ru/osvobozhdenie",
+    "sharipov21": "https://militera.lib.ru/bio/0/pdf/sharipov_aa01.pdf#page=68",
+    "moskalenko13": "https://militera.lib.ru/memo/russian/moskalenko-1/13.html",
+    "korotoyakTv": "https://tv-gubernia.ru/novosti/obwestvo/speczproekt-tv-gubernii-neznakomyj-gorod-bratskaya-mogila-v-sele-korotoyak/",
+    "korotoyakJuly": "https://vrnency.ru/calendar/jl-06",
+    "donJuly10": "https://military.wikireading.ru/58100",
+    "moskalenko11": "https://militera.lib.ru/memo/russian/moskalenko-1/11.html",
+    "daily58154": "https://military.wikireading.ru/58154",
+    "daily58155": "https://military.wikireading.ru/58155",
+    "daily58156": "https://military.wikireading.ru/58156",
+    "daily58158": "https://military.wikireading.ru/58158",
+    "daily58160": "https://military.wikireading.ru/58160",
+    "daily58161": "https://military.wikireading.ru/58161",
+    "shafarenko05": "https://militera.lib.ru/memo/russian/shafarenko_pm/05.html",
+    "daily58162": "https://military.wikireading.ru/58162",
+    "daily58163": "https://military.wikireading.ru/58163",
+    "daily58164": "https://military.wikireading.ru/58164",
+    "daily58165": "https://military.wikireading.ru/58165",
+    "daily58166": "https://military.wikireading.ru/58166",
+    "daily58167": "https://military.wikireading.ru/58167",
+    "daily58169": "https://military.wikireading.ru/58169",
+    "daily58171": "https://military.wikireading.ru/58171",
+    "daily58173": "https://military.wikireading.ru/58173",
+    "daily58177": "https://military.wikireading.ru/58177",
+    "daily58180": "https://military.wikireading.ru/58180",
+    "daily58182": "https://military.wikireading.ru/58182",
+    "daily58184": "https://military.wikireading.ru/58184",
+    "daily58189": "https://military.wikireading.ru/58189",
+    "daily58190": "https://military.wikireading.ru/58190",
+    "daily58196": "https://military.wikireading.ru/58196",
+    "daily58200": "https://military.wikireading.ru/58200",
+    "daily58204": "https://military.wikireading.ru/58204",
+    "daily58214": "https://military.wikireading.ru/58214",
+    "division195": "https://www.boguchar-pamyat.ru/articles/19-boevoi-put-195-i-novomoskovskoi-krasnoznamennoi-strelkovoi-divizii.html",
+    "divisionHill": "https://voronezh-city.ru/documents/obyavleniya/2022/December/13/II.pdf#page=47"
+  },
+  "records": [
+    {
+      "date": "1942-07-03",
+      "key": "1942-07-03-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В течение всего дня через переправы",
+      "type": "Отход через Дон",
+      "note": "К переправам у Новоживотинного и Малышева шли обозы, машины и раненые. По журналу 232-й дивизии, от Новоживотинного двигались к Рамони, от Семилук — через Воронеж.",
+      "landmarks": [
+        "zhivotinnoe",
+        "malyshevo"
+      ],
+      "legend": "Из трёх переправ отмечены два ближайших к ним населённых пункта. Точные места перехода неизвестны."
+    },
+    {
+      "date": "1942-07-04",
+      "key": "1942-07-04-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "авиационной бомбежкой уничтожил переправу",
+      "type": "Разрушение переправы у Малышева",
+      "note": "В ночь на 4 июля немецкая авиация уничтожила переправу у Малышева. Здесь прервался один из путей отхода частей 40-й армии.",
+      "landmarks": [
+        "malyshevo"
+      ],
+      "legend": "Ориентир — Малышево. Точное положение переправы в журнале не указано.",
+      "frame": [
+        -32352,
+        -19552,
+        28391,
+        39191
+      ],
+      "time": "Ночь"
+    },
+    {
+      "key": "1942-07-04",
+      "date": "1942-07-04",
+      "dateLabel": "4–5 июля 1942",
+      "source": "cadets",
+      "locator": "А. Довлатова · оборона переправ",
+      "type": "Дороги от донских переправ",
+      "note": "4 и 5 июля курсанты учебного центра обороняли дороги в пойме Дона у озера Погоново. Одна из них вела через Кременчуг к Воронежу. К вечеру 5 июля подошли полки 141-й стрелковой дивизии.",
+      "landmarks": [
+        "kremenchug"
+      ],
+      "legend": "Кольцо обозначает примерное место бывшего села Кременчуг. Расположение постов неизвестно.",
+      "frame": [
+        -27500,
+        -6000,
+        47200,
+        69300
+      ]
+    },
+    {
+      "date": "1942-07-05",
+      "key": "1942-07-05-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "к 10.00 овладели рощей",
+      "type": "Утренний бой у Трушкина",
+      "note": "К десяти утра батальон 498-го полка и две учебные роты заняли две рощи. Одна находилась к юго-западу от Трушкина, другая — к западу от Шилова.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Указаны бывшие селения. Очертания рощ и позиции бойцов неизвестны.",
+      "time": "10:00"
+    },
+    {
+      "date": "1942-07-05",
+      "key": "1942-07-05-evening",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Ткаченко, который выводил эту группу",
+      "type": "Выход из окружения у Шилова",
+      "note": "После контрудара со стороны Шилова и Трушкина часть советского резерва оказалась в окружении. По записи дивизии, вечером комиссар Ткаченко выводил группу бойцов к восточному берегу реки Воронеж.",
+      "landmarks": [
+        "village",
+        "trush"
+      ],
+      "legend": "Показаны ориентиры со стороны контрудара. Путь группы не установлен.",
+      "time": "Вечер",
+      "hour": 19
+    },
+    {
+      "key": "1942-07-05",
+      "date": "1942-07-05",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 5 июля",
+      "type": "Танковый корпус на подступах к городу",
+      "note": "4 июля 18-й танковый корпус сосредоточился к северу от Воронежа, в том числе у Подгорного. Одну бригаду тяжёлых танков разместили южнее города у Масловки.",
+      "landmarks": [
+        "podgornoe",
+        "maslovka"
+      ],
+      "legend": "Метки обозначают два населённых пункта, где сводка упоминает части корпуса."
+    },
+    {
+      "date": "1942-07-06",
+      "key": "1942-07-06-korotoyak",
+      "landmarks": [
+        "korotoyak",
+        "petropavlovkaOst"
+      ],
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "У переправы в Коротояке",
+      "source": "korotoyakJuly",
+      "locator": "Воронежская энциклопедия · 6 июля",
+      "note": "6 июля немецкая пехота подошла к Коротояку. Переправу через Дон оборонял 722-й стрелковый полк. Бои перекинулись на левый берег, к Петропавловке.",
+      "legend": "Отмечены сёла на разных берегах. Время переправы в источниках расходится.",
+      "anchor": "к переправе через Дон у Коротояка"
+    },
+    {
+      "date": "1942-07-06",
+      "key": "1942-07-06-crossings",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Лишившись стационарных переправ",
+      "type": "Переправы на участке 605-го полка",
+      "note": "Штаб 232-й дивизии назвал три места, где немецкие части наладили переправы через Дон. Одно находилось у устья Девицы, второе — севернее железнодорожного моста, третье — у Старых Семилук.",
+      "landmarks": [
+        "oldSemiluki"
+      ],
+      "legend": "Показано только село у одной из трёх переправ. Станция Семилуки находится южнее.",
+      "frame": [
+        -33284,
+        -20484,
+        -23431,
+        -12631
+      ],
+      "time": "605-й полк"
+    },
+    {
+      "date": "1942-07-06",
+      "source": "july6",
+      "locator": "PDF 62",
+      "type": "обстрел",
+      "unit": "233-й полк НКВД",
+      "note": "Вечером обстрел с Вогрэсовской дамбы по Чернавскому мосту. Направление условное, точки огня неизвестны."
+    },
+    {
+      "key": "1942-07-06-ferry",
+      "date": "1942-07-06",
+      "time": "16:00",
+      "source": "tank180",
+      "locator": "«Коммуна» · 180-я танковая бригада",
+      "type": "Бой за паром у Семилук",
+      "note": "В журнале 180-й танковой бригады отмечено, что в четыре часа дня пять лёгких танков Т-60 вступили в бой у переправы. Немецким частям всё же удалось закрепиться на левом берегу.",
+      "landmarks": [
+        "semilukiMouth"
+      ],
+      "legend": "Семилуки — бывший посёлок у устья реки Воронеж. Место парома точно не установлено.",
+      "frame": [
+        -20200,
+        -10400,
+        36500,
+        44600
+      ]
+    },
+    {
+      "key": "1942-07-06-don",
+      "date": "1942-07-06",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 7 июля",
+      "type": "Бои за донские переправы",
+      "note": "У Подклетного и Малышева советские войска отразили несколько попыток противника выйти на восточный берег Дона. В сводке за 7 июля также названы Гремячье и Костёнки.",
+      "landmarks": [
+        "podkletnoe",
+        "malyshevo"
+      ],
+      "legend": "Здесь показаны два ближайших к городу села. Устье реки Воронеж находилось южнее.",
+      "reportDate": "1942-07-07",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-07",
+      "key": "1942-07-07-rossosh",
+      "source": "rossoshStop7",
+      "locator": "«Путь освобождения» · этап 7",
+      "regional": true,
+      "time": "Россошь",
+      "type": "Начало оккупации Россоши",
+      "landmarks": [
+        "rossoshCamp"
+      ],
+      "note": "7 июля город заняли немецкие войска. Во время оккупации на колхозном дворе «Путь Ленина» устроили лагерь. Там держали военнопленных и мирных жителей.",
+      "legend": "На улице 50 лет СССР отмечена братская могила узников. Дата относится к захвату города. Время открытия и границы лагеря не установлены.",
+      "closeUp": true,
+      "town": "Россошь"
+    },
+    {
+      "date": "1942-07-07",
+      "key": "1942-07-07-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "было предпринято наступление силами 18-й",
+      "type": "Контрудар в Подгорном",
+      "note": "В шесть вечера 18-я стрелковая бригада при поддержке танков начала наступление. После артобстрела бойцы заняли Подгорное, но немецкая контратака вынудила их отойти.",
+      "landmarks": [
+        "podgornoe"
+      ],
+      "legend": "Современный район Подгорное служит ориентиром. Положение переднего края менялось в течение боя.",
+      "frame": [
+        -15514,
+        -2714,
+        -23510,
+        -12710
+      ],
+      "time": "18:00"
+    },
+    {
+      "date": "1942-07-07",
+      "key": "1942-07-07-shi",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "стали выходить из окружения в направлении СХИ",
+      "type": "Отход к сельхозинституту",
+      "note": "В 22 часа уцелевшие бойцы двух батальонов 605-го полка начали выходить из окружения к сельскохозяйственному институту. В этом районе они заняли оборону.",
+      "landmarks": [
+        "shi"
+      ],
+      "legend": "Метка указывает на комплекс института. По записи нельзя определить занятые здания.",
+      "frame": [
+        -1386,
+        11414,
+        -17752,
+        -6952
+      ],
+      "time": "22:00"
+    },
+    {
+      "key": "1942-07-07-estuary",
+      "date": "1942-07-07",
+      "time": "Ночь",
+      "source": "cadets",
+      "locator": "А. Довлатова · бои курсантов, 6–7 июля",
+      "type": "Бой у Семилук и Яковлевки",
+      "note": "В ночь с 6 на 7 июля у устья реки Воронеж курсанты и бойцы 141-й стрелковой дивизии атаковали немецкие части, переправившиеся на левый берег.",
+      "landmarks": [
+        "semilukiMouth",
+        "yakovlevka"
+      ],
+      "legend": "Здесь Семилуки — бывший посёлок у устья Воронежа. Отмечены примерные места двух поселений. Границы плацдарма неизвестны."
+    },
+    {
+      "date": "1942-07-07",
+      "source": "shilovo",
+      "locator": "7 июля 1942",
+      "type": "Старое Шилово",
+      "note": "Немецкие части заняли село Шилово. С высокого берега им открывался обзор на левобережье от Масловки до Таврова. Село отмечено по колокольне Митрофановской церкви. Водохранилища в 1942 году ещё не было."
+    },
+    {
+      "key": "1942-07-07-grove",
+      "date": "1942-07-07",
+      "time": "13:00",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Бой за рощу Фигурную",
+      "note": "После авианалётов штаб 605-го стрелкового полка потерял связь с батальонами и дивизией. По журналу 232-й дивизии, к часу дня немецкие войска заняли рощу Фигурную.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "Ориентир — нынешняя остановка «Роща Фигурная». Границы рощи в 1942 году не установлены."
+    },
+    {
+      "date": "1942-07-08",
+      "key": "1942-07-08-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "дивизия перешла к обороне на участке Куляшовка",
+      "type": "Переход к обороне у Новоподклетного",
+      "note": "По приказу командующего 40-й армией 232-я дивизия заняла участок от Куляшовки до Новоподклетного. Одновременно командованию предстояло собрать бойцов из разрозненных частей.",
+      "landmarks": [
+        "novopodkletnoe"
+      ],
+      "legend": "Показан один из концов участка. Новоподклетное и Подклетное — разные населённые пункты.",
+      "frame": [
+        -19699,
+        -6899,
+        -36044,
+        -25244
+      ],
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-08",
+      "source": "july8",
+      "locator": "События на 8 июля",
+      "type": "бои",
+      "unit": "125-й полк НКВД",
+      "note": "Отражены попытки выхода к железнодорожным мостам у Отрожки. Станция обозначена только для ориентации."
+    },
+    {
+      "date": "1942-07-08",
+      "key": "1942-07-08-kostenki",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 10 июля",
+      "reportDate": "1942-07-10",
+      "regional": true,
+      "closeUp": true,
+      "time": "Костёнки",
+      "type": "Попытка переправы у Костёнок",
+      "landmarks": [
+        "kostenki"
+      ],
+      "note": "8 июля 141-я стрелковая дивизия вела бой у Костёнок. На этом участке противник пытался переправиться через Дон.",
+      "legend": "Кольцо обозначает село. Место переправы в сводке не указано."
+    },
+    {
+      "date": "1942-07-09",
+      "source": "july6",
+      "locator": "Воронежский вестник архивиста, с. 63–64",
+      "type": "Атака у СХИ",
+      "note": "В три часа утра 233-й полк НКВД начал наступление у сельскохозяйственного института. Танки подошли лишь к восьми. К вечеру бойцы вышли к окраине институтского городка.",
+      "landmarks": [
+        "shi",
+        "bridges"
+      ],
+      "legend": "Отроженские мосты служат ориентиром. Путь полка не восстановлен."
+    },
+    {
+      "date": "1942-07-10",
+      "key": "1942-07-10-korotoyak",
+      "landmarks": [
+        "korotoyak",
+        "petropavlovkaOst"
+      ],
+      "regional": true,
+      "closeUp": true,
+      "time": "У Дона",
+      "type": "Бой за Петропавловку",
+      "source": "donJuly10",
+      "locator": "Сводка на утро 11 июля · «Сталинградская битва»",
+      "note": "В утренней сводке за 11 июля сообщалось, что накануне 722-й стрелковый полк занял Петропавловское. Противник контратаковал и захватил лес севернее села. Полк отошёл к высотам за лесом.",
+      "legend": "Петропавловское в сводке привязано по расстоянию к западу от города Свободы (Лисок). Сейчас это Петропавловка Острогожского района.",
+      "anchor": "722 сп",
+      "dateLabel": "10 июля 1942 · Петропавловка"
+    },
+    {
+      "date": "1942-07-10",
+      "key": "1942-07-10-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "С 10 июля 1942 года приказом",
+      "type": "Новая полоса обороны",
+      "note": "232-я дивизия вошла в состав 60-й армии. У Новоподклетного проходила граница между участками 712-го и 605-го полков. Второй оборонял подступы к роще у Подгорного.",
+      "landmarks": [
+        "novopodkletnoe",
+        "podgornoe"
+      ],
+      "legend": "Показаны населённые пункты у границ участка 605-го полка. Контур рощи неизвестен.",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-10",
+      "source": "vsau",
+      "locator": "История ВГАУ",
+      "type": "Бои за институт и парк",
+      "note": "По истории ВГАУ, к середине дня советские войска заняли территорию института, ботанический сад и городской парк. С высоты у СХИ можно было прикрывать снабжение через Отроженские мосты.",
+      "landmarks": [
+        "shi",
+        "park",
+        "bridges"
+      ],
+      "legend": "Метки показывают районы боёв и железнодорожную переправу."
+    },
+    {
+      "key": "1942-07-10-north",
+      "date": "1942-07-10",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 11 июля",
+      "type": "На подходе к Подгорному",
+      "note": "К вечеру 10 июля подразделения 232-й стрелковой дивизии подошли к Подгорному и северной окраине Воронежа.",
+      "landmarks": [
+        "podgornoe"
+      ],
+      "legend": "Сводка отмечает продвижение к селу. Сведений о его занятии в этот день нет.",
+      "hour": 18,
+      "reportDate": "1942-07-11",
+      "time": "Вечер"
+    },
+    {
+      "key": "1942-07-11-estuary",
+      "date": "1942-07-11",
+      "time": "Ночь",
+      "source": "cadets",
+      "locator": "А. Довлатова · переправа 10–11 июля",
+      "type": "Переправа севернее Семилук",
+      "note": "В ночь с 10 на 11 июля батальон учебного центра переправился на правый берег у излучины Воронежа. Под миномётным и пулемётным огнём курсантам пришлось оставить плацдарм.",
+      "landmarks": [
+        "semilukiMouth"
+      ],
+      "frame": [
+        -20200,
+        -10400,
+        36500,
+        44600
+      ],
+      "legend": "Кольцо обозначает бывший посёлок. Переправа была севернее, её точное место неизвестно. Водохранилища тогда ещё не было."
+    },
+    {
+      "date": "1942-07-11",
+      "source": "division206",
+      "locator": "11 июля 1942",
+      "type": "Переправа у Шилова",
+      "note": "Полки 206-й стрелковой дивизии начали переправляться через Воронеж. Их целью были Шилово и Трушкино. Под огнём на западном берегу удалось закрепиться лишь небольшой группе. Метка у колокольни показывает старое село. Источники расходятся во времени начала переправы."
+    },
+    {
+      "date": "1942-07-11",
+      "key": "1942-07-11-petropavlovka-ost",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 12 июля",
+      "reportDate": "1942-07-12",
+      "regional": true,
+      "closeUp": true,
+      "time": "Петропавловка",
+      "type": "Бой на опушке севернее села",
+      "landmarks": [
+        "petropavlovkaOst"
+      ],
+      "note": "11 июля части 6-й армии продолжали бой за Петропавловку. По сводке, советские войска оттеснили противника на восточную опушку леса к северу от села.",
+      "legend": "Петропавловское в сводке — Петропавловка Острогожского района. Контур леса не восстановлен."
+    },
+    {
+      "date": "1942-07-13",
+      "source": "division206",
+      "locator": "13 июля 1942",
+      "type": "Бой за западный берег",
+      "note": "Утром уцелевшие бойцы батальона 737-го полка вернулись на восточный берег. Батальон 748-го полка переправился на западный берег, но после тяжёлых потерь тоже отступил. Метка показывает старое Шилово. Точные места высадки обоих батальонов неизвестны."
+    },
+    {
+      "date": "1942-07-13",
+      "key": "1942-07-13-forest",
+      "time": "14:00",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 14 июля",
+      "type": "У южной опушки",
+      "note": "По сводке следующего утра, в 14 часов рота 206-й дивизии переправилась на западный берег и заняла опушку в километре к северо-востоку от Шилова.",
+      "landmarks": [
+        "village",
+        "trush"
+      ],
+      "reportDate": "1942-07-14"
+    },
+    {
+      "date": "1942-07-14",
+      "source": "division206",
+      "time": "Шилово",
+      "locator": "История 206-й стрелковой дивизии",
+      "type": "Две роты за рекой",
+      "note": "К вечеру две роты 206-й дивизии закрепились на западном берегу примерно в километре восточнее Шилова.",
+      "landmarks": [
+        "village",
+        "tavrovo",
+        "trush"
+      ],
+      "legend": "Берег изменился после создания водохранилища."
+    },
+    {
+      "key": "1942-07-14-grove",
+      "date": "1942-07-14",
+      "time": "05:15",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Задача у Подгорного",
+      "note": "Три танковые бригады с пехотой атаковали к юго-востоку от Подгорного. По плану им предстояло пройти через рощи Длинную и Фигурную и перерезать дорогу на Подклетное.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "Отмечена одна из целей наступления по современной остановке. Взятие рощи в этот день не подтверждено."
+    },
+    {
+      "key": "1942-07-14-podgornoe",
+      "date": "1942-07-14",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 15 июля",
+      "type": "Подгорное занято",
+      "note": "Утром 60-я армия начала наступление к западу от города. К полудню её части заняли Подгорное. К концу дня 161-я дивизия закреплялась в перелесках к северо-востоку от Подклетного.",
+      "landmarks": [
+        "podgornoe",
+        "podkletnoe"
+      ],
+      "legend": "Подклетное отмечено по Арбатской улице, Подгорное — по улице Дмитрия Горина. Метки указывают на сёла.",
+      "hour": 9,
+      "reportDate": "1942-07-15",
+      "time": "Утро"
+    },
+    {
+      "date": "1942-07-14",
+      "key": "1942-07-14-petropavlovka-ost",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 15 июля",
+      "reportDate": "1942-07-15",
+      "regional": true,
+      "closeUp": true,
+      "time": "Петропавловка",
+      "type": "Два боя за Петропавловку",
+      "landmarks": [
+        "petropavlovkaOst"
+      ],
+      "note": "В первой половине дня 309-я стрелковая дивизия выбила противника из Петропавловки. После контратаки бойцам пришлось снова оставить район села.",
+      "legend": "Кольцо обозначает Петропавловку. Положение частей после отхода неизвестно."
+    },
+    {
+      "date": "1942-07-15",
+      "source": "division206",
+      "time": "Шилово",
+      "locator": "История 206-й стрелковой дивизии",
+      "type": "Отход от Шилова и Трушкина",
+      "note": "Роты заняли район Шилова и Трушкина, но под огнём противника отступили на восточный берег.",
+      "landmarks": [
+        "village",
+        "tavrovo",
+        "trush"
+      ],
+      "legend": "Трушкино показано приблизительно.",
+      "key": "1942-07-15-shilovo"
+    },
+    {
+      "date": "1942-07-15",
+      "source": "rotunda",
+      "locator": "Музей школы № 33",
+      "type": "В главном корпусе больницы",
+      "note": "В ночь на 15 июля бойцы 574-го полка 121-й стрелковой дивизии при поддержке танкистов ворвались в главный корпус областной больницы на Транспортной улице.",
+      "landmarks": [
+        "hospital"
+      ],
+      "legend": "Ротонда — сохранившаяся часть больничного комплекса. Точка входа в здание неизвестна."
+    },
+    {
+      "date": "1942-07-16",
+      "source": "division206",
+      "time": "23:00",
+      "locator": "История 206-й стрелковой дивизии",
+      "type": "Между Песчанкой и Тавровом",
+      "note": "К четырём утра переправочные средства ещё не были готовы. В 23:00 полки 206-й дивизии начали новую попытку форсирования.",
+      "landmarks": [
+        "village",
+        "tavrovo",
+        "peschanka"
+      ],
+      "legend": "Песчанка и Таврово обозначают район операции. Точные места спуска понтонов неизвестны."
+    },
+    {
+      "key": "1942-07-16-don",
+      "date": "1942-07-16",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 17 июля",
+      "type": "На подступах к переправе",
+      "note": "В сводке упомянуты бои в полукилометре от переправы у Старых Семилук и в двух километрах юго-западнее Подгорного. На северной окраине Воронежа сражались у больницы.",
+      "landmarks": [
+        "oldSemiluki",
+        "podgornoe"
+      ],
+      "legend": "Старые Семилуки — село у Дона. Точное положение переправы неизвестно.",
+      "reportDate": "1942-07-17",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-17",
+      "key": "1942-07-17-korotoyak",
+      "landmarks": [
+        "korotoyak",
+        "petropavlovkaOst"
+      ],
+      "regional": true,
+      "closeUp": true,
+      "time": "Директива",
+      "type": "Задача вернуть оба берега",
+      "source": "korotoyakTv",
+      "locator": "TV Губерния · Коротояк",
+      "note": "17 июля Ставка потребовала от Воронежского фронта к 18 июля занять Петропавловку. Затем войска должны были переправиться через Дон и к 19 июля взять Коротояк.",
+      "legend": "Даты в директиве обозначают сроки выполнения задачи. Фактическое положение войск не показано.",
+      "anchor": "не позднее 18 июля взять Петропавловку"
+    },
+    {
+      "date": "1942-07-17",
+      "source": "division206",
+      "time": "02:00",
+      "locator": "История 206-й стрелковой дивизии",
+      "type": "Первый рейс понтонов",
+      "note": "В два часа ночи понтоны направились к западному берегу. Под огнём противника переправа сорвалась.",
+      "landmarks": [
+        "village",
+        "tavrovo",
+        "peschanka"
+      ],
+      "legend": "Песчанка и Таврово обозначают район операции. Точные места спуска понтонов неизвестны.",
+      "key": "1942-07-17-shilovo-night"
+    },
+    {
+      "date": "1942-07-17",
+      "source": "division206",
+      "time": "13:35",
+      "locator": "История 206-й стрелковой дивизии",
+      "type": "Повторная попытка",
+      "note": "В 13:35 бойцы снова попытались пересечь реку на участке Песчанка — Таврово. Закрепиться на другом берегу не удалось.",
+      "landmarks": [
+        "village",
+        "tavrovo",
+        "peschanka"
+      ],
+      "legend": "Песчанка и Таврово обозначают район операции. Точные места спуска понтонов неизвестны.",
+      "key": "1942-07-17-shilovo-day"
+    },
+    {
+      "date": "1942-07-17",
+      "source": "julyReports",
+      "locator": "Сводка № 198 к 08:00 17 июля",
+      "type": "Бои на северной окраине",
+      "note": "За 16 июля штаб отметил сразу несколько участков боёв 60-й армии. Один из них находился у областной больницы на тогдашней северной окраине Воронежа.",
+      "landmarks": [
+        "hospital"
+      ],
+      "legend": "Больница отмечена по Ротонде. Границы боёв в сводке не указаны.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 151–157"
+    },
+    {
+      "date": "1942-07-17",
+      "key": "1942-07-17-petropavlovka-ost",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 18 июля",
+      "reportDate": "1942-07-18",
+      "regional": true,
+      "closeUp": true,
+      "time": "Петропавловка",
+      "type": "Атака с трёх сторон",
+      "landmarks": [
+        "petropavlovkaOst"
+      ],
+      "note": "В 16 часов подразделения 4-го и 24-го танковых корпусов вместе с пехотой начали наступление на Петропавловку. Бои развернулись на западной и северной окраинах.",
+      "legend": "Показано село, к которому наступали с запада, севера и востока. Точные пути обхода не установлены.",
+      "hour": 16
+    },
+    {
+      "date": "1942-07-18",
+      "source": "julyReports",
+      "locator": "Сводка № 199 к 08:00 18 июля",
+      "type": "От больницы до станции",
+      "note": "В районе больницы и станции Воронеж-1 советские части выбили противника из нескольких зданий. Их адреса в сводке не названы.",
+      "landmarks": [
+        "hospital",
+        "station"
+      ],
+      "legend": "Больница отмечена по Ротонде. Границы боёв в сводке не указаны.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 158–164"
+    },
+    {
+      "date": "1942-07-18",
+      "key": "1942-07-18-petropavlovka-ost",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 19 июля",
+      "reportDate": "1942-07-19",
+      "regional": true,
+      "closeUp": true,
+      "time": "Петропавловка",
+      "type": "Танки в обороне на окраинах",
+      "landmarks": [
+        "petropavlovkaOst"
+      ],
+      "note": "По донесению 6-й армии, по наступавшим стреляли из укреплений и вкопанных танков. К вечеру бой шёл на юго-западной и северо-западной окраинах Петропавловки.",
+      "legend": "Позиции танков на местности неизвестны."
+    },
+    {
+      "date": "1942-07-19",
+      "source": "julyReports",
+      "locator": "Сводка № 200 к 08:00 19 июля",
+      "type": "Контрудар у вокзала",
+      "note": "У больницы и станции части 121-й стрелковой дивизии отошли под натиском противника. Дальнейшее продвижение немецких войск удалось остановить.",
+      "landmarks": [
+        "hospital",
+        "station"
+      ],
+      "legend": "Больница отмечена по Ротонде. Границы боёв в сводке не указаны.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 165–172"
+    },
+    {
+      "key": "1942-07-19-tanks",
+      "date": "1942-07-19",
+      "time": "Танки",
+      "source": "tank180",
+      "locator": "«Коммуна» · 180-я танковая бригада",
+      "type": "Из района СХИ к северной окраине",
+      "note": "Накануне танки 180-й бригады укрылись у учебного городка СХИ. Утром 19 июля им предстояло перерезать дорогу на Подклетное. Машины, дошедшие до окраины города, отступили без поддержки пехоты.",
+      "landmarks": [
+        "shi"
+      ],
+      "legend": "Отмечен институт. Места выхода танков и маршрут атаки неизвестны.",
+      "hour": 9
+    },
+    {
+      "date": "1942-07-19",
+      "key": "1942-07-19-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Артиллерия 232-й стрелковой дивизии",
+      "type": "Поддержка наступления 161-й дивизии",
+      "note": "В восемь утра 60-я армия перешла в наступление. Артиллеристы 232-й дивизии получили задачу подавить орудия и миномёты противника в районе Губарёва, Старых Семилук и Подклетного.",
+      "landmarks": [
+        "gubarevo",
+        "oldSemiluki",
+        "podkletnoe"
+      ],
+      "legend": "Сёла обозначают районы, названные в приказе. Точные места батарей неизвестны.",
+      "time": "08:00"
+    },
+    {
+      "date": "1942-07-19",
+      "key": "1942-07-19-pontoons",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "в районы Хвощеватка, Панская Гвоздевка",
+      "type": "Понтонные части у Дона",
+      "note": "Штаб дивизии сообщил о сосредоточении немецких сил у Хвощеватки, Панской Гвоздёвки и Благовещенки. Среди них заметили понтонные части. В советском штабе предполагали, что готовится переправа.",
+      "landmarks": [
+        "khvoshchevatka",
+        "panskaya",
+        "blagoveshchenka"
+      ],
+      "legend": "Сёла отмечены как ориентиры. Факт переправы эта запись не подтверждает.",
+      "time": "Дон",
+      "hour": 8
+    },
+    {
+      "date": "1942-07-19",
+      "key": "1942-07-19-korotoyak",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 20 июля",
+      "reportDate": "1942-07-20",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Подкрепления из Коротояка",
+      "landmarks": [
+        "korotoyak",
+        "petropavlovkaOst"
+      ],
+      "note": "Пока 174-я стрелковая дивизия вела бой за Петропавловку, противник перебрасывал к селу подкрепления из района Коротояка.",
+      "legend": "Сёла на разных берегах Дона служат ориентирами. Маршрут и место переправы неизвестны."
+    },
+    {
+      "date": "1942-07-20",
+      "source": "julyReports",
+      "locator": "Сводка № 201 к 08:00 20 июля",
+      "type": "Уличные бои у станции",
+      "note": "Утром штаб сообщил, что в районе больницы и станции Воронеж-1 продолжают сражаться две стрелковые дивизии — 195-я и 121-я.",
+      "landmarks": [
+        "hospital",
+        "station"
+      ],
+      "legend": "Больница отмечена по Ротонде. Границы боёв в сводке не указаны.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 173–180"
+    },
+    {
+      "key": "1942-07-20-don",
+      "date": "1942-07-20",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 20 июля",
+      "type": "Переправа у Старых Семилук",
+      "note": "По утренней сводке, часть сил 161-й стрелковой дивизии заняла переправу через Дон у Старых Семилук. Бои шли севернее и северо-восточнее Подклетного.",
+      "landmarks": [
+        "oldSemiluki",
+        "podkletnoe"
+      ],
+      "legend": "Старые Семилуки — село у Дона. Точное положение переправы неизвестно.",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-20",
+      "key": "1942-07-20-petropavlovka-ost",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 21 июля",
+      "reportDate": "1942-07-21",
+      "regional": true,
+      "closeUp": true,
+      "time": "Петропавловка",
+      "type": "Бой у переправ южнее села",
+      "landmarks": [
+        "petropavlovkaOst"
+      ],
+      "note": "К 15 часам 4-й танковый корпус, 174-я стрелковая дивизия и полк 206-й дивизии выбили противника из Петропавловки. Бои переместились к переправам южнее села.",
+      "legend": "Отмечена Петропавловка. Положение переправ не уточняется.",
+      "hour": 15
+    },
+    {
+      "date": "1942-07-21",
+      "source": "julyReports",
+      "locator": "Сводка № 202 к 08:00 21 июля",
+      "type": "Бои на трёх улицах",
+      "note": "В сводке названы улицы Коммунистической Молодёжи, Рылеева и Герцена. Бойцы 195-й и 121-й дивизий отражали контратаки у больницы и станции Воронеж-1.",
+      "landmarks": [
+        "hospital",
+        "station"
+      ],
+      "legend": "Больница отмечена по Ротонде. Границы боёв в сводке не указаны.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 181–188"
+    },
+    {
+      "key": "1942-07-21-don",
+      "date": "1942-07-21",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 21 июля",
+      "type": "Северная окраина Подклетного",
+      "note": "161-я дивизия удерживала донскую переправу и вела бой на северной окраине Подклетного. В ночь на 20 июля танкисты и пехота вышли к шоссе из села в Воронеж.",
+      "landmarks": [
+        "oldSemiluki",
+        "podkletnoe"
+      ],
+      "legend": "Старые Семилуки — село у Дона. Точное положение переправы неизвестно.",
+      "time": "Дон"
+    },
+    {
+      "key": "1942-07-22",
+      "date": "1942-07-22",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 23 июля",
+      "type": "Роща у Подгорного",
+      "note": "К трём часам дня 161-я дивизия заняла часть рощи к юго-западу от Подгорного. На северо-западном участке оставались немецкие танки, вкопанные в землю. В самом Подклетном бои дошли до центра.",
+      "landmarks": [
+        "podgornoe",
+        "podkletnoe"
+      ],
+      "legend": "Подклетное отмечено по Арбатской улице, Подгорное — по улице Дмитрия Горина. Метки указывают на сёла.",
+      "reportDate": "1942-07-23",
+      "time": "15:00"
+    },
+    {
+      "date": "1942-07-22",
+      "key": "1942-07-22-korotoyak",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 23 июля",
+      "reportDate": "1942-07-23",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Попытка закрепиться за Доном",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "По сводке, отряд 174-й стрелковой дивизии переправился через Дон и к 22 часам вёл бой у северной окраины Коротояка. Об удержании плацдарма в ней не сообщалось.",
+      "legend": "Отмечен Коротояк. Численность отряда и итог переправы в описаниях боя расходятся.",
+      "hour": 22
+    },
+    {
+      "date": "1942-07-23",
+      "source": "julyReports",
+      "locator": "Сводка № 204 к 08:00 23 июля",
+      "type": "На западном берегу у Шилова",
+      "note": "Штаб сообщил о трёх контратаках, которые отбила 111-я стрелковая бригада у Шилова. Западнее Трушкина части 206-й дивизии сражались в лесах.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Пунктирное кольцо — примерное положение Трушкина. Шилово отмечено по колокольне.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 198–200"
+    },
+    {
+      "date": "1942-07-24",
+      "key": "1942-07-24-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "района отдельных домиков севернее Хвощеватка",
+      "type": "К северной окраине Хвощеватки",
+      "note": "Два батальона 712-го полка форсировали Дон. Второй батальон дошёл до отдельно стоявших домов севернее Хвощеватки. Когда соседняя бригада остановилась, подразделения на западном берегу получили приказ перейти к обороне.",
+      "landmarks": [
+        "zhivotinnoe",
+        "khvoshchevatka"
+      ],
+      "legend": "Новоживотинное упомянуто в приказе о переправе. Точные места высадки и домов у Хвощеватки не установлены.",
+      "time": "Дон"
+    },
+    {
+      "key": "1942-07-24",
+      "date": "1942-07-24",
+      "time": "02:30",
+      "source": "tank180",
+      "locator": "«Коммуна» · 180-я танковая бригада",
+      "type": "Бой за рощу Длинную",
+      "note": "После артподготовки танкисты и пехота начали наступление. По публикации «Коммуны», они заняли рощу Длинную. Следующей целью была Фигурная.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "На карте отмечена цель дальнейшего наступления. Точное положение рощи Длинной не установлено."
+    },
+    {
+      "key": "1942-07-25",
+      "date": "1942-07-25",
+      "time": "11:00",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Атака в направлении Фигурной",
+      "note": "Группа майора Дмитрия Зуева вместе с 491-м стрелковым полком атаковала в направлении рощи. Утром в группе было десять тяжёлых КВ и шесть лёгких Т-60.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "Ориентир — нынешняя остановка «Роща Фигурная». Границы рощи в 1942 году не установлены."
+    },
+    {
+      "key": "1942-07-25-north",
+      "date": "1942-07-25",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 26 июля",
+      "type": "Контратаки в Подклетном",
+      "note": "Весь день шли бои за Подклетное, Рабочий посёлок и северную окраину Воронежа. По сводке 60-й армии, противник перебросил подкрепления и несколько раз перешёл в контратаку.",
+      "landmarks": [
+        "podkletnoe"
+      ],
+      "legend": "На карте показано село. Его не следует путать с железнодорожным разъездом Подклетное.",
+      "reportDate": "1942-07-26",
+      "time": "Село"
+    },
+    {
+      "key": "1942-07-26",
+      "date": "1942-07-26",
+      "time": "09:00",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Вдоль двух рощ",
+      "note": "Танкисты и пехота 159-й стрелковой дивизии снова пошли в бой. В направлении удара последовательно названы рощи Длинная и Фигурная, затем высота Безымянная.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "Ориентир — нынешняя остановка «Роща Фигурная». Границы рощи в 1942 году не установлены."
+    },
+    {
+      "date": "1942-07-27",
+      "key": "1942-07-27-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "оборонять рубеж Ямное",
+      "type": "Задача 605-го полка",
+      "note": "Командир дивизии приказал 605-му полку оборонять участок от Ямного в сторону Подгорного. Для усиления полка выделили стрелковый батальон и артиллерийский дивизион.",
+      "landmarks": [
+        "yamnoe",
+        "podgornoe"
+      ],
+      "legend": "Само Подгорное в участок полка не входило. В документе перед названием стоит помета «иск.».",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-07-27",
+      "source": "julyReports",
+      "locator": "Сводка № 208 к 08:00 27 июля",
+      "type": "Бои между Трушкином и Шиловом",
+      "note": "26 июля части 40-й армии продолжали сражаться у двух сёл. По сводке, во время контратаки противника советские части применили реактивную артиллерию.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Пунктирное кольцо — примерное положение Трушкина. Шилово отмечено по колокольне.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 231–238"
+    },
+    {
+      "key": "1942-07-27-grove",
+      "date": "1942-07-27",
+      "time": "20:00",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Вечерний бой за опушку",
+      "note": "Участники атаки должны были занять южную опушку Фигурной и выйти к западному склону высоты Безымянной. На подходе к роще их встретил сильный огонь.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "Ориентир — нынешняя остановка «Роща Фигурная». Границы рощи в 1942 году не установлены."
+    },
+    {
+      "date": "1942-07-28",
+      "source": "julyReports",
+      "locator": "Сводка № 209 к 08:00 28 июля",
+      "type": "В лесах у двух сёл",
+      "note": "40-я армия вела бои в лесах к северу и северо-востоку от Шилова, к югу и юго-западу от Трушкина. Бои продолжались и на южной окраине Воронежа.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Метки показывают сёла. Границы лесов 1942 года не восстановлены.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 239–247"
+    },
+    {
+      "key": "1942-07-28-north",
+      "date": "1942-07-28",
+      "source": "julyReports",
+      "locator": "Сводка к 08:00 29 июля",
+      "type": "Бой на опушках Фигурной",
+      "note": "Два полка 159-й дивизии и танкисты сражались у северной и северо-восточной опушек. В десять утра немецкая пехота из рощи атаковала части 161-й дивизии. Атаку отбили.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Роща отмечена по современной остановке. В Подклетном бои шли на северной окраине.",
+      "reportDate": "1942-07-29",
+      "time": "10:00"
+    },
+    {
+      "date": "1942-07-29",
+      "key": "1942-07-29-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Командный Пункт дивизии был перемещен",
+      "type": "Штаб переехал к Айдарову",
+      "note": "Командный пункт 232-й дивизии перенесли в рощу в километре восточнее Айдарова. В начале августа штаб продолжал вести журнал у этого села.",
+      "landmarks": [
+        "aidarovo"
+      ],
+      "legend": "Метка обозначает Айдарово. Положение командного пункта внутри рощи неизвестно.",
+      "frame": [
+        11000,
+        26000,
+        -76600,
+        -63700
+      ],
+      "time": "Штаб"
+    },
+    {
+      "date": "1942-07-29",
+      "source": "julyReports",
+      "locator": "Сводка № 210 к 08:00 29 июля",
+      "type": "Оборона у старого села",
+      "note": "111-я бригада закрепилась в лесу в двух километрах севернее Шилова. Два полка 206-й дивизии обороняли участок от восточной окраины Шилова до леса юго-западнее Трушкина. Само Трушкино в указанный рубеж не входило.",
+      "landmarks": [
+        "village",
+        "tavrovo"
+      ],
+      "legend": "Шилово отмечено по колокольне, Таврово — для ориентира. Берега с тех пор изменились.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 248–257"
+    },
+    {
+      "date": "1942-07-30",
+      "source": "julyReports",
+      "locator": "Сводка № 211 к 08:00 30 июля",
+      "type": "Наступление 40-й армии",
+      "note": "29 июля в девять утра части армии начали наступление, чтобы перекрыть выходы из Воронежа на юго-запад. 100-я дивизия и два батальона 111-й бригады вели бой от района в двух километрах северо-восточнее Шилова до восточной окраины села.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Пунктирное кольцо — примерное положение Трушкина. Шилово отмечено по колокольне.",
+      "archiveReference": "По публикации «Дон 1942», ЦАМО, ф. 28(16), оп. 1072, д. 481е, 258–264"
+    },
+    {
+      "date": "1942-07-31",
+      "key": "1942-07-31-don",
+      "source": "july232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "712-му стрелковому полку оборонять рубеж Ново",
+      "type": "Участки полков у Ямного",
+      "note": "К концу июля командир дивизии сократил полосу 712-го полка. Ему предстояло оборонять участок от Новоживотинного до Ямного. От Ямного до Новоподклетного оборону поручили 605-му полку.",
+      "landmarks": [
+        "zhivotinnoe",
+        "yamnoe",
+        "novopodkletnoe"
+      ],
+      "legend": "Ямное относилось к участку 605-го полка. Показаны ориентиры из приказа, точные границы не восстановлены.",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-08-01",
+      "key": "1942-08-01-selyavnoe",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 2 августа",
+      "reportDate": "1942-08-02",
+      "regional": true,
+      "closeUp": true,
+      "time": "Селявное",
+      "type": "Оборона у Титчихи и Селявного",
+      "landmarks": [
+        "selyavnoe"
+      ],
+      "note": "1 августа противник наступал у Титчихи и Селявного. Части 6-й армии приняли здесь бой, продолжая оборонять левый берег Дона.",
+      "legend": "Кольцо показывает Селявное у Титчихи. Границы боя неизвестны."
+    },
+    {
+      "key": "1942-08-02",
+      "date": "1942-08-02",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 2 августа",
+      "type": "Противотанковая оборона у Подгорного",
+      "note": "Полк 232-й дивизии сменил артиллеристов у Новоживотинного. После смены 14-я истребительно-противотанковая бригада заняла оборону от Подгорного до леса южнее учхоза.",
+      "landmarks": [
+        "podgornoe"
+      ],
+      "legend": "Отмечено Подгорное. Линия обороны в лесу не установлена."
+    },
+    {
+      "key": "1942-08-03",
+      "date": "1942-08-03",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 3 августа",
+      "type": "Между Шиловом и Песчанкой",
+      "note": "Один полк 100-й дивизии оборонял западный берег у Шилова. Два других находились у Песчанки и в лесу к северу от Масловки. На части позиций началась смена подразделений.",
+      "landmarks": [
+        "village",
+        "peschanka",
+        "maslovka"
+      ],
+      "legend": "Ориентиры даны по нынешней карте. Водохранилища ещё не было."
+    },
+    {
+      "key": "1942-08-04",
+      "date": "1942-08-04",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 5 августа",
+      "type": "Разведка у Песчанки",
+      "note": "В полночь с 3 на 4 августа бойцы 6-й дивизии отбросили немецкую разведгруппу, пытавшуюся подойти к переправе западнее Песчанки.",
+      "landmarks": [
+        "peschanka"
+      ],
+      "legend": "Пунктирное кольцо указывает на Песчанку. Где именно находилась переправа, неизвестно.",
+      "reportDate": "1942-08-05",
+      "time": "Полночь"
+    },
+    {
+      "date": "1942-08-05",
+      "key": "1942-08-05-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "5 августа 1942 года. Лес",
+      "type": "Плоты у Хвощеватки",
+      "note": "Разведчики сообщили, что в районе Хвощеватки немецкие части готовят плоты. Командир 232-й дивизии решил подтянуть к Дону полковые орудия и противотанковые ружья.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Отмечено село. Сообщение о подготовке переправы не подтверждает высадку.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ]
+    },
+    {
+      "key": "1942-08-06",
+      "date": "1942-08-06",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 7 августа",
+      "type": "Переправа западнее Придачи",
+      "note": "Ночью рота 333-го стрелкового полка переправилась через реку Воронеж западнее Придачи. По сводке, бойцы заняли оборону южнее бетонного моста.",
+      "landmarks": [
+        "pridacha"
+      ],
+      "legend": "Придача служит ориентиром. Место высадки и положение моста не установлены.",
+      "reportDate": "1942-08-07",
+      "time": "Ночь"
+    },
+    {
+      "date": "1942-08-06",
+      "key": "1942-08-06-storozhevoe",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 7 августа",
+      "reportDate": "1942-08-07",
+      "regional": true,
+      "closeUp": true,
+      "time": "Сторожевое",
+      "type": "Выход на правый берег Дона",
+      "landmarks": [
+        "storozhevoe",
+        "selyavnoe"
+      ],
+      "note": "В 3:45 части 6-й армии перешли в наступление. К 22 часам бойцы 25-й гвардейской и 160-й стрелковых дивизий заняли южную часть Сторожевого Первого. Подразделения 24-го танкового корпуса вышли в лес севернее Селявного.",
+      "legend": "Кольца обозначают сёла на правобережье. Точные участки форсирования Дона не установлены.",
+      "hour": 3
+    },
+    {
+      "date": "1942-08-06",
+      "key": "1942-08-06-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 7 августа",
+      "reportDate": "1942-08-07",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Переправа 174-й дивизии",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "Переправившись через Дон, 174-я стрелковая дивизия заняла район Мостища и Аверина. К 19 часам штаб сообщил о занятии района Коротояка.",
+      "legend": "Показан ориентир на правом берегу. Сводка не позволяет очертить контролируемую территорию.",
+      "hour": 19
+    },
+    {
+      "date": "1942-08-07",
+      "source": "aug",
+      "locator": "166–167, табл. 1",
+      "type": "оборона",
+      "unit": "6-я сд",
+      "note": "Восточный берег Воронежа от Отрожки до моста у западной окраины Монастырщенки."
+    },
+    {
+      "date": "1942-08-07",
+      "source": "aug",
+      "locator": "167, табл. 1",
+      "type": "оборона",
+      "unit": "100-я сд",
+      "note": "От того же моста на юг по восточному берегу до группы домов примерно за 4 км до Таврово."
+    },
+    {
+      "date": "1942-08-07",
+      "source": "aug",
+      "locator": "167, табл. 1",
+      "type": "оборона",
+      "unit": "206-я сд",
+      "note": "От домов севернее Таврово до устья Воронежа."
+    },
+    {
+      "date": "1942-08-07",
+      "key": "1942-08-07-storozhevoe",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 8 августа",
+      "reportDate": "1942-08-08",
+      "regional": true,
+      "time": "Сторожевое",
+      "type": "Сторожевое и лес у Давыдовки",
+      "landmarks": [
+        "storozhevoe",
+        "davydovka"
+      ],
+      "note": "Штаб сообщил, что части 53-го укрепрайона и полк 25-й гвардейской дивизии заняли район Сторожевого Первого. Основные силы ещё двух полков сосредоточились в лесу западнее Давыдовки.",
+      "legend": "Кольца отмечают населённые пункты. Давыдовка служит ориентиром для района сбора."
+    },
+    {
+      "date": "1942-08-07",
+      "key": "1942-08-07-selyavnoe",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 8 августа",
+      "reportDate": "1942-08-08",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "От Селявного к Урыву",
+      "landmarks": [
+        "selyavnoe",
+        "uryv"
+      ],
+      "note": "Подразделения 24-го танкового корпуса вместе с противотанковой бригадой заняли Селявное. Бой продолжился на северо-восточной окраине Урыва.",
+      "legend": "Урыво-Покровское в сводке — современное село Урыв-Покровка."
+    },
+    {
+      "date": "1942-08-07",
+      "key": "1942-08-07-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 8 августа",
+      "reportDate": "1942-08-08",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Бой в западной части Коротояка",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "174-я стрелковая дивизия весь день отражала контратаки. К вечеру противник прорвался в западную часть Коротояка.",
+      "legend": "Кольцо отмечает населённый пункт, граница между сторонами внутри него неизвестна."
+    },
+    {
+      "key": "1942-08-08",
+      "date": "1942-08-08",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Танки в городском парке",
+      "note": "Два батальона 180-й танковой бригады вместе с 195-й стрелковой дивизией контратаковали у стадиона «Динамо» и в городском парке. На башнях танков бригады был квадрат с буквой «Б».",
+      "landmarks": [
+        "park"
+      ],
+      "legend": "Метка показывает парк, точный путь танков неизвестен."
+    },
+    {
+      "key": "1942-08-08-north",
+      "date": "1942-08-08",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 9 августа",
+      "type": "Бои вдоль Задонского шоссе",
+      "note": "В два часа дня 195-я дивизия отразила атаку пехоты и танков вдоль Задонского шоссе. В тот же день бои шли к северу от рощи Фигурной и у Рабочего городка.",
+      "landmarks": [
+        "figurnaya"
+      ],
+      "legend": "На карте отмечена роща по современной остановке. Участок атаки на шоссе неизвестен.",
+      "reportDate": "1942-08-09",
+      "time": "14:00"
+    },
+    {
+      "date": "1942-08-08",
+      "key": "1942-08-08-storozhevoe",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 9 августа",
+      "reportDate": "1942-08-09",
+      "regional": true,
+      "closeUp": true,
+      "time": "Сторожевое",
+      "type": "Контратаки со стороны Архангельского",
+      "landmarks": [
+        "storozhevoe",
+        "arkhangelskoeDon"
+      ],
+      "note": "На северо-западе Сторожевого Первого части 53-го укрепрайона отбили две контратаки. Противник наступал от южной окраины Архангельского.",
+      "legend": "Указаны два села. Точный путь наступавших неизвестен."
+    },
+    {
+      "date": "1942-08-08",
+      "key": "1942-08-08-uryv",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 9 августа",
+      "reportDate": "1942-08-09",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "Занятие Урыва",
+      "landmarks": [
+        "uryv",
+        "selyavnoe"
+      ],
+      "note": "Бойцы 1-й истребительной противотанковой дивизии и двух батальонов 160-й стрелковой дивизии заняли Урыв и рощу северо-восточнее села. Мотострелки закреплялись у северной окраины Селявного.",
+      "legend": "Кольца обозначают сёла. Граница рощи 1942 года не восстановлена."
+    },
+    {
+      "key": "1942-08-09",
+      "date": "1942-08-09",
+      "source": "grove",
+      "locator": "Бои за рощу Фигурную",
+      "type": "Бой у летнего театра",
+      "note": "Бой в парке продолжился. В описании действий 180-й бригады упоминается экипаж лейтенанта Ивана Белого, сражавшийся у летнего театра.",
+      "landmarks": [
+        "park"
+      ],
+      "legend": "Показан район парка. Положение театра в 1942 году требует проверки."
+    },
+    {
+      "date": "1942-08-09",
+      "key": "1942-08-09-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 10 августа",
+      "reportDate": "1942-08-10",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Удар со стороны Успенского",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "В 10 часов противник контратаковал из района Успенского. Подразделения 174-й стрелковой дивизии отбили удар на юго-восточной окраине Коротояка.",
+      "legend": "Кольцо обозначает Коротояк. Участок обороны на окраине не локализован.",
+      "hour": 10
+    },
+    {
+      "date": "1942-08-10",
+      "source": "aug",
+      "locator": "167–168, табл. 2",
+      "type": "оборона",
+      "unit": "57-я пд",
+      "note": "Северо-восточная окраина Воронежа и дамба."
+    },
+    {
+      "date": "1942-08-10",
+      "source": "aug",
+      "locator": "168, табл. 2",
+      "type": "оборона",
+      "unit": "323-я пд",
+      "note": "593-й полк — от дамбы до домов южнее Воронежа. 591-й — лес севернее Шилово, Шилово, Трушкино и Малышево."
+    },
+    {
+      "date": "1942-08-10",
+      "source": "aug",
+      "locator": "168, табл. 2",
+      "type": "оборона",
+      "unit": "9-я венгерская лпд",
+      "note": "Участки Юневка — Рудкино и Рудкино — Александровка."
+    },
+    {
+      "key": "1942-08-10-park",
+      "date": "1942-08-10",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 11 августа",
+      "type": "Бой у городского парка",
+      "note": "18-я мотострелковая бригада пыталась вернуть позиции у парка на северо-востоке города. К утру 11 августа противник продолжал удерживать занятый участок.",
+      "landmarks": [
+        "park"
+      ],
+      "legend": "Метка указывает на парк. Точные границы занятого участка неизвестны.",
+      "reportDate": "1942-08-11",
+      "time": "Парк"
+    },
+    {
+      "date": "1942-08-11",
+      "source": "augReports",
+      "locator": "Сводка № 223 к 08:00 11 августа",
+      "type": "Атака со стороны Трушкина",
+      "note": "10 августа на участке 206-й дивизии советские части отбили атаку со стороны деревни. В сводке она названа Трушино.",
+      "landmarks": [
+        "trush",
+        "village"
+      ],
+      "legend": "Пунктирное кольцо — примерное положение исчезнувшей деревни. Отождествление с Трушином предположительное."
+    },
+    {
+      "key": "1942-08-11-park",
+      "date": "1942-08-11",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 12 августа",
+      "type": "Восстановление обороны на северо-востоке",
+      "note": "18-я мотострелковая бригада вернула утраченные позиции. В сводке названы ипподром, северная часть больничного городка и южная опушка парка имени Кагановича.",
+      "landmarks": [
+        "park",
+        "hospital"
+      ],
+      "legend": "Больничный городок отмечен по Ротонде. Ипподром и окопы не обозначены.",
+      "reportDate": "1942-08-12",
+      "time": "Парк"
+    },
+    {
+      "date": "1942-08-11",
+      "key": "1942-08-11-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 12 августа",
+      "reportDate": "1942-08-12",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Бой на западной окраине",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "174-я стрелковая дивизия наступала вместе с гвардейским полком и противотанковой бригадой. К исходу дня бои шли у западной окраины Коротояка и Успенского.",
+      "legend": "Отмечен Коротояк. Успенское отдельно не показано."
+    },
+    {
+      "key": "1942-08-12",
+      "date": "1942-08-12",
+      "time": "Утро",
+      "source": "augReports",
+      "locator": "Сводка № 225 к 08:00 13 августа",
+      "type": "Подклетное и роща Фигурная",
+      "note": "60-я армия перешла в наступление. По сводке на утро 13 августа, к концу предыдущего дня советские части заняли село Подклетное и рощу Фигурную.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Село отмечено по мемориалу на Арбатской, роща — по современной остановке.",
+      "reportDate": "1942-08-13",
+      "frame": [
+        -29200,
+        -8300,
+        -13950,
+        -1980
+      ]
+    },
+    {
+      "date": "1942-08-12",
+      "key": "1942-08-12-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "севернее Хвощеватка 2-й стрелковый батальон",
+      "type": "Две переправы у Хвощеватки",
+      "note": "Ночью батальон 712-го полка переправился через Дон севернее села, а 7-я рота — южнее. На рассвете батальон занял рощу «Квадратная» и двинулся к роще «Клин».",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Показано село между переправами. Их точные места неизвестны.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ],
+      "time": "Ночь"
+    },
+    {
+      "date": "1942-08-12",
+      "key": "1942-08-12-gubarevo",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "сломив сопротивление противника, овладел рощей",
+      "type": "Северная окраина Губарёва",
+      "note": "К концу дня 3-й батальон 605-го полка занял рощу восточнее Губарёва и вышел на северную окраину села.",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "legend": "Метка указывает на село. Журнал говорит только о его северной окраине.",
+      "frame": [
+        -36600,
+        -20300,
+        -34600,
+        -21100
+      ],
+      "time": "Вечер",
+      "hour": 19
+    },
+    {
+      "date": "1942-08-12",
+      "key": "1942-08-12-uryv",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 13 августа",
+      "reportDate": "1942-08-13",
+      "regional": true,
+      "closeUp": true,
+      "time": "Девица",
+      "type": "Бои у Урыва и Девицы",
+      "landmarks": [
+        "uryv",
+        "devitsaDon"
+      ],
+      "note": "На северо-западе Урыва советские части отбили несколько контратак. К вечеру две роты автоматчиков 1-й истребительной противотанковой дивизии окружили и заняли Девицу.",
+      "legend": "Здесь и далее Девица — село Острогожского района у Дона."
+    },
+    {
+      "date": "1942-08-13",
+      "source": "augReports",
+      "locator": "Сводка № 225 к 08:00 13 августа",
+      "type": "Наступление на двух участках",
+      "note": "В 04:30 12 августа 40-я армия начала наступление. После переправы у Песчанки бойцы 100-й дивизии с танками вышли к южным кварталам города. Полк 206-й дивизии вёл бой у северо-восточной окраины Шилова.",
+      "landmarks": [
+        "chiz",
+        "village",
+        "peschanka"
+      ],
+      "legend": "Ориентиры показаны по современной карте. Точные позиции частей неизвестны."
+    },
+    {
+      "key": "1942-08-13-grove",
+      "date": "1942-08-13",
+      "time": "07:40",
+      "source": "augReports",
+      "locator": "Сводка № 226 к 08:00 14 августа",
+      "type": "Попытка продвинуться к разъезду",
+      "note": "60-я армия возобновила наступление в сторону разъезда Подклетное, Труда и северо-западной окраины города. К девяти вечера части оставались на прежних рубежах.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Подклетное здесь — село. Одноимённый железнодорожный разъезд был отдельным ориентиром.",
+      "reportDate": "1942-08-14",
+      "frame": [
+        -29200,
+        -8300,
+        -13950,
+        -1980
+      ]
+    },
+    {
+      "date": "1942-08-13",
+      "key": "1942-08-13-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "попыток атаковать противника в роще",
+      "type": "У опушек рощи «Клин»",
+      "note": "После нескольких атак бойцы 712-го полка окопались у северо-западной и северо-восточной опушек. Разведка обнаружила минные поля и проволочные заграждения.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Роща находилась к северо-западу от Хвощеватки. На карте отмечено село.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ],
+      "time": "Дон"
+    },
+    {
+      "date": "1942-08-13",
+      "key": "1942-08-13-veduga",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "захватив раненых, вышел из окружения",
+      "type": "Выход к устью Ведуги",
+      "note": "Под Губарёвом немецкие части при поддержке танков почти окружили батальон 605-го полка. К 21:30 бойцы с ранеными пробились к устью Ведуги.",
+      "landmarks": [
+        "gubarevo",
+        "veduga"
+      ],
+      "legend": "Показаны ориентиры в начале и конце пути. Маршрут отхода неизвестен.",
+      "time": "21:30"
+    },
+    {
+      "date": "1942-08-13",
+      "key": "1942-08-13-devitsa-don",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 14 августа",
+      "reportDate": "1942-08-14",
+      "regional": true,
+      "closeUp": true,
+      "time": "Девица",
+      "type": "Девицу пришлось оставить",
+      "landmarks": [
+        "devitsaDon"
+      ],
+      "note": "Под давлением наступавшей пехоты подразделения 1-й истребительной противотанковой дивизии оставили Девицу. За день до этого о занятии села сообщала та же армия.",
+      "legend": "Кольцо указывает на село. Сведений о направлении отхода нет."
+    },
+    {
+      "key": "1942-08-14",
+      "date": "1942-08-14",
+      "time": "День",
+      "source": "augReports",
+      "locator": "Сводка № 227 к 08:00 15 августа",
+      "type": "Контратака у Фигурной",
+      "note": "У восточной окраины Подклетного 161-я дивизия отбила атаки. Бойцы 107-й дивизии оставили рощу Фигурную, затем советские части вернули её контратакой.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Сводка за 15 августа описывает события предыдущего дня. Точное время смены позиций неизвестно.",
+      "reportDate": "1942-08-15",
+      "frame": [
+        -29200,
+        -8300,
+        -13950,
+        -1980
+      ]
+    },
+    {
+      "date": "1942-08-14",
+      "key": "1942-08-14-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "снова повел бой за овладение рощи",
+      "type": "Возвращение к роще у Губарёва",
+      "note": "К 3-му батальону присоединился 2-й, переправившийся через Дон. Вместе они достигли северной опушки рощи восточнее села и к вечеру отбили контратаку.",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "legend": "Метка указывает на Губарёво. Границы рощи по журналу установить нельзя.",
+      "frame": [
+        -36600,
+        -20300,
+        -34600,
+        -21100
+      ],
+      "time": "18:00"
+    },
+    {
+      "date": "1942-08-15",
+      "source": "augReports",
+      "locator": "Сводка № 227 к 08:00 15 августа",
+      "type": "Уличные бои у реки",
+      "note": "6-я дивизия вела бои на улицах Софьи Перовской, Карла Маркса и Веры Фигнер. Южнее сражалась 100-я дивизия.",
+      "landmarks": [],
+      "legend": "Пунктиром выделены современные улицы, упомянутые в сводке.",
+      "river": true,
+      "frame": [
+        -5000,
+        6400,
+        -3100,
+        10900
+      ],
+      "streets": [
+        [
+          "ул. Карла Маркса",
+          981,
+          2464
+        ],
+        [
+          "ул. Софьи Перовской",
+          2490,
+          4897
+        ],
+        [
+          "ул. Веры Фигнер",
+          1379,
+          9390
+        ]
+      ],
+      "uncertain": true
+    },
+    {
+      "key": "1942-08-15-grove",
+      "date": "1942-08-15",
+      "time": "13:30",
+      "source": "augReports",
+      "locator": "Сводка № 228 к 08:00 16 августа",
+      "type": "Отход от Подклетного",
+      "note": "В половине второго дня 161-я дивизия оставила село и закрепилась севернее. Через полчаса части 107-й дивизии попытались занять рощу Фигурную. Атака не удалась.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Сводка не уточняет, когда именно перед этой атакой советские части потеряли рощу.",
+      "reportDate": "1942-08-16",
+      "frame": [
+        -29200,
+        -8300,
+        -13950,
+        -1980
+      ]
+    },
+    {
+      "date": "1942-08-15",
+      "key": "1942-08-15-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "к роще «Сапожок»",
+      "type": "Бой за рощу «Квадратная»",
+      "note": "После танковой контратаки 2-й батальон 712-го полка отошёл к роще «Сапожок» к северо-востоку от Хвощеватки. Вернуть рощу «Квадратная» не удалось.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Показана Хвощеватка. Обе рощи названы в журнале, их границы не восстановлены.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ],
+      "time": "Дон"
+    },
+    {
+      "date": "1942-08-15",
+      "key": "1942-08-15-veduga",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "сосредоточились в излучине реки Дон",
+      "type": "Излучина выше устья Ведуги",
+      "note": "Бой за рощу восточнее Губарёва продолжался. Отразив контратаки, два батальона 605-го полка собрались в излучине Дона севернее устья Ведуги.",
+      "landmarks": [
+        "gubarevo",
+        "veduga"
+      ],
+      "legend": "Современное устье помогает найти район. Точное место сбора неизвестно.",
+      "time": "Ведуга"
+    },
+    {
+      "date": "1942-08-15",
+      "key": "1942-08-15-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 16 августа",
+      "reportDate": "1942-08-16",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Коротояк к вечеру 15 августа",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "Под натиском противника части 25-й гвардейской дивизии отошли от западной и юго-западной окраин. К 21 часу 174-я дивизия вела бой на северо-западе и юге Коротояка.",
+      "legend": "Отмечен Коротояк. Сводка не даёт точного расположения частей по кварталам.",
+      "hour": 21
+    },
+    {
+      "date": "1942-08-16",
+      "source": "augReports",
+      "locator": "Сводка № 228 к 08:00 16 августа",
+      "type": "Отход на восточный берег",
+      "note": "Утром 15 августа после немецких контратак части 40-й армии оставили юго-восточную окраину города. 6-я дивизия отошла на восточный берег реки Воронеж, 100-я — в район Чижовки.",
+      "landmarks": [
+        "chiz",
+        "cher"
+      ],
+      "legend": "Место переправы неизвестно. Мост показан для ориентира.",
+      "river": true,
+      "frame": [
+        -5000,
+        6400,
+        -3100,
+        10900
+      ],
+      "eastward": true
+    },
+    {
+      "date": "1942-08-16",
+      "key": "1942-08-16-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "На западном берегу были оставлены",
+      "type": "Кто остался за Доном",
+      "note": "Часть подразделений получила приказ вернуться на восточный берег. Севернее Хвощеватки оставался батальон 712-го полка, южнее — один или два взвода боевого охранения.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Ориентир между двумя участками. Границы обороны в журнале не указаны.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ],
+      "time": "Дон",
+      "hour": 8
+    },
+    {
+      "date": "1942-08-16",
+      "key": "1942-08-16-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 17 августа",
+      "reportDate": "1942-08-17",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Продвижение в Коротояке",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "Бойцы 174-й стрелковой дивизии продвигались вперёд, отражая контратаки. К концу дня бои шли на западной и южной окраинах Коротояка.",
+      "legend": "Кольцо показывает населённый пункт. Точная глубина продвижения неизвестна."
+    },
+    {
+      "date": "1942-08-17",
+      "source": "augReports",
+      "locator": "Сводка № 229 к 08:00 17 августа",
+      "type": "Бой у садов",
+      "note": "Севернее Средней улицы, со стороны садов, противник трижды контратаковал позиции 100-й дивизии. На левобережье 111-ю бригаду сменили части 141-й дивизии.",
+      "landmarks": [
+        "chiz",
+        "tavrovo"
+      ],
+      "legend": "Таврово — ориентир левобережного участка. Место садов не установлено."
+    },
+    {
+      "date": "1942-08-17",
+      "key": "1942-08-17-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 18 августа",
+      "reportDate": "1942-08-18",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Занята южная часть Коротояка",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "К 21 часу 174-я дивизия с приданными частями заняла юг Коротояка и Успенское. На западе и юго-западе Коротояка бой продолжался.",
+      "legend": "Кольцо служит ориентиром. Положение переднего края не восстановлено.",
+      "hour": 21
+    },
+    {
+      "date": "1942-08-18",
+      "source": "augReports",
+      "locator": "Сводка № 230 к 08:00 18 августа",
+      "type": "Севернее дамбы",
+      "note": "Два полка 6-й дивизии закреплялись в 400–500 метрах севернее дамбы. В центре Чижовки 100-я дивизия вела бой вместе с танкистами 14-й бригады.",
+      "landmarks": [
+        "dam",
+        "chiz"
+      ],
+      "legend": "Метка обозначает современную переправу. От какой части дамбы отмеряли расстояние, неизвестно."
+    },
+    {
+      "key": "1942-08-19",
+      "date": "1942-08-19",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 19 августа",
+      "type": "Укрепление окраин Чижовки",
+      "note": "110-я стрелковая дивизия и 111-я стрелковая бригада укрепляли восточные окраины Чижовки. У Масловки сосредоточилась 170-я танковая бригада.",
+      "landmarks": [
+        "chiz",
+        "maslovka"
+      ],
+      "legend": "На карте отмечены районы. Точные позиции и пути переброски неизвестны."
+    },
+    {
+      "date": "1942-08-19",
+      "key": "1942-08-19-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "712-го стрелкового полка переправить",
+      "type": "Приказ вернуться на восточный берег",
+      "note": "Командир дивизии распорядился вернуть 2-й батальон 712-го полка на прежний участок обороны за Доном. Ранее батальон оставался севернее Хвощеватки.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Дата относится к приказу. Время обратной переправы не указано.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ],
+      "time": "Дон"
+    },
+    {
+      "date": "1942-08-19",
+      "key": "1942-08-19-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 20 августа",
+      "reportDate": "1942-08-20",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Атака на западную окраину",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "С 14 часов пехота противника при поддержке танков атаковала западную окраину Коротояка. К 22:30 штаб сообщал, что советские части удержали позиции.",
+      "legend": "Показан Коротояк. Места огневых точек и танков неизвестны.",
+      "hour": 14
+    },
+    {
+      "key": "1942-08-20",
+      "date": "1942-08-20",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 20 августа",
+      "type": "Танковый корпус у Подгорного",
+      "note": "18-й танковый корпус сосредоточился на юго-восточной окраине Подгорного и в лесу к востоку от учхоза.",
+      "landmarks": [
+        "podgornoe"
+      ],
+      "legend": "Отмечено село Подгорное. Положение танков в лесу не установлено."
+    },
+    {
+      "key": "1942-08-21",
+      "date": "1942-08-21",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 22 августа",
+      "type": "Атака со стороны Чижовки",
+      "note": "С пяти утра 111-я стрелковая бригада сдерживала немецкую пехоту, наступавшую от Чижовки при поддержке четырёх танков. По сводке, атаку отбили.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Сводка указывает направление атаки. Где проходил рубеж бригады, неизвестно.",
+      "reportDate": "1942-08-22",
+      "time": "05:00"
+    },
+    {
+      "date": "1942-08-23",
+      "key": "1942-08-23-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Его место в обороне заняла",
+      "type": "Смена 558-го полка",
+      "note": "По распоряжению командования 60-й армии 558-й полк вышел из подчинения 232-й дивизии. Его участок обороны приняла 253-я отдельная стрелковая бригада.",
+      "landmarks": [
+        "aidarovo"
+      ],
+      "legend": "Журнал вели в лесу восточнее Айдарова. Метка указывает на село, место смены частей не установлено.",
+      "frame": [
+        11000,
+        26000,
+        -76600,
+        -63700
+      ]
+    },
+    {
+      "date": "1942-08-23",
+      "key": "1942-08-23-korotoyak",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 24 августа",
+      "reportDate": "1942-08-24",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "У железнодорожной станции",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "Утром 174-я стрелковая дивизия возобновила наступление на юге и западе Коротояка. Продвинуться удалось лишь немного. Вечером бой шёл и на востоке, у станции.",
+      "legend": "Отмечен Коротояк. Отдельная точка станции 1942 года не установлена."
+    },
+    {
+      "key": "1942-08-24",
+      "date": "1942-08-24",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 24 августа",
+      "type": "Смена задач 161-й дивизии",
+      "note": "Два полка 161-й дивизии отвели в район Подгорного для пополнения. На левом берегу Дона до Подклетного оборонялась 31-я мотострелковая бригада.",
+      "landmarks": [
+        "podkletnoe",
+        "podgornoe"
+      ],
+      "legend": "Подклетное отмечено по Арбатской улице, Подгорное — по улице Дмитрия Горина. Метки указывают на сёла."
+    },
+    {
+      "date": "1942-08-24",
+      "key": "1942-08-24-don",
+      "source": "august232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "атаковал боевое охранение 605-го",
+      "type": "Разведка у позиций 605-го полка",
+      "note": "По записи штаба дивизии, немецкий взвод автоматчиков атаковал боевое охранение 605-го полка. Бойцы отбили атаку огнём винтовок и пулемётов.",
+      "landmarks": [
+        "aidarovo"
+      ],
+      "legend": "У Айдарова вели журнал. Точное место боя в записи за этот день не названо.",
+      "frame": [
+        11000,
+        26000,
+        -76600,
+        -63700
+      ],
+      "time": "Дон"
+    },
+    {
+      "date": "1942-08-25",
+      "source": "augReports",
+      "locator": "Сводка № 237 к 08:00 25 августа",
+      "type": "Пять контратак",
+      "note": "В районе Чижовки бойцы 111-й стрелковой бригады отразили пять контратак. Немецкую пехоту поддерживали танки.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "date": "1942-08-27",
+      "source": "augReports",
+      "locator": "Сводка № 239 к 08:00 27 августа",
+      "type": "Дома на юге Чижовки",
+      "note": "Части 111-й бригады и полк 206-й дивизии заняли до пятнадцати зданий на южной окраине Чижовки. В сводке нет их адресов.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "date": "1942-08-28",
+      "source": "augReports",
+      "locator": "Сводка № 240 к 08:00 28 августа",
+      "type": "Утренние атаки",
+      "note": "27 августа с шести до одиннадцати утра части 206-й дивизии отбили у Чижовки три атаки. 111-ю бригаду отвели во второй эшелон.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "date": "1942-08-29",
+      "source": "augReports",
+      "locator": "Сводка № 241 к 08:00 29 августа",
+      "type": "Танки на участке 100-й дивизии",
+      "note": "У Чижовки советские части отразили атаку пехоты при поддержке четырёх танков. По данным штаба, три танка были подбиты.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "key": "1942-08-30",
+      "date": "1942-08-30",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 30 августа",
+      "type": "Чижовка и кирпичный завод",
+      "note": "На южной окраине части 100-й и 206-й дивизий продолжали бои за Чижовку. На севере города сводка отмечает залп реактивной артиллерии у кирпичного завода.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Показана Чижовка. Точное место обстрела у завода не установлено."
+    },
+    {
+      "key": "1942-08-31",
+      "date": "1942-08-31",
+      "source": "augReports",
+      "locator": "Сводка к 08:00 31 августа",
+      "type": "Обстрел у Подклетного",
+      "note": "Артиллерия 107-й и 303-й дивизий вела огонь по целям у Подклетного и в роще Фигурной. На юге города части 100-й дивизии отразили четыре контратаки у Чижовки.",
+      "landmarks": [
+        "podkletnoe",
+        "figurnaya"
+      ],
+      "legend": "Показаны районы обстрела. Расположение батарей неизвестно."
+    },
+    {
+      "date": "1942-09-01",
+      "source": "sepReports",
+      "locator": "Сводка № 244 к 08:00 1 сентября",
+      "type": "Восточная окраина Чижовки",
+      "note": "31 августа между пятью и восемью часами утра 454-й полк 100-й дивизии отбил две атаки со стороны восточной окраины Чижовки.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "key": "1942-09-02",
+      "date": "1942-09-02",
+      "source": "sepReports",
+      "locator": "Сводка к 08:00 2 сентября",
+      "type": "Смена частей к северу от Воронежа",
+      "note": "Батальон 161-й дивизии сменил мотострелков между Новоподклетным и Подгорным. 31-я бригада сосредоточилась в районе Рамони и Айдарова.",
+      "landmarks": [
+        "podgornoe"
+      ],
+      "legend": "Указан ориентир у границы участка. Сама сводка исключает Подгорное из полосы смены."
+    },
+    {
+      "date": "1942-09-02",
+      "key": "1942-09-02-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "2 сентября 1942 года",
+      "type": "Оборона восточного берега",
+      "note": "У Айдарова штаб 232-й дивизии записал решение командира. Взводные и ротные опорные пункты должны были поддерживать друг друга огнём. До 13 сентября части укрепляли восточный берег Дона.",
+      "landmarks": [
+        "aidarovo"
+      ],
+      "legend": "Журнал вели в лесу в километре восточнее села. Здесь показано само Айдарово.",
+      "through": "1942-09-13",
+      "dateLabel": "2–13 сентября 1942",
+      "time": "2–13",
+      "frame": [
+        11000,
+        26000,
+        -76600,
+        -63700
+      ]
+    },
+    {
+      "date": "1942-09-02",
+      "key": "1942-09-02-korotoyak",
+      "source": "sepReports",
+      "locator": "Сводка к 08:00 3 сентября",
+      "reportDate": "1942-09-03",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Атака вдоль восточной окраины",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "В 9:30 противник повёл пехоту и танки вдоль восточной окраины Коротояка. Спустя двенадцать часов 174-я стрелковая дивизия всё ещё вела бой в самом Коротояке.",
+      "legend": "Кольцо указывает на Коротояк. Направление движения внутри населённого пункта не показано.",
+      "hour": 9
+    },
+    {
+      "date": "1942-09-02",
+      "key": "1942-09-02-arkhangelskoe-don",
+      "source": "daily58154",
+      "locator": "Сводка № 245 к 08:00 2 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Разведка",
+      "type": "Разведчики на окраине Архангельского",
+      "landmarks": [
+        "arkhangelskoeDon"
+      ],
+      "note": "Сводка на утро 2 сентября сообщает, что разведчики 25-й гвардейской стрелковой дивизии заняли несколько зданий на юге Архангельского.",
+      "legend": "Указана дата выпуска сводки. Какие именно дома заняла группа, неизвестно.",
+      "anchor": "Разведгруппа 25 гв. сд захватила несколько",
+      "hour": 8
+    },
+    {
+      "date": "1942-09-02",
+      "key": "1942-09-02-rossosh-don",
+      "source": "daily58155",
+      "locator": "Сводка № 246 к 08:00 3 сентября",
+      "regional": true,
+      "time": "Авиация",
+      "type": "Удары по аэродрому и железной дороге",
+      "landmarks": [
+        "rossosh",
+        "ostrogozhsk"
+      ],
+      "note": "В донесении штаба ВВС за 2 сентября среди целей советской авиации названы аэродром в Россоши и железная дорога между Валуйками и Острогожском.",
+      "legend": "Кольца обозначают города. Положение аэродрома и места ударов на перегонах не установлены.",
+      "anchor": "Валуйки — Острогожск и аэродромы"
+    },
+    {
+      "date": "1942-09-02",
+      "key": "1942-09-02-khvoshchevatka-don",
+      "source": "daily58156",
+      "locator": "Сводка № 247 к 08:00 4 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Артогонь",
+      "type": "Артиллерийский удар у Хвощеватки",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "note": "Сводка на 4 сентября сообщает о более раннем обстреле. По данным штаба, 2 сентября артиллерия 232-й стрелковой дивизии поразила штаб противника на юго-западе Хвощеватки.",
+      "legend": "Ориентир — село. Здание штаба не установлено.",
+      "anchor": "огнем артиллерии 232 сд 2.9"
+    },
+    {
+      "date": "1942-09-04",
+      "source": "sepReports",
+      "locator": "Сводка № 247 к 08:00 4 сентября",
+      "type": "Чижовка и Шилово",
+      "note": "На участке 100-й дивизии советские бойцы отбили атаку у Чижовки. На участке 206-й дивизии противник атаковал со стороны Шилова.",
+      "landmarks": [
+        "chiz",
+        "village"
+      ],
+      "legend": "Ориентиры показаны по современной карте. Точные позиции частей неизвестны."
+    },
+    {
+      "key": "1942-09-04-rail",
+      "date": "1942-09-04",
+      "source": "sepReports",
+      "locator": "Сводка к 08:00 4 сентября",
+      "type": "Эшелон на станции Семилуки",
+      "note": "В сводке сообщалось, что огнём 161-й дивизии на станции Семилуки подожгли немецкий эшелон. В том же донесении упоминается бой у Чижовки.",
+      "landmarks": [
+        "semilukiStation"
+      ],
+      "legend": "Показана современная платформа в городе Семилуки. Положение эшелона неизвестно. У посёлка в устье Воронежа было такое же название.",
+      "time": "Станция"
+    },
+    {
+      "date": "1942-09-04",
+      "key": "1942-09-04-korotoyak",
+      "source": "sepReports",
+      "locator": "Сводка к 08:00 5 сентября",
+      "reportDate": "1942-09-05",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Оборона северных кварталов",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "В шесть утра 174-я стрелковая дивизия перешла в наступление на востоке Коротояка. К концу дня её подразделения закреплялись в северных и северо-восточных кварталах.",
+      "legend": "Сводка называет части города, без привязки к отдельным улицам.",
+      "hour": 6
+    },
+    {
+      "date": "1942-09-04",
+      "key": "1942-09-04-uryv-don",
+      "source": "daily58156",
+      "locator": "Сводка № 247 к 08:00 4 сентября",
+      "regional": true,
+      "time": "Урыв",
+      "type": "Попытка наступления у Урыва и Коротояка",
+      "landmarks": [
+        "uryv",
+        "korotoyak"
+      ],
+      "note": "В сводке на утро 4 сентября сообщалось о местных атаках частей 6-й армии у Урыва, Аверина и Коротояка. Продвинуться им не удалось.",
+      "legend": "Дата выпуска сводки. Урыв и Коротояк обозначают разные участки боёв.",
+      "anchor": "6-я армия частью сил вела наступательные",
+      "hour": 8
+    },
+    {
+      "date": "1942-09-06",
+      "key": "1942-09-06-uryv-don",
+      "source": "daily58158",
+      "locator": "Сводка № 249 к 08:00 6 сентября",
+      "regional": true,
+      "time": "Разведка",
+      "type": "Разведка боем западнее Урыва",
+      "landmarks": [
+        "uryv",
+        "devitsaDon"
+      ],
+      "note": "В утренней сводке 6 сентября отмечены действия 160-й стрелковой дивизии. Одни подразделения вели разведку боем на подступах к высоте 160,2 западнее Урыва и район Девицы, другие вели перестрелку у Аверина.",
+      "legend": "Дата сводки. Девица указана в Острогожском районе. Высота отдельно не привязана.",
+      "anchor": "160 сд частью сил вела силовую",
+      "hour": 8
+    },
+    {
+      "date": "1942-09-06",
+      "key": "1942-09-06-korotoyak-don",
+      "source": "daily58160",
+      "locator": "Сводка № 251 к 08:00 8 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Оставлены северо-восточные кварталы",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "К концу 6 сентября 174-я стрелковая дивизия под давлением противника оставила северо-восточную часть Коротояка. В утренней сводке 8 сентября это событие датировано отдельно от последующей переправы.",
+      "legend": "Отмечен Коротояк. Бой восточнее населённого пункта продолжался.",
+      "anchor": "174 сд в течение 6.9 вела"
+    },
+    {
+      "date": "1942-09-07",
+      "key": "1942-09-07-korotoyak-don",
+      "source": "daily58160",
+      "locator": "Сводка № 251 к 08:00 8 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "За Доном",
+      "type": "Переправа основных сил 174-й дивизии",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "К утру 7 сентября один полк 174-й стрелковой дивизии ещё вёл бой примерно в ста метрах восточнее Коротояка. Остальные части дивизии к этому времени переправились на левый берег Дона.",
+      "legend": "Кольцо обозначает Коротояк. Точки переправ и позиция оставшегося полка не установлены.",
+      "anchor": "Дивизия к утру 7.9 одним полком"
+    },
+    {
+      "date": "1942-09-07",
+      "key": "1942-09-07-ostrogozhsk-don",
+      "source": "daily58160",
+      "locator": "Сводка № 251 к 08:00 8 сентября",
+      "regional": true,
+      "time": "Авиация",
+      "type": "Удары на участке Острогожск — Евдаково",
+      "landmarks": [
+        "ostrogozhsk",
+        "evdakovoStation"
+      ],
+      "note": "По данным штаба ВВС, 7 сентября советские самолёты бомбили перегоны на участке железной дороги между Острогожском и Евдаковом.",
+      "legend": "Отмечены Острогожск и станция Евдаково. Конкретный перегон не назван.",
+      "anchor": "Острогожск — Евдаково и аэродромы"
+    },
+    {
+      "date": "1942-09-08",
+      "key": "1942-09-08-korotoyak-don",
+      "source": "daily58161",
+      "locator": "Сводка № 252 к 08:00 9 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Коротояк",
+      "type": "Стычки у восточной окраины",
+      "landmarks": [
+        "korotoyak"
+      ],
+      "note": "Во второй половине 8 сентября подразделения 174-й дивизии отбили атаки небольших групп противника у восточной окраины Коротояка. Сводка не уточняет, на каком берегу находились эти подразделения.",
+      "legend": "Отмечен район боя. Сведений о возвращении дивизии в Коротояк нет.",
+      "anchor": "Подразделениями 174 сд во второй половине"
+    },
+    {
+      "date": "1942-09-08",
+      "key": "1942-09-08-storozhevoe-don",
+      "source": "shafarenko05",
+      "locator": "П. М. Шафаренко · «На разных фронтах», гл. 5",
+      "regional": true,
+      "closeUp": true,
+      "time": "Листовки",
+      "type": "Листовки над плацдармом",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "Командир 25-й гвардейской дивизии П. М. Шафаренко вспоминал, что 8 сентября противник сбросил над плацдармом листовки. В них солдатам дивизии угрожали, что на следующий день их сбросят в Дон.",
+      "legend": "Сторожевое Первое служит ориентиром для плацдарма. Место сброса листовок не установлено.",
+      "anchor": "Гитлеровцы, готовясь к наступлению, пошли на"
+    },
+    {
+      "date": "1942-09-09",
+      "key": "1942-09-09-storozhevoe-don",
+      "source": "shafarenko05",
+      "locator": "П. М. Шафаренко · «На разных фронтах», гл. 5",
+      "regional": true,
+      "closeUp": true,
+      "time": "05:30",
+      "type": "Срыв связи с 78-м полком",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "По воспоминаниям П. М. Шафаренко, в 5:30 начались артобстрел и авианалёты. Штаб дивизии потерял проводную связь с 78-м полком. Восстановить её помогла линия артиллеристов. В шесть утра самолёты атаковали Сторожевое.",
+      "legend": "Отмечено село. Координаты штабов и линии связи неизвестны.",
+      "anchor": "Немцы день указали точно. В 5.30",
+      "hour": 5
+    },
+    {
+      "date": "1942-09-09",
+      "key": "1942-09-09-uryv-don",
+      "source": "daily58162",
+      "locator": "Сводка № 253 к 08:00 10 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "Наступление на Урыв с двух сторон",
+      "landmarks": [
+        "uryv"
+      ],
+      "note": "Утром 9 сентября пехота противника пошла на Урыв со стороны Довгалевки и из района севернее Голдаевки. По сводке, к 15 часам наступление остановили. Через четверть часа атаки возобновились.",
+      "legend": "Показан Урыв. Районы, откуда начались атаки, отдельно не отмечены.",
+      "anchor": "Части 25 гв. сд, 53 УР,"
+    },
+    {
+      "date": "1942-09-09",
+      "key": "1942-09-09-storozhevoe-evening",
+      "source": "daily58162",
+      "locator": "Сводка № 253 к 08:00 10 сентября",
+      "regional": true,
+      "time": "20:45",
+      "type": "Бои за дома на северных окраинах",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "note": "К 20:45 пехота противника заняла несколько зданий на севере Сторожевого Первого. Одновременно она захватила дома на севере Урыва и вышла в рощу к северо-востоку от села.",
+      "legend": "Показаны два села. Какие именно дома переходили из рук в руки, сводка не уточняет.",
+      "anchor": "Роте его автоматчиков с 4 танками",
+      "hour": 20
+    },
+    {
+      "date": "1942-09-10",
+      "key": "1942-09-10-storozhevoe",
+      "source": "sepReports",
+      "locator": "Сводка к 08:00 11 сентября",
+      "reportDate": "1942-09-11",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "Оборона плацдарма у Сторожевого и Урыва",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "note": "10 сентября на правом берегу Дона советские войска сдерживали атаки венгерской пехоты. В сводке отмечена поддержка наступавших танками и авиацией.",
+      "legend": "Показаны ориентиры плацдарма. Контуры занятых участков на этот день неизвестны."
+    },
+    {
+      "date": "1942-09-10",
+      "key": "1942-09-10-kostenki-don",
+      "source": "daily58163",
+      "locator": "Сводка № 254 к 08:00 11 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Костёнки",
+      "type": "Атака между Костёнками и Александровкой",
+      "landmarks": [
+        "kostenki"
+      ],
+      "note": "Утром 10 сентября 796-й стрелковый полк 141-й дивизии отразил атаку противника на участке Костёнки — Александровка.",
+      "legend": "Отмечены Костёнки. Участок обороны полка между сёлами не восстановлен.",
+      "anchor": "796 сп 141 сд утром 10.9"
+    },
+    {
+      "date": "1942-09-10",
+      "key": "1942-09-10-uryv-don",
+      "source": "daily58163",
+      "locator": "Сводка № 254 к 08:00 11 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Вечер",
+      "type": "Контратака на западе Урыва",
+      "landmarks": [
+        "uryv"
+      ],
+      "note": "В течение дня западная часть Урыва несколько раз переходила из рук в руки. Вечером советские подразделения контратаковали и выбили противника с западной окраины.",
+      "legend": "Кольцо обозначает Урыв-Покровку. Границы боёв внутри села неизвестны.",
+      "anchor": "Части 25 гв. сд 53 УР,",
+      "dateLabel": "10 сентября 1942 · к исходу дня · Урыв"
+    },
+    {
+      "date": "1942-09-11",
+      "key": "1942-09-11-storozhevoe-don",
+      "source": "daily58164",
+      "locator": "Сводка № 255 к 08:00 12 сентября",
+      "regional": true,
+      "time": "Высоты",
+      "type": "Потеря двух высот у Сторожевого",
+      "landmarks": [
+        "storozhevoe",
+        "uryv",
+        "titchikha"
+      ],
+      "note": "Пехота противника с танками наступала из Сторожевого по дороге в сторону Титчихи. Атакам подвергся и Урыв. За день оборонявшиеся оставили высоты 186,2 и 176,3 к северу и югу от Сторожевого.",
+      "legend": "Направление к хутору Титчиха. Точные позиции и маршрут не установлены.",
+      "anchor": "Части 25 гв. сд, 53 УР,"
+    },
+    {
+      "date": "1942-09-12",
+      "key": "1942-09-12-arkhangelskoe-don",
+      "source": "daily58165",
+      "locator": "Сводка № 256 к 08:00 13 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "У Дона",
+      "type": "Выход к восточной окраине Архангельского",
+      "landmarks": [
+        "arkhangelskoeDon"
+      ],
+      "note": "Согласно сводке на 13 сентября, в ночь на 12-е 745-й стрелковый полк переправился через Дон у Архангельского. Пройдя через минные поля под огнём, подразделения к 14 часам вели бой на восточной окраине села.",
+      "legend": "Указана дата из сводки. Место переправы через Дон не установлено.",
+      "anchor": "745 сп дивизии в ночь на"
+    },
+    {
+      "date": "1942-09-12",
+      "key": "1942-09-12-storozhevoe-don",
+      "source": "daily58165",
+      "locator": "Сводка № 256 к 08:00 13 сентября",
+      "regional": true,
+      "time": "09:30",
+      "type": "Четыре атаки на подступах к Титчихе",
+      "landmarks": [
+        "storozhevoe",
+        "selyavnoe",
+        "titchikha"
+      ],
+      "note": "С 9:30 до 15 часов 25-я гвардейская дивизия отбила четыре атаки. Противник двигался из района Сторожевого по дороге к Титчихе и к высоте 187,7 в трёх километрах северо-западнее Селявного.",
+      "legend": "Направление к хутору Титчиха. Точные позиции и маршрут не установлены.",
+      "anchor": "Части 25 гв. сд с 9.30",
+      "hour": 9
+    },
+    {
+      "date": "1942-09-13",
+      "key": "1942-09-13-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "8-я стрелковая рота 712-го",
+      "type": "Разведка у Хвощеватки",
+      "note": "Рота 712-го полка пошла на разведку боем к роще «Подкова» южнее Хвощеватки. По записи штаба дивизии, рота отбила контратаку немецкой кавалерии.",
+      "landmarks": [
+        "khvoshchevatka"
+      ],
+      "legend": "Отмечено село. Границы рощи и путь роты неизвестны.",
+      "frame": [
+        -20900,
+        -5600,
+        -64600,
+        -51300
+      ]
+    },
+    {
+      "date": "1942-09-13",
+      "key": "1942-09-13-storozhevoe-don",
+      "source": "daily58166",
+      "locator": "Сводка № 257 к 08:00 14 сентября",
+      "regional": true,
+      "time": "Плацдарм",
+      "type": "Пять атак на правом берегу Дона",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "note": "13 сентября подразделения 6-й армии вместе с бойцами 53-го укрепрайона и танкистами 116-й бригады обороняли район Сторожевого, Урыва и Голдаевки. По донесению, за день они отбили пять атак.",
+      "legend": "Показаны два ориентира на плацдарме. Границы участков полков неизвестны.",
+      "anchor": "Части 25 гв. сд, 53 УР,"
+    },
+    {
+      "date": "1942-09-14",
+      "key": "1942-09-14-storozhevoe-don",
+      "source": "daily58167",
+      "locator": "Сводка № 258 к 08:00 15 сентября",
+      "regional": true,
+      "time": "13:30",
+      "type": "Удар от Сторожевого на Титчиху",
+      "landmarks": [
+        "storozhevoe",
+        "titchikha"
+      ],
+      "note": "В 13:30 немецкая 168-я пехотная дивизия при поддержке танков начала наступление из района Сторожевого Первого к Титчихе. Атаку отбили при поддержке артиллерии, миномётов и авиации.",
+      "legend": "Направление к хутору Титчиха. Точные позиции и маршрут не установлены.",
+      "anchor": "Части 25 гв. сд с 13.30",
+      "hour": 13
+    },
+    {
+      "date": "1942-09-15",
+      "source": "sep",
+      "locator": "197",
+      "type": "наступление",
+      "unit": "40-я армия",
+      "note": "05:40 начало огневой подготовки, 06:35 переход в атаку на Чижовке. Часовой пояс не уточнён."
+    },
+    {
+      "date": "1942-09-15",
+      "source": "sep",
+      "locator": "197",
+      "type": "ход боя",
+      "unit": "6-я сд",
+      "note": "Юг улицы Веры Фигнер занят, подразделения подошли к Зуевой горе и кирпичному заводу. Время выхода не указано."
+    },
+    {
+      "date": "1942-09-15",
+      "source": "chiz",
+      "locator": "с. 171, PDF 173",
+      "type": "ориентиры",
+      "unit": "40-я армия",
+      "note": "К вечеру — улица Льва Толстого и Сажнев переулок (ныне Гродненская)."
+    },
+    {
+      "date": "1942-09-15",
+      "key": "1942-09-15-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "форсировал реку Дон у отметки 70",
+      "type": "Переправа к Губарёву",
+      "note": "Ночью 605-й полк переправился через Дон и Ведугу. Два батальона направились к саду восточнее Губарёва. Под огнём бойцы залегли перед проволочными заграждениями.",
+      "landmarks": [
+        "veduga",
+        "gubarevo"
+      ],
+      "legend": "Устье Ведуги и село помогают найти район боёв. Места переправ не установлены.",
+      "time": "Ночь"
+    },
+    {
+      "date": "1942-09-16",
+      "source": "chiz",
+      "locator": "с. 171, PDF 173",
+      "type": "ориентиры",
+      "unit": "40-я армия",
+      "note": "После контратак — южные участки улиц Веры Фигнер и Одоевского."
+    },
+    {
+      "date": "1942-09-16",
+      "key": "1942-09-16-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В ночь на 16.9.1942 года 8-я",
+      "type": "Перед проволочными заграждениями",
+      "note": "После ночной атаки 8-й роты два батальона в 16 часов вновь попытались прорваться. К саду восточнее Губарёва перебросили ещё один батальон.",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "legend": "Показано село. Расположение заграждений у сада неизвестно.",
+      "frame": [
+        -36600,
+        -20300,
+        -34600,
+        -21100
+      ],
+      "time": "16:00"
+    },
+    {
+      "date": "1942-09-16",
+      "key": "1942-09-16-storozhevoe-don",
+      "source": "daily58169",
+      "locator": "Сводка № 260 к 08:00 17 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "10:00",
+      "type": "Бой на юго-востоке Сторожевого",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "К десяти часам утра 25-я гвардейская дивизия заняла несколько домов на юго-восточной окраине Сторожевого Первого. Под сильным огнём бой продолжался на самой окраине.",
+      "legend": "Кольцо обозначает село. Сводка не сообщает о занятии всего Сторожевого.",
+      "anchor": "25 гв. сд к 10.00 16.9",
+      "hour": 10
+    },
+    {
+      "date": "1942-09-16",
+      "key": "1942-09-16-uryv-don",
+      "source": "daily58169",
+      "locator": "Сводка № 260 к 08:00 17 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "Бой за высоту 160,2",
+      "landmarks": [
+        "uryv"
+      ],
+      "note": "Западнее Урыва 160-я стрелковая дивизия продвинулась к гребню высоты 160,2 на 150–200 метров. Две контратаки противника заставили бойцов немного отойти.",
+      "legend": "Высота находилась примерно в двух километрах западнее Урыва. Отмечено само село.",
+      "anchor": "160 сд, преодолевая упорное сопротивление противника,"
+    },
+    {
+      "date": "1942-09-17",
+      "source": "militia",
+      "locator": "Хроника 17 сентября",
+      "type": "ориентиры",
+      "unit": "40-я армия",
+      "note": "Перекрёсток Невского переулка и улицы Веры Фигнер. Современный общий узел OSM в системе карты [1379,9390]."
+    },
+    {
+      "date": "1942-09-18",
+      "source": "chiz",
+      "locator": "с. 171, PDF 173",
+      "type": "ориентиры",
+      "unit": "40-я армия",
+      "note": "Чеховская и Чапаевская. Сопоставление с улицами Чехова и Чапаева предположительное."
+    },
+    {
+      "date": "1942-09-18",
+      "key": "1942-09-18-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В 4.30 18.9.1942 года",
+      "type": "Атака у сада",
+      "note": "Первый батальон 605-го полка попытался пройти через заграждения и подавить дзоты у сада. Продвинуться вглубь сада не удалось.",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "legend": "Метка указывает на село к западу от сада. Положение дзотов не восстановлено.",
+      "frame": [
+        -36600,
+        -20300,
+        -34600,
+        -21100
+      ],
+      "time": "04:30"
+    },
+    {
+      "date": "1942-09-19",
+      "source": "chiz",
+      "locator": "с. 171, PDF 173",
+      "type": "ориентиры",
+      "unit": "40-я армия",
+      "note": "Район посёлка Психбольница и дороги на Малышево. Точная локализация не подтверждена, пропускаем на карте."
+    },
+    {
+      "date": "1942-09-19",
+      "source": "chiz",
+      "locator": "Д. А. Панин, с. 171",
+      "type": "У дороги на Малышево",
+      "note": "В результате немецких контратак советские части отступили от дороги Воронеж — Малышево. На западной окраине посёлка при психиатрической больнице они перешли к обороне.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "date": "1942-09-19",
+      "key": "1942-09-19-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В 6.00 19.9.1942 года",
+      "type": "Контратака со стороны Губарёва",
+      "note": "После получасового обстрела немецкие части атаковали 605-й полк с флангов. Один удар шёл из Губарёва, другой — со стороны Каменоломни и южного края сада.",
+      "landmarks": [
+        "gubarevo",
+        "veduga"
+      ],
+      "time": "06:00"
+    },
+    {
+      "date": "1942-09-19",
+      "key": "1942-09-19-storozhevoe-don",
+      "source": "daily58171",
+      "locator": "Сводка № 262 к 08:00 19 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Оборона",
+      "type": "Укрепление позиций у Сторожевого",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "К утру 19 сентября штаб сообщил о работах 6-й армии в районе Сторожевого Первого. Войска устанавливали препятствия для пехоты и танков.",
+      "legend": "Дата относится к сводке. Расположение и тип заграждений не уточнены.",
+      "anchor": "6-я армия продолжала укреплять занимаемые рубежи,",
+      "hour": 8
+    },
+    {
+      "date": "1942-09-21",
+      "key": "1942-09-21-gubarevo-don",
+      "source": "daily58173",
+      "locator": "Сводка № 264 к 08:00 21 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Губарёво",
+      "type": "Бой 605-го полка в саду",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "note": "В утренней сводке 21 сентября упомянут бой 605-го стрелкового полка в саду у Губарёва. В числе трофеев штаб назвал автоматы, миномёты и пулемёты.",
+      "legend": "Событие привязано к дате сводки. Точные границы сада не установлены.",
+      "anchor": "605 сп 232 сд вел бой",
+      "hour": 8
+    },
+    {
+      "date": "1942-09-22",
+      "source": "october",
+      "locator": "Д. А. Панин, с. 172",
+      "type": "Бои за плацдарм",
+      "note": "По оценке историка Д. А. Панина, 22 сентября немецкие контратаки были особенно сильными. Советские штурмовые группы продолжали бои за отдельные позиции на Чижовском плацдарме.",
+      "landmarks": [
+        "chiz"
+      ],
+      "legend": "Метка обозначает район Чижовки. Границы боя неизвестны."
+    },
+    {
+      "date": "1942-09-23",
+      "key": "1942-09-23-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "23.9.1942 года на поддержку",
+      "type": "Подкрепление к Ведуге",
+      "note": "На помощь 605-му полку прибыл батальон 712-го полка. Ему предстояло наступать от Ведуги и северной окраины сада. Сапёры подготовили проходы в заграждениях.",
+      "landmarks": [
+        "veduga",
+        "gubarevo"
+      ],
+      "legend": "Показаны ориентиры. Дата относится к прибытию подкрепления.",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-09-24",
+      "key": "1942-09-24-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В ночь на 24.9.1942",
+      "type": "На опушке рощи",
+      "note": "После ночной переправы через Дон и Ведугу первый батальон 498-го полка прорвался на северную опушку рощи совхоза «Опорный Пункт» и занял немецкую траншею.",
+      "landmarks": [
+        "veduga",
+        "gubarevo"
+      ],
+      "legend": "Устье и село обозначают район плацдарма. Очертания рощи и траншеи неизвестны.",
+      "time": "Дон"
+    },
+    {
+      "date": "1942-09-24",
+      "key": "1942-09-24-uryv-don",
+      "source": "daily58177",
+      "locator": "Сводка № 268 к 08:00 25 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Урыв",
+      "type": "Три атаки в районе Урыва",
+      "landmarks": [
+        "uryv"
+      ],
+      "note": "За день 24 сентября бойцы 160-й стрелковой дивизии трижды отразили атаки противника в районе Урыва.",
+      "legend": "Указано село Урыв-Покровка. Направление атак в сводке не названо.",
+      "anchor": "160 сд в течение 24.9 трижды"
+    },
+    {
+      "date": "1942-09-25",
+      "key": "1942-09-25-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "к утру 25.9.42",
+      "type": "Резерв на Ведуге",
+      "note": "К утру первый батальон 712-го полка занял исходные позиции за Доном. Третий батальон оставался в резерве на берегах Ведуги, прикрывая тыл наступавших.",
+      "landmarks": [
+        "veduga"
+      ],
+      "legend": "Отмечено современное устье. Участок реки, на котором стоял резерв, не установлен.",
+      "time": "Утро",
+      "frame": [
+        -31700,
+        -13700,
+        -41000,
+        -24800
+      ]
+    },
+    {
+      "date": "1942-09-25",
+      "key": "1942-09-25-grove",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В течение 25 и 26.9.1942",
+      "type": "Два дня обороны рощи",
+      "note": "Подразделения 498-го полка окопались севернее первой просеки. По подсчётам штаба дивизии, за двое суток полк отразил 15 контратак.",
+      "landmarks": [
+        "veduga",
+        "gubarevo"
+      ],
+      "legend": "Цифра приведена по журналу дивизии. Расположение просеки неизвестно.",
+      "through": "1942-09-26",
+      "dateLabel": "25–26 сентября 1942",
+      "time": "25–26",
+      "hour": 12
+    },
+    {
+      "date": "1942-09-28",
+      "key": "1942-09-28-don",
+      "source": "september232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В ночь на 28 и 29.9.42",
+      "type": "Смена на западном берегу",
+      "note": "605-й и 498-й полки отвели за Дон. 605-й сосредоточился в роще западнее Чертовиц. Позиции от Ведуги вдоль опушки рощи совхоза занял 712-й полк.",
+      "landmarks": [
+        "veduga",
+        "chertovitsy"
+      ],
+      "legend": "Отмечены устье реки и село. Маршрут отвода частей неизвестен.",
+      "through": "1942-09-29",
+      "dateLabel": "28–29 сентября 1942",
+      "time": "28–29"
+    },
+    {
+      "date": "1942-09-28",
+      "key": "1942-09-28-kantemirovka-don",
+      "source": "daily58180",
+      "locator": "Директива Ставки № 170626 от 28 сентября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Директива",
+      "type": "Кантемировка в директиве Ставки",
+      "landmarks": [
+        "kantemirovka"
+      ],
+      "note": "28 сентября Ставка распорядилась с 23 часов следующего дня провести границу между Воронежским и Сталинградским фронтами через Новохопёрск, Верхний Мамон и Кантемировку. Эти пункты отнесли к полосе ответственности Воронежского фронта.",
+      "legend": "Это разграничение задач советских фронтов. По нему нельзя судить о контроле над Кантемировкой.",
+      "anchor": "С 23 часов 29.9.42 г. установить"
+    },
+    {
+      "date": "1942-09-30",
+      "source": "sep",
+      "locator": "198",
+      "type": "итог к дате",
+      "unit": "40-я армия",
+      "note": "Чижовский и Шиловский плацдармы соединились. Точный день соединения не установлен."
+    },
+    {
+      "date": "1942-09-30",
+      "key": "1942-09-30-storozhevoe-don",
+      "source": "daily58182",
+      "locator": "Сводка № 273 к 08:00 30 сентября",
+      "regional": true,
+      "time": "Оборона",
+      "type": "Бои восточнее Сторожевого",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "note": "Сводка на 30 сентября отмечает бои 25-й гвардейской дивизии и полка 160-й дивизии восточнее Сторожевого Первого, у высоты 185,6 и в районе Урыва.",
+      "legend": "Дата сводки. Два села служат ориентирами для отдельных участков боя.",
+      "anchor": "25 гв. сд и сп 160",
+      "hour": 8
+    },
+    {
+      "date": "1942-10-02",
+      "key": "1942-10-02-gubarevo-don",
+      "source": "daily58184",
+      "locator": "Сводка № 275 к 08:00 2 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Губарёво",
+      "type": "Атака из района Губарёва",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "note": "По сводке на утро 2 октября пехота противника атаковала со стороны Губарёва. Подразделения 712-го стрелкового полка 232-й дивизии отбили атаку.",
+      "legend": "Дата выпуска сводки. Отмечено село, со стороны которого шла пехота.",
+      "anchor": "Подразделения 712 сп 232 сд отразили",
+      "hour": 8
+    },
+    {
+      "date": "1942-10-03",
+      "through": "1942-10-04",
+      "source": "october",
+      "locator": "Д. А. Панин, с. 172, PDF 174",
+      "type": "фрагмент рубежа",
+      "unit": "6-я стрелковая дивизия",
+      "note": "В описании указаны стыки Некрасова с Клубной и Веры Фигнер и продолжение к востоку. Визуализация ограничена участком между двумя перекрёстками. Положение окопов, конец участка и точный час неизвестны."
+    },
+    {
+      "date": "1942-10-06",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "6 октября 1942 года",
+      "type": "Знамя 498-го полка",
+      "note": "В роще восточнее Моховатки полковник Улитин вручил полку боевое знамя. После церемонии подразделения прошли перед командованием дивизии.",
+      "landmarks": [
+        "mokhovatka"
+      ],
+      "legend": "Ориентир — село. Место церемонии в роще неизвестно.",
+      "frame": [
+        -10500,
+        3500,
+        -65800,
+        -53000
+      ]
+    },
+    {
+      "date": "1942-10-06",
+      "key": "1942-10-06-gubarevo-don",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии · 6 октября",
+      "regional": true,
+      "time": "У Ведуги",
+      "type": "Бой 9-й роты у Каменоломни",
+      "landmarks": [
+        "gubarevo",
+        "veduga"
+      ],
+      "note": "6 октября противник атаковал со стороны Каменоломни. По журналу 232-й дивизии, бойцы 9-й роты 712-го стрелкового полка остановили пехоту огнём и контратаками.",
+      "legend": "Губарёво и устье Ведуги помогают найти район плацдарма. Сама Каменоломня не привязана.",
+      "anchor": "6 октября противник силою до двух"
+    },
+    {
+      "date": "1942-10-07",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "7 октября В роще",
+      "type": "Знамя у Чертовиц",
+      "note": "Командир и комиссар 605-го стрелкового полка приняли боевое знамя в роще в полутора километрах западнее села. В журнале село названо Чертовицким.",
+      "landmarks": [
+        "chertovitsy"
+      ],
+      "legend": "Показаны современные Чертовицы. Очертания рощи не восстановлены.",
+      "frame": [
+        2500,
+        18800,
+        -49600,
+        -36500
+      ]
+    },
+    {
+      "date": "1942-10-07",
+      "key": "1942-10-07-boguchar-don",
+      "source": "daily58189",
+      "locator": "Сводка № 280 к 08:00 7 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Богучар",
+      "type": "Подход сил противника к Богучару",
+      "landmarks": [
+        "boguchar"
+      ],
+      "note": "В сводке к утру 7 октября штаб сообщил о движении сил противника в район Богучара. Эти сведения поступили с участка 63-й армии Донского фронта.",
+      "legend": "Показан район сосредоточения. Состав и маршруты частей не уточнялись.",
+      "anchor": "63-я армия продолжала занимать прежние позиции,",
+      "hour": 8
+    },
+    {
+      "date": "1942-10-07",
+      "key": "1942-10-07-gubarevo-don",
+      "source": "daily58190",
+      "locator": "Сводка № 281 к 08:00 8 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Губарёво",
+      "type": "Утренний бой у Губарёва",
+      "landmarks": [
+        "gubarevo"
+      ],
+      "note": "В первой половине дня 7 октября на участке 712-го полка у Губарёва снова атаковала пехота противника. По данным штаба, бойцам удалось удержать позиции.",
+      "legend": "Место боя внутри участка полка неизвестно.",
+      "anchor": "На участке 712 сп и 232"
+    },
+    {
+      "date": "1942-10-11",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В полосе обороны дивизии создать",
+      "type": "Противотанковая оборона на севере",
+      "note": "В полосе 232-й дивизии наметили три противотанковых опорных пункта. Первый привязали к Новоживотинному и Моховатке. В лесу восточнее Моховатки приказали разместить 475-й танковый батальон.",
+      "landmarks": [
+        "zhivotinnoe",
+        "mokhovatka"
+      ],
+      "time": "Север"
+    },
+    {
+      "date": "1942-10-11",
+      "key": "1942-10-11-centre",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Медовка, Борисевка",
+      "type": "Второй опорный пункт",
+      "note": "Между северным и южным участками обороны штаб наметил ещё один противотанковый пункт. В приказе его привязали к Медовке и Борисевке. На карте отмечена только Медовка.",
+      "landmarks": [
+        "medovka"
+      ],
+      "time": "Центр",
+      "hour": 0.5
+    },
+    {
+      "date": "1942-10-11",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Ямное, Новоподклетное",
+      "type": "Опорный пункт у Ямного",
+      "note": "Третий противотанковый пункт планировали создать у Ямного и Новоподклетного. Участок у Ямного и рощи к юго-западу от Стублища поручили 60-му отдельному пулемётно-артиллерийскому батальону.",
+      "landmarks": [
+        "yamnoe",
+        "novopodkletnoe"
+      ],
+      "time": "Юг",
+      "hour": 1,
+      "key": "1942-10-11-south"
+    },
+    {
+      "date": "1942-10-11",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "712-му стрелковому полку",
+      "type": "Два берега Дона",
+      "note": "712-му полку поручили оборонять участок от Новоподклетного до переправы у Старых Семилук. Сама переправа в участок не входила. Усиленному батальону предстояло удерживать плацдарм по обе стороны Ведуги.",
+      "landmarks": [
+        "novopodkletnoe",
+        "oldSemiluki",
+        "veduga"
+      ],
+      "legend": "Метки показывают сёла и современное устье Ведуги. Точная линия обороны неизвестна.",
+      "key": "1942-10-11-don",
+      "hour": 2,
+      "time": "Дон"
+    },
+    {
+      "date": "1942-10-11",
+      "key": "1942-10-11-reserve",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "иметь в резерве для отражения",
+      "type": "Резерв у Дона",
+      "note": "605-й полк оставался в резерве. В случае атаки он должен был нанести контрудар в сторону Кулешовки, Панской Гвоздёвки или устья Ведуги.",
+      "landmarks": [
+        "kuleshovka",
+        "panskaya",
+        "veduga"
+      ],
+      "legend": "Показаны ориентиры из приказа. Это план, сведений о самом контрударе здесь нет.",
+      "time": "Резерв",
+      "hour": 3
+    },
+    {
+      "date": "1942-10-14",
+      "key": "1942-10-14-bobrov-don",
+      "source": "daily58196",
+      "locator": "Директива Ставки № 170656 от 14 октября",
+      "regional": true,
+      "time": "Приказ",
+      "type": "Распоряжение о выселении жителей",
+      "landmarks": [
+        "bobrov",
+        "davydovka"
+      ],
+      "note": "14 октября Ставка потребовала за две недели вывезти мирных жителей за пределы 25-километровой прифронтовой полосы. Среди населённых пунктов в приказе прямо названы Бобров и Давыдовка.",
+      "legend": "Дата распоряжения. Фактические сроки и охват выселения по этому документу установить нельзя.",
+      "anchor": "Свобода, Бобров, Павловск, Монастырщенка"
+    },
+    {
+      "date": "1942-10-18",
+      "key": "1942-10-18-old-semiluki-don",
+      "source": "daily58200",
+      "locator": "Сводка № 291 к 08:00 18 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "Разведка",
+      "type": "Вылазка у Старых Семилук",
+      "landmarks": [
+        "oldSemiluki"
+      ],
+      "note": "Сводка на утро 18 октября сообщает о переправе разведчиков 14-й истребительной противотанковой бригады через Дон у Старых Семилук. По донесению, группа взорвала мост и захватила пленного.",
+      "legend": "Показаны Старые Семилуки. В сводке не уточняется, через какую реку вёл мост.",
+      "anchor": "Разведгруппа 14 иптбр, переправившись через р.",
+      "hour": 8
+    },
+    {
+      "date": "1942-10-19",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В ночь на 19 октября",
+      "type": "Разведка у Каменоломни",
+      "note": "Ночью усиленная рота 712-го полка вышла на разведку боем. У Каменоломни бойцы наткнулись на минные поля и с потерями отошли.",
+      "landmarks": [
+        "veduga"
+      ],
+      "legend": "Устье Ведуги помогает найти район плацдарма. Саму Каменоломню точно привязать не удалось.",
+      "frame": [
+        -31700,
+        -13700,
+        -41000,
+        -24800
+      ],
+      "time": "Ночь"
+    },
+    {
+      "date": "1942-10-21",
+      "key": "1942-10-21-storozhevoe-don",
+      "source": "daily58204",
+      "locator": "Сводка № 295 к 08:00 22 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "11:45",
+      "type": "Огонь по наступавшей пехоте",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "В 11:45 у Сторожевого Первого противник попытался перейти в наступление на участке 25-й гвардейской дивизии. Артиллерия и реактивные установки рассеяли пехоту.",
+      "legend": "Показано Сторожевое. Где стояли батареи, сводка не сообщает.",
+      "anchor": "На участке 25 гв. сд в",
+      "hour": 11
+    },
+    {
+      "date": "1942-10-22",
+      "key": "1942-10-22-kantemirovka-don",
+      "source": "daily58204",
+      "locator": "Директива Ставки № 994273 от 22 октября",
+      "regional": true,
+      "closeUp": true,
+      "time": "02:50",
+      "type": "Новая граница ответственности фронтов",
+      "landmarks": [
+        "kantemirovka"
+      ],
+      "note": "22 октября Ставка приказала к концу месяца сформировать Юго-Западный фронт. Участок через Верхний Мамон и Кантемировку должен был разделять полосы ответственности Воронежского и нового Юго-Западного фронтов.",
+      "legend": "Время относится к документу. Кантемировка служит ориентиром разграничения двух советских фронтов.",
+      "anchor": "а) между Воронежским и Юго-Западным фронтами:",
+      "hour": 2
+    },
+    {
+      "date": "1942-10-25",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "25 октября 1942 года",
+      "type": "Знамя в лесу за Новоподклетным",
+      "note": "Командир 232-й дивизии вручил боевое знамя 712-му полку. Для церемонии полк собрался в лесу восточнее Новоподклетного.",
+      "landmarks": [
+        "novopodkletnoe"
+      ],
+      "legend": "Метка указывает на село. Место построения неизвестно."
+    },
+    {
+      "date": "1942-10-29",
+      "key": "1942-10-29-storozhevoe-don",
+      "source": "shafarenko05",
+      "locator": "П. М. Шафаренко · «На разных фронтах», гл. 5",
+      "regional": true,
+      "closeUp": true,
+      "time": "Блиндажи",
+      "type": "Командный пункт в меловых горах",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "По воспоминаниям П. М. Шафаренко, 29 октября в 25-ю гвардейскую дивизию приехали Матиас Ракоши и писатель Бела Иллеш. Из района переправы их доставили на новый командный пункт в блиндажах правого берега Дона.",
+      "legend": "Кольцо обозначает район Сторожевского плацдарма. Координаты блиндажей неизвестны.",
+      "anchor": "29 октября в дивизию приехали работавший"
+    },
+    {
+      "date": "1942-10-31",
+      "key": "1942-10-31-rossosh-rail-don",
+      "source": "daily58214",
+      "locator": "Сводка № 305 к 08:00 1 ноября",
+      "regional": true,
+      "time": "Авиация",
+      "type": "Удар по дороге Россошь — Евдаково",
+      "landmarks": [
+        "rossoshRail",
+        "evdakovoStation"
+      ],
+      "note": "В отчёте за 31 октября штаб ВВС назвал среди целей перегоны на участке Россошь — Евдаково. Эта железная дорога связывала Россошь с районом Каменки.",
+      "legend": "Станции обозначают концы участка. Сам отчёт не указывает, где именно сбрасывали бомбы.",
+      "anchor": "Россошь — Евдаково и аэродромы противника"
+    },
+    {
+      "date": "1942-11-01",
+      "key": "1942-11-01-storozhevoe-don",
+      "source": "shafarenko05",
+      "locator": "П. М. Шафаренко · «На разных фронтах», гл. 5",
+      "regional": true,
+      "closeUp": true,
+      "time": "Эфир",
+      "type": "Передача на венгерском языке",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "Вечером 1 ноября Бела Иллеш выступил для венгерских солдат на участке обороны 25-й гвардейской дивизии. По воспоминаниям командира дивизии, ещё на подходе к передовой группа попала под миномётный огонь.",
+      "legend": "Сторожевое служит ориентиром для плацдарма. Точное место передачи неизвестно.",
+      "anchor": "Первая передача прошла успешно. Мадьяры выслушали"
+    },
+    {
+      "date": "1942-11-03",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "3 ноября 1942 года в 8 часов",
+      "type": "Атака на плацдарм",
+      "note": "В 08:12 начался обстрел позиций 712-го полка. К концу боя, по записи в журнале дивизии, немецкие части заняли северную часть Каменоломни и северную опушку рощи совхоза «Опорный Пункт».",
+      "landmarks": [
+        "veduga"
+      ],
+      "legend": "Устье Ведуги — ориентир для плацдарма. Границы захваченных участков неизвестны.",
+      "frame": [
+        -31700,
+        -13700,
+        -41000,
+        -24800
+      ],
+      "time": "08:12"
+    },
+    {
+      "date": "1942-11-04",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Понеся 3 ноября",
+      "type": "Второй день боёв за плацдарм",
+      "note": "Немецкие части повторили атаку у Каменоломни и попытались атаковать отряд 605-го полка у южной окраины Благовещенки. Журнал дивизии сообщает, что советская артиллерия сорвала атаку.",
+      "landmarks": [
+        "veduga",
+        "blagoveshchenka"
+      ],
+      "legend": "Благовещенка отмечена по карте 1953 года. Устье Ведуги служит ориентиром для второго участка боёв."
+    },
+    {
+      "date": "1942-11-06",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "6 ноября 1942 года 605-м",
+      "type": "Разведка у Панской Гвоздёвки",
+      "note": "Севернее Панской Гвоздёвки разведчики 605-го полка захватили пленного. По записи штаба дивизии, во время вылазки они взорвали два блиндажа и две пулемётные точки.",
+      "landmarks": [
+        "panskaya"
+      ],
+      "legend": "На карте 1953 года Панская Гвоздёвка обозначена отдельно от Русской Гвоздёвки. Место вылазки известно только относительно села.",
+      "frame": [
+        -27000,
+        -11500,
+        -55800,
+        -41500
+      ]
+    },
+    {
+      "date": "1942-11-07",
+      "key": "1942-11-07-storozhevoe-don",
+      "source": "shafarenko05",
+      "locator": "П. М. Шафаренко · «На разных фронтах», гл. 5",
+      "regional": true,
+      "closeUp": true,
+      "time": "Награды",
+      "type": "Знаки «Гвардия» в траншеях",
+      "landmarks": [
+        "storozhevoe"
+      ],
+      "note": "Годовщину Октябрьской революции в 25-й гвардейской дивизии встретили на Сторожевском плацдарме. К празднику бойцам и командирам впервые в дивизии вручили нагрудные знаки «Гвардия».",
+      "legend": "Ориентир — Сторожевое. Из воспоминаний нельзя определить конкретную траншею.",
+      "anchor": "25-ю годовщину Великой Октябрьской социалистической революции"
+    },
+    {
+      "date": "1942-11-15",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Артиллерийско минометный огонь противник",
+      "type": "Откуда обстреливали переправы",
+      "note": "Среди мест, откуда немецкая артиллерия и миномёты вели огонь, штаб назвал Русскую Гвоздёвку и Губарёво. Часто под обстрел попадали вторая и третья переправы, Ямное и лес у Стублища.",
+      "landmarks": [
+        "gvozdevka",
+        "gubarevo"
+      ],
+      "through": "1942-11-30",
+      "dateLabel": "15–30 ноября 1942",
+      "time": "15–30"
+    },
+    {
+      "date": "1942-11-15",
+      "key": "1942-11-15-targets",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Наиболее сильному обстрелу",
+      "type": "Обстрелы у Ямного",
+      "note": "Во второй половине ноября под сильный огонь попадали Ямное и лес к юго-западу от Стублища. В журнале названы также переправы № 2 и 3.",
+      "landmarks": [
+        "yamnoe",
+        "stublische"
+      ],
+      "legend": "Метки обозначают поселения. Точное положение переправ неизвестно.",
+      "time": "Цели",
+      "through": "1942-11-30",
+      "dateLabel": "15–30 ноября 1942 · цели обстрелов"
+    },
+    {
+      "date": "1942-11-25",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "25 ноября 1942 года",
+      "type": "Смена полков на Дону",
+      "note": "498-й полк сменил 712-й, который отвели в резерв. В эти дни части дивизии удерживали восточный берег Дона и плацдарм на западном берегу.",
+      "landmarks": [
+        "veduga",
+        "oldSemiluki"
+      ],
+      "legend": "Показаны ориентиры участка дивизии. Места смены подразделений неизвестны."
+    },
+    {
+      "date": "1942-12-01",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "лес юго- западнее Струблище, лес",
+      "type": "Лес у исчезнувшей деревни",
+      "note": "В первой половине декабря под огонь попадали Ямное, Новоподклетное и лес к юго-западу от Стублища. В журнале деревня записана как «Струблище». В 1960 году жителей переселили в Чертовицы.",
+      "landmarks": [
+        "yamnoe",
+        "novopodkletnoe",
+        "stublische"
+      ],
+      "legend": "Отмечены поселения. Точные места попаданий неизвестны.",
+      "through": "1942-12-15",
+      "dateLabel": "1–15 декабря 1942",
+      "time": "1–15"
+    },
+    {
+      "date": "1942-12-03",
+      "key": "1942-12-03-mamon",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "Ночь",
+      "type": "Резерв в Верхнем Мамоне",
+      "landmarks": [
+        "verkhnyMamon"
+      ],
+      "note": "В ночь на 3 декабря 604-й и 564-й стрелковые полки заняли передовые позиции. В Верхнем Мамоне остался 573-й полк, второй эшелон 195-й дивизии.",
+      "legend": "Метка указывает на село. Места размещения рот неизвестны.",
+      "anchor": "в ночь на 3 декабря 1942 г."
+    },
+    {
+      "date": "1942-12-11",
+      "key": "1942-12-11-bezim",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "04:45",
+      "type": "Бой за Безымянную высоту",
+      "landmarks": [
+        "krasnoOre"
+      ],
+      "note": "В 04:45 второй батальон 604-го полка вышел на левый берег Дона. Через час бойцы пошли в атаку. На правом берегу они заняли высоту и приспособили захваченные огневые точки к обороне.",
+      "legend": "Ориентир — исчезнувший хутор Красно-Ореховое. Точное положение высоты спорно.",
+      "anchor": "В 4 часа 45 минут 11 декабря"
+    },
+    {
+      "date": "1942-12-12",
+      "key": "1942-12-12-don",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Разведка",
+      "type": "Переправа у Дерезовки",
+      "landmarks": [
+        "derezovka"
+      ],
+      "note": "Во время разведки боем на Дону сержант Василий Прокатов закрыл собой амбразуру дзота. Отряд «Память» датирует этот бой 12 декабря, областная инспекция указывает 14 декабря.",
+      "legend": "Отмечено село. Место переправы и позиция дзота не установлены.",
+      "anchor": "у села Дерезовка",
+      "through": "1942-12-14",
+      "dateLabel": "12–14 декабря 1942"
+    },
+    {
+      "date": "1942-12-14",
+      "key": "1942-12-14-defence604",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "Утро",
+      "type": "Оборона плацдарма у высоты",
+      "landmarks": [
+        "krasnoOre"
+      ],
+      "note": "Утром пехота при поддержке артиллерии и авиации атаковала второй батальон 604-го полка с фронта и обоих флангов. Батальон удержал высоту Безымянную.",
+      "legend": "Отмечен соседний хутор. Границы плацдарма не установлены.",
+      "anchor": "утром 14 декабря"
+    },
+    {
+      "date": "1942-12-14",
+      "key": "1942-12-14-relief604",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "Вечер",
+      "hour": 18,
+      "type": "Подкрепление для батальона",
+      "landmarks": [
+        "krasnoOre"
+      ],
+      "note": "К вечеру командование приказало перевести на плацдарм весь 604-й полк. Остальные подразделения переправились к батальону у Безымянной высоты в ночь на 15 декабря.",
+      "legend": "Ориентир — хутор Красно-Ореховое. Место переправы неизвестно.",
+      "anchor": "Вечером 14 декабря"
+    },
+    {
+      "date": "1942-12-15",
+      "key": "1942-12-15-ice",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "День",
+      "type": "Повреждение ледовой переправы",
+      "landmarks": [
+        "verkhnyMamon"
+      ],
+      "note": "После бомбёжки южнее Верхнего Мамона лёд на Дону растрескался. Сапёры под руководством М. А. Стативки уложили на лёд жерди и залили их водой, укрепив переправу.",
+      "legend": "На карте показано село, переправа находилась южнее.",
+      "anchor": "Днем 15 декабря"
+    },
+    {
+      "date": "1942-12-16",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Противник продолжает оборонять Хвощеватка",
+      "type": "Под огнём устье Ведуги",
+      "note": "Во второй половине декабря журнал снова отмечает обстрелы Ямного и Новоподклетного. В числе целей названо и устье Ведуги. Над позициями дивизии вела разведку немецкая авиация.",
+      "landmarks": [
+        "veduga",
+        "yamnoe",
+        "novopodkletnoe"
+      ],
+      "legend": "Устье показано по современному руслу. В записи нет дат отдельных обстрелов.",
+      "through": "1942-12-31",
+      "dateLabel": "16–31 декабря 1942",
+      "time": "16–31"
+    },
+    {
+      "date": "1942-12-16",
+      "key": "1942-12-16-positions",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "Противник продолжает оборонять Хвощеватка",
+      "type": "Оборона западного берега Дона",
+      "note": "Штаб 232-й дивизии сообщал, что немецкие войска по-прежнему удерживали Хвощеватку, Панскую Гвоздёвку, Благовещенку, Губарёво и совхоз «Опорный Пункт».",
+      "landmarks": [
+        "khvoshchevatka",
+        "panskaya",
+        "gubarevo"
+      ],
+      "time": "Оборона",
+      "through": "1942-12-31",
+      "dateLabel": "16–31 декабря 1942 · оборона"
+    },
+    {
+      "date": "1942-12-16",
+      "key": "1942-12-16-saturn",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Плацдарм",
+      "type": "Начало операции «Малый Сатурн»",
+      "landmarks": [
+        "osetrovka"
+      ],
+      "note": "Утром 16 декабря после артподготовки две гвардейские стрелковые дивизии, 41-я и 44-я, перешли в наступление с Осетровского плацдарма. У выхода из излучины Дона их встретила укреплённая оборона.",
+      "legend": "Осетровка служит ориентиром. Границы плацдарма не показаны.",
+      "anchor": "Главный удар советские войска"
+    },
+    {
+      "date": "1942-12-16",
+      "key": "1942-12-16-river564",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "Ночь",
+      "type": "564-й полк переходит Дон",
+      "landmarks": [
+        "verkhnyMamon",
+        "krasnoOre"
+      ],
+      "note": "В тумане на правый берег Дона первой вышла вторая рота под командованием М. М. Спиридонова. Следом на плацдарм перешли остальные подразделения 564-го полка.",
+      "legend": "Метки показывают район операции. Маршрут через реку неизвестен.",
+      "anchor": "В ночь на 16 декабря"
+    },
+    {
+      "date": "1942-12-16",
+      "key": "1942-12-16-guns475",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "К вечеру",
+      "hour": 18,
+      "type": "Артиллерия отстаёт от пехоты",
+      "landmarks": [
+        "krasnoOre"
+      ],
+      "note": "По оценке авторов истории 195-й дивизии, к вечеру её части продвинулись на четыре километра от Дона. Несколько батарей 475-го полка задержались у реки. Орудия приходилось поднимать на крутой берег вручную.",
+      "legend": "Красно-Ореховое — ориентир у плацдарма. Точное положение передовых частей неизвестно.",
+      "anchor": "К исходу 16 декабря"
+    },
+    {
+      "date": "1942-12-17",
+      "key": "1942-12-17-filonovo",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Прорыв",
+      "type": "Гадючье и Филоново",
+      "landmarks": [
+        "gaduchye",
+        "filonovo"
+      ],
+      "note": "К 17 декабря советские части выбили противника из двух сёл у выхода с Осетровского плацдарма. Немецкое командование ввело в бой резерв, 27-ю танковую дивизию.",
+      "legend": "На современной карте Гадючье называется Свободой.",
+      "anchor": "Гадючье и Филоново"
+    },
+    {
+      "date": "1942-12-17",
+      "key": "1942-12-17-pisar",
+      "source": "saturnPod",
+      "locator": "«Подъём» · операция «Малый Сатурн»",
+      "regional": true,
+      "time": "Танки",
+      "type": "Выход к Писаревке",
+      "landmarks": [
+        "pisarevka",
+        "tverdo"
+      ],
+      "note": "По версии журнала «Подъём», к вечеру 17-й танковый корпус занял Писаревку, а части 25-го корпуса вышли к Твердохлебовке. В истории 195-й дивизии бой за Писаревку описан в событиях 18 декабря.",
+      "legend": "На карте два населённых пункта. Дата занятия Писаревки спорная.",
+      "anchor": "овладел Писаревкой"
+    },
+    {
+      "date": "1942-12-18",
+      "key": "1942-12-18-taly",
+      "source": "saturnPod",
+      "locator": "«Подъём» · операция «Малый Сатурн»",
+      "regional": true,
+      "time": "Талы",
+      "type": "Из Писаревки на юго-запад",
+      "landmarks": [
+        "pisarevka",
+        "taly"
+      ],
+      "note": "18 декабря 17-й танковый корпус продолжил наступление в сторону Кантемировки. По данным журнала «Подъём», к вечеру танкисты заняли районный центр Талы.",
+      "legend": "Показаны населённые пункты. Точный путь частей между ними неизвестен.",
+      "anchor": "районным центром Талы"
+    },
+    {
+      "date": "1942-12-18",
+      "key": "1942-12-18-shur",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Шуриновка",
+      "type": "Бой за Шуриновку",
+      "landmarks": [
+        "shurinovka",
+        "radchenskoe"
+      ],
+      "note": "После переправы через Богучарку 4-я гвардейская танковая бригада вступила в бой с итальянским гарнизоном Шуриновки. Захват села мешал противнику отойти от Радченского на запад.",
+      "legend": "Отмечены место боя и район, откуда противник мог отступить.",
+      "anchor": "Итальянский гарнизон Шуриновки"
+    },
+    {
+      "date": "1942-12-18",
+      "key": "1942-12-18-bog",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Богучар",
+      "type": "Первая атака на Богучар",
+      "landmarks": [
+        "boguchar"
+      ],
+      "note": "18 декабря 1-я стрелковая дивизия попыталась взять город с ходу. Атаку отбили. Тем временем части 44-й гвардейской стрелковой дивизии обходили город с запада и юга.",
+      "legend": "Положение отдельных подразделений в городе не установлено.",
+      "anchor": "попытка ворваться в город"
+    },
+    {
+      "date": "1942-12-18",
+      "key": "1942-12-18-dubovikovka-goly",
+      "source": "division195",
+      "locator": "В. С. Вылиток, С. Ф. Лескин · глава «Прорыв на Дону»",
+      "regional": true,
+      "closeUp": true,
+      "time": "Разведка",
+      "type": "У Дубовиковки и хутора Голый",
+      "landmarks": [
+        "dubovikovka",
+        "golyDon"
+      ],
+      "note": "В ночь на 18 декабря разведчики 564-го полка подобрались к хутору Голый. По свидетельству ветеранов 195-й стрелковой дивизии, днём её части при поддержке танков вели бой у Дубовиковки и вышли к хутору.",
+      "legend": "Бои шли 17–18 декабря. Даты занятия Дубовиковки в источниках расходятся.",
+      "anchor": "В ночь на 18 декабря в разведку ушли группы воинов"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-bog",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Богучар",
+      "type": "Освобождение Богучара",
+      "landmarks": [
+        "boguchar",
+        "dyachenkovo",
+        "dyadin"
+      ],
+      "note": "Отбив удар со стороны Дядина, советские части в ночь на 19 декабря освободили Богучар. Из города противник отступал на юго-восток, к Дьяченкову.",
+      "legend": "Дядин и Дьяченково обозначают разные направления боёв.",
+      "anchor": "В ночь на 19 декабря совместным ударом"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-rail",
+      "source": "saturnPod",
+      "locator": "«Подъём» · операция «Малый Сатурн»",
+      "regional": true,
+      "time": "Станция",
+      "type": "Бои за Кантемировку",
+      "landmarks": [
+        "rudaevka",
+        "kantemirovka"
+      ],
+      "note": "После взятия Рудаевки передовые отряды 17-го танкового корпуса к исходу дня ворвались в Кантемировку. Здесь проходила железная дорога между Лисками и Миллеровом.",
+      "legend": "Танк у станции служит памятным ориентиром. Его участие в этих боях не установлено.",
+      "anchor": "ворвался в Кантемировку"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-kalitva",
+      "source": "saturnPod",
+      "locator": "«Подъём» · операция «Малый Сатурн»",
+      "regional": true,
+      "time": "Дон",
+      "type": "Новая Калитва и левый фланг фронта",
+      "landmarks": [
+        "novayaKalitva",
+        "kantemirovka"
+      ],
+      "note": "19 декабря части 6-й армии заняли Новую Калитву. Выход армии к Кантемировке и Новой Калитве завершил её основную задачу в операции «Малый Сатурн».",
+      "legend": "Показаны два пункта рубежа. Линия между ними в источнике не уточняется.",
+      "anchor": "заняли Новую Калитву"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-road",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Оборона",
+      "type": "Дорога на Монастырщину",
+      "landmarks": [
+        "krasnogorovka",
+        "monastyrshchina"
+      ],
+      "note": "К полудню к югу от Красногоровки оставались подразделения итальянской дивизии «Пасубио» и немецкой 298-й дивизии. Их вторая линия обороны прикрывала дорогу из Богучара на Монастырщину.",
+      "legend": "Метки показывают сёла по описанию дороги. Точная линия обороны неизвестна.",
+      "anchor": "к югу от Красногоровки"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-columns",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Отход",
+      "type": "Колонны из района Абросимова",
+      "landmarks": [
+        "abrosimovo",
+        "medovo",
+        "karazeevo"
+      ],
+      "note": "К вечеру немецкие и итальянские части начали отходить из района Красногоровки и Абросимова. Дорогу на запад им перекрыли. Колонны двинулись к Мёдову и Каразееву, затем дальше на юг.",
+      "legend": "Названы два направления отхода. Порядок прохождения сёл не установлен.",
+      "anchor": "из района Красногоровка"
+    },
+    {
+      "date": "1942-12-19",
+      "key": "1942-12-19-krinitsa",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Криница",
+      "type": "Задача 18-го танкового корпуса",
+      "landmarks": [
+        "krinitsa",
+        "khlebny"
+      ],
+      "note": "Выйдя к Кринице, танкисты 18-го корпуса получили задачу двигаться к хутору Хлебному. К вечеру части корпуса достигли района станицы Мешковской за современной границей области.",
+      "legend": "Метки обозначают район выхода и цель. Время занятия хутора не указано.",
+      "anchor": "в район села Криница"
+    },
+    {
+      "date": "1942-12-20",
+      "key": "1942-12-20-khlebny",
+      "source": "saturnBog",
+      "locator": "Богучарский отряд «Память»",
+      "regional": true,
+      "time": "Хлебный",
+      "type": "Бои у исчезнувшего хутора",
+      "landmarks": [
+        "khlebny"
+      ],
+      "note": "20 и 21 декабря у Хлебного отступавшие части пытались прорваться из окружения. Бои охватили и соседние хутора Ростовской области. В эти дни завершилось освобождение Радченского района.",
+      "legend": "Показано примерное место хутора. Положение дворов неизвестно.",
+      "anchor": "район хутора Хлебный",
+      "through": "1942-12-21",
+      "dateLabel": "20–21 декабря 1942"
+    },
+    {
+      "date": "1942-12-21",
+      "key": "1942-12-21-storozhevoe",
+      "source": "moskalenko11",
+      "locator": "К. С. Москаленко · глава XI, с. 372",
+      "anchor": "Директива Ставки, содержавшая такое решение",
+      "regional": true,
+      "time": "Директива",
+      "type": "Замысел удара со Сторожевского плацдарма",
+      "landmarks": [
+        "storozhevoe",
+        "boldyrevka",
+        "ostrogozhsk"
+      ],
+      "note": "По воспоминаниям К. С. Москаленко, 21 декабря поступила директива Ставки. Главным силам 40-й армии предстояло наступать через Болдыревку к Алексеевке. Часть сил должна была выйти к Острогожску.",
+      "legend": "Показаны исходный район и намеченные цели. В этот день наступление ещё не началось."
+    },
+    {
+      "date": "1942-12-28",
+      "key": "1942-12-28-relief",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "712-й стрелковый полк сменил",
+      "type": "Смена частей на северном участке",
+      "note": "В ночь на 28 декабря 712-й полк принял участок от 1002-го полка 305-й дивизии. Штаб назвал границами участка Куляшовку и Борисевку.",
+      "landmarks": [
+        "kuleshovka"
+      ],
+      "legend": "Кулешовка служит ориентиром на севере. Вторая граница требует уточнения.",
+      "time": "Ночь"
+    },
+    {
+      "date": "1942-12-29",
+      "source": "journal232",
+      "locator": "Журнал 232-й стрелковой дивизии",
+      "anchor": "В ночь с 28 на 29 декабря",
+      "type": "Передача участка у Старых Семилук",
+      "note": "В ночь на 29 декабря 498-й полк передал 847-му полку 303-й дивизии участок восточного берега Дона. Он тянулся от высотной отметки 86,5 до переправы у Старых Семилук.",
+      "landmarks": [
+        "oldSemiluki"
+      ],
+      "legend": "Показано село. Место переправы и высотная отметка требуют сверки с военной картой.",
+      "time": "Ночь"
+    },
+    {
+      "date": "1943-01-07",
+      "key": "1943-01-07-rossosh-direction",
+      "source": "moskalenko40",
+      "locator": "Донесение 7 января, 23:50 · К. С. Москаленко, глава XII",
+      "anchor": "западнее жд Кантемировка",
+      "regional": true,
+      "time": "23:50",
+      "hour": 23,
+      "type": "Перенос удара к западу от железной дороги",
+      "landmarks": [
+        "kantemirovka",
+        "rossosh"
+      ],
+      "note": "В донесении от 7 января Г. К. Жуков и А. М. Василевский сообщили об изменении плана для армии П. С. Рыбалко. Главный удар перенесли западнее линии Кантемировка — Россошь, чтобы танкам не пришлось пересекать пути и прорывать оборону вдоль неё.",
+      "legend": "Отмечены населённые пункты по концам участка железной дороги. Время относится к донесению."
+    },
+    {
+      "date": "1943-01-10",
+      "key": "1943-01-10-uryv",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава XII, с. 387–388",
+      "anchor": "у нас уже 10 января все было готово",
+      "regional": true,
+      "time": "Подготовка",
+      "type": "Готовность 40-й армии к наступлению",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "note": "Командующий 40-й армией К. С. Москаленко вспоминал, что к 10 января войска были готовы наступать. Он опасался, что промедление раскроет замысел. Передовым батальонам предстояло провести разведку боем, одной из их целей был Урыв.",
+      "legend": "Дата относится к оценке готовности армии. Показаны район плацдарма и одна из целей разведки."
+    },
+    {
+      "date": "1943-01-11",
+      "key": "1943-01-11-staff",
+      "source": "jan1943day11",
+      "locator": "«МОЁ!» · 11 января",
+      "regional": true,
+      "type": "Штаб фронта в Боброве",
+      "note": "В Бобров прибыл генерал Алексей Антонов. После встречи с Александром Василевским он отправился помогать командованию 18-го отдельного стрелкового корпуса накануне наступления.",
+      "landmarks": [
+        "bobrov"
+      ],
+      "legend": "Показан город, где находился штаб Воронежского фронта.",
+      "time": "Штаб"
+    },
+    {
+      "date": "1943-01-12",
+      "key": "1943-01-12",
+      "source": "jan1943day12",
+      "locator": "«МОЁ!» · 12 января",
+      "regional": true,
+      "type": "Разведка боем у Урыва",
+      "note": "После артподготовки батальоны 25-й гвардейской стрелковой дивизии атаковали со Сторожевского плацдарма. Бой развернулся у Селявного и Урыва.",
+      "landmarks": [
+        "selyavnoe",
+        "uryv"
+      ],
+      "legend": "Показаны современные сёла. Границы участка боя неизвестны."
+    },
+    {
+      "date": "1943-01-13",
+      "key": "1943-01-13-don",
+      "source": "jan1943day13",
+      "locator": "«МОЁ!» · 13 января",
+      "regional": true,
+      "type": "Наступление со Сторожевского плацдарма",
+      "note": "На рассвете 40-я армия начала наступление с рубежей, занятых накануне. Пехоту поддерживала 116-я танковая бригада.",
+      "landmarks": [
+        "storozhevoe",
+        "uryv"
+      ],
+      "legend": "Отмечены ориентиры у плацдарма. Положение передовой не установлено.",
+      "time": "Дон"
+    },
+    {
+      "date": "1943-01-13",
+      "key": "1943-01-13-bold",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Танки",
+      "type": "Бой за Болдыревку",
+      "landmarks": [
+        "uryv",
+        "boldyrevka"
+      ],
+      "note": "От Урыва-Покровки 340-я стрелковая дивизия наступала на Болдыревку. Здесь в бой вступила 150-я танковая бригада. После взятия села и высоты 177 советские части перерезали дорогу между Воронежем и Острогожском.",
+      "legend": "Сёла показаны как ориентиры. Место танкового боя не уточнено.",
+      "anchor": "наступали на Болдыревку"
+    },
+    {
+      "date": "1943-01-13",
+      "key": "1943-01-13-devitsa",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Девица",
+      "type": "Опорный пункт в Девице",
+      "landmarks": [
+        "devitsaDon"
+      ],
+      "note": "13 января бойцы 107-й стрелковой дивизии взяли укреплённую позицию в селе Девица. По воспоминаниям командующего 40-й армией, в плен попали около двухсот человек.",
+      "legend": "Острогожский район. Положение укреплений внутри села неизвестно.",
+      "anchor": "в с. Девица"
+    },
+    {
+      "date": "1943-01-14",
+      "key": "1943-01-14",
+      "source": "rossoshRoute",
+      "locator": "Россошь · «Путь освобождения»",
+      "regional": true,
+      "type": "Удар с юга",
+      "note": "Утром 3-я танковая армия начала наступление из района Кантемировки. Одним из направлений удара была Россошь.",
+      "landmarks": [
+        "kantemirovka",
+        "rossosh"
+      ],
+      "legend": "Показаны исходный район и цель. В Россошь танки вошли на следующий день.",
+      "time": "Юг"
+    },
+    {
+      "date": "1943-01-14",
+      "key": "1943-01-14-rail",
+      "source": "jan1943day14",
+      "locator": "«МОЁ!» · 14 января",
+      "regional": true,
+      "type": "Бой за разъезд у Пухова",
+      "note": "Рота тяжёлых танков Павла Козлова вышла к железнодорожному разъезду у села Пухово. На окраине села были подбиты две машины, в том числе танк командира.",
+      "landmarks": [
+        "pukhovo"
+      ],
+      "legend": "Ориентиром служит село. Место боя на окраине не уточнено.",
+      "time": "Разъезд"
+    },
+    {
+      "date": "1943-01-14",
+      "key": "1943-01-14-mastyugino",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Фланг",
+      "type": "Сторожевое и Мастюгино",
+      "landmarks": [
+        "storozhevoe",
+        "mastyugino"
+      ],
+      "note": "К концу дня 141-я стрелковая дивизия заняла Сторожевое Первое и начала бой за Архангельское. 25-я гвардейская дивизия продвинулась на запад и взяла Мастюгино.",
+      "legend": "Метки показывают два разных участка наступления.",
+      "anchor": "населенным пунктом Мастюгино"
+    },
+    {
+      "date": "1943-01-14",
+      "key": "1943-01-14-potud",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Потудань",
+      "type": "Выход к Потудани",
+      "landmarks": [
+        "soldatskoe"
+      ],
+      "note": "107-я стрелковая дивизия заняла Солдатское, Песковатку и Калинин. Её бойцы взяли под контроль высокий берег Потудани.",
+      "legend": "Отмечено Солдатское. Церковь в карточке служит современным ориентиром села.",
+      "anchor": "Солдатское, Песковатка"
+    },
+    {
+      "date": "1943-01-14",
+      "key": "1943-01-14-north",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Вдоль Дона",
+      "type": "На север от Сторожевого",
+      "landmarks": [
+        "storozhevoe",
+        "arkhangelskoeDon",
+        "kostenki"
+      ],
+      "note": "14 января 141-я стрелковая дивизия наступала со Сторожевского плацдарма на север вдоль Дона. В ходе операции советские части освободили Архангельское и Костёнки.",
+      "legend": "Дата относится к началу удара. Дни освобождения каждого села на этой схеме не указаны.",
+      "anchor": "на север, вдоль реки Дон"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15",
+      "source": "jan1943day15",
+      "locator": "«МОЁ!» · 15 января",
+      "regional": true,
+      "type": "Танки на улицах Россоши",
+      "note": "Танкисты 106-й бригады вошли в Россошь. Часть экипажей прошла через пристанционный посёлок и прорвалась к аэродрому. Бои за город продолжались.",
+      "landmarks": [
+        "rossosh"
+      ],
+      "legend": "Метка обозначает город. Маршрут танков не восстановлен."
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-night",
+      "source": "rossoshStop1",
+      "locator": "«Путь освобождения» · этап 1",
+      "regional": true,
+      "time": "Ночью",
+      "type": "К Россоши через Шрамовку",
+      "landmarks": [
+        "shramovka",
+        "kopyonkina"
+      ],
+      "note": "Ночью группа полковника Ивана Алексеева прошла Шрамовку и Ивановку. Около трёх часов танки вышли к совхозу имени Копенкина. По данным городского маршрута памяти, здесь освободили 57 пленных.",
+      "legend": "Современные село и посёлок служат ориентирами. Место совхозного двора не установлено."
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-kalitva",
+      "source": "rossoshStop1",
+      "locator": "«Путь освобождения» · этап 1",
+      "regional": true,
+      "time": "Калитва",
+      "type": "Переправа через Чёрную Калитву",
+      "landmarks": [
+        "rossoshKalitva"
+      ],
+      "note": "Перед входом в Россошь два танка 106-й бригады провалились под лёд у моста-дублёра. В одном из них погиб начальник штаба бригады майор П. Ф. Поликарпов.",
+      "legend": "Отмечена остановка маршрута памяти у реки. Точное положение временного моста неизвестно.",
+      "closeUp": true,
+      "town": "Россошь"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-road",
+      "source": "rossoshStop2",
+      "locator": "«Путь освобождения» · этап 2",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Россошь. Танки идут к центру",
+      "note": "Танки 106-й бригады шли в сторону центра по улице Карла Либкнехта. По описанию местного маршрута памяти, напротив нынешней автошколы находилась тюрьма оккупационной полиции.",
+      "landmarks": [
+        "rossoshDriving",
+        "rossoshSquare"
+      ],
+      "legend": "Пунктиром выделена современная улица. Где именно стояло здание тюрьмы, не установлено.",
+      "highlight": [
+        "rossoshLiebknecht"
+      ],
+      "time": "Улица"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-hq",
+      "source": "rossoshStop3",
+      "locator": "«Путь освобождения» · этап 3",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Россошь. Штаб на Октябрьской площади",
+      "note": "В доме № 20 на Октябрьской площади размещался оперативный отдел штаба итальянского альпийского корпуса. При появлении советских танков офицеры не смогли определить численность наступавших. Командование покинуло город.",
+      "landmarks": [
+        "rossoshHQ"
+      ],
+      "legend": "Отмечено здание по современному адресу.",
+      "time": "Штаб"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-school",
+      "source": "rossoshStop5",
+      "locator": "«Путь освобождения» · этап 5",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Россошь. Бой у школы № 3",
+      "note": "Здание школы использовали под итальянскую казарму. Лыжники батальона «Монте Червино» открыли огонь из здания. Советские танкисты ответили из пушек.",
+      "landmarks": [
+        "rossoshSchool"
+      ],
+      "legend": "Ориентир — территория современной школы № 3. Контур военного времени не установлен.",
+      "time": "Школа"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-river",
+      "source": "rossoshStop6",
+      "locator": "«Путь освобождения» · этап 6",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Переправа через Сухую Россошь",
+      "note": "Из старой части города танки двинулись к станции и аэродрому. При переправе через реку один танк провалился под лёд. Позднее его подняли и отремонтировали.",
+      "landmarks": [
+        "rossoshRiver"
+      ],
+      "legend": "Показана река в черте города. Место переправы неизвестно.",
+      "time": "Река"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-station",
+      "source": "rossoshStop12",
+      "locator": "«Путь освобождения» · этап 12",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Россошь. На подступах к станции",
+      "note": "У Февральской улицы 305-й танковый батальон попал под огонь самоходного орудия. По воспоминаниям о бое, на дороге к пристанционному посёлку Евстратовскому батальон потерял четыре танка.",
+      "landmarks": [
+        "rossoshFebruary",
+        "rossoshRail"
+      ],
+      "legend": "Пунктиром выделена современная Февральская улица. Место засады и путь к станции не установлены.",
+      "highlight": [
+        "rossoshFebruary"
+      ],
+      "time": "Станция"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-airfield",
+      "source": "rossoshStop14",
+      "locator": "«Путь освобождения» · этап 14",
+      "regional": true,
+      "time": "Аэродром",
+      "type": "Атака у Красного Пахаря",
+      "landmarks": [
+        "rossoshRail",
+        "krasnyPakhar"
+      ],
+      "note": "Танки 306-го батальона продвигались к немецкому аэродрому за железной дорогой. На подступах к нему погибли командир бригады Иван Алексеев и командир батальона Д. А. Сачко.",
+      "legend": "Показаны вокзал и примерное место бывшего хутора. Положение взлётной полосы и маршрут танков не восстановлены."
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-yabl",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Север",
+      "type": "Маслов Лог и Яблочное",
+      "landmarks": [
+        "maslovLog",
+        "yablochnoe"
+      ],
+      "note": "141-я стрелковая дивизия и 253-я стрелковая бригада за день прошли ещё около десяти километров. С нового рубежа они угрожали тылу немецкой 2-й армии под Воронежем.",
+      "legend": "Отмечены два пункта, по которым Москаленко описывает рубеж.",
+      "anchor": "Маслов Лог"
+    },
+    {
+      "date": "1943-01-15",
+      "key": "1943-01-15-rep",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Прорыв",
+      "type": "В направлении Репьёвки",
+      "landmarks": [
+        "skoritskoe",
+        "fabritskoe",
+        "komsomolets"
+      ],
+      "note": "25-я гвардейская и 305-я стрелковые дивизии преодолели вторую полосу обороны и продвинулись примерно на 20 км. Среди занятых пунктов Москаленко называет Скорицкое, Фабрицкое и Комсомолец.",
+      "legend": "Показаны три ориентира из пяти. Сведений о бое за церковь нет.",
+      "anchor": "Скорицкое"
+    },
+    {
+      "date": "1943-01-16",
+      "key": "1943-01-16",
+      "source": "rossoshStop4",
+      "locator": "«Путь освобождения» · этап 4",
+      "regional": true,
+      "closeUp": true,
+      "town": "Россошь",
+      "type": "Россошь. Бой на Октябрьской площади",
+      "note": "Из церкви и колокольни немецкие пулемётчики обстреливали площадь и соседние улицы. Советские части открыли огонь из полевых и танковых орудий. Защитники позиции сдались.",
+      "landmarks": [
+        "rossoshBell"
+      ],
+      "legend": "Метка стоит у сохранившейся колокольни Крестовоздвиженской церкви. Сейчас это храм Александра Невского."
+    },
+    {
+      "date": "1943-01-17",
+      "key": "1943-01-17-ring",
+      "source": "jan1943day17",
+      "locator": "«МОЁ!» · 17 января",
+      "regional": true,
+      "type": "Соединение у Острогожска",
+      "note": "У Острогожска бойцы 107-й стрелковой дивизии встретились с частями 18-го стрелкового корпуса. Часть немецких и венгерских войск оказалась отрезана от основных сил.",
+      "landmarks": [
+        "ostrogozhsk"
+      ],
+      "legend": "Ориентиром служит город. Точное место встречи частей неизвестно.",
+      "time": "Кольцо"
+    },
+    {
+      "date": "1943-01-18",
+      "key": "1943-01-18-ring",
+      "source": "moskalenko40",
+      "locator": "К. С. Москаленко · глава 12",
+      "regional": true,
+      "time": "Рубеж",
+      "type": "Внешний фронт окружения",
+      "landmarks": [
+        "kostenki",
+        "rossoshka",
+        "istobnoe"
+      ],
+      "note": "К 18 января основные силы замкнули кольцо окружения. Две стрелковые дивизии и бригада 40-й армии одновременно занимали внешний рубеж, прикрывая операцию с запада.",
+      "legend": "Отмечены три пункта внешнего рубежа в Воронежской области. Точное положение подразделений между ними неизвестно.",
+      "anchor": "внешний фронт окружения"
+    },
+    {
+      "date": "1943-01-19",
+      "key": "1943-01-19-west",
+      "source": "westOstrogozhsk",
+      "locator": "«Наша история» · Острогожско-Россошанская операция",
+      "regional": true,
+      "time": "Штурм",
+      "type": "Западная окраина Острогожска",
+      "landmarks": [
+        "ostrogozhsk"
+      ],
+      "note": "В ночь на 19 января советские части вошли в Острогожск с запада. Удерживая город, противник прикрывал дороги на юг и железнодорожную линию на Валуйки. Бои за город продолжались и на следующий день.",
+      "legend": "Отмечен город. Источник не уточняет, по каким улицам шло наступление.",
+      "dateLabel": "Ночь с 18 на 19 января 1943",
+      "anchor": "на западную окраину Острогожска"
+    },
+    {
+      "date": "1943-01-19",
+      "key": "1943-01-19-ski6",
+      "source": "skiBrigades",
+      "locator": "Отряд «Память» · ЦАМО, ф. 203, оп. 2843, д. 301, л. 31",
+      "regional": true,
+      "time": "Лыжники",
+      "type": "Из Боброва в полосу 40-й армии",
+      "landmarks": [
+        "bobrov",
+        "davydovka"
+      ],
+      "note": "По распоряжению фронта погрузка 6-й лыжной бригады в эшелоны в Боброве должна была начаться в восемь утра. К утру следующего дня бригаду ждали в районе Давыдовки и Дракина.",
+      "legend": "Показаны город отправления и район назначения. Фактическое время прибытия неизвестно.",
+      "hour": 8,
+      "anchor": "6-й лыжной бригаде"
+    },
+    {
+      "date": "1943-01-19",
+      "key": "1943-01-19-rail",
+      "source": "jan1943day19",
+      "locator": "Совинформбюро · хроника «МОЁ!»",
+      "regional": true,
+      "time": "Сводка",
+      "type": "К востоку от железной дороги",
+      "landmarks": [
+        "evdakovoStation",
+        "rossoshRail"
+      ],
+      "note": "В сообщении за 19 января Совинформбюро обозначило район окружения по железной дороге от Каменки до Россоши. Группировка противника оставалась к востоку от неё.",
+      "legend": "Показаны станции Евдаково в Каменке и Россошь. Железная дорога служит ориентиром, границы окружения в сводке не указаны.",
+      "anchor": "железнодорожной линии Каменка"
+    },
+    {
+      "date": "1943-01-19",
+      "key": "1943-01-19-novo",
+      "source": "novopostoyalovka",
+      "locator": "«1943 год» · с. 140–141",
+      "regional": true,
+      "time": "Хутор",
+      "type": "Бой за Новопостояловку",
+      "landmarks": [
+        "novopostoyalovka"
+      ],
+      "note": "Вечером 19 января отступавшие итальянские альпийские части попытались пробиться через хутор. Советская пехота при поддержке танков удержала Новопостояловку. Бои продолжались ночью и на следующий день.",
+      "legend": "Показан хутор. Позиции подразделений внутри него не установлены.",
+      "dateLabel": "19–20 января 1943",
+      "through": "1943-01-20",
+      "hour": 18
+    },
+    {
+      "date": "1943-01-19",
+      "key": "1943-01-19-rossoshka",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Россошка",
+      "type": "От Россошки к Кочетовке",
+      "landmarks": [
+        "rossoshka",
+        "kochetovka",
+        "prokudino"
+      ],
+      "note": "Части 141-й стрелковой дивизии заняли Россошку. Дальше бойцы продвигались к Кочетовке и Прокудину, пока их не остановил огонь пулемётов и артиллерии.",
+      "legend": "Показаны исходный пункт и две цели наступления. Место остановки частей неизвестно.",
+      "anchor": "из хутора Россошка",
+      "closeUp": true
+    },
+    {
+      "date": "1943-01-20",
+      "key": "1943-01-20",
+      "source": "jan1943day20",
+      "locator": "«МОЁ!» · 20 января",
+      "regional": true,
+      "type": "Освобождение Острогожска",
+      "note": "Совинформбюро сообщило о взятии Острогожска после боёв с окружённым гарнизоном. В городе советские части захватили два железнодорожных эшелона с автомобилями.",
+      "landmarks": [
+        "ostrogozhsk"
+      ],
+      "legend": "Отмечен город, о котором сообщалось в сводке 20 января."
+    },
+    {
+      "date": "1943-01-20",
+      "key": "1943-01-20-staff",
+      "source": "jan1943day20",
+      "locator": "«МОЁ!» · 20 января",
+      "regional": true,
+      "type": "Подготовка удара на Воронеж",
+      "note": "В дни завершения Острогожско-Россошанской операции штаб в Боброве готовил следующий удар. В разработке плана Воронежско-Касторненской операции участвовали Филипп Голиков и Александр Василевский.",
+      "landmarks": [
+        "bobrov"
+      ],
+      "legend": "Дата дана по хронике. Работа над планом заняла несколько дней.",
+      "time": "Штаб"
+    },
+    {
+      "date": "1943-01-20",
+      "key": "1943-01-20-ski4",
+      "source": "skiBrigades",
+      "locator": "Отряд «Память» · ЦАМО, ф. 203, оп. 2843, д. 301, л. 34",
+      "regional": true,
+      "time": "Марш",
+      "type": "Путь 4-й лыжной бригады",
+      "landmarks": [
+        "korshevo",
+        "upperIkorets",
+        "dobrino"
+      ],
+      "note": "В приказе от 19 января путь бригады к Дону расписан по сёлам. Из Коршева бойцы должны были идти через Верхний Икорец и Добрино к Тресорукову. К вечеру 20 января их ждали в полосе 40-й армии.",
+      "legend": "Отмечены первые три пункта приказа. Это план марша, точный путь бригады неизвестен.",
+      "anchor": "4-й лыжной бригаде"
+    },
+    {
+      "date": "1943-01-20",
+      "key": "1943-01-20-ski8",
+      "source": "skiBrigades",
+      "locator": "Отряд «Память» · ЦАМО, ф. 203, оп. 2843, д. 301, л. 34, 38",
+      "regional": true,
+      "time": "Сбор",
+      "type": "Два района сбора под Лисками",
+      "landmarks": [
+        "tresorukovo",
+        "pochepskoe",
+        "dmitrievkaLiski"
+      ],
+      "note": "К восьми вечера 20 января 4-я лыжная бригада должна была собраться у Тресорукова и Почепского. Для 8-й бригады назначили другой срок и место — к семи утра 21 января в районе Нового Марьина и Дмитриевки.",
+      "legend": "Отмечены три опознанных пункта из приказов. Место Нового Марьина требует проверки.",
+      "dateLabel": "20–21 января 1943",
+      "through": "1943-01-21",
+      "hour": 20,
+      "anchor": "8-й бригаде"
+    },
+    {
+      "date": "1943-01-20",
+      "key": "1943-01-20-counter",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Контратаки",
+      "type": "Бой за Россошку",
+      "landmarks": [
+        "rossoshka",
+        "prokudino"
+      ],
+      "note": "Со стороны Прокудина противник трижды пытался вернуть утраченные позиции. Бойцы 745-го стрелкового полка удержали их после десятичасового боя.",
+      "legend": "Показаны ориентиры по обе стороны участка боя. Граница обороны не установлена.",
+      "anchor": "три контратаки противника со стороны Прокудино",
+      "closeUp": true
+    },
+    {
+      "date": "1943-01-21",
+      "key": "1943-01-21-plan",
+      "source": "sharipov21",
+      "locator": "А. Шарипов · «Черняховский»",
+      "regional": true,
+      "time": "Замысел",
+      "type": "Где должны были встретиться армии",
+      "landmarks": [
+        "kuleshovka",
+        "gremyache",
+        "nizhnyayaVeduga"
+      ],
+      "note": "В ночь на 21 января штаб 60-й армии обсуждал, где сосредоточить силы. На участке от Кулешовки до Гремячьего предстояло удержать противника у Воронежа. Западнее города, у Нижней Ведуги, планировали соединиться с 38-й армией.",
+      "legend": "Нижняя Ведуга показана как цель операции. О времени встречи войск этот приказ не говорит.",
+      "dateLabel": "Ночь с 20 на 21 января 1943"
+    },
+    {
+      "date": "1943-01-22",
+      "key": "1943-01-22-change",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "04:00",
+      "type": "Смена частей перед Кочетовкой",
+      "landmarks": [
+        "kochetovka"
+      ],
+      "note": "Под утро бойцы 232-й стрелковой дивизии сменили подразделения 796-го полка. Они готовились наступать через Кочетовку к Верхнему Никольскому.",
+      "legend": "Отмечено село в направлении наступления. Где именно проходила смена частей, неизвестно.",
+      "anchor": "сменили подразделения 796"
+    },
+    {
+      "date": "1943-01-23",
+      "key": "1943-01-23-flanks",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "13:30",
+      "type": "На восточной окраине Кочетовки",
+      "landmarks": [
+        "kochetovka"
+      ],
+      "note": "Стрелковые полки попытались охватить Кочетовку с двух сторон. Под огнём бойцы залегли у северо-восточной и юго-восточной окраин села.",
+      "legend": "Точная граница села в 1943 году не восстановлена.",
+      "anchor": "охватить село с флангов"
+    },
+    {
+      "date": "1943-01-23",
+      "key": "1943-01-23-grove",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "15:00",
+      "type": "На подступах к Прокудину",
+      "landmarks": [
+        "prokudino"
+      ],
+      "note": "Два полка 322-й стрелковой дивизии начали бой за хутор. К вечеру они подошли к Прокудину. Батальон 1085-го полка занял рощу примерно в километре к юго-западу от хутора.",
+      "legend": "Отмечено примерное место исчезнувшего хутора. Положение отдельных дворов неизвестно.",
+      "anchor": "юго-западнее Прокудино"
+    },
+    {
+      "date": "1943-01-23",
+      "key": "1943-01-23-hamlets",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Три хутора",
+      "type": "Задача 322-й дивизии",
+      "landmarks": [
+        "parnichny",
+        "pereryvny",
+        "prokudino"
+      ],
+      "note": "На подступах к трём хуторам немецкие и венгерские части укрепили высоты. 23 января стрелки 322-й дивизии и танкисты 150-й бригады готовились к атаке. Им предстояло занять Прокудино, Перерывный и Парничный.",
+      "legend": "Показаны цели наступления. Расположение укреплений на высотах неизвестно.",
+      "anchor": "освобождает хутора Прокудино",
+      "closeUp": true,
+      "hour": 10
+    },
+    {
+      "date": "1943-01-24",
+      "source": "jan24",
+      "locator": "с. 150",
+      "type": "хроника",
+      "unit": "60-я армия",
+      "note": "С 19 часов разведка отметила усиление отвода. На карте только ориентиры северного и южного плацдармов."
+    },
+    {
+      "date": "1943-01-24",
+      "key": "1943-01-24-blizzard",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Метель",
+      "type": "Приказ об отмене атаки",
+      "landmarks": [
+        "prokudino"
+      ],
+      "note": "Из-за метели атаку у Прокудина дважды переносили. Приказ об отмене поступил в танковый батальон, когда машины с десантом уже двинулись вперёд. Два танка вышли к южной окраине хутора.",
+      "legend": "Отмечено примерное место исчезнувшего хутора. Положение отдельных дворов неизвестно.",
+      "anchor": "на южную окраину Прокудино",
+      "hour": 15
+    },
+    {
+      "date": "1943-01-24",
+      "key": "1943-01-24-recon",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Разведка",
+      "type": "Разведка боем у Кочетовки",
+      "landmarks": [
+        "kochetovka"
+      ],
+      "note": "Батальоны 232-й стрелковой дивизии продолжали разведку боем. Артиллеристы били прямой наводкой, но из-за плохой видимости им было трудно корректировать огонь.",
+      "legend": "Метка обозначает село. Позиции орудий неизвестны.",
+      "anchor": "пристрелке пушек"
+    },
+    {
+      "date": "1943-01-25",
+      "source": "end",
+      "locator": "сообщение Совинформбюро",
+      "type": "освобождение",
+      "unit": "Воронежский фронт",
+      "note": "Освобождение города. Событие у гостиницы «Воронеж» на современной площади Ленина. Положение фронта за городом требует отдельного источника."
+    },
+    {
+      "date": "1943-01-25",
+      "source": "memoir",
+      "locator": "с. 121",
+      "type": "хроника",
+      "unit": "60-я армия",
+      "note": "Около 03:00 движение к вокзалу, около 05:00 прибытие к вокзалу по воспоминаниям М. М. Джабраилова."
+    },
+    {
+      "date": "1943-01-25",
+      "source": "memoir",
+      "locator": "с. 121–122",
+      "type": "хроника",
+      "unit": "60-я армия",
+      "note": "Район Первомайского сада, Петровского сквера и управления ЮВЖД. Время около 5–6 утра относится к управлению."
+    },
+    {
+      "date": "1943-01-25",
+      "source": "memoir",
+      "locator": "с. 122",
+      "type": "Стычка на Комиссаржевской",
+      "note": "Воспоминания М. М. Джабраилова. После Петровского сквера, до Никитинской. Кинотеатр упомянут ретроспективно."
+    },
+    {
+      "date": "1943-01-25",
+      "source": "memoir",
+      "locator": "с. 122",
+      "type": "хроника",
+      "unit": "60-я армия",
+      "note": "Никитинская и площадь ХХ-летия Октября. Точного времени нет."
+    },
+    {
+      "date": "1943-01-25",
+      "source": "flag",
+      "locator": "Свидетельства об освобождении",
+      "type": "хроника",
+      "unit": "60-я армия",
+      "note": "После полудня, по публикации «Коммуны», флаг у гостиницы. Источники расходятся во времени окончания боёв."
+    },
+    {
+      "date": "1943-01-25",
+      "key": "1943-01-25-tanks",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "10:00",
+      "type": "Танки на подступах к Кочетовке",
+      "landmarks": [
+        "kochetovka",
+        "semidesyatnoe"
+      ],
+      "note": "Пехота 232-й стрелковой дивизии пошла в атаку при поддержке танков 14-й бригады. К 11:45 автоматчики 498-го полка закрепились на юго-восточной окраине Кочетовки. За соседнее Семидесятное сражалась 253-я стрелковая бригада.",
+      "legend": "Сёла обозначают два соседних участка боя. Маршруты отдельных танков не установлены.",
+      "anchor": "на юго-восточную окраину села",
+      "closeUp": true
+    },
+    {
+      "date": "1943-01-25",
+      "key": "1943-01-25-prokudino",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Прокудино",
+      "type": "Атака после метели",
+      "landmarks": [
+        "prokudino"
+      ],
+      "note": "25 января к десяти утра закончилась артиллерийская подготовка. С востока и северо-востока к Прокудину подошли бойцы 1087-го полка и лыжного батальона. Танки с десантом ворвались на окраину, но после контратаки пехота отошла.",
+      "legend": "Хутор ещё не был взят. Его положение приблизительное.",
+      "anchor": "на северо-восточную и восточную окраину Прокудино",
+      "hour": 10,
+      "dateLabel": "25 января 1943 · 10:00 · Прокудино"
+    },
+    {
+      "date": "1943-01-25",
+      "key": "1943-01-25-two",
+      "source": "podiemKh",
+      "locator": "«Подъём» · «Освобождение»",
+      "regional": true,
+      "time": "Хутора",
+      "type": "Бои у Перерывного и Парничного",
+      "landmarks": [
+        "pereryvny",
+        "parnichny"
+      ],
+      "note": "У Перерывного бойцам 1089-го полка помогали учебный и пулемётный батальоны. Продвижению мешал огонь с ветряной мельницы. Западнее, у Парничного, бойцы 1085-го полка заняли несколько домов, но затем отошли за окраину.",
+      "legend": "Кольца обозначают районы боёв. Место мельницы неизвестно.",
+      "anchor": "В бой за хутор Перерывный",
+      "hour": 11,
+      "closeUp": true,
+      "dateLabel": "24–25 января 1943"
+    }
+  ],
+  "candidates": [
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-11-july-1942",
+      "note": "11 июля 1942, Lage Ost, южный лист. Сверить с советскими картами."
+    },
+    {
+      "url": "https://wwii.germandocsinrussia.org/ru/nodes/13335-delo-231-dokumenty-operativnogo-otdeleniya-2-y-vengerskoy-armii-karta-polozheniya-soedineniy-i-chastey-2-y-vengerskoy-armii-v-rayone-voronezha-po-sostoyaniyu-na-09-19-08-1942-g-m-1-300-000",
+      "note": "9–19 августа 1942, дело 231, 1:300 000. Проверить датировку отметок внутри листа. Открыта каталожная запись. Просмотр требует принятия условий архива. Лист не использован."
+    },
+    {
+      "url": "https://wwii.germandocsinrussia.org/ru/nodes/13334-delo-230-dokumenty-operativnogo-otdeleniya-2-y-vengerskoy-armii-karta-polozheniya-soedineniy-i-chastey-2-y-vengerskoy-armii-v-rayone-voronezha-po-sostoyaniyu-na-09-31-08-1942-g-m-1-300-000",
+      "note": "9–31 августа 1942, дело 230, 1:300 000. Только региональный обзор."
+    },
+    {
+      "url": "https://bibl.vgltu.ru/ru/nauka/conference_article/12273/view",
+      "note": "Сверить датировку рубежей у переулков Кутузова и Комарова. Не смешивать окончание наступления 30 сентября и период исследования по 4 октября."
+    },
+    {
+      "url": "https://vif-vrn.ru/viewtopic.php?p=68415",
+      "note": "Августовская схема и октябрьская аэрофотосъёмка упомянуты в поисковой выдаче. Страница требует входа. Границы не переносить."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-caucasus-12-august-1942",
+      "note": "Lage Ost, 12 August 1942, South sheet. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-caucasus-sheet-1-14-august-1942",
+      "note": "Lage Ost, 14 August 1942, South sheet, west part. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-caucasus-sheet-1-15-august-1942",
+      "note": "Lage Ost, 15 August 1942, South sheet, west part. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-sheet-1-15-september-1942",
+      "note": "Lage Ost, 15 September 1942, South sheet, west part. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-sheet-1-16-september-1942",
+      "note": "Lage Ost, 16 September 1942, South sheet, west part. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-17-september-1942",
+      "note": "Lage Ost, 17 September 1942, South sheet. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-18-september-1942",
+      "note": "Lage Ost, 18 September 1942, South sheet. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-19-september-1942",
+      "note": "Lage Ost, 19 September 1942, South sheet. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    },
+    {
+      "url": "https://wartimearchive.com/image/lage-ost-german-situation-map-south-stalingrad-city-battle-sheet-1-22-september-1942",
+      "note": "Lage Ost, 22 September 1942, South sheet, west part. Проверена карточка листа. Покрытие Воронежа и геопривязка не подтверждены. Скан не использован."
+    }
+  ],
+  "cartography": {
+    "river": "Ручная оцифровка фрагмента основного русла с плана 1910 года. От участка у Чернавского моста мимо яхт-клуба до южной рамки листа. Продолжение русла не расширяет участок обороны 7 августа. Не использовать как береговую линию 1942 года.",
+    "sector": "7 августа. Таблица 1 на с. 166 описывает восточный берег. Полоса вдоль русла обозначает только сторону и часть сектора 6-й сд, ширина условна.",
+    "anchors": [
+      "https://ru.wikipedia.org/wiki/Чернавский_мост",
+      "https://ru.wikipedia.org/wiki/Вогрэсовский_мост",
+      "https://www.tutu.ru/poezda/station/map/2014001/"
+    ],
+    "streets": "Современные линии улиц из data/geo.json © OpenStreetMap contributors, ODbL. Подсветка относится к названиям в хронике, по ней нельзя судить о занятых кварталах.",
+    "january": "24–25 января. Временные отметки относятся к отдельным эпизодам. Воспоминания одного участника не устанавливают общий момент окончания боёв. Условные ориентиры не соединять маршрутом.",
+    "october": "Современная ось улицы Некрасова из data/geo.json. Общие узлы с Клубной [733,8364] и Веры Фигнер [1066,8287]. Вторая точка — западная сторона перекрёстка. По масштабу 1:300 000 городской рубеж не уточнялся.",
+    "trushkino": "51°33′16″ с. ш., 39°08′14″ в. д. Справочный ориентир по статье о Трушкине. Не использовать для определения границ застройки, точек переправ или расположения войск.",
+    "cinema": "Кинотеатр «Юность», современный ориентир на Комиссаржевской. 51°40′13″ с. ш., 39°12′18″ в. д. по https://ru.wikipedia.org/wiki/Юность_(кинотеатр,_Воронеж). Открыт в 1963 году по Культура.РФ. Точка боя неизвестна.",
+    "chizhovka": {
+      "method": "Схема трёх фаз по описанию Д. А. Панина. Опорные улицы показаны в современной геометрии. Изгибы, разделение сторон, ширина цветных полос и стрелки выбраны для чтения схемы. Синий край обозначает предполагаемую сторону противника, не самостоятельную немецкую съёмку. Не использовать для определения контроля отдельных кварталов и расчёта площади.",
+      "start": "Начало операции. Восточная окраина Чижовки у Вогрэсовской дамбы, до атаки. Граница начального плацдарма не установлена.",
+      "advance": "15 сентября к вечеру. Ориентиры 6-й дивизии — Сажнев переулок и улица Льва Толстого. Стрелка от района исходного плацдарма к рубежу.",
+      "counter": "16 сентября, после утренних контратак. Южные участки улиц Одоевского и Веры Фигнер. Стрелки передают общее смещение между рубежами на участке 6-й дивизии, не движение всей 40-й армии."
+    }
+  }
+}

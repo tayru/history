@@ -1,13 +1,241 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addressIndex, localityIndex } from '../src/address.mjs';
+import { addressIndex, historicAddress, localityIndex, oldNamesIndex } from '../src/address.mjs';
+import { formerKey } from '../src/voronezhView.mjs';
 
 const data = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)));
 const { local, catalog, renames, districts } = data('region');
 const names = localityIndex(local, renames);
 const search = addressIndex(catalog, renames, 'Воронеж');
 const ids = (q) => [...search(q)].map((o) => o.id);
+
+test('Поселения Новохопёрского района и названия из справочника различаются по месту', () => {
+  for (const [area, town, alias] of [
+    ['Новохопёрский', 'Большевик', /Шелковка/],
+    ['Новохопёрский', 'Долиновский', /Паника/],
+    ['Новоусманский', 'Макарье', /Макарьевская/],
+    ['Богучарский', 'Дьяченково', /Дьячкова/],
+    ['Каширский', 'Олень-Колодезь', /Оленьи вершины/],
+    ['Нижнедевицкий', 'Вязноватовка', /Предтечево/],
+  ]) assert.match(names(area, town).search, alias);
+  assert.deepEqual(catalog.filter(o => o.streetAliases?.includes('слобода Кочерга')).map(o => o.id), ['3630316000']);
+  const street = renames.find(r => r.place === 'Новохопёрский' && r.after === 'Ленинградская улица');
+  assert.equal(street.before, 'Октябрьская улица');
+  assert.ok(!catalog.some(o => o.town === 'Новохопёрск' && o.former?.includes(street)));
+});
+
+test('Местности у Новопостояловки не получают вымышленных дат упразднения', () => {
+  const former = name => renames.find(o => o.area === 'Россошанский' && o.before === name && !o.after);
+  assert.equal(former('хутор Оборонный').date, '1 июля 1965');
+  assert.match(former('хутор Оборонный').locationHint.url, /4837111172$/);
+  assert.match(former('хутор Плотницкий').locationHint.precision, /1–2 км/);
+  for (const name of ['хутор Висицкий', 'хутор Мулявый', 'хутор Евграфский', 'хутор Плотницкий', 'Ясная Поляна', 'Караешник']) {
+    const row = former(name);
+    assert.equal(row.kind, 'Исчезнувшее поселение');
+    assert.equal(row.date, '');
+    assert.ok(row.locationHint && row.sources.length >= 2);
+  }
+});
+
+test('Богучарская площадь и слобода Землянска не распространяются на одноимённые улицы', () => {
+  const square = renames.find(r => r.place === 'Богучар' && r.before === 'площадь Павших Стрелков');
+  const sloboda = renames.find(r => r.place === 'Землянск' && r.before === 'Пушкарская слобода');
+  assert.ok(square && sloboda);
+  const matches = record => catalog.filter(o => o.former?.includes(record));
+  assert.equal(matches(square).length, 5);
+  assert.ok(matches(square).every(o => o.town === 'Богучар' && /площадь Малаховского/.test(o.address)));
+  assert.deepEqual(matches(sloboda).map(o => o.id), ['3600404000']);
+});
+
+test('Упразднение Жиляева и Пчёлки сохранено при уточнении местности', () => {
+  for (const [before, date, node] of [
+    ['хутор Жиляев', '1 июля 1965', 3948756492],
+    ['посёлок Пчёлка', '26 апреля 1968', 3478947094],
+  ]) {
+    const records = renames.filter(r => r.before === before && r.date === date);
+    assert.equal(records.length, 1);
+    assert.equal(records[0].kind, 'Упразднение');
+    assert.equal(records[0].locationHint.url, 'https://www.openstreetmap.org/node/' + node);
+    assert.match(records[0].locationHint.precision, /дворов неизвестно/);
+  }
+});
+
+test('Сигуны и Большие Сагуны относятся только к слободе, без подмены посёлка и хутора', () => {
+  const saguny = local.filter(x => x[0] === 'Подгоренский' && x[1] === 'Сагуны');
+  const record = renames.find(r => r.before === 'Большие Сагуны');
+  assert.ok(record.aliases.includes('Сигуны'));
+  assert.deepEqual(saguny.filter(x => x.names.includes(record)).map(x => x[2]), ['слобода']);
+  assert.equal(names('Подгоренский', 'Сагуны'), undefined);
+  assert.ok(renames.some(r => r.before === 'хутор Сагуны' && !r.after && r.locationHint));
+});
+
+test('Новосёловка и Санино имеют ориентиры без неподтверждённых дат упразднения', () => {
+  for (const [area, before] of [['Бутурлиновский', 'Новосёловка'], ['Павловский', 'Санино']]) {
+    const records = renames.filter(r => r.area === area && r.before === before && !r.after);
+    assert.equal(records.length, 1);
+    const [record] = records;
+    assert.equal(record.kind, 'Исчезнувшее поселение');
+    assert.equal(record.date, '');
+    assert.ok(record.locationHint?.precision && record.sources.length >= 2);
+  }
+});
+
+test('Олень-Колодезянская привязана к вокзалу, Войково получило одну точку без смены статуса', () => {
+  const station = renames.find(r => r.before === 'станция Олень-Колодезянская');
+  assert.deepEqual(catalog.filter(o => o.former?.includes(station)).map(o => o.id), ['3631286000']);
+  const sites = renames.filter(r => r.area === 'Бутурлиновский' && r.before === 'посёлок Войково');
+  assert.equal(sites.length, 1);
+  assert.equal(sites[0].kind, 'Упразднение');
+  assert.equal(sites[0].date, '1 июля 1965');
+  assert.match(sites[0].locationHint.url, /nm37-6\.jpg$/);
+  assert.match(names('Лискинский', 'Коломыцево').search, /Коломыйцев/);
+});
+
+test('Два Должика различаются по месту и основанию, у Артюхова указан год отъезда жителей', () => {
+  const former = (area, name) => renames.find(r => !r.after && r.area === area && r.before === name);
+  const removed = former('Россошанский', 'хутор Должик');
+  const reported = former('Подгоренский', 'Должик');
+  assert.equal(removed.kind, 'Упразднение');
+  assert.equal(reported.kind, 'Исчезнувшее поселение');
+  assert.notEqual(removed.locationHint.url, reported.locationHint.url);
+  assert.ok(Math.abs(removed.locationHint.lat - reported.locationHint.lat) > 0.1);
+  const artyukhov = former('Петропавловский', 'хутор Артюхов');
+  assert.equal(artyukhov.kind, 'Исчезнувшее поселение');
+  assert.equal(artyukhov.date, '1979');
+});
+
+test('Названия улиц Боброва сочетаются с номером дома, две Дракино различаются по району', () => {
+  for (const [q, id] of [
+    ['Коммерческая 60', '3630462000'], ['Нагорная 30', '3600108000'],
+    ['Расторгуевская 41', '3630509000'], ['Турбиевская 25', '3600107000'],
+  ]) assert.deepEqual(ids('Бобров ' + q), [id]);
+  assert.ok(names('Лискинский', 'Дракино').names.some(r => r.before === 'Дракина'));
+  assert.ok(names('Репьёвский', 'Дракино').names.some(r => r.before === 'Дракин'));
+  const joined = renames.find(r => r.before === 'посёлок Стовяновка');
+  assert.equal(joined.after, 'посёлок Рубашевка');
+  assert.ok(!joined.locationHint && !joined.date);
+});
+
+test('Шукавки разделены по районам, Лушниковка ограничена тремя адресами, Ольгинка без точки', () => {
+  const upper = names('Верхнехавский', 'Шукавка').search;
+  const east = names('Эртильский', 'Шукавка').search;
+  assert.match(upper, /Тамбовская Маза/);
+  assert.doesNotMatch(upper, /Шукавские Выселки/);
+  assert.match(east, /Шукавские Выселки/);
+  assert.doesNotMatch(east, /Тамбовская Маза/);
+  const suburb = renames.find(r => r.before === 'слобода Лушниковка');
+  assert.deepEqual(catalog.filter(o => o.former?.includes(suburb)).map(o => o.id).sort(),
+    ['3600000579', '3631516000', '3631535000']);
+  const former = (area, before) => renames.find(r => !r.after && r.area === area && r.before === before);
+  assert.ok(former('Борисоглебск', 'посёлок Федоркино').locationHint);
+  assert.ok(former('Бобровский', 'посёлок Воскресенский').locationHint);
+  assert.ok(!former('Бобровский', 'посёлок Ольгинка').locationHint);
+});
+
+test('Угловой дом находится по двум адресам без обмена номерами и без номеров из примечаний', () => {
+  const places = data('history').catalog.map(o => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж', oldNamesIndex(data('old-streets')));
+  const matches = q => [...(find(q) || [])].map(o => o.id);
+  for (const q of ['Карла Маркса 2', 'Успенский 2', 'Малая Успенская 2', 'Софьи Перовской 9'])
+    assert.deepEqual(matches(q), ['3610010000'], q);
+  for (const q of ['Успенский 9', 'Софьи Перовской 2', 'Карла Маркса 9'])
+    assert.ok(!matches(q).includes('3610010000'), q);
+  assert.deepEqual(matches('Кнобинский 12'), ['3600043000']);
+  assert.deepEqual(matches('Бобровицкий 46'), ['3640057000']);
+  assert.deepEqual(matches('Большая Острогожская 14'), ['3600020000']);
+  const original = { address: 'улица Ленина, 16 (по плану, 8)' };
+  const index = addressIndex([original], [], 'Воронеж');
+  assert.ok(!index('Ленина 8')?.size);
+  assert.ok(!index('по плану 8')?.size);
+});
+
+test('Одинаковые прежние имена не склеивают деревни и одноимённые хутора', () => {
+  for (const name of ['Вериловка', 'Гнездилово'])
+    assert.equal(names('Рамонский', name).former, 'Гнездиловка');
+  const former = (area, before) => renames.find(r => !r.after && r.area === area && r.before === before);
+  assert.equal(former('Воронеж', 'село Шилово').date, '15 июля 1976');
+  assert.equal(former('Воронеж', 'деревня Трушкино').kind, 'Исчезнувшее поселение');
+  assert.equal(former('Аннинский', 'посёлок Степной').locationHint.url, 'https://www.geonames.org/487577');
+  assert.equal(former('Кантемировский', 'хутор Калинин').locationHint.url, 'https://www.geonames.org/12076584');
+  assert.equal(former('Аннинский', 'посёлок Ивановка (Хлебородненский сельсовет)').locationHint.url, 'https://www.geonames.org/555498');
+  assert.equal(former('Аннинский', 'посёлок Ивановка (Гусевский сельсовет)').locationHint.url, 'https://www.geonames.org/555504');
+  assert.equal(former('Аннинский', 'посёлок Ясная Поляна').locationHint.url, 'https://www.geonames.org/807599');
+  assert.ok(!former('Аннинский', 'посёлок Попов Лог').locationHint);
+  assert.match(names('Россошанский', 'Колбинка').search, /Колбинское/);
+  assert.doesNotMatch(names('Репьёвский', 'Колбино').search, /Колбинское/);
+});
+
+test('Пятницкого — боковой переулок и основная улица не делят старые названия', () => {
+  const places = data('history').catalog.map(o => ({ ...o, area: 'Воронеж' }));
+  const older = oldNamesIndex(data('old-streets'));
+  const find = addressIndex(places, renames, 'Воронеж', older);
+  const matches = q => [...(find(q) || [])].map(o => o.id).sort();
+  // The side lane follows https://www.openstreetmap.org/way/289298737
+  // and way 28180068. The main street follows ways 28284943 and 148581740.
+  const lane = places.filter(o => o.former?.some(x => x.before === 'Сомовский переулок'));
+  assert.deepEqual(lane.map(o => o.id).sort(), ['3630106000','3630106001','3630106002','3630106003']);
+  assert.deepEqual(matches('Сомовский 69А'), ['3630106002']);
+  assert.deepEqual(matches('Неёловский переулок 69'), ['3630106000','3630106001','3630106003']);
+  assert.deepEqual(matches('Неёловская 69'), []);
+  assert.deepEqual(matches('Сомовский 54'), []);
+  assert.deepEqual(matches('2-я Мясницкая 54'), ['3630104000']);
+  assert.deepEqual(matches('Неёловская 54'), ['3630104000']);
+  assert.deepEqual(older('улица Пятницкого'), []);
+});
+
+test('Обе 1-е Острогожские находятся по современному номеру, без подмены старой нумерации', () => {
+  const places = data('history').catalog.map(o => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж', oldNamesIndex(data('old-streets')));
+  const matches = q => [...find(q)].map(o => o.id).sort();
+  const query = '1-я Острогожская 14';
+  assert.deepEqual(matches(query), ['3600020000', '3640078000']);
+  for (const o of find(query)) assert.ok(historicAddress(query, o));
+  assert.deepEqual(matches('Старых Большевиков 14'), ['3640078000']);
+  assert.deepEqual(matches('Пушкинская 14'), ['3600020000']);
+  assert.deepEqual(matches('Первая Острогожская 14'), ['3640078000']);
+  assert.equal(find('Поляна 14'), null);
+  assert.ok(matches('Старых Большевиков 54а').includes('3630301005'));
+  assert.deepEqual(matches('Старых Большевиков 2/65'), []);
+  assert.deepEqual(matches('Старых Большевиков 27'), []);
+});
+
+test('Список 1859 года сохраняет варианты имён в границах нужного района', () => {
+  const o = names('Таловский', 'Орловка');
+  assert.match(o.search, /Орловское/);
+  assert.match(o.search, /Самодуровка/);
+  assert.match(names('Подгоренский', 'Самойленко').search, /Мишавка/);
+  assert.match(names('Россошанский', 'Подгорное').search, /Мамон/);
+  assert.doesNotMatch(names('Воронеж', 'Подгорное')?.search || '', /Мамон/);
+  assert.match(names('Каменский', 'Волчанское').search, /Волчий/);
+  assert.match(names('Каменский', 'Волчанское').search, /Волчье/);
+});
+
+test('Россошанский район · варианты из документов, снятие с учёта и переименования не смешиваются', () => {
+  const area = 'Россошанский';
+  const removed = renames.filter(x => x.area === area && x.kind === 'Упразднение' && x.date === '28 мая 1999');
+  assert.deepEqual(removed.map(x => x.before).sort(),
+    ['Новотроицкий', 'хутор Коммуна', 'хутор Красный Пахарь', 'хутор Сагуны'].sort());
+  for (const x of removed) {
+    assert.ok(x.locationHint && !x.after);
+    assert.equal(x.sources[0][1], 'https://docs.cntd.ru/document/432808270');
+  }
+  assert.match(names(area, 'Нагорное').search, /Нагорное-2-е/);
+  assert.ok(names(area, 'Архангельское').names.some(x => x.before === 'Архангельск' && x.documentVariant));
+  assert.ok(names(area, 'Анцелович').names.some(x => x.before === 'Анцеловича' && x.documentVariant));
+  assert.match(catalog.find(o => o.id === '3632667000').streetAliases, /Кооперативная/);
+  assert.match(catalog.find(o => o.id === '3600000568').streetAliases, /Евстратовский посёлок/);
+});
+
+test('Снятие с учёта и объединение поселений не становятся переименованиями', () => {
+  const gone = renames.filter(row => row.kind === 'Упразднение');
+  assert.ok(gone.every(row => !row.after && row.date && row.sources?.length));
+  assert.equal(new Set(gone.map(row => [row.area, row.before, row.date].join('/'))).size, gone.length);
+  assert.ok(gone.some(row => row.area === 'Терновский' && row.before === 'посёлок Утиновка'));
+  assert.ok(!gone.some(row => row.area === 'Таловский' && row.before === 'посёлок Утиновка'));
+  assert.ok(renames.some(row => row.before === 'хутор Забочевка' && row.kind === 'Присоединение'));
+  assert.doesNotMatch(names('Ольховатский', 'Ясиновка')?.search || '', /Забочевка/);
+});
 
 test('Богучар и Бутурлиновка — частичные названия не распространяются на всю улицу', () => {
   const former = (id) => catalog.find((o) => o.id === id).former?.map((row) => row.before) || [];
@@ -37,7 +265,13 @@ test('Область — источники, территория и тип по
       assert.equal(row.place, 'Воронеж');
       assert.ok(row.only.length);
     } else {
-      assert.ok(catalog.some((o) => o.district === row.area && o.town === row.place));
+      if (!catalog.some((o) => o.district === row.area && o.town === row.place)) {
+        // A village may have documented street names before its first heritage card.
+        assert.equal(row.scope, 'street');
+        assert.equal(row.kind, 'Местное название');
+        assert.equal(local.filter(([a, town]) => a === row.area && town === row.place).length, 1, row.place);
+        assert.ok(!row.only && !row.byObject && !catalog.some(o => o.former?.includes(row)));
+      }
       for (const id of row.only || [])
         assert.ok(catalog.find((o) => o.id === id)?.former?.includes(row), id);
     }
@@ -223,6 +457,13 @@ test('Названия слобод и некрополя привязаны к 
   assert.match(aliases(city, '3610014000'), /Митрофановское кладбище/);
   assert.doesNotMatch(aliases(city, '3630060000'), /Митрофановское кладбище/);
   assert.match(aliases(city, '3630011000'), /Константиновская пустынь/);
+  assert.match(aliases(city, '3630011002'), /Константиновская пустынь/);
+  assert.match(aliases(city, '3630217000'), /Октябрьский проспект/);
+  assert.match(aliases(city, '3630021000'), /Георгиевский переулок/);
+  assert.match(aliases(city, '3630021000'), /Привокзальный посёлок/);
+  assert.doesNotMatch(aliases(city, '3640016002'), /Георгиевский переулок/);
+  assert.match(aliases(city, '3630264000'), /Городок СХИ/);
+  assert.match(aliases(city, '3630010000'), /Боровое на реке на Усмони/);
   assert.match(aliases(catalog, '3631498000'), /Новая Сотня/);
   assert.doesNotMatch(aliases(catalog, '3631527000'), /Новая Сотня/);
   assert.match(aliases(catalog, '3631527000'), /слобода Пески/);
@@ -274,7 +515,30 @@ test('Старые имена городов и местные названия 
   assert.ok(!names('Борисоглебск', 'Калинино'));
   const sections = renames.filter((r) => r.place === 'Россошь' && r.scope === 'section');
   assert.ok(sections.some((r) => r.before === 'Калитва'));
-  assert.ok(!catalog.some((o) => o.former?.some((n) => sections.includes(n))));
+  const station = sections.find(r => r.before === 'станция Михайловка');
+  const linked = catalog.filter(o => o.former?.some(n => sections.includes(n)));
+  assert.deepEqual(linked.map(o => o.id).sort(), [
+    '3600000568', '3600000569', '3630364000', '3630364002', '3630364003', '3630364004'
+  ]);
+  for (const o of linked) {
+    assert.deepEqual(o.former.filter(n => sections.includes(n)), [station]);
+    assert.match(o.streetAliases, /станция Евстратовка/);
+  }
+  assert.ok(!search('станция Евстратовка 7')?.size);
+  assert.ok(!search('станция Михайловка 3')?.size);
+});
+
+test('Одинаковые Попасное и Касьянов различаются по району, прежнее Заречье — по месту', () => {
+  assert.equal(names('Кантемировский', 'Попасное').former, 'Попасный');
+  assert.equal(names('Калачеевский', 'Попасное').former, 'Попасная');
+  assert.equal(names('Кантемировский', 'Касьяновка').former, 'Касьянов');
+  assert.equal(names('Репьёвский', 'Дубинина').former, 'Касьянов');
+  assert.match(names('Хохольский', 'Еманча 1-я').search, /Михневка/);
+  assert.doesNotMatch(names('Хохольский', 'Еманча 2-я')?.search || '', /Михневка/);
+  const former = renames.find(r => r.area === 'Хохольский' && r.before === 'хутор Заречье');
+  assert.equal(former.locationHint.url, 'https://www.openstreetmap.org/node/1455041945');
+  assert.ok(local.some(([a,n]) => a === 'Хохольский' && n === 'Заречье'));
+  assert.ok(!names('Хохольский', 'Заречье')?.names.includes(former));
 });
 
 test('Богучар — второй адрес дома Бондаревских сохраняет свой номер', () => {
@@ -337,4 +601,224 @@ test('Воронеж — адреса из справочника 1917 года 
     ['Большая Девицкая, 13', '3630130000'],
   ]) assert.deepEqual([...find(q)].map((o) => o.id), [id], q);
   assert.ok(![...(find('Большая Дворянская, 28') || [])].some((o) => o.id === '3600024000'));
+});
+
+test('Синицино относится к двум поселениям, объединения 1968 года отделены от упразднений', () => {
+  for (const [town, before] of [['1-го отделения совхоза «Новоусманский»', 'Ивановское'], ['Малые Горки', 'Лукиново']]) {
+    const records = names('Новоусманский', town).names.filter(r => r.aliases?.includes('Синицино'));
+    assert.deepEqual(records.map(r => r.before), [before]);
+  }
+  const merged = renames.find(r => r.before === 'село Благовещенка' && r.area === 'Рамонский');
+  assert.equal(merged.after, 'село Русская Гвоздёвка');
+  assert.equal(merged.kind, 'Присоединение');
+  assert.match(merged.locationHint.source, /NM 37-2/);
+  const removed = renames.find(r => r.before === 'посёлок Архангельский Первый' && r.area === 'Аннинский');
+  assert.equal(removed.kind, 'Упразднение');
+  assert.equal(removed.date, '1968');
+  assert.match(removed.locationHint.source, /NM 37-3/);
+});
+
+test('Упразднённые поселения на карте сохраняют источник и отделены от действующих мест', () => {
+  const hints = renames.filter(row => row.locationHint);
+  const known = (name) => hints.find(row => row.before === name);
+  assert.ok(hints.filter(r => r.kind === 'Упразднение').length >= 26);
+  assert.equal(known('хутор Плесцо').date, '1 июля 1965');
+  assert.match(known('хутор Плесцо').note, /1957/);
+  assert.equal(known('посёлок Подлесный').kind, 'Исчезнувшее поселение');
+  assert.equal(known('посёлок Подлесный').date, '');
+  assert.equal(known('хутор Солонцы').locationHint.url, 'https://www.geonames.org/490860');
+  assert.equal(known('хутор Рогов').locationHint.url, 'https://www.geonames.org/807761');
+  assert.equal(new Set(hints.map(formerKey)).size, hints.length);
+  const distinctSources = hints.filter(row => !row.locationHint.source.startsWith('Army Map Service'));
+  assert.equal(new Set(distinctSources.map(row => row.locationHint.url)).size, distinctSources.length);
+  for (const row of hints) {
+    const {lat, lon, url, note, source} = row.locationHint;
+    assert.ok(lat > 49 && lat < 53 && lon > 38 && lon < 43, row.before);
+    assert.ok(!row.pos && !row.lat && row.sources.length, row.before);
+    if (row.kind === 'Присоединение') {
+      const destinations = {
+        Воронеж: row.before === 'село Отрожки' ? 'посёлок Отрожка' : 'город Воронеж',
+        Лискинский: row.before === 'деревня Мигеневка' ? 'село Бодеевка' : row.before === 'село Песковатка' ? 'город Лиски' : 'посёлок Свобода',
+        Острогожский: 'город Острогожск', Бобровский: 'город Бобров',
+        Верхнехавский: 'село Правая Хава', Рамонский: 'село Русская Гвоздёвка',
+        Новоусманский: {
+          'посёлок Синицыно': 'посёлок Воля', 'посёлок Китаево': 'посёлок Воля',
+          'село Выкрестово': 'посёлок Отрадное', 'деревня Гололобово': 'посёлок Отрадное',
+          'деревня Пчёлка': 'деревня Парусное', 'посёлок Архангельское': 'село Рыкань',
+        }[row.before],
+      };
+      assert.equal(row.after, destinations[row.area], row.before);
+      if (row.before === 'село Азовка') {
+        assert.equal(row.date, '10 марта 1977');
+        assert.match(row.note, /№ 143/);
+      } else if (row.before === 'деревня Мигеневка') {
+        assert.equal(row.date, '');
+        assert.match(row.locationHint.url, /way\/238507466$/);
+        assert.ok(row.sources.some(([,url]) => url.endsWith('#page=68')));
+        assert.ok(row.sources.some(([,url]) => url.endsWith('nm37-2.jpg')));
+      } else assert.ok(row.date, row.before);
+      assert.ok(row.sources.length >= 2 && row.locationHint.precision);
+    } else assert.ok(!row.after, row.before);
+    assert.ok(['Упразднение','Исчезнувшее поселение','Присоединение'].includes(row.kind));
+    assert.ok(note && !note.startsWith('Кандидат.') && source);
+    if (source.startsWith('Army Map Service')) {
+      assert.match(url, /^https:\/\/maps\.lib\.utexas\.edu\/maps\/ams\/eastern_europe\/txu-oclc-6519747-nm3[78]-\d+\.jpg$/);
+    } else if (url === 'https://www.boguchar-pamyat.ru/upload/000/u2/021/dd580344.jpg') {
+      assert.equal(row.before, 'посёлок 2-я ферма совхоза № 106');
+      assert.ok(row.sources.some(([,s]) => s.startsWith('https://www.boguchar-pamyat.ru/articles/246-')));
+      assert.match(row.locationHint.precision, /Ориентир/);
+      assert.ok(lat > 49.69 && lat < 49.70 && lon > 40.47 && lon < 40.49);
+    } else if (url === 'https://boguchar-pamyat.ru/upload/000/u2/021/0c8a7939.jpg' || url === 'https://boguchar-pamyat.ru/upload/000/u2/021/99df29da.jpg') {
+      const first = url.endsWith('0c8a7939.jpg');
+      assert.equal(row.before, first ? 'хутор Григорьевка' : 'хутор Солонцы');
+      assert.match(row.locationHint.precision, first ? /700 м/ : /1 км/);
+      assert.ok(row.sources.some(([,s]) => s.startsWith('https://boguchar-pamyat.ru/articles/246-')));
+    } else if (url === 'https://www.boguchar-pamyat.ru/articles/246-ischeznuvshie-hutora-na-karte-genshtaba-za-1941-god.html') {
+      assert.equal(row.before, 'хутор Фридрих Энгельс');
+      assert.match(row.locationHint.precision, /1 км/);
+    } else if (url === 'https://online-anna.ru/anna03/po-reke-berezovka.php') {
+      assert.equal(row.before, 'посёлок Троевский');
+      assert.match(row.locationHint.precision, /1 км/);
+    } else assert.match(url, /^https:\/\/www\.(openstreetmap|geonames|gramota)\.(org|net)\//);
+    if (url.includes('geonames')) assert.match(source, /CC BY 4\.0/);
+  }
+});
+
+test('Исторические названия из разных губерний и участки улиц связаны с конкретными записями', () => {
+  assert.match(names('Каширский', 'Коломенское').search, /Коломенский/);
+  const aleshki = renames.find(r => r.before === 'Восемь Деревень');
+  assert.match(names(aleshki.area, aleshki.after).search, /Восемь Деревень/);
+  assert.ok(ids('Воронежская 74').includes('3630434000'));
+  assert.ok(ids('Первый Советский 7').includes('3630763000'));
+  assert.ok(!ids('Набережная 2').includes('3630763000'));
+});
+
+test('Бывшие поселения — исчезновение, снятие с учёта и присоединение разделены', () => {
+  const hints = renames.filter(row => row.locationHint);
+  const former = (area, before) => hints.find(row => row.area === area && row.before === before);
+  const anna = hints.filter(x => x.area === 'Аннинский');
+  assert.equal(former('Таловский', 'посёлок Верхний Колпак').date, '1 июля 1965');
+  assert.equal(former('Таловский', 'посёлок Нижний Колпак').kind, 'Исчезнувшее поселение');
+  assert.equal(former('Таловский', 'посёлок Нижний Колпак').date, '');
+  assert.match(former('Эртильский','посёлок Александровка').note, /Первомайский/);
+  assert.equal(former('Эртильский','посёлок Андреевка'), undefined);
+  assert.ok(anna.filter(r => r.kind === 'Исчезнувшее поселение').length >= 12);
+  assert.equal(former('Аннинский','посёлок Скляднев').date, '27 марта 1987');
+  assert.equal(former('Аннинский','посёлок Свободный').kind, 'Исчезнувшее поселение');
+  assert.ok(!former('Аннинский','хутор Селезнёв'));
+  assert.ok(former('Воробьёвский','хутор Ломы').sources.length >= 2);
+  assert.equal(new Set(hints.map(row => [row.locationHint.lat,row.locationHint.lon].join(','))).size, hints.length);
+});
+
+test('Одинаковые названия бывших посёлков не переносят координаты из соседнего района', () => {
+  const former = (area, before) => renames.find(r => !r.after && r.area === area && r.before === before);
+  const dawn = area => former(area, 'посёлок Заря').locationHint;
+  assert.equal(dawn('Панинский').url, 'https://www.geonames.org/808414');
+  assert.equal(dawn('Новохопёрский').url, 'https://www.openstreetmap.org/node/1386487280');
+  assert.match(dawn('Таловский').url, /nm37-3\.jpg$/);
+  assert.match(dawn('Таловский').note, /Бобровского/);
+  assert.match(former('Борисоглебск', 'посёлок Ясное утро').locationHint.url, /nm38-1\.jpg$/);
+  const double = former('Таловский', 'посёлок Двойной');
+  assert.match(double.locationHint.note, /Восточный указаны отдельно/);
+  assert.ok(!double.aliases.includes('Восточный'));
+  assert.equal(former('Аннинский', 'посёлок Деевка').locationHint.url, 'https://www.geonames.org/566274');
+  assert.ok(!former('Аннинский', 'посёлок Слава').locationHint);
+  const baptist = former('Таловский', 'посёлок Добрый баптист');
+  assert.equal(baptist.locationHint.url, 'https://www.geonames.org/806630');
+  assert.match(baptist.locationHint.note, /NM 37-3.*Dobro Baptist/);
+  assert.equal(former('Панинский', 'посёлок Степановка').locationHint.url, 'https://www.geonames.org/12553297');
+  const old = former('Новохопёрский', 'село Берёзовка');
+  assert.equal(old.locationHint.url, 'https://www.geonames.org/577103');
+  assert.ok(local.some(([area, name, type]) => area === old.area && name === 'Берёзовка' && type === 'посёлок'));
+  assert.ok(!names(old.area, 'Берёзовка')?.names.includes(old));
+  const novo = name => former('Новохопёрский', 'посёлок ' + name);
+  assert.equal(novo('Новокутковский').date, '');
+  assert.equal(novo('Новокутковский').kind, 'Исчезнувшее поселение');
+  assert.equal(novo('Московский 1-й').locationHint.url, 'https://www.geonames.org/510688');
+  assert.ok(!novo('Московский 2-й'));
+  assert.ok(!novo('Ильменского откормсовхоза').locationHint);
+  assert.equal(novo('Конопляновка').date, '23 ноября 2005');
+});
+
+test('Листы AMS различают тёзок и не подменяют собой сведения о снятии с учёта', () => {
+  const rows = renames.filter(x => x.locationHint?.note.includes('Подпись на листе NM '));
+  assert.ok(rows.length >= 40);
+  for (const {locationHint: h, sources, before} of rows) {
+    const sheet = h.note.match(/NM (3[78]-\d+)/)[1];
+    const sheetUrl = 'https://maps.lib.utexas.edu/maps/ams/eastern_europe/txu-oclc-6519747-nm' + sheet + '.jpg';
+    assert.ok(h.url === sheetUrl || sources.some(([,url]) => url === sheetUrl), before);
+    const i = Number(sheet.split('-')[1])-1;
+    const west = (sheet.startsWith('37') ? 36 : 42) + (i % 3)*2;
+    const north = 52 - Math.floor(i/3);
+    assert.ok(h.lon >= west && h.lon <= west+2 && h.lat <= north && h.lat >= north-1, before);
+  }
+  const match = name => rows.find(x => x.before === name);
+  assert.equal(match('посёлок Утиновка').locationHint.url, 'https://www.geonames.org/807722');
+  assert.equal(match('хутор Должик').locationHint.url, 'https://www.geonames.org/11764193');
+  assert.equal(match('село Колодеевка').area, 'Таловский');
+  assert.equal(match('посёлок Локтев').date, '');
+  const pine = rows.find(x => x.before === 'посёлок Сосновка' && x.area === 'Аннинский');
+  assert.equal(pine.locationHint.url, 'https://www.geonames.org/807232');
+  assert.ok(pine.sources.some(([,url]) => url.endsWith('/po-reke-berezovka.php')));
+  assert.ok(pine.aliases.includes('Сосновский'));
+});
+
+test('Исторические улицы Воронежа и части Рамони не распространяются на весь населённый пункт', () => {
+  const places = data('history').catalog.map(o => ({ ...o, area: 'Воронеж' }));
+  const find = addressIndex(places, renames, 'Воронеж');
+  assert.deepEqual([...find('2-я Крещенская 7')].map(o => o.id), ['3630062000']);
+  assert.equal(find('2-я Крещенская 8').size, 0);
+  const r = renames.find(r => r.before === 'Заболотная' && r.place === 'Рамонь');
+  assert.ok(r.byObject && r.only.length === 3);
+  assert.doesNotMatch(names('Рамонский','Рамонь')?.search || '', /Заболотная/);
+  assert.match(names('Терновский','Бабино').search, /Терновка/);
+});
+
+test('Исторические названия различают районы и не расширяют адрес дома на всю улицу', () => {
+  assert.match(names('Рамонский', 'Рамонь').search, /Солманово/);
+  assert.match(names('Лискинский', 'Тресоруково').search, /Трушкино/);
+  assert.deepEqual(ids('Тршебическая 20'), ['3631732000']);
+  assert.ok(!search('Тршебическая 21')?.size);
+});
+
+test('Боровое и Турово сохраняют привязку к своим объектам и населённым пунктам', () => {
+  const places = data('history').catalog.map(o => ({...o, area:'Воронеж'}));
+  addressIndex(places, renames, 'Воронеж');
+  const school = places.find(o => o.reg === '361711019050005');
+  assert.equal(school.address, 'Боровое, улица Героев России, 35');
+  assert.match(data('descriptions')[school.id], /Героев России, 35\./);
+  assert.ok(school.former.some(x => x.before === 'улица Гагарина в Боровом'));
+  for (const town of ['Верхнее Турово', 'Нижнее Турово']) {
+    assert.equal(names('Нижнедевицкий', town).former, 'Турово');
+  }
+});
+
+test('Варианты названий поселений находятся по району', () => {
+  assert.match(names('Хохольский','Парничный').search, /Парнишный/);
+  assert.match(names('Хохольский','Семидесятное').search, /Семидесятское/);
+  assert.doesNotMatch(names('Лискинский','Тресоруково').search, /Добрино/);
+  assert.match(names('Лискинский','Тресоруково').search, /Трушкино/);
+  assert.match(names('Лискинский','Екатериновка').search, /Крестики/);
+  assert.match(names('Павловский','Варваровка').search, /Рига/);
+});
+
+test('Петропавловка — старое название части улицы связано только со своим районом', () => {
+  const aliases = catalog.filter(o => o.town === 'Петропавловка' && o.streetAliases?.includes('50 лет Октября'));
+  assert.deepEqual(aliases.map(o => o.id).sort(), ['3600393000', '3631881000']);
+  assert.ok(!search('Петропавловка 50 лет Октября 20')?.size);
+});
+
+test('Отметки исчезнувших хуторов Калачеевского района имеют разные основания', () => {
+  const former = name => renames.find(r => r.area === 'Калачеевский' && r.before === 'хутор ' + name && !r.after);
+  assert.match(former('Арнаутов').locationHint.precision, /урочища/);
+  for (const name of ['Дружба', 'Коммуна', 'Куприянов', 'Лужки', 'Плоский']) {
+    assert.match(former(name).locationHint.precision, /памятный знак/);
+    assert.equal(former(name).date, '');
+  }
+});
+
+test('Задонская слобода на Дону относится к Петропавловке напротив Коротояка', () => {
+  assert.match(names('Острогожский','Петропавловка').search, /Задонская слобода/);
+  for (const area of ['Лискинский','Петропавловский','Новоусманский','Подгоренский'])
+    assert.doesNotMatch(names(area,'Петропавловка')?.search || '', /Задонская/);
 });

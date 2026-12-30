@@ -19,6 +19,25 @@ const options = {
   places: new Map([[place.id, place]]),
 };
 const parse = (s) => readView(s, point, options);
+
+test('Ссылка на бывшее село сохраняет выбор после сдвига карты и проверяет район и тип', () => {
+  const place = { area: 'Воронеж', before: 'село Шилово', kind: 'Упразднение',
+    locationHint: { url: 'https://www.openstreetmap.org/node/3328153160' } };
+  const sameSheet = { ...place, before: 'село на том же листе' };
+  const read = hash => readView(hash, point, { ...options, formerPlaces: [sameSheet, place] });
+  const hash = viewHash({ X: 3500, Y: 8210, S: 0.6, formerSite: 'Воронеж/село Шилово' },
+    { former: 'Упразднение', a: 'Воронеж' });
+  assert.ok(!hash.includes('openstreetmap'));
+  const copy = read(hash);
+  assert.equal(copy.view.formerKey, 'Воронеж/село Шилово');
+  assert.equal(viewHash(copy.view, copy.state), hash);
+  for (const [k,v] of [['site','https://invalid.example'], ['settlements','reported'],
+    ['area','Центральный'], ['fit','area']]) {
+    const p = new URLSearchParams(hash.slice(1));
+    p.set(k,v);
+    assert.ok(!read('#' + p).view.formerKey);
+  }
+});
 const view = { X: 3616.123456, Y: 7957.138, S: 18.168, W: 1400, H: 720 };
 
 test('Ссылка сохраняет географический центр с точностью до пикселя при любом размере окна', () => {

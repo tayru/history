@@ -1,3 +1,4 @@
+import { paintRegionBase } from './regionBase.mjs';
 import { paintPlan } from './planTransform.mjs';
 import { selectedEpoch } from './period.mjs';
 import { walkMarkers } from './journeys.mjs';
@@ -6,6 +7,8 @@ import { baseMaps } from './baseMaps';
 import { localBorders } from './regionalLayer';
 import { countryBounds, overview as drawOverview, overviewNames } from './overview';
 import { individualPlaces } from './sharedHouses.mjs';
+import { formerType, paintFormer } from './formerMarkers.mjs';
+import { formerKey } from './voronezhView.mjs';
 import { geographicPoint } from './nearby.mjs';
 import { paintOldLabels } from './oldLabels';
 import { streetAnchors, anchoredStreets } from './streetAnchors';
@@ -32,6 +35,7 @@ export function mountRegion(
     waiting = false,
     atlas,
     section,
+    former = false,
     filtered,
     focus,
     subset,
@@ -154,14 +158,6 @@ export function mountRegion(
     }
     if (ring) ring.hidden = true;
   }
-  const layers = Array.from({ length: 5 }, () => new Path2D());
-  if (!national)
-    for (const [id, x, y, ...p] of regionBase) {
-      const path = layers[id];
-      path.moveTo(x, y);
-      for (let i = 0; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
-      if (id <= 2) path.closePath();
-    }
   let W = 0,
     H = 0,
     X = 7500,
@@ -203,6 +199,11 @@ export function mountRegion(
     const a = area.value,
       catMode = section === 'catalog';
     nodes = catMode ? filtered.filter((o) => o.pos) : [];
+    if (former) focus = previous?.formerKey
+      ? nodes.find(row => formerKey(row) === previous.formerKey)
+      : previous?.S >= 0.8 && !previous.overview
+        ? nodes.find(row => Math.hypot(row.pos[0] - previous.X, row.pos[1] - previous.Y) < 0.001)
+        : null;
     visibleFrame = null;
     if (layer) {
       panBounds = [...layer.bounds];
@@ -226,13 +227,13 @@ export function mountRegion(
             : section === 'local'
               ? districts.filter((d) => filtered.some((x) => x[0] === d.name))
               : districts;
-    $('rgLegend').hidden = atlas && nodes.length === 1;
+    $('rgLegend').hidden = atlas && !former && nodes.length === 1;
     $('rgLegend').textContent = atlas
       ? !filtered.length
         ? 'Нет совпадений'
         : !nodes.length
           ? 'Нет координат'
-          : 'На карте · ' + fmt(nodes.length)
+          : former ? 'Примерные места · ' + fmt(nodes.length) : 'На карте · ' + fmt(nodes.length)
       : catMode
         ? 'На схеме ' +
           nodes.length +
@@ -317,7 +318,7 @@ export function mountRegion(
       (national ||
         a ||
         (subset && !force) ||
-        nodes.length < 30 ||
+        former || nodes.length < 30 ||
         (atlas && nodes.length < cat.length && (activeEra || q.value || kind.value || state.value)))
     ) {
       const bounds = preview
@@ -339,7 +340,7 @@ export function mountRegion(
       }
       X = (left + right) / 2;
       Y = (top + bottom) / 2;
-      const cap =
+      const cap = former ? 0.85 :
         walkStep !== null || (atlas && subset && !force) ? 36 : national || covered(X, Y) ? 11 : 3;
       S = Math.max(
         base,
@@ -562,7 +563,7 @@ export function mountRegion(
   const clusterColors = new WeakMap();
   const foldedPlaces = new WeakMap();
   function placesFor(items) {
-    if (national || items.length < 3) return items;
+    if (former || national || items.length < 2) return items;
     let places = foldedPlaces.get(items);
     if (!places) {
       places = individualPlaces(items);
@@ -677,29 +678,7 @@ export function mountRegion(
     } else {
       ctx.fillStyle = '#efe9dc';
       ctx.fillRect(-pad, -pad, W + 2 * pad, H + 2 * pad);
-      ctx.save();
-      ctx.translate(px(0), py(0));
-      ctx.scale(S, S);
-      ctx.lineJoin = 'round';
-      const fill = (i, c) => {
-        ctx.fillStyle = c;
-        ctx.fill(layers[i]);
-      };
-      const line = (i, c, w) => {
-        ctx.strokeStyle = c;
-        ctx.lineWidth = w / S;
-        ctx.stroke(layers[i]);
-      };
-      fill(0, '#fbf8eb');
-      ctx.save();
-      ctx.clip(layers[0]);
-      fill(1, '#d7dfc4');
-      fill(2, '#95bdc6');
-      line(3, '#8fbac6', 1.45);
-      line(4, '#e1c8a4', 1.3);
-      ctx.restore();
-      line(0, '#aa987b', 1.4);
-      ctx.restore();
+      paintRegionBase(ctx, regionBase, px(0), py(0), S);
     }
     if (historicPlan) {
       paintPlan(ctx, historicPlan, px, py, S, W, H);
@@ -892,7 +871,9 @@ export function mountRegion(
             hits.push({ box, items, picked });
           }
         }
-        if (national) {
+        if (former && items.every(row => row.kind === items[0].kind)) {
+          paintFormer(ctx, items[0], x, y, n);
+        } else if (national) {
           ctx.save();
           const radius =
             n === 1 ? (picked ? 11 : 6) : historicPlan ? Math.max(11, r - 2) : r + (small ? 0 : 1);
@@ -921,13 +902,13 @@ export function mountRegion(
           }
           ctx.restore();
         } else if (n === 1)
-          mark(ctx, markerEra(items[0]), x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
+          mark(ctx, markerEra(visibleItems[0]), x, y, picked || nodes.length === 1 ? 17 : small ? 9 : 11);
         else {
           let counts = clusterColors.get(visibleItems);
           if (!counts) {
             counts = new Map();
             for (const item of visibleItems) {
-              const color = eras[markerEra(item)]?.color || neutral;
+              const color = former ? formerType.get(item.kind).color : eras[markerEra(item)]?.color || neutral;
               counts.set(color, (counts.get(color) || 0) + 1);
             }
             clusterColors.set(visibleItems, counts);
@@ -957,13 +938,19 @@ export function mountRegion(
           ctx.fillText(n, x, y + 0.5);
         }
         hits.push({ x, y, r: picked ? 23 : Math.max(atlas ? 15 : 10, r + 5), items, picked });
-        const hitMargin = picked ? 24 : n === 1 ? 13 : r + 5;
+        const hitMargin = picked ? 24 : n === 1 ? (former ? 15 : 13) : r + 5;
         used.push([x - hitMargin, y - hitMargin, x + hitMargin, y + hitMargin]);
       }
     }
     if (layer && !useStreets && walkStep === null) layer.labels(ctx, W, H, px, py, used);
     if (national && !regional && !useStreets) {
       overviewNames(ctx, W, H, S, (X + 155 * 4096) * S - W / 2, (Y + 83 * 4096) * S - H / 2, used);
+    }
+    if (former && focus) {
+      const inFrame = px(focus.pos[0]) >= 0 && px(focus.pos[0]) <= W &&
+        py(focus.pos[1]) >= 0 && py(focus.pos[1]) <= H;
+      const label = inFrame ? focus.before + ' · примерно' : 'Примерные места · ' + fmt(nodes.length);
+      if (legendNode.textContent !== label) legendNode.textContent = label;
     }
     if (national && nodes.length) {
       const inFrame = hits.some((hit) => hit.x >= 0 && hit.x <= W && hit.y >= 0 && hit.y <= H);
@@ -972,7 +959,7 @@ export function mountRegion(
       const caption = inFrame ? 'С координатами · ' + fmt(nodes.length) : 'Метки за экраном · Показать';
       if (legend.textContent !== caption) legend.textContent = caption;
     }
-    if (atlas && !moving && !motion) {
+    if (atlas && !former && !moving && !motion) {
       const visible =
         userAdjusted && !subset && !focus && walkStep === null && nodes.length > 1
           ? visiblePlaces()
@@ -987,7 +974,7 @@ export function mountRegion(
     }
     // Clusters are cached across tile arrivals and photo loads. Which labels
     // fit, on the other hand, is a decision for this frame alone.
-    const showLandmarks = atlas && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus;
+    const showLandmarks = atlas && !former && !oldCity && closeUp && S >= 2.1 && nodes.length > 1 && !focus;
     // At city scale the street pairs can occupy every available label slot.
     // Reserve room for two landmarks, then give streets priority at close zoom.
     const earlyLabels = showLandmarks && streetNames && S < 12;
@@ -1463,7 +1450,7 @@ export function mountRegion(
       return;
     }
     if (atlas) {
-      if (focus) {
+      if (focus && !former) {
         fit();
         return;
       }
@@ -1478,7 +1465,7 @@ export function mountRegion(
   zoomIn.onclick = () => stepZoom(1.85);
   zoomOut.onclick = () => stepZoom(1 / 1.85);
   function atlasLabels(bubbles, used, landmarks) {
-    if (S < base * 1.35 || nodes.length < 2 || (!national && S >= 4 && nodes.length > 30 && S < 12))
+    if ((!former && S < base * 1.35) || nodes.length < 2 || (!national && S >= 4 && nodes.length > 30 && S < 12))
       return;
     ctx.save();
     ctx.textAlign = 'center';
@@ -1527,7 +1514,7 @@ export function mountRegion(
         continue;
       const town = o.town && b.items.every((x) => x.town === o.town) ? o.town : '';
       const label =
-        pair?.former || (b.items.length === 1 && (S > 1.3 || nodes.length <= 6) ? o.title : town);
+        pair?.former || (b.items.length === 1 && (former || S > 1.3 || nodes.length <= 6) ? o.title : town);
       const dedup = commonStreet || (pair && o.historicalCity) || label;
       if (!label || named.has(dedup)) continue;
       let t = label;
@@ -1579,6 +1566,7 @@ export function mountRegion(
     Y,
     S,
     ...(userPoint && { userPoint }),
+    ...(former && focus && { formerKey: formerKey(focus) }),
     overview: S === base && X === 7490 && Y === 11780 - (atlas ? 13 / base : 0),
   });
   const unwatch = watchTiles(redraw);
@@ -1590,6 +1578,9 @@ export function mountRegion(
   });
   observer.observe(scene);
   return {
+    centreFormer(view) {
+      if (former) fit(false, view);
+    },
     setHistoricPlan(next) {
       const changed = !!next !== !!historicPlan;
       historicPlan = next;
@@ -1671,7 +1662,11 @@ export function mountRegion(
         motion = null;
         zoom(target / S, x, y);
       }
-      return position();
+      const current = position();
+      if (former && focus && !current.overview &&
+          Math.abs(focus.pos[0] - X) * S <= W / 2 && Math.abs(focus.pos[1] - Y) * S <= H / 2)
+        current.formerSite = current.formerKey;
+      return current;
     },
     destroy() {
       eagle.removeEventListener('load', redraw);

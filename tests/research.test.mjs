@@ -94,8 +94,9 @@ test('Уточнения геометок сохраняют проверенн�
     assert.deepEqual(fix.previous, { lat: point.lat, lon: point.lon, precise: point.precise }, id);
     if (fix.correctsPoint) {
       assert.equal(point.precise, 'yes', id);
-      assert.ok(record.address && record.title, id);
-      assert.equal(fix.address, record.address, id);
+      const address = record.address || data('research').addresses[record.reg];
+      assert.ok(address && record.title, id);
+      assert.equal(fix.address, address, id);
       assert.equal(fix.catalogTitle, record.title, id);
       assert.notDeepEqual([fix.lat, fix.lon], [point.lat, point.lon], id);
     } else {
@@ -195,7 +196,8 @@ test('Геометки различают постройки ансамбля, �
     assert.deepEqual(onMap.get([point.lat, point.lon].join(',')), [id]);
     assert.equal(landmarks[id], undefined);
   }
-  assert.equal(landmarks['3630714000'].url, coordinates['3600000560'].url);
+  assert.equal(landmarks['3630714000'], undefined);
+  assert.equal(data('research').reviewedCoordinates['3630714000'].url, coordinates['3600000560'].url);
   assert.equal(coordinates['3630714000'], undefined);
   const house = coordinates['3600000682'];
   assert.equal(house.precise, 'no');

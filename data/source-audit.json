@@ -1,5 +1,5 @@
 {
- "creditsSha256": "87645579dd7f2f5a23a9b67192b274b4aae71d58bc3e3e66df1802bc454aae83",
+ "creditsSha256": "96a38e368f7974d575cb70f7668b1d2dd0c50bf7591ee78aed00889a800fc188",
  "evidence": [
   {
    "file": "0.jpg",
@@ -1423,45 +1423,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "4796f1c254edcdac41a10c15de35cbc1380301a9ce278a4d982bd28189dab63a"
-  },
-  {
-   "file": "collection/110223603.jpg",
-   "checked": "2026-12-26T12:27:13Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1250122154",
-   "originalSha1": "8c2c6f7ca0115e8f17e6ea5ca5c27539b8a99f32",
-   "sourceTitle": "FbulNRCMh3I",
-   "license": "CC BY-SA 4.0",
-   "artist": "Александр Ховансков",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "e45791a11ae8360d72272c4776d3fb59a182342f0c7e4c92823e3edeedbd2bb0"
-  },
-  {
-   "file": "collection/110223604.jpg",
-   "checked": "2026-12-26T12:27:13Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158014689",
-   "originalSha1": "18ef825020bdb1bdd03b512ae63e1d9165e162bd",
-   "sourceTitle": "DlUahJibdw8",
-   "license": "CC BY-SA 4.0",
-   "artist": "Александр Ховансков",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "85fbc0a6f428cc9f19938c53e4017eda4f67903798fdfbf5d8a89a9688acf098"
-  },
-  {
-   "file": "collection/110223606.jpg",
-   "checked": "2026-12-26T12:27:13Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1079072001",
-   "originalSha1": "e5c888d3edc1f62e91f6943031c54dbb9dac8556",
-   "sourceTitle": "OaAHSEKLE 4",
-   "license": "CC BY-SA 4.0",
-   "artist": "Александр Ховансков",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "45097e8041b64f895b1e0edadc181241cb5e5dab5c78192020d8305b33024a50"
   },
   {
    "file": "collection/110223607.jpg",
@@ -5220,6 +5181,19 @@
    "responseSha256": "05d7ebc4dc3fe00cbf42a324b982f8f13f7decf55f3dceefb6424296b4c02a04"
   },
   {
+   "file": "collection/15473427.jpg",
+   "checked": "2026-12-30T04:03:08Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1261636695",
+   "originalSha1": "d0c62a730ca095bd7178278fdab421dc93b94d22",
+   "sourceTitle": "Bald Mountain (Voronezh)",
+   "license": "CC0",
+   "artist": "Dr Jorgen",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "2113fc3e3ecd23472e28968481b20718cd7a34d93a3099f8a67e8e55e6bc3694"
+  },
+  {
    "file": "collection/15570062.jpg",
    "checked": "2026-12-26T12:27:33Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1272794833",
@@ -5666,6 +5640,19 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "e260f70ddebd1747e4f5dc7b87542dd68906d3e96d39e2e49884eb549088882e"
+  },
+  {
+   "file": "collection/189086205.jpg",
+   "checked": "2026-12-30T05:37:51Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1213516451",
+   "originalSha1": "0f39e72055cc8490b43b09b9e42832a6af7d0873",
+   "sourceTitle": "Школа №2 Острогожск.jpg",
+   "license": "CC0",
+   "artist": "Pskovskij",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "0a82567e1931f6555bd2f99331669fc1baa6144cd7f1c4b6551f2706f9e365aa"
   },
   {
    "file": "collection/196708326.jpg",
@@ -19818,6 +19805,19 @@
    "responseSha256": "a1b6f3cef0b65d6afdf8753976e733ce707820e40fb95bd9c71e1e9066545646"
   },
   {
+   "file": "collection/44857455.jpg",
+   "checked": "2026-12-30T07:41:24Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1035728620",
+   "originalSha1": "cb7b7311f1af263827f976c6cafb432584307eda",
+   "sourceTitle": "Никольский театр",
+   "license": "CC BY-SA 3.0",
+   "artist": "Андрей Кирнов",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "4b5dbaffdcea71f334702c5aeed63369d016ee15db5f1428e4248cf393fd1062"
+  },
+  {
    "file": "collection/44903331.jpg",
    "checked": "2026-12-26T12:28:45Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=457949072",
@@ -20126,6 +20126,23 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "a4fd808be8727a88e5e866e76e88076d20ad0505260601dd4852ff7a274deb50"
+  },
+  {
+   "file": "collection/50831690.jpg",
+   "checked": "2026-12-30T05:37:57Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1151774044",
+   "originalSha1": "52debdfa413ae6a9782c7608c5df1a2b607e2901",
+   "sourceTitle": "Marx (ekkor Kossuth Lajos) utca - Lenin (ekkor Rákóczi) utca sarok, a Csukargyinij-család egykori kúriája. Fortepan 73956.jpg",
+   "license": "CC BY-SA 3.0",
+   "artist": "FORTEPAN / Unknown · № 73956",
+   "note": "Лицензия архива FORTEPAN, https://fortepan.hu/en/about-us/. Даритель не указан, № 73956. Использована уменьшенная копия Викисклада.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "0a82567e1931f6555bd2f99331669fc1baa6144cd7f1c4b6551f2706f9e365aa",
+   "conversion": {
+    "resized": true,
+    "copySha256": "a40c96e08e2f8fe0bdaae91e7a4212a60ac1eb946058034716a5e9889bac4067"
+   }
   },
   {
    "file": "collection/51021098.jpg",
@@ -27157,6 +27174,19 @@
    "responseSha256": "0aa5665bbe9a8f151f5e40bd0068108ca9018a38a9de57a044e7c84b7af90180"
   },
   {
+   "file": "collection/88909843.jpg",
+   "checked": "2026-12-30T07:44:33Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=768242216",
+   "originalSha1": "fac491bc3fb8f8fa4c3ca7a20b55e4b99abbf8ee",
+   "sourceTitle": "4390. Novokhopyorsk. Karl Marx Street, 50",
+   "license": "CC BY-SA 4.0",
+   "artist": "GAlexandrova",
+   "note": "",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "9e6446048d70a7b4bf5a8d235091ac5729a2147bd7b4781f9a5c297ca4b46f24"
+  },
+  {
    "file": "collection/88909844.jpg",
    "checked": "2026-12-27T17:00:27Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=883824672",
@@ -34078,6 +34108,19 @@
    "responseSha256": "31de86bff9e068ac705d70ae5d662beff70e1814dbacef8c3b9266cd90f1f258"
   },
   {
+   "file": "images/3600357000.jpg",
+   "checked": "2026-12-30T06:16:58Z",
+   "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+   "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+   "sourceTitle": "Beryozovka chirch",
+   "license": "CC BY-SA 4.0",
+   "artist": "Sparklinn",
+   "note": "Sparklinn, собственная работа и CC BY-SA 4.0 в первой редакции 267640187. Пометка о переносе появилась при объединении описаний дубликатов в редакции 296963630.",
+   "pd": [],
+   "objectWarning": false,
+   "responseSha256": "4ff9a4cb536e5bc0e7127a37d434c4c4891563b5a8bb1d2159348fdf70557e1c"
+  },
+  {
    "file": "images/3600359000.jpg",
    "checked": "2026-12-26T12:29:58Z",
    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1284318742",
@@ -40897,19 +40940,6 @@
    "pd": [],
    "objectWarning": false,
    "responseSha256": "e0978523fdf2e820b8132e684d0f20350e12b6cf2396faed9bbfd9bd80e15917"
-  },
-  {
-   "file": "images/3632647000.jpg",
-   "checked": "2026-12-26T12:30:36Z",
-   "revision": "https://commons.wikimedia.org/w/index.php?oldid=842704561",
-   "originalSha1": "0dbaf2c682477522284fb63cf86a8756803d933f",
-   "sourceTitle": "CEy -DhGdwM",
-   "license": "CC BY-SA 4.0",
-   "artist": "Александр Ховансков",
-   "note": "",
-   "pd": [],
-   "objectWarning": false,
-   "responseSha256": "2a8821ed3460049d591f8559bbf70ed7095febb1ba3f4bff3ba18188346550be"
   },
   {
    "file": "images/3632682000.jpg",

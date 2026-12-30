@@ -1,0 +1,152 @@
+{
+  "checkedAt": "2026-12-30",
+  "scope": "Областной просмотр 5201, только пробел credit. Визуальная проверка локальных файлов и миниатюр Commons. Фотографии инспекции использованы только для сравнения.",
+  "changes": {
+    "newFiles": 0,
+    "linkedPlaces": 2,
+    "linkedPhotos": 3
+  },
+  "results": [
+    {
+      "id": "3630797000",
+      "town": "Бутурлиновка",
+      "name": "Торговые лавки",
+      "evidence": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4302",
+      "address": "площадь Воли, 36–39",
+      "status": "reuse_with_caption",
+      "reason": "Подтверждена геометрия главного фасада по фото инспекции 4302-1 и 4302-2. Белые одноэтажные крылья соединены трёхчастными воротами по оси колокольни. Фотограф назвал собор, лавки идентифицированы по переднему плану.",
+      "caption": "Торговые лавки по сторонам арочных ворот Преображенского собора. Вид с площади Воли.",
+      "currentPlace": "3600160000",
+      "images": [
+        {
+          "id": 138220912,
+          "title": "File:Собор воли 36.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%B2%D0%BE%D0%BB%D0%B8_36.jpg",
+          "artist": "Amberdamita",
+          "license": "CC BY-SA 4.0",
+          "date": "2023-09-27 14:44:01",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "collection/138220912.jpg",
+          "revision": 880957102,
+          "originalSha1": "7b69309bcde7b9155cac908685dc052ffeac1287",
+          "originalSize": [
+            2128,
+            4608
+          ],
+          "use": "primary"
+        },
+        {
+          "id": 138220913,
+          "title": "File:Собор 2 воли 36.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_2_%D0%B2%D0%BE%D0%BB%D0%B8_36.jpg",
+          "artist": "Amberdamita",
+          "license": "CC BY-SA 4.0",
+          "date": "2023-09-27 14:39:42",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "collection/138220913.jpg",
+          "revision": 1221467586,
+          "originalSha1": "772348ce4e6d4b3e0f114a1bdac0b3e239abc5c1",
+          "originalSize": [
+            2128,
+            4608
+          ],
+          "use": "reserve_side_view_partly_obscured"
+        }
+      ]
+    },
+    {
+      "id": "3630574000",
+      "town": "Переволочное",
+      "status": "reuse_with_caption",
+      "evidence": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4548",
+      "reason": "Две составляющие комплекса по странице инспекции совпадают с белой старой и кирпичной недостроенной церквями на снимках. Показывать с названиями конкретных церквей, без дублирования точек.",
+      "rights": "Сверены контрольные суммы с data/pilot-domophoto.json. Проверка лицензий по записи 26 декабря. При повторном запросе 224977 сайт не ответил за 10 секунд. При итоговой проверке обе страницы 224975 и 224977 не ответили за 14 секунд каждая. Для обеих привязок сохранены автор, ссылка, лицензия и контрольные суммы из ранее проверенных записей.",
+      "images": [
+        {
+          "place": "3600000487",
+          "local": "domophoto/224977.jpg",
+          "caption": "Богословская церковь XIX века в Переволочном",
+          "year": "2021",
+          "author": "Valery",
+          "source": "https://domophoto.ru/photo/224977/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "checkedAt": "2026-12-26",
+          "photoPageSha256": "a067a6b2ea70b3bf6a62361058bbb0e6f2d4a403fa771576790c30d733356d6d",
+          "localSha256": "e7927c6a81f32697da44547c76f0070748a68ab1918a5836fd948ccfbf158204",
+          "localVerified": true
+        },
+        {
+          "place": "3600000488",
+          "local": "domophoto/224975.jpg",
+          "caption": "Кирпичная церковь начала XX века в Переволочном",
+          "year": "2021",
+          "author": "Valery",
+          "source": "https://domophoto.ru/photo/224975/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "checkedAt": "2026-12-26",
+          "photoPageSha256": "f433ed785d810414a99498f54d39f440af4c5a43affb7cc22296a6883d0e5346",
+          "localSha256": "fb326e578b2ba6f56d6b17575c6224567efc65c764b18009250a11e84da69f5b",
+          "localVerified": true
+        },
+        {
+          "place": "3600000488",
+          "local": "domophoto/224976.jpg",
+          "caption": "Переволочное. Деталь фасада недостроенной церкви начала XX века",
+          "year": "2021",
+          "author": "Valery",
+          "source": "https://domophoto.ru/photo/224976/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "checkedAt": "2026-12-26",
+          "photoPageSha256": "d4ed1a641933d2cc9edf987a10abaa9d44f18303dcc3d51af3136e74771c8014",
+          "localSha256": "77d81519b79f30c88e0672d92ea299a05987378c3e94e416d47f7d33fe85793c",
+          "localVerified": true
+        }
+      ],
+      "selected": [
+        "domophoto/224975.jpg",
+        "domophoto/224977.jpg"
+      ],
+      "dating": {
+        "source": "https://roseparhia.ru/eprakhiya/the-deanery-eparchy/informatsiya-o-kalacheevskom-blagochinii/khramy-kalacheevskogo-blagochiniya/khram-s-perevolochnoe-ne-osvyashchyen-ne-dostroen-ruinirovan-/",
+        "reason": "Старый храм относится к 1868 году, закладка нового к 1904 году. 1918 год указывает на прекращение работ."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "id": "3631311000",
+      "town": "Лиски",
+      "evidence": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4678",
+      "scope": "Визуально просмотрены 89 миниатюр с повторами из категорий Liski, Liski railway station, Buildings in Liski.",
+      "candidate": "https://commons.wikimedia.org/?curid=76172448",
+      "author": "Липунов Г.А.",
+      "license": "CC0",
+      "revision": 455959062,
+      "reason": "Здание транспортной прокуратуры по адресу Привокзальная, 36. Казармы указаны под номером 9. Нет подтверждения тождества.",
+      "addressSource": "https://yandex.com/maps/org/liskinskaya_transportnaya_prokuratura/18539551303/"
+    },
+    {
+      "town": "Бутурлиновка",
+      "ids": [
+        "3630798000",
+        "3600000407",
+        "3630799000",
+        "3600158000",
+        "3600364000",
+        "3630802000",
+        "3630803000",
+        "3600165000",
+        "3600164000",
+        "3630806000",
+        "3630801000",
+        "3630805000",
+        "3600167000",
+        "3600159000"
+      ],
+      "reason": "В собранной коллекции города не удалось подтвердить совпадение фасадов. images/3630803000.jpg показывает лавку № 18 с аттиком, а не лавку Плужникова с двухъярусной крышей."
+    }
+  ]
+}

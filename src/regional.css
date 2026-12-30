@@ -21,6 +21,7 @@
 #rgRows{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:0 var(--space) 45px;scrollbar-width:thin;scrollbar-color:#cec6b8 transparent}
 #rgTitleNote:not(:empty){font-size:13px;color:#686156;margin:14px 0}
 #rgTitleNote button{display:inline-flex;font-weight:800;color:var(--red)}
+#rgTitleNote .removedLocalities{align-items:center;min-height:40px;text-align:left}
 .rgEntry{border-bottom:1px solid var(--line);padding:21px 0 22px;overflow-wrap:anywhere}
 .rgEntry h3{margin:5px 0 9px;font-size:clamp(21px,1.65vw,27px)}
 .rgEntry p{font-size:14px;line-height:1.67}

@@ -11,6 +11,7 @@ import { Timeline } from './Gallery';
 import { ShareLink } from './ShareLink';
 import { ComparisonSlider } from './ComparisonSlider';
 import './city-plans.css';
+import { BattleBar, battleDays } from './Battle';
 
 import { overlayPlans, planChoices, yearLabel, planNote } from './mapArchive';
 import { PlanDownload } from './PlanDownload';
@@ -34,13 +35,13 @@ function planSettings(year) {
   };
 }
 
-function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking }) {
+function Plans({ enterBattle, engine, open, close, plan, setPlan, hidden, setHidden, walking }) {
   const { show } = useApp();
   const menu = useRef(null);
   useLayoutEffect(() => {
     if (open) {
       menu.current.scrollTop = 0;
-      const active = menu.current.querySelector('[aria-pressed=true]') || menu.current.querySelector('[data-plan]');
+      const active = menu.current.querySelector('.battleEntry, [data-plan]');
       active?.focus({ preventScroll: true });
       active?.scrollIntoView({ block: 'nearest' });
     }
@@ -65,6 +66,11 @@ function Plans({ engine, open, close, plan, setPlan, hidden, setHidden, walking 
         <h3>Исторические карты</h3>
         <Button id="planClose" name="x" label="Закрыть панель" onClick={close} />
       </div>
+      {!walking && (
+        <button className="battleEntry" onClick={enterBattle}>
+          Битва за Воронеж <span>1942–1943 →</span>
+        </button>
+      )}
       <div className="planList">
         {overlayPlans.map(({ year, title }) => (
           <div className="planRow" key={year}>
@@ -244,8 +250,33 @@ export function City() {
     prev = useRef(period);
   const startPlans = location.action === 'plans';
   const [settings] = useState(() => planSettings(location.initialYear));
-  const [panel, setPanel] = useState(startPlans && !location.initialYear),
-    [plan, changePlan] = useState(location.initialYear || (startPlans ? 1871 : 0)),
+  const [day, setDay] = useState(() => {
+    if (!location.battle) return null;
+    const episode = new URLSearchParams(window.location.search).get('episode');
+    return Math.max(0, battleDays.findIndex(item => item.key === episode));
+  });
+  const battle = battleDays[day];
+  const inBattle = Boolean(battle);
+  const [water, setWater] = useState(true);
+  const [compare, setCompare] = useState(false);
+  const [diagram, setDiagram] = useState(true);
+  const savedPlan = useRef(null);
+  function enterBattle() {
+    savedPlan.current = { plan, view: engine.current?.snapshot(), hidden };
+    changePlan(0);
+    setHidden(true);
+    setPanel(false);
+    setDay(0);
+    root.current.querySelector('#layers')?.focus({ preventScroll: true });
+  }
+  function leaveBattle() {
+    changePlan(savedPlan.current?.plan ?? 1871);
+    setHidden(savedPlan.current?.hidden ?? true);
+    setDay(null);
+    setPanel(true);
+  }
+  const [panel, setPanel] = useState(startPlans && !location.initialYear && !location.battle),
+    [plan, changePlan] = useState(location.initialYear || (startPlans && !location.battle ? 1871 : 0)),
     [alpha, setAlpha] = useState(settings.alpha),
     [tram, setTram] = useState(settings.tram),
     [comparison, setComparison] = useState(settings.comparison),
@@ -254,6 +285,16 @@ export function City() {
     [edge, setEdge] = useState(settings.edge),
     [hidden, setHidden] = useState(startPlans),
     [folded, setFolded] = useState(false);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!/^https?:$/.test(url.protocol) || url.searchParams.get('plans') !== 'front' || url.hash) return;
+    if (battle) url.searchParams.set('episode', battle.key);
+    else {
+      url.searchParams.delete('episode');
+      url.searchParams.set('plans', plan || 'all');
+    }
+    window.history.replaceState(window.history.state, '', url);
+  }, [battle, plan]);
   const walking = location.walking;
   const ink = comparison === 'ink';
   const split = hidden && plan && comparison === 'split' ? edge / 100 : null;
@@ -294,6 +335,7 @@ export function City() {
   }
   const swipe = usePhotoSwipe(shiftPhoto, !walking && frames.length > 1);
   function setPlan(year) {
+    setDay(null);
     if (year && year === right) setRight(plan === 1989 ? 0 : plan);
     if (year && !alpha) setAlpha(defaultAlpha);
     if (year && (edge === 0 || edge === 100)) setEdge(defaultEdge);
@@ -306,6 +348,7 @@ export function City() {
     root.current.querySelector('#layers')?.focus({ preventScroll: true });
   }
   function exitPlan() {
+    setDay(null);
     changePlan(0);
     setHidden(false);
     setPanel(false);
@@ -331,10 +374,12 @@ export function City() {
     prev.current = period;
     if (hidden && photoView.current === null) photoView.current = view.current || false;
     const returning = !hidden && !plan && photoView.current !== null;
-    const camera = returning ? photoView.current : view.current;
+    const camera = savedPlan.current && !battle ? savedPlan.current.view : returning ? photoView.current : view.current;
+    if (!battle) savedPlan.current = null;
     if (returning) photoView.current = null;
     const dispose = mountCity(root.current, {
       current: p,
+      battle,
       list,
       walking,
       hidden,
@@ -352,7 +397,10 @@ export function City() {
       engine.current = null;
       view.current = dispose();
     };
-  }, [period, walking, plan, folded, hidden, tram, right]);
+  }, [period, walking, plan, folded, hidden, tram, right, inBattle]);
+  useLayoutEffect(() => {
+    if (battle) engine.current?.setBattle(battle, diagram, water, compare);
+  }, [battle, diagram, water, compare]);
   useLayoutEffect(() => {
     engine.current?.setCurrent(p);
   }, [p]);
@@ -369,7 +417,8 @@ export function City() {
     function keys(e) {
       if (stack.length || e.ctrlKey || e.altKey) return;
       if (e.key === 'Escape') {
-        if (panel) closePanel();
+        if (battle) leaveBattle();
+        else if (panel) closePanel();
         else if (hidden) exitPlan();
         return;
       }
@@ -432,11 +481,12 @@ export function City() {
               aria-expanded={panel}
               aria-controls="plans"
               className={plan ? 'on' : ''}
-              onClick={() => setPanel(!panel)}
+              onClick={battle ? leaveBattle : () => setPanel(!panel)}
             >
               <Icon name="layers" />
-              <span id="planLabel">{hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}</span>
+              <span id="planLabel">{battle ? 'К планам' : hidden ? 'Все карты' : plan ? 'План ' + plan : 'Старые планы'}</span>
             </button>
+            {battle && <ShareLink compact label="Ссылка на эпизод" href={'?plans=front&episode=' + battle.key} />}
             {hidden && !!plan && (
               <ShareLink
                 compact
@@ -458,6 +508,7 @@ export function City() {
             </button>
           </div>
           <Plans
+            enterBattle={enterBattle}
             open={panel}
             close={closePanel}
             {...{ engine, plan, setPlan, hidden, setHidden, walking }}
@@ -472,7 +523,7 @@ export function City() {
           <Button
             id="home"
             name="scan"
-            label={hidden && plan ? 'Вписать план в карту' : 'Показать все места'}
+            label={battle ? 'Показать ориентиры боя' : hidden && plan ? 'Вписать план в карту' : 'Показать все места'}
           />
         </div>
         <aside id="card" className={paged ? 'paged' : undefined} hidden={hidden || folded} aria-label="Выбранная история">
@@ -623,7 +674,7 @@ export function City() {
           <MapCredit />
         </small>
       </section>
-      {hidden ? (
+      {battle ? <BattleBar compare={compare} setCompare={setCompare} water={water} setWater={setWater} index={day} choose={setDay} diagram={diagram} toggleDiagram={() => setDiagram(value => !value)} /> : hidden ? (
         <PlanBar
           {...{
             engine,

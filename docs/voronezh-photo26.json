@@ -1,0 +1,420 @@
+{
+  "pass": 26,
+  "checkedAt": "2026-12-30",
+  "scope": "Срез регионального просмотра 5201, за пределами города Воронежа. Единственный пробел photo или credit, без ослабления правил публикации. Полный каталог целей не означает, что каждая карточка проверена вручную.",
+  "counts": {
+    "sourceTargets": 416,
+    "photo": 66,
+    "credit": 350,
+    "categoryPagesWithApiResults": 25,
+    "uniqueFileNames": 520,
+    "matchedByExistingFileTitle": 115,
+    "confirmedPhoto": 1,
+    "autoPublished": 0,
+    "rejectedFiles": 10,
+    "rejectedPairs": 11
+  },
+  "categories": [
+    [
+      "Category:Ostrogozhsk",
+      12
+    ],
+    [
+      "Category:Churches in Ostrogozhsk",
+      4
+    ],
+    [
+      "Category:Bobrov",
+      26
+    ],
+    [
+      "Category:Buturlinovka",
+      61
+    ],
+    [
+      "Category:Borisoglebsk",
+      32
+    ],
+    [
+      "Category:Novousmansky District",
+      16
+    ],
+    [
+      "Category:Babyakovo",
+      1
+    ],
+    [
+      "Category:Paninsky District",
+      5
+    ],
+    [
+      "Category:Kalacheyevsky District",
+      7
+    ],
+    [
+      "Category:Ostrogozhsky District",
+      20
+    ],
+    [
+      "Category:Petropavlovsky District, Voronezh Oblast",
+      4
+    ],
+    [
+      "Category:Rossoshansky District",
+      28
+    ],
+    [
+      "Category:Verkhnekhavsky District",
+      34
+    ],
+    [
+      "Category:Talovsky District",
+      15
+    ],
+    [
+      "Category:Kantemirovsky District",
+      8
+    ],
+    [
+      "Category:Anninsky District",
+      12
+    ],
+    [
+      "Category:Boguchar",
+      29
+    ],
+    [
+      "Category:Novokhopyorsk",
+      144
+    ],
+    [
+      "Category:Churches in Rossosh Eparchy",
+      5
+    ],
+    [
+      "Category:Tulinovo railway station",
+      1
+    ],
+    [
+      "Category:Demolished churches in Voronezh Oblast",
+      1
+    ],
+    [
+      "Category:Churches in Bogucharsky District",
+      3
+    ],
+    [
+      "Category:Ruins of churches in Voronezh Oblast",
+      1
+    ],
+    [
+      "Category:Churches in Pavlovsky District, Voronezh Oblast",
+      7
+    ],
+    [
+      "Category:Churches in Voronezh Oblast",
+      57
+    ]
+  ],
+  "method": "Поиск по именам файлов в категориях и названиям учреждений с изменившейся функцией. Исключены совпадения с проходом 25, с локальным индексом Викисклада сверены 3017 названий. По части категорий API ограничил частоту, в счётчик включены только успешные ответы. Для точных совпадений прочитаны описания и проверены фотографии.",
+  "candidate": {
+    "id": "3630966000",
+    "reg": "361410179680005",
+    "town": "Никольское, Верхнехавский район",
+    "title": "Школа, построенная Соколовыми",
+    "gap": "credit",
+    "photo": {
+      "title": "File:Никольский театр.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/5/55/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80.jpg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "revision": 1035728620,
+      "declaredAuthor": "Андрей Кирнов",
+      "uploadedBy": "Dogad75",
+      "uploaded": "2015-11-07T21:47:38Z",
+      "width": 900,
+      "height": 652,
+      "sha1": "cb7b7311f1af263827f976c6cafb432584307eda"
+    },
+    "author": "Андрей Кирнов",
+    "taken": "2009-10-31",
+    "caption": "Школа Соколовых, позднее Никольский дом культуры. 2009 год.",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "authorSource": "http://muph.livejournal.com/319023.html",
+    "rights": {
+      "evidence": "https://commons.wikimedia.org/w/index.php?oldid=1035728620",
+      "permissionTicket": "2014100410006969",
+      "permissionTemplateRevision": 565107911,
+      "structuredPermissionRevision": 418242308,
+      "attribution": "Андрей Кирнов · 2009 · CC BY-SA 3.0",
+      "note": "На странице Commons в действующей версии указан Андрей Кирнов, подтверждённая отметка VRTS и CC BY-SA 3.0. В старом журнале переноса из Википедии назван загрузивший Ibyuthtq. Использовать текущую атрибуцию и сохранить водяной знак. Само письмо VRTS не публично."
+    },
+    "verification": {
+      "originalBytes": 475888,
+      "sha1Match": true,
+      "sha256": "fff70d81c469f9c412c736390c079cd0b47a4c7034294f4461f79de56fc6430c",
+      "camera": "Canon PowerShot SX10 IS",
+      "dateTimeOriginal": "2009:10:31 16:24:26",
+      "duplicateCheck": "Ни имя файла, ни SHA-1, ни ID не найдены в индексах data и предыдущих отчётах docs. Фасад отличается от здания главного дома 3630342000. Существующие городские и областные привязки совпадающего файла не найдены.",
+      "localComparison": [
+        "4424-8.jpg",
+        "4426-1.jpg",
+        "4426-2.jpg"
+      ],
+      "detail": "Совпали три окна слева от двери, вертикальный голубой выступ справа от неё, два окна справа, карниз и форма крыши. В областном каталоге под q=4424 показана также школа. Не переносить этот вид на главный дом.",
+      "articleRevision": "https://commons.wikimedia.org/w/index.php?oldid=1035728620",
+      "earliestCommonsRevision": "https://commons.wikimedia.org/w/index.php?oldid=178380981",
+      "upload": {
+        "timestamp": "2015-11-07T21:47:38Z",
+        "user": "Dogad75",
+        "size": 475888,
+        "width": 900,
+        "height": 652,
+        "sha1": "cb7b7311f1af263827f976c6cafb432584307eda"
+      }
+    },
+    "sources": [
+      "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4426",
+      "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4424",
+      "https://riavrn.ru/districts/verhnehavsky/puteshestvie-s-ria-voronezh-usadby-imenie-sokolovykh/",
+      "https://riavrn.ru/districts/verhnehavsky/v-voronezhskoj-oblasti-poluchil-proekt-restavracii-obuekt-kulturnogo-naslediya-shkola-postroennaya-sokolovymi/"
+    ],
+    "correction": {
+      "year": "1896 г.",
+      "address": "улица Станиславского, 17а",
+      "story": "В 1896 году на краю усадьбы Соколовых построили трёхгодичную школу для девочек и мальчиков. В советские годы в школьном здании разместились сельский Дом культуры и театр.",
+      "source": "РИА Воронеж со ссылкой на областное управление охраны объектов культурного наследия, 15 июля 2026 года",
+      "note": "В перечне указано начало XX века, в старой карточке также встречается Зелёная, 47. Сохранить историю источников."
+    }
+  },
+  "rejections": [
+    {
+      "id": "3631822000",
+      "images": [
+        146028126
+      ],
+      "reason": "На фото различима станция Тулиново. На странице первоисточника фотографом указан bsd, дата съёмки 18.10.2004, а Anakin загрузил снимок 07.03.2014. На Commons указаны загрузивший вместо автора и дата правки вместо даты съёмки. Не удалось подтвердить CC0 от bsd.",
+      "source": "https://wiki.nashtransport.ru/index.php?oldid=192465",
+      "title": "Тулиново (станция), Воронежская область, 1",
+      "originalSource": "https://wiki.nashtransport.ru/index.php?title=%D0%A4%D0%B0%D0%B9%D0%BB%3A%D0%A2%D1%83%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE_%28%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%29%2C_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_1.jpg"
+    },
+    {
+      "id": "3632363000",
+      "images": [
+        169792022
+      ],
+      "reason": "Фасад, форма купола и колокольня совпадают с 6119-1.jpg. На фото есть отметка WikiMapia, источник ведёт на профиль, а подпись CC0 на Викискладе выставлена другим пользователем. На странице профиля разрешение не обнаружено. Требуется подтверждение автора.",
+      "sources": [
+        "https://wikimapia.org/user/1618646/",
+        "https://commons.wikimedia.org/wiki/Template:WikiMapia",
+        "https://sobory.ru/article/?object=15694"
+      ]
+    },
+    {
+      "id": "3632363000",
+      "images": [
+        116471023
+      ],
+      "reason": "Деревянный храм в Щучинских Песках, а нужен каменный храм в селе Щучье. Различные сёла и даты возведения.",
+      "sources": [
+        "https://riavrn.ru/districts/ertilsky/v-ertilskom-rayone-osvyatili-kolokola-stroyashcheysya-tserkvi/",
+        "https://sobory.ru/article/?object=15694"
+      ]
+    },
+    {
+      "id": "3631228000",
+      "images": [
+        48756050
+      ],
+      "reason": "В файле указан сайт епархии как автор и источник. Подтверждения лицензии от епархии нет. Совпадает с отказом в проходе 23."
+    },
+    {
+      "id": "3600107000",
+      "images": [
+        35835828,
+        35835829
+      ],
+      "reason": "Английские имена файлов обещают коммерческий банк, но подписи и изображения показывают Ленина перед двухэтажным зданием. На фото 3860-1.jpg банк одноэтажный с характерными фронтонами.",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3860"
+    },
+    {
+      "id": "3600000556",
+      "images": [
+        11656189
+      ],
+      "reason": "На снимке городская администрация Борисоглебска в современном многоэтажном здании, на 4106-1.jpg историческая двухэтажная управа с угловым балконом.",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4106"
+    },
+    {
+      "id": "3631428000",
+      "images": [
+        55345514
+      ],
+      "reason": "Бабяковская СОШ № 2 — двухэтажная с широким козырьком. По 6090-1.jpg искомое здание одноэтажное с открытой кирпичной кладкой и фронтоном.",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6090"
+    },
+    {
+      "id": "3632030000",
+      "images": [
+        45533217,
+        45533150
+      ],
+      "reason": "Петропавловский район вместо Подгоренского. По фото опознаются другие храмы, уже представленные в Старой Меловой под 3600000701 и 3600000629. Снимки отличаются ракурсом и не относятся к Украинской Буйловке.",
+      "sources": [
+        "https://sobory.ru/article/?object=15690",
+        "https://sobory.ru/article/?object=15689"
+      ]
+    },
+    {
+      "id": "3630342000",
+      "images": [
+        44857455
+      ],
+      "reason": "Кадр Никольского театра подходит для школы 3630966000. Главный дом другой. Второй раз не добавлять."
+    }
+  ],
+  "imagesRejected": {
+    "11656189": {
+      "title": "File:Rathaus der Stadt Borissoglebsk.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_der_Stadt_Borissoglebsk.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/6/69/Rathaus_der_Stadt_Borissoglebsk.jpg",
+      "license": "CC BY-SA 2.0 de",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+      "revision": 1322034526,
+      "declaredAuthor": "{{original uploader|Comrad|wikipedia|de}}",
+      "uploadedBy": "Bagratun",
+      "uploaded": "2010-10-02T06:46:02Z",
+      "width": 386,
+      "height": 594,
+      "sha1": "2180b4d57554b3e4bbcc33b799fa93218f30a63a"
+    },
+    "35835828": {
+      "title": "File:Commercial bank building Bobrov.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_bank_building_Bobrov.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/5/55/Commercial_bank_building_Bobrov.jpg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "revision": 1239951745,
+      "declaredAuthor": "[[User:Antolada|Antolada]]",
+      "uploadedBy": "Antolada",
+      "uploaded": "2014-10-01T12:53:04Z",
+      "width": 720,
+      "height": 960,
+      "sha1": "12f3adf4b8bbfcff1e018e119362d5d1dd39d08e"
+    },
+    "35835829": {
+      "title": "File:Commercial bank building Bobrov front.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_bank_building_Bobrov_front.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Commercial_bank_building_Bobrov_front.jpg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "revision": 1239951734,
+      "declaredAuthor": "[[User:Antolada|Antolada]]",
+      "uploadedBy": "Antolada",
+      "uploaded": "2014-10-01T12:53:04Z",
+      "width": 720,
+      "height": 960,
+      "sha1": "10525ac9e3473336776da58c255f1ba5abcb84b2"
+    },
+    "45533150": {
+      "title": "File:Богородицкий храм.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC.jpeg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/d/df/%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC.jpeg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "revision": 1313482635,
+      "declaredAuthor": "[[User:Пивнева Дана|Пивнева Дана]]",
+      "uploadedBy": "Пивнева Дана",
+      "uploaded": "2015-12-09T17:20:09Z",
+      "width": 3088,
+      "height": 2056,
+      "sha1": "900348316cb6785bf246be06c98ff4a9d2974549"
+    },
+    "45533217": {
+      "title": "File:Архангельская церковь.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpeg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/6/61/%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpeg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "revision": 1272942951,
+      "declaredAuthor": "[[User:Пивнева Дана|Пивнева Дана]]",
+      "uploadedBy": "Пивнева Дана",
+      "uploaded": "2015-12-09T17:24:40Z",
+      "width": 3088,
+      "height": 2056,
+      "sha1": "88707f515b8b674cf94a9a1a0ace5f1862cd8ac5"
+    },
+    "48756050": {
+      "title": "File:Храм в честь Успения Пресвятой Богородицы в с. Зайцевка после реконструкции.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%B2_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B2_%D1%81._%D0%97%D0%B0%D0%B9%D1%86%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/2/26/%D0%A5%D1%80%D0%B0%D0%BC_%D0%B2_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B2_%D1%81._%D0%97%D0%B0%D0%B9%D1%86%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "revision": 1278540184,
+      "declaredAuthor": "roseparhia.ru",
+      "uploadedBy": "Vadim29",
+      "uploaded": "2016-05-13T14:25:10Z",
+      "width": 800,
+      "height": 533,
+      "sha1": "2257bfd7de1c29397bfc21287249650d335c92c2"
+    },
+    "55345514": {
+      "title": "File:МКОУ «Бабяковская СОШ № 2».jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%9A%D0%9E%D0%A3_%C2%AB%D0%91%D0%B0%D0%B1%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%9E%D0%A8_%E2%84%96_2%C2%BB.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/5/57/%D0%9C%D0%9A%D0%9E%D0%A3_%C2%AB%D0%91%D0%B0%D0%B1%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%9E%D0%A8_%E2%84%96_2%C2%BB.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "revision": 1240628541,
+      "declaredAuthor": "[[User:Roker144|Roker144]]",
+      "uploadedBy": "Roker144",
+      "uploaded": "2017-01-25T14:22:53Z",
+      "width": 1256,
+      "height": 795,
+      "sha1": "c6110dced512062db0875a289f6cf4e45c02aadc"
+    },
+    "116471023": {
+      "title": "File:Щучинские Пески Храм Дмитрия Солунского.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A9%D1%83%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B5_%D0%9F%D0%B5%D1%81%D0%BA%D0%B8_%D0%A5%D1%80%D0%B0%D0%BC_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%A9%D1%83%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B5_%D0%9F%D0%B5%D1%81%D0%BA%D0%B8_%D0%A5%D1%80%D0%B0%D0%BC_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "revision": 1223651568,
+      "declaredAuthor": "Valery",
+      "uploadedBy": "Nemchinvk",
+      "uploaded": "2022-03-28T11:28:56Z",
+      "width": 1500,
+      "height": 997,
+      "sha1": "f214e76bc45ec5a527e91724040ead96a8cc64c2"
+    },
+    "146028126": {
+      "title": "File:Тулиново (станция) Воронежская область.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%83%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE_(%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F)_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/2/21/%D0%A2%D1%83%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE_%28%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%29_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+      "license": "CC0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "revision": 1113902836,
+      "declaredAuthor": "Anakin",
+      "uploadedBy": "Nemchinvk",
+      "uploaded": "2024-03-03T11:09:51Z",
+      "width": 574,
+      "height": 394,
+      "sha1": "c08e83e1a6b1b821362b6d50512dafd329a066f5"
+    },
+    "169792022": {
+      "title": "File:Храм Дмитрия Солунского в селе Щучье.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B2_%D1%81%D0%B5%D0%BB%D0%B5_%D0%A9%D1%83%D1%87%D1%8C%D0%B5.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%D0%A5%D1%80%D0%B0%D0%BC_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B2_%D1%81%D0%B5%D0%BB%D0%B5_%D0%A9%D1%83%D1%87%D1%8C%D0%B5.jpg",
+      "license": "CC0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "revision": 1314544911,
+      "declaredAuthor": "rhfrjlbk",
+      "uploadedBy": "Nemchinvk",
+      "uploaded": "2025-07-12T16:19:02Z",
+      "width": 700,
+      "height": 545,
+      "sha1": "0f03b811ef08b19bc1d0f13ac74b0a58f77321e8"
+    }
+  },
+  "distinction": "Лицензии в imagesRejected взяты из сведений Commons. Эти записи нельзя автоматически использовать для публикации. Один файл подходит для школы и отклонён для главного дома."
+}

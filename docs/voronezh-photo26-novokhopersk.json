@@ -1,0 +1,327 @@
+{
+  "pass": "26-novokhopersk",
+  "checkedAt": "2026-12-30",
+  "counts": {
+    "replacementPhotosConfirmed": 1,
+    "incorrectPhotosOf52": 3,
+    "otherNewPhotos": 0,
+    "automatedPublication": 0
+  },
+  "candidate": {
+    "id": "3630278000",
+    "name": "Дом, в котором жил Л. Свобода",
+    "reg": "361710828860005",
+    "address": "Новохопёрск, улица Карла Маркса, 50",
+    "photo": {
+      "id": 88909843,
+      "url": "https://commons.wikimedia.org/wiki/File:4390._Novokhopyorsk._Karl_Marx_Street,_50.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/9/90/4390._Novokhopyorsk._Karl_Marx_Street%2C_50.jpg",
+      "caption": "Дом Людвика Свободы на улице Карла Маркса, 50",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "own",
+      "date": "2015-08-02",
+      "revision": 768242216,
+      "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=768242216",
+      "sha1": "fac491bc3fb8f8fa4c3ca7a20b55e4b99abbf8ee",
+      "sha256": "7dd2c226fce291250d37e72d07b4c1cc47884fd86d7471cc03783cbb6b335ea0",
+      "bytes": 4357578,
+      "width": 3058,
+      "height": 2260,
+      "originalChecked": true
+    },
+    "proof": {
+      "catalog": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4861",
+      "archivalPhotos": [
+        "https://vrn-heritage.ru/wp-content/uploads/2022/11/12-58.jpg",
+        "https://vrn-heritage.ru/wp-content/uploads/2022/11/P1080637-1024x768.jpg"
+      ],
+      "architecture": "Сравнены снимки 1990, 2010 и 2015 годов. Один этаж, деревянная обшивка, пять окон с резными наличниками, три слева и два справа от простенка. В 2010 и 2015 годах совпадают белая обшивка простенка, синий фасад, жёлтая газовая труба и калитка справа со ступенчатым верхом. Бывшая табличка 1990 года не является критерием современного состояния.",
+      "order": "Приказ от 16.01.2026 № 71-01-05/3, раздел 7, страницы 15–16",
+      "map": "https://pravo.riavrn.ru/upload/iblock/93d/nylpaignsrvm7hdf75e99nhhmdm8kjcl.pdf#page=15",
+      "mapReview": "Проверена страница 15 PDF. Подписан дом № 50 на углу улицы. Центр территории по таблице 16-й страницы из voronezh-surveys25.json, объект внутри неё. Координаты файла не заменяют геометрию границ.",
+      "centroid": [
+        51.1008273,
+        41.6363008
+      ],
+      "commonsLocation": [
+        51.100859,
+        41.636257
+      ],
+      "offsetMeters": 4.7,
+      "duplicateCheck": "Ни 88909843, ни его название не совпали с индексом используемых снимков. Файл отсутствовал в links-only.json при проверке."
+    },
+    "removeFromCard": [
+      {
+        "path": "images/3630278000.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:5005._Новохопёрск._Дом,_в_котором_жил_Л.Свобода.jpg"
+      },
+      {
+        "path": "collection/82469726.jpg",
+        "id": 82469726
+      },
+      {
+        "path": "collection/116434002.jpg",
+        "id": 116434002
+      }
+    ],
+    "reason": "Все три имеющиеся фотографии показывают двухэтажное кирпичное здание с частично обрушенной кровлей. На части видно номер 52. Отдельные строения в глубине снимка не являются изображением нужного дома. Не удалять файлы из архива, убрать их связь с 3630278000."
+  },
+  "furtherChecks": [
+    {
+      "ids": [
+        "3600000419",
+        "3600000421"
+      ],
+      "files": [
+        34929752,
+        90005583,
+        90005587,
+        90005582,
+        90005591,
+        90005592,
+        66505480,
+        66505483,
+        66505484,
+        66505487,
+        66505488
+      ],
+      "status": "keep_links_only",
+      "reason": "Две фигуры у общей стены. Проверены 34929752 (фигура с каской, чехословацкие захоронения) и 90005583 (фигура с венком, советская часть), подписи противоречат нумерации. Остальные файлы сверены по описаниям и data/links-only.json. Сохранить запрет на встраивание скульптур. Одна лишь подпись 417 не устанавливает нужную сторону."
+    },
+    {
+      "ids": [
+        "3630271001",
+        "3630273000"
+      ],
+      "files": [
+        51839128,
+        88910330,
+        95229854,
+        93689591,
+        52294207,
+        59066707
+      ],
+      "status": "unconfirmed",
+      "reason": "Ряд описаний указывает на № 27, 29 и 31. На панорамах 52294207 и 93689591 нет подтверждения ни № 21, ни богадельни № 98. У 59066707 доступно только описание."
+    },
+    {
+      "ids": [
+        "3630291000"
+      ],
+      "files": [
+        31425714,
+        31425729,
+        76172642,
+        59066618,
+        59199934,
+        59199939
+      ],
+      "status": "unconfirmed",
+      "reason": "Вокзал и территория станции. На 59066618 видна решётчатая мачта, не историческая башня. Для 59199934, 59199939 не получены миниатюры. Нужна проверка других ракурсов."
+    }
+  ],
+  "checkedCategories": [
+    [
+      "Category:Trade Arcades, Novokhopyorsk",
+      16
+    ],
+    [
+      "Category:Streets in Novokhopyorsk",
+      10
+    ],
+    [
+      "Category:Novokhopyorsk railway station",
+      8
+    ],
+    [
+      "Category:Cultural heritage monuments in Novokhopyorsky District",
+      145
+    ],
+    [
+      "Category:Buildings in Novokhopyorsk",
+      106
+    ],
+    [
+      "Category:Krymskaya Gorka",
+      18
+    ]
+  ],
+  "catalogue": {
+    "31425714": {
+      "title": "File:Novohoperskaya Station-New.jpg",
+      "url": "ЖД-станция Новохоперск, здание станции после ремонта",
+      "author": "Липунов Г. А.",
+      "license": "CC0"
+    },
+    "31425729": {
+      "title": "File:Novohoperskaya Station-Building.jpg",
+      "url": "ЖД-станция Новохоперск, здание станции после ремонта",
+      "author": "Липунов Г. А.",
+      "license": "CC0"
+    },
+    "34929752": {
+      "title": "File:Новохоперск. Воинское кладбище бойцов 1-й чехословацкой бригады.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA._%D0%92%D0%BE%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%B1%D0%BE%D0%B9%D1%86%D0%BE%D0%B2_1-%D0%B9_%D1%87%D0%B5%D1%85%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%86%D0%BA%D0%BE%D0%B9_%D0%B1%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D1%8B.JPG",
+      "author": "Александров",
+      "license": "CC BY-SA 4.0"
+    },
+    "51839128": {
+      "title": "File:Novochopersk. Residential house.jpg",
+      "url": "Residential house: 25 October street, 31 (27 fact.), Novosibirsk, Novochopersk district, Voronezh region",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "52294207": {
+      "title": "File:Novokhopyorsk, Voronezh Oblast, Russia - panoramio - Анатолий Таранцов (1).jpg",
+      "url": "Novokhopyorsk, Voronezh Oblast, Russia",
+      "author": "Анатолий Таранцов",
+      "license": "CC BY 3.0"
+    },
+    "59066618": {
+      "title": "File:Novokhopyorsky District, Voronezh Oblast, Russia - panoramio (56).jpg",
+      "url": "Novokhopyorsky District, Voronezh Oblast, Russia",
+      "author": "Анатолий Таранцов",
+      "license": "CC BY 3.0"
+    },
+    "59066707": {
+      "title": "File:Novokhopyorsk, Voronezh Oblast, Russia - panoramio (5).jpg",
+      "url": "Novokhopyorsk, Voronezh Oblast, Russia",
+      "author": "Анатолий Таранцов",
+      "license": "CC BY 3.0"
+    },
+    "59199934": {
+      "title": "File:Novokhopyorsky District, Voronezh Oblast, Russia - panoramio (139).jpg",
+      "url": "Novokhopyorsky District, Voronezh Oblast, Russia",
+      "author": "Анатолий Таранцов",
+      "license": "CC BY 3.0"
+    },
+    "59199939": {
+      "title": "File:Novokhopyorsky District, Voronezh Oblast, Russia - panoramio (140).jpg",
+      "url": "Novokhopyorsky District, Voronezh Oblast, Russia",
+      "author": "Анатолий Таранцов",
+      "license": "CC BY 3.0"
+    },
+    "66505480": {
+      "title": "File:1423. Новохоперск.jpg",
+      "url": "Mass grave of soldiers of the First Czechoslovak Brigade who died during the Second World War: City Cemetery, Novohopersk, Novohopersk region, Voronezh region",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "66505483": {
+      "title": "File:1424. Novohopersk.jpg",
+      "url": "Mass grave of soldiers of the First Czechoslovak Brigade who died during the Second World War: City Cemetery, Novohopersk, Novohopersk region, Voronezh region",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "66505484": {
+      "title": "File:1425. Новохоперск.jpg",
+      "url": "Mass grave number 417: City Cemetery, Novohoperskaya, Novohopersk region, Voronezh region",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "66505487": {
+      "title": "File:1427. Новохоперск.jpg",
+      "url": "Братская могила № 417: Городское кладбище, Новохопёрск, Новохопёрский район, Воронежская область",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "66505488": {
+      "title": "File:1426. Новохоперск.jpg",
+      "url": "Mass grave of soldiers of the First Czechoslovak Brigade who died during the Second World War: City Cemetery, Novohopersk, Novohopersk region, Voronezh region",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "76172642": {
+      "title": "File:Novohoperskaya Station-New-2019.jpg",
+      "url": "Здание ЖД-станции Новохопёрск зимой",
+      "author": "Липунов Г.А.",
+      "license": "CC0"
+    },
+    "82469726": {
+      "title": "File:5005. Novokhopyorsk. Karl Marx Street, 52 (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:5005._Novokhopyorsk._Karl_Marx_Street,_52_(2).jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "88909843": {
+      "title": "File:4390. Novokhopyorsk. Karl Marx Street, 50.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:4390._Novokhopyorsk._Karl_Marx_Street,_50.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "88910330": {
+      "title": "File:4392-2. Novokhopyorsk.jpg",
+      "url": "Residential building, end of XIX: October 25th street, 29. Novokhopyorsk, Novokhopyorsk district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "90005582": {
+      "title": "File:3991-3. Novokhopyorsk. Mass grave 417.jpg",
+      "url": "Monument on the mass grave of 10 soldiers of the Czechoslovak Army who died during the Great Patriotic War of 1941-1945: city cemetery, Novokhopyorsk, Novokhopyorsk district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "90005583": {
+      "title": "File:3991-1. Новохоперск. Мемориал советским и чехословацким воинам.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:3991-1._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D0%B5%D1%80%D1%81%D0%BA._%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D0%B8%D0%B0%D0%BB_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%BC_%D0%B8_%D1%87%D0%B5%D1%85%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%86%D0%BA%D0%B8%D0%BC_%D0%B2%D0%BE%D0%B8%D0%BD%D0%B0%D0%BC.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "90005587": {
+      "title": "File:3991-2. Novokhopyorsk. Mass grave 417.jpg",
+      "url": "Memorial to Soviet and Czechoslovak soldiers who died in 1942-1944: city cemetery, Novokhopyorsk, Novokhopyorsk district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "90005591": {
+      "title": "File:3991-4. Novokhopyorsk. Mass grave 417.jpg",
+      "url": "Memorial to Soviet and Czechoslovak soldiers who died in 1942-1944: city cemetery, Novokhopyorsk, Novokhopyorsk district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "90005592": {
+      "title": "File:3991-5. Novokhopyorsk. Mass grave 417.jpg",
+      "url": "Fraternal cemetery of Soviet and Czechoslovak soldiers who died in 1942-1944: city cemetery, Novokhopyorsk, Novokhopyorsk district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "93689591": {
+      "title": "File:5312. Novokhopyorsk.jpg",
+      "url": "Novokhopyorsk. 25th October Street",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "95229854": {
+      "title": "File:5317. Novokhopyorsk. Street of the 25th October, 27.jpg",
+      "url": "One of the buildings of the Trading Rows, XIX: Street of the 25th October, 27. Novokhopyorsk, Novokhopyorsky district, Voronezh region.",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "116434002": {
+      "title": "File:7435. Novokhopyorsk. Karl Marx street, 52.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:7435._Novokhopyorsk._Karl_Marx_street,_52.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "116434285": {
+      "title": "File:7436. Novokhopyorsk. Karl Marx street, 56.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:7436._Novokhopyorsk._Karl_Marx_street,_56.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "116472080": {
+      "title": "File:7446. Новохопёрск. Улица Карла Маркса.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:7446._%D0%9D%D0%BE%D0%B2%D0%BE%D1%85%D0%BE%D0%BF%D1%91%D1%80%D1%81%D0%BA._%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%9A%D0%B0%D1%80%D0%BB%D0%B0_%D0%9C%D0%B0%D1%80%D0%BA%D1%81%D0%B0.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    },
+    "116472081": {
+      "title": "File:7447. Novokhopyorsk. Karl Marx Street.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:7447._Novokhopyorsk._Karl_Marx_Street.jpg",
+      "author": "GAlexandrova",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}

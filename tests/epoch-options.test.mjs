@@ -60,6 +60,17 @@ test('Ранние эпохи остаются в карточках, в фил�
   assert.equal(selectedEpoch({ epochs: ['Средневековье'] }, 'Дореволюционный'), 'Средневековье');
 });
 
+test('Диапазоны до 1917 года не требуют угадывать конкретную эпоху', () => {
+  const filters = year => filterEpochs({ dates: recordDates(year) });
+  for (const year of ['XVIII в.', 'XVIII–XIX вв.', 'VIII–X вв.'])
+    assert.deepEqual(filters(year), ['Дореволюционный']);
+  const dates = recordDates('эпоха бронзы (III-II тыс. до н.э.), ранний железный век (VIII в. до н.э. - IV в. н.э.), славянский период и древнерусское время (VIII - XII вв.), 1942-1943 гг.');
+  assert.deepEqual(filterEpochs({ dates }), ['Дореволюционный', 'С 1917 года']);
+  assert.equal(dates[2].era, '');
+  for (const year of ['XVIII–XX вв.', 'XIX–XXI вв.', 'XIX в. (1921 г.)', 'нач. XX в.', 'XIII–XIV вв.?'])
+    assert.deepEqual(filters(year), []);
+});
+
 test('Спорная датировка исключает объект из обоих фильтров даже при наличии второй даты', () => {
   const dates = recordDates('нач. XX в., 1943 г.');
   assert.deepEqual(filterEpochs({ dates, epochs: ['Советский'] }), []);

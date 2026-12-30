@@ -161,6 +161,17 @@
 .museumExhibit h3 {
   margin: 0 0 10px;
 }
+.burialNote {
+  border-top: 1px solid var(--line, #ded8ce);
+}
+.burialNote summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 700;
+}
+.burialNote .exhibitBody {
+  grid-template-columns: minmax(0, 27%) minmax(0, 1fr);
+}
 .exhibitBody {
   display: grid;
   grid-template-columns: minmax(84px, 30%) 1fr;

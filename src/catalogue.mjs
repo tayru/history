@@ -1,7 +1,7 @@
 import { placeType } from './placeType.mjs';
 import { atlasDates, recordDates } from './period.mjs';
 import { catalogDescription } from './dateMeaning.mjs';
-import { recordPhotos } from './sharedHouses.mjs';
+import { correctShopPhoto, recordPhotos } from './sharedHouses.mjs';
 import { indexEvidence } from './evidence.mjs';
 
 import { publicationGaps } from './catalogVisibility.mjs';
@@ -54,15 +54,7 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
     3600022002: ['1820-е гг.', heritageLink(2599), 'Начало строительства комплекса'],
   };
   const sourceById = new Map(fullCatalog.map((o) => [o.id, o]));
-  // Buturlinovka. Compare inspection photos 4322, 3508 and 3510. The attic
-  // with two niches and the double stairs belong to No. 18, despite the filename.
-  const shop = sourceById.get('3630803000');
-  const neighbour = sourceById.get('3630804000');
-  if (shop?.reg === '361410164660005' && shop.image === 'Лавка_16 (14).jpg') {
-    if (neighbour?.reg === '361410159810005' && !neighbour.image)
-      neighbour.image = shop.image;
-    delete shop.image;
-  }
+  correctShopPhoto(sourceById);
   const repeated = new Set();
   const seen = new Set();
   for (const { reg } of fullCatalog) {
@@ -92,13 +84,29 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
       }
       o.registryHistory = research.historyNotes[o.reg];
     }
+    const streetFix = research.reviewedAddresses?.[o.id];
+    if (streetFix && streetFix.reg === (o.reg || '') && streetFix.catalogTitle === o.title &&
+        (streetFix.town ? streetFix.town === (o.town || 'Воронеж') : !!o.reg) &&
+        streetFix.previousAddress === o.address && streetFix.address?.trim() &&
+        streetFix.url?.startsWith('https://') && streetFix.note?.trim()) {
+      if (descriptions[o.id]) descriptions[o.id] = descriptions[o.id].replace(
+        ', ' + o.address + '.', ', ' + streetFix.address + '.');
+      o.address = streetFix.address;
+      o.addressSource = streetFix;
+      delete o.governmentAddress;
+      delete o.registryAddress;
+    }
     o.gallery = galleries[o.id];
     o.domophotoBuilding = research.domophotoBuildings?.[o.id];
     o.templeLinks = templeLinks[o.id];
     o.imperialPhotos = imperialPhotos[o.id];
     o.catalogYear = o.year;
+    // A Commons caption can refer to another building. Reject only the checked
+    // file identities so a replacement can qualify normally in either edition.
+    const rejected = research.rejectedPhotoMatches?.[o.id];
+    if (rejected && rejected.image === o.image) delete o.image;
     const images = [
-      ...recordPhotos(collection, o.id),
+      ...recordPhotos(collection, o.id).filter(v => !rejected?.files.includes(v.file)),
       ...(o.licensedViews || []).map((v) => ({ ...v, src: catalogueImages[v.image] })),
     ];
     o.contextPhotos = images.filter((v) => v.context);
@@ -133,7 +141,7 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
     const source = article && research.disputedArticles?.[o.id]?.id !== article.id
       ? article : undefined;
     const date = o.year ? research.reviewedYears?.[o.id] : research.years[o.id];
-    if (date && (!o.year || date.catalogYear === o.year)) {
+    if (date && (!date.reg || date.reg === o.reg) && (!o.year || date.catalogYear === o.year)) {
       [o.year, o.yearUrl, o.yearNote] = [date.year, date.url, date.note];
       if (date.title && date.catalogTitle === o.title && o.reg && date.reg === o.reg) {
         o.catalogTitle = o.title;
@@ -151,12 +159,16 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
       o.yearNote = construction.note;
     }
     const point = research.coordinates[o.id];
-    if (point && !Number.isFinite(o.lat)) {
+    // Some orders precede assignment of the register number. Require the exact
+    // settlement, district and title (including the burial number) in that case.
+    const namedSite = point?.town && !point.reg && point.town === o.town &&
+      point.district === o.district && point.catalogTitle === o.title;
+    if (point && !Number.isFinite(o.lat) && (!point.town || namedSite) && (!point.reg || point.reg === o.reg)) {
       o.lat = point.lat;
       o.lon = point.lon;
       o.precise = point.precise;
       o.locationSource = point;
-      if (point.address && point.reg && point.reg === o.reg && point.previousAddress === o.address) {
+      if (point.address && (namedSite || (point.reg && point.reg === o.reg)) && point.previousAddress === o.address) {
         const intro = descriptions[o.id];
         const old = ', ' + o.address + '.';
         if (intro?.includes(old)) descriptions[o.id] = intro.replace(old, ', ' + point.address + '.');
@@ -178,6 +190,15 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
       o.lon = fix.lon;
       o.precise = 'yes';
       o.locationSource = fix;
+      // Preserve the address from the old list in the source note. A changed
+      // address or title in the upstream register invalidates this substitution.
+      if (fix.updatedAddress && o.reg && o.title === fix.catalogTitle && o.address === fix.previousAddress) {
+        const intro = descriptions[o.id];
+        if (intro) descriptions[o.id] = intro.replace(', ' + o.address + '.', ', ' + fix.updatedAddress + '.');
+        o.address = fix.updatedAddress;
+        delete o.governmentAddress;
+        delete o.registryAddress;
+      }
     }
     o.landmark = research.landmarks[o.id];
     if (source) {
@@ -268,6 +289,24 @@ export function prepareCatalogue(input, catalogueImages, regionalReview = false)
       image: { src, url, date, author, license, terms, title: exhibit.title, context: true },
     });
     host.exhibitLabel = [entry.shortName || entry.museum, ...host.exhibits.map((e) => e.title)].join(' · ');
+  }
+  // Only reviewed cemetery associations. A shared location by itself proves
+  // nothing. Retain the imprecise record in the audit, with no separate pin.
+  for (const [site, entries] of Object.entries(research.burials || {})) {
+    const host = sourceById.get(site);
+    if (!host || publicationGaps(host).length) continue;
+    for (const [id, name] of entries) {
+      const grave = sourceById.get(id);
+      if (!grave || grave.burialAt || grave.exhibitAt) throw Error('Проверьте запись о захоронении ' + id);
+      if (publicationGaps(grave).join() !== 'approximate' || grave.address !== host.title ||
+          grave.lat !== host.lat || grave.lon !== host.lon || grave.locationSource?.url !== host.story.url) continue;
+      const { src, url, date, credit: [author, license, terms] } = grave.preview;
+      grave.burialAt = site;
+      (host.burials ??= []).push({
+        id, name, title: grave.title, year: grave.year, dating: grave.dating, story: grave.story,
+        image: { src, url, date, author, license, terms, title: grave.title, context: true },
+      });
+    }
   }
   const cat = fullCatalog.filter((o) => {
     if (o.exhibitAt) return false;

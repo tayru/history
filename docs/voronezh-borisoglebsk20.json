@@ -1,0 +1,677 @@
+{
+  "checked": "2026-12-30",
+  "scope": "Борисоглебск. Из 78 карточек с пробелом credit выбраны 60, у которых нет других препятствий. Местный архив регионального просмотра.",
+  "method": {
+    "commonsCategories": [
+      "Borisoglebsk",
+      "Buildings in Borisoglebsk",
+      "Religion in Borisoglebsk",
+      "Borisoglebsk railway station",
+      "Cultural heritage monuments in Borisoglebsk"
+    ],
+    "categoryFiles": 93,
+    "metadataRecords": 46,
+    "geosearch": {
+      "lat": 51.366,
+      "lon": 42.073,
+      "radiusM": 4500,
+      "files": 32
+    },
+    "visualComparison": "Для 60 целевых карточек осмотрены первые фотографии областного каталога. Для 13 неоднозначных файлов Викисклада проверены миниатюры, для дома Смирнова дополнительно крупная версия открытки и все три фотографии инспекции. Другие материалы отбирались по названию, датировке, адресу и координатам."
+  },
+  "matches": [
+    {
+      "id": "3600148000",
+      "address": "Советская улица, 23 / улица Карла Маркса, 113",
+      "name": "Дом Смирнова",
+      "label": "Дом Смирнова на Охлябинской улице, справа на первом плане",
+      "date": "Начало XX века",
+      "dateRange": "1900–1917, условно по источнику",
+      "author": "Автор неизвестен",
+      "license": "Public domain",
+      "template": "PD-RusEmpire",
+      "templateUrl": "https://commons.wikimedia.org/wiki/Template:PD-RusEmpire",
+      "verificationLimit": "Commons заявляет PD-RusEmpire. Дата первой публикации до 7 ноября 1917 года и условия повторной публикации отдельно не проверены. Если необходима независимая проверка этих условий, оставить ссылку до нахождения издательских данных.",
+      "licenseScope": "Статус по карточке Викисклада. Не является самостоятельным юридическим заключением.",
+      "url": "https://commons.wikimedia.org/wiki/File:Борисоглебск_Охлябинская_улица.jpg",
+      "commonsId": 161766446,
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1324061133",
+      "originalSha1": "a0d701e13803b635b0766cca8bdfab67eff5e615",
+      "size": [
+        1606,
+        1043
+      ],
+      "evidence": [
+        {
+          "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4205",
+          "detail": "Фотографии 4205-1 и 4205-2. Совпадают скруглённый угол, арочное окно на углу, одноэтажный объём на полуподвале, группы из двух, пяти и одного арочных окон на главном фасаде. На открытке виден балкон на углу, упомянутый в описании инспекции."
+        },
+        {
+          "url": "https://pastvu.com/p/502195",
+          "detail": "Точка съёмки 51.3676, 42.072197, направление запад. Дом 51.36788, 42.07166 находится справа на северо-западном углу. Дата условная. В качестве изображения использовать экземпляр Commons."
+        },
+        {
+          "url": "https://ria-glas.ru/2024/novosti/folk-news/eshhe-dva-istoricheskih-zdaniya-v-borisoglebske-poluchili-status-vyyavlennogo-obekta-kulturnogo-naslediya/",
+          "detail": "Охлябинская улица входила в состав нынешней Советской."
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    [
+      "3630747000",
+      51321060,
+      "Описание ошибочно указывает дом 193. На фото фасад купеческого клуба, не кинотеатра «Модерн»."
+    ],
+    [
+      "3630642000",
+      197522836,
+      "Государственный банк, совпадает с опубликованным 3630713000. Другой банк."
+    ],
+    [
+      "3600000563",
+      138312329,
+      "Ремесленное училище на Дубровинской, 81, а не на Советской, 47."
+    ],
+    [
+      "3600000556",
+      11656189,
+      "Современное многоэтажное административное здание вместо двухэтажной управы."
+    ],
+    [
+      "3630761000",
+      192052237,
+      "Современное здание, не деревянный особняк."
+    ],
+    [
+      "3630734000",
+      138918078,
+      "Общий вид станции не позволяет выделить контору."
+    ],
+    [
+      "3630693000",
+      138311012,
+      "Дубровинская, 65, а не 42. На снимках №40 и №44 подтверждения для 42 не установлено."
+    ]
+  ],
+  "candidateFiles": [
+    [
+      11656189,
+      "File:Rathaus der Stadt Borissoglebsk.jpg",
+      "The original uploader was Comrad at German Wikipedia .",
+      "CC BY-SA 2.0 de"
+    ],
+    [
+      25647019,
+      "File:Borisoglebsk 1940.jpg",
+      "Unknown autor Unknown autor",
+      "Public domain"
+    ],
+    [
+      38976525,
+      "File:Картинная галерея им. Петра Шолохова в Борисоглебске.jpg",
+      "Ivan Kotousov",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51320674,
+      "File:Фасад Дома Полякова.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51320851,
+      "File:Ворота Дома Полякова - вход в художественную галерею.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51320995,
+      "File:Фасад Дома, в котором жил декабрист С.Г. Волконский.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51321179,
+      "File:Вид справа здания, где размещался госпиталь № 1604.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51321185,
+      "File:Вид слева здания, где размещался госпиталь № 1604.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      52612882,
+      "File:G. Borisoglebsk, Voronezhskaya oblast' Russia - panoramio.jpg",
+      "Игорь Орлов",
+      "CC BY 3.0"
+    ],
+    [
+      65817767,
+      "File:Soviet SWL URS3-108-B.jpeg",
+      "Unknown author Unknown author",
+      "Public domain"
+    ],
+    [
+      95654622,
+      "File:Борисоглебск Вокзал.jpg",
+      "Karpelyanskiy",
+      "CC BY-SA 4.0"
+    ],
+    [
+      95654800,
+      "File:Борисоглебск Казанская церковь.jpg",
+      "Karpelyanskiy",
+      "CC BY-SA 4.0"
+    ],
+    [
+      95654857,
+      "File:Борисоглебск Особняк Каверина.jpg",
+      "Karpelyanskiy",
+      "CC BY-SA 4.0"
+    ],
+    [
+      109411915,
+      "File:Борисоглебск в 1876 году.jpg",
+      "Борисоглебский историко-художественный музей",
+      "Public domain"
+    ],
+    [
+      109751320,
+      "File:Бюст дважды героя Советского Союза А. Н. Прохорова (Вид справа).jpg",
+      "Sharonavt",
+      "CC BY-SA 4.0"
+    ],
+    [
+      109751321,
+      "File:Бюст дважды героя Советского Союза А. Н. Прохорова (Вид слева).jpg",
+      "Sharonavt",
+      "CC BY-SA 4.0"
+    ],
+    [
+      110571132,
+      "File:Межрайонная инспекция ФНС России №3 по Воронежской области.jpg",
+      "Amcelxx",
+      "CC BY-SA 4.0"
+    ],
+    [
+      115733640,
+      "File:Документ ревизские сказки борисоглебского уезда.jpg",
+      "Unknown author Unknown author",
+      "CC0"
+    ],
+    [
+      138311012,
+      "File:До, где жил А. Г. Дубровин.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138311516,
+      "File:Дом Анисимова.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138311888,
+      "File:Гимназия Товаровой.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138312327,
+      "File:Борисоглебский технолого-экономический техникум.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138312329,
+      "File:Ремесленное училище г. Борисоглебск.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138313453,
+      "File:Типография Орлова.jpg",
+      "Kybick",
+      "CC BY-SA 4.0"
+    ],
+    [
+      161766446,
+      "File:Борисоглебск Охлябинская улица.jpg",
+      "невідомо",
+      "Public domain"
+    ],
+    [
+      192052226,
+      "File:Борисоглебск 2025-11-08 2.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052227,
+      "File:Борисоглебск 2025-11-08 1.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052228,
+      "File:Борисоглебск 2025-11-08 3.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052234,
+      "File:Борисоглебск 2025-11-08 5.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052235,
+      "File:Борисоглебск 2025-11-08 4.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052237,
+      "File:Борисоглебск 2025-11-08 6.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052239,
+      "File:Борисоглебск 2025-11-08 7.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192052242,
+      "File:Борисоглебск 2025-11-08 8.jpg",
+      "VladimirPF",
+      "CC BY-SA 4.0"
+    ],
+    [
+      192652291,
+      "File:Планы города Борисоглебска из Полного собрания законов Российской империи.jpg",
+      "Собственная Его Императорского Величества Канцелярия",
+      "Public domain"
+    ],
+    [
+      194832606,
+      "File:Вид на Р-22 в Борисоглебске.jpg",
+      "Росавтодор",
+      "CC BY 4.0"
+    ],
+    [
+      197522836,
+      "File:Борисоглебск. Отделение государственного банка.jpg",
+      "В. Чеховский",
+      "Public domain"
+    ],
+    [
+      197522837,
+      "File:Борисоглебск. Александровская классическая мужская гимназия.jpg",
+      "В. Чеховский",
+      "Public domain"
+    ],
+    [
+      197522838,
+      "File:Борисоглебск. Церковь (строящаяся) во имя святых Бориса и Глеба.jpg",
+      "В. Чеховский",
+      "Public domain"
+    ],
+    [
+      197522841,
+      "File:Вокзал на станции Борисоглебск.jpg",
+      "В. Чеховский",
+      "Public domain"
+    ],
+    [
+      197522844,
+      "File:Общий вид города Борисоглебска.jpg",
+      "В. Чеховский",
+      "Public domain"
+    ],
+    [
+      51321060,
+      "File:Фасад Здания купеческого клуба.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      51321260,
+      "File:Фасад, вид с угла.jpg",
+      "Propaganda893",
+      "CC BY-SA 4.0"
+    ],
+    [
+      138918061,
+      "File:Album of views of the Gryaze-Tsaritsyn railway. Part 1. 01 Workshops in Borisoglebsk.jpg",
+      "фотографы Шерер, Набгольц и К°",
+      "Public domain"
+    ],
+    [
+      138918062,
+      "File:Album of views of the Gryaze-Tsaritsyn railway. Part 1. 02 Workshops in Borisoglebsk.jpg",
+      "фотографы Шерер, Набгольц и К°",
+      "Public domain"
+    ],
+    [
+      138918076,
+      "File:Album of views of the Gryaze-Tsaritsyn railway. Part 1. 10 Borisoglebsk Station.jpg",
+      "фотографы Шерер, Набгольц и К°",
+      "Public domain"
+    ],
+    [
+      138918078,
+      "File:Album of views of the Gryaze-Tsaritsyn railway. Part 1. 11 General view of Borisoglebsk station.jpg",
+      "фотографы Шерер, Набгольц и К°",
+      "Public domain"
+    ]
+  ],
+  "targetStatus": [
+    [
+      "3630687000",
+      "Бланская улица, 47 (Пролетарская улица, 4)",
+      "no confirmed alternative"
+    ],
+    [
+      "3630688000",
+      "Бланская улица, 51 (51/15?)",
+      "no confirmed alternative"
+    ],
+    [
+      "3630690000",
+      "Бланская улица, 71",
+      "no confirmed alternative"
+    ],
+    [
+      "3630693000",
+      "Дубровинская улица, 42",
+      "no confirmed alternative"
+    ],
+    [
+      "3630716000",
+      "Ленинская улица, 100",
+      "no confirmed alternative"
+    ],
+    [
+      "3600128000",
+      "Ленинская улица, 36",
+      "no confirmed alternative"
+    ],
+    [
+      "3630710000",
+      "Ленинская улица, 68",
+      "no confirmed alternative"
+    ],
+    [
+      "3630717000",
+      "Народная улица, 24",
+      "no confirmed alternative"
+    ],
+    [
+      "3630718000",
+      "Народная улица, 26",
+      "no confirmed alternative"
+    ],
+    [
+      "3600000556",
+      "Народная улица, 38",
+      "no confirmed alternative"
+    ],
+    [
+      "3630720000",
+      "Народная улица, 42",
+      "no confirmed alternative"
+    ],
+    [
+      "3630721000",
+      "Народная улица, 50",
+      "no confirmed alternative"
+    ],
+    [
+      "3630723000",
+      "Народная улица, 54",
+      "no confirmed alternative"
+    ],
+    [
+      "3630724000",
+      "Народная улица, 56",
+      "no confirmed alternative"
+    ],
+    [
+      "3630726000",
+      "Народная улица, 59",
+      "no confirmed alternative"
+    ],
+    [
+      "3632465000",
+      "Народная улица, 64",
+      "no confirmed alternative"
+    ],
+    [
+      "3632467000",
+      "Народная улица, 76",
+      "no confirmed alternative"
+    ],
+    [
+      "3630734000",
+      "Первомайская улица, 108",
+      "no confirmed alternative"
+    ],
+    [
+      "3600132000",
+      "Первомайская улица, 66",
+      "no confirmed alternative"
+    ],
+    [
+      "3630730000",
+      "Первомайская улица, 71",
+      "no confirmed alternative"
+    ],
+    [
+      "3600133000",
+      "Первомайская улица, 79",
+      "no confirmed alternative"
+    ],
+    [
+      "3630731000",
+      "Первомайская улица, 86",
+      "no confirmed alternative"
+    ],
+    [
+      "3630732000",
+      "Первомайская улица, 88",
+      "no confirmed alternative"
+    ],
+    [
+      "3630738000",
+      "Садовая улица, 19",
+      "no confirmed alternative"
+    ],
+    [
+      "3630755000",
+      "Советская улица, 10",
+      "no confirmed alternative"
+    ],
+    [
+      "3600146000",
+      "Советская улица, 14",
+      "no confirmed alternative"
+    ],
+    [
+      "3600147000",
+      "Советская улица, 15",
+      "no confirmed alternative"
+    ],
+    [
+      "3630642000",
+      "Советская улица, 18",
+      "no confirmed alternative"
+    ],
+    [
+      "3600148000",
+      "Советская улица, 23 / улица Карла Маркса, 113",
+      "match"
+    ],
+    [
+      "3630757000",
+      "Советская улица, 25",
+      "no confirmed alternative"
+    ],
+    [
+      "3630758000",
+      "Советская улица, 26",
+      "no confirmed alternative"
+    ],
+    [
+      "3600000563",
+      "Советская улица, 47",
+      "no confirmed alternative"
+    ],
+    [
+      "3630754000",
+      "Советская улица, 5",
+      "no confirmed alternative"
+    ],
+    [
+      "3630761000",
+      "Советская улица, 58",
+      "no confirmed alternative"
+    ],
+    [
+      "3600150000",
+      "Студенческий переулок, 1",
+      "no confirmed alternative"
+    ],
+    [
+      "3630763000",
+      "Студенческий переулок, 7",
+      "no confirmed alternative"
+    ],
+    [
+      "3630768000",
+      "Третьяковская улица, 36",
+      "no confirmed alternative"
+    ],
+    [
+      "3600154000",
+      "Юбилейная улица, 102",
+      "no confirmed alternative"
+    ],
+    [
+      "3600137000",
+      "Юбилейная улица, 63А",
+      "no confirmed alternative"
+    ],
+    [
+      "3600153000",
+      "Юбилейная улица, 88",
+      "no confirmed alternative"
+    ],
+    [
+      "3600149001",
+      "улица 40 лет Октября, 35А",
+      "no confirmed alternative"
+    ],
+    [
+      "3630338000",
+      "улица 40 лет Октября, 35А",
+      "no confirmed alternative"
+    ],
+    [
+      "3630691000",
+      "улица Гагарина, 77 / улица Пешкова, 14",
+      "no confirmed alternative"
+    ],
+    [
+      "3630704000",
+      "улица Карла Маркса, 102",
+      "no confirmed alternative"
+    ],
+    [
+      "3630705000",
+      "улица Карла Маркса, 118",
+      "no confirmed alternative"
+    ],
+    [
+      "3630706000",
+      "улица Карла Маркса, 121",
+      "no confirmed alternative"
+    ],
+    [
+      "3630707000",
+      "улица Карла Маркса, 124",
+      "no confirmed alternative"
+    ],
+    [
+      "3630701000",
+      "улица Карла Маркса, 76",
+      "no confirmed alternative"
+    ],
+    [
+      "3630703000",
+      "улица Карла Маркса, 97",
+      "no confirmed alternative"
+    ],
+    [
+      "3630727000",
+      "улица Павловского, 86",
+      "no confirmed alternative"
+    ],
+    [
+      "3630735000",
+      "улица Печковского, 2",
+      "no confirmed alternative"
+    ],
+    [
+      "3600139000",
+      "улица Пешкова, 38",
+      "no confirmed alternative"
+    ],
+    [
+      "3630741000",
+      "улица Свободы, 152",
+      "no confirmed alternative"
+    ],
+    [
+      "3630745000",
+      "улица Свободы, 187",
+      "no confirmed alternative"
+    ],
+    [
+      "3630747000",
+      "улица Свободы, 193",
+      "no confirmed alternative"
+    ],
+    [
+      "3630749000",
+      "улица Свободы, 201",
+      "no confirmed alternative"
+    ],
+    [
+      "3632485002",
+      "улица Свободы, 219",
+      "no confirmed alternative"
+    ],
+    [
+      "3630752000",
+      "улица Свободы, 221",
+      "no confirmed alternative"
+    ],
+    [
+      "3630753000",
+      "улица Свободы, 223",
+      "no confirmed alternative"
+    ],
+    [
+      "3632511000",
+      "улица Чкалова, 6",
+      "no confirmed alternative"
+    ]
+  ]
+}

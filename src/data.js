@@ -265,7 +265,7 @@ export const bridge =
       id: o.id,
       reg: o.reg,
       story: o.story,
-      items: bridgePhotos(o, collection, catalogueImages),
+      items: bridgePhotos(o, collection, catalogueImages, base.research?.research?.rejectedPhotoMatches?.[o.id]),
     }));
 base = undefined;
 function indexPilot(input) {
@@ -295,6 +295,7 @@ function indexPilot(input) {
   const related = {};
   for (const o of cat) {
     for (const exhibit of o.exhibits || []) exhibitHosts.set(exhibit.id, o.id);
+    for (const grave of o.burials || []) exhibitHosts.set(grave.id, o.id);
     const ids = relations[o.id]?.filter((id) => idMap.has(id));
     if (ids?.length) related[o.id] = ids;
   }
@@ -392,6 +393,7 @@ function indexPilot(input) {
           o.story?.text,
           o.story?.source,
           ...(o.exhibits || []).flatMap((e) => [e.id, e.title, e.museum, e.story.text, e.year]),
+          ...(o.burials || []).flatMap((e) => [e.id, e.name, e.title, e.story.text, e.year]),
           o.registryHistory,
           o.dating?.note,
           ...(o.templeLinks || []).map((link) => link.title),
@@ -407,6 +409,7 @@ function indexPilot(input) {
   }
   const addressMatches = addressIndex(cat, renames, city, formerNames);
   for (const o of cat) {
+    if (o.addressVariants) dataIndex.set(o, dataIndex.get(o) + ' ' + lite(o.addressVariants));
     for (const name of [...(o.former || []), ...(o.historicalCity?.names || [])]) {
       if (!placesByName.has(name)) placesByName.set(name, new Set());
       placesByName.get(name).add(o);

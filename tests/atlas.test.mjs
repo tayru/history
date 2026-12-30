@@ -19,7 +19,7 @@ test('Ссылки, фотографии и записи согласованы'
   const { coordinates } = data('research');
   const located = (x) => Number.isFinite(x?.lat) && Number.isFinite(x?.lon);
   assert.equal(all.filter(located).length, 1918);
-  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2266);
+  assert.equal(all.filter(x => located(x) || located(coordinates[x.id])).length, 2277);
   for (const id of ['3600000691', '3610065000', '3600385000', '3600148000']) {
     assert.ok(located(coordinates[id]) && coordinates[id].precise === 'yes', id);
     assert.ok(coordinates[id].url.startsWith('https://'), id);
@@ -59,7 +59,9 @@ test('Адреса из перечня привязаны к регистрац�
 });
 test('Автономный атлас в браузере', async (t) => {
   const load = (k) => JSON.parse(readFileSync(new URL('../' + k + '.json', import.meta.url)));
-  const { local, catalog, commons } = inventory(load);
+  const { local, catalog, commons, photos: media } = inventory(load);
+  assert.deepEqual([...media.get('images/3630803000.jpg').ids], ['3630804000']);
+  assert.ok(local.has('3630804000') && !local.has('3630803000'));
   assert.ok(!local.has('3630139000') && !commons.has('3630139000'));
   assert.ok(commons.has('3600080000'));
   assert.ok(!commons.has('3600037000')); // Context image of the works, not the workshops.
@@ -399,19 +401,21 @@ test('Автономный атлас в браузере', async (t) => {
   assert.equal(await page.inputValue('#rgQuery'), 'проспект Революции');
   await click('#clearCompact');
   assert.deepEqual(await page.locator('.epochPicker button').allTextContents(), [
-    'Все эпохи 955', 'До 1917 года 784', 'С 1917 года 150',
+    'Все эпохи 980', 'До 1917 года 803', 'С 1917 года 151',
   ]);
   for (const [value, total, period] of [
-    ['Дореволюционный', 784, 'Имперский'],
-    ['С 1917 года', 150, 'Советский'],
+    ['Дореволюционный', 803, 'Имперский'],
+    ['С 1917 года', 151, 'Советский'],
     ['', mappedIds.size],
   ]) {
     await page.click('.epochPicker button[value="' + value + '"]');
     assert.equal(await n(), total);
     if (!value) continue;
     const valid = period === 'Имперский' ? ['Древность', 'Средневековье', 'Царство', 'Имперский'] : ['Советский', 'Современный'];
-    const markers = await page.locator('.placeRow').evaluateAll((rows) => rows.map((r) => r.dataset.era));
-    assert.ok(markers.length && markers.every((era) => valid.includes(era)));
+    const markers = await page.locator('.placeRow').evaluateAll(rows =>
+      rows.map(r => [r.dataset.era, r.querySelector('.placeDetails').dataset.rid]));
+    assert.ok(markers.length && markers.every(([era, id]) => valid.includes(era) ||
+      (period === 'Имперский' && era === '' && ['3600352000', '3600352002'].includes(id))));
     await click('.placeRow[data-era="' + period + '"] .placeDetails');
     assert.equal(await page.locator('.recordSheet').getAttribute('data-period'), period);
     await checkSupport();
@@ -467,7 +471,7 @@ test('Автономный атлас в браузере', async (t) => {
     177
   );
   assert.equal(await page.locator('dialog .keyLine .eraBadge').count(), 6);
-  assert.match(await page.innerText('dialog .about'), /опубликовано 955 мест/);
+  assert.match(await page.innerText('dialog .about'), /опубликовано 980 мест/);
   await close();
   await click('#atlasOptions');
   for (const [label, total] of [
@@ -550,6 +554,9 @@ test('Подробная карта покрывает исходные точк
   };
   const regional = new Set([
     ...Object.keys(memorials),
+    '3632647000',
+    '3630413000',
+    '3630924000',
     '3600402001',
     '3630330002',
     '3630330003',
@@ -600,7 +607,16 @@ test('Подробная карта покрывает исходные точк
     assert.ok(area[key]?.data.length, item.id);
     if (x >= -2 && x < 3 && y >= -3 && y < 3) continue;
     if (regional.delete(item.id)) {
-      if (memorials[item.id]) {
+      if (item.id === '3632647000') {
+        assert.equal(place.url, 'https://pravo.riavrn.ru/upload/iblock/8e4/tlf5czzhs7t6gnzwly8gz2fc70gqjfz2.pdf#page=3');
+        assert.equal(place.precise, 'yes');
+      } else if (item.id === '3630413000') {
+        assert.equal(place.url, 'https://pravo.riavrn.ru/upload/iblock/c8c/bu20jeuwjlee5bpkzo15z69xgftb2ctm.pdf#page=3');
+        assert.equal(place.precise, 'yes');
+      } else if (item.id === '3630924000') {
+        assert.equal(place.url, 'https://pravo.riavrn.ru/upload/iblock/2f0/yf1s562jnkm4qcjmnrhctwq0l9u8bgnx.pdf#page=3');
+        assert.equal(place.precise, 'yes');
+      } else if (memorials[item.id]) {
         assert.equal(place.url, memorials[item.id]);
         assert.equal(place.precise, 'no');
       } else assert.match(place.url, /ru-monuments\.toolforge\.org/);

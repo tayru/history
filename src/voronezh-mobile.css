@@ -321,7 +321,7 @@
     --gap: 8px;
     --bottom: max(21px, env(safe-area-inset-bottom));
   }
-  #mapView + #timebar:not(.planBar) { height: 56px; }
+  #mapView + #timebar:not(.planBar, .battleBar) { height: 56px; }
   #mapView .compass, #mapActions .actionBar button svg { display: none; }
   #mapView .actionBar .compactShare svg { display: block; }
 }

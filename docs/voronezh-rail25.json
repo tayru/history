@@ -1,0 +1,648 @@
+{
+  "checkedAt": "2026-12-30",
+  "scope": "Воронеж и область. Срез региональной сборки по путям каталога, дополнительно башня Новохопёрска и комплексы Россоши, Острогожска. Совпадения по ключевым словам. Не исчерпывающий реестр железнодорожных построек.",
+  "counts": {
+    "reviewed": 46,
+    "hidden": 22,
+    "needPhotoOrCredit": 20,
+    "photoOnly": 2,
+    "creditOnly": 0,
+    "readyToEmbed": 0,
+    "stationPhotoPages": 8,
+    "notYetLinked": 5
+  },
+  "ready": [],
+  "railwayz": {
+    "about": "https://railwayz.info/about/",
+    "note": "Проверены подписи на индивидуальных страницах. Авторы скрыты, разрешение на размещение копии в атласе не найдено. На страницах дан код вставки внешней миниатюры, открытой лицензии для скачивания и самостоятельного размещения нет в проверенных метаданных. На дату проверки Тулиново уже упоминается в источниках. На Графской архивная фотография без даты, о тождестве конкретной башни по подписи судить нельзя.",
+    "checked": [
+      {
+        "id": "3640092000",
+        "title": "Водонапорная башня",
+        "url": "https://railwayz.info/photolines/photo/99106",
+        "station": "https://railwayz.info/photolines/station/11671",
+        "date": "2018-10-28",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": false,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3640092000",
+        "title": "Водонапорная башня · коллекция, историческое фото",
+        "url": "https://railwayz.info/photolines/photo/65595",
+        "station": "https://railwayz.info/photolines/station/11671",
+        "date": null,
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": false,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3640092000",
+        "title": "Водонапорная башня",
+        "url": "https://railwayz.info/photolines/photo/65225",
+        "station": "https://railwayz.info/photolines/station/11671",
+        "date": "2015-11-08",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": false,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3630309000",
+        "title": "Пассажирское здание и пост ЭЦ",
+        "url": "https://railwayz.info/photolines/photo/70409",
+        "station": "https://railwayz.info/photolines/station/11653",
+        "date": "2016-05-07",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": false,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3630309000",
+        "title": "Пассажирское здание, вид со стороны посёлка",
+        "url": "https://railwayz.info/photolines/photo/74736",
+        "station": "https://railwayz.info/photolines/station/11653",
+        "date": "2014-03-29",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": false,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3631822000",
+        "title": "Здание станции",
+        "url": "https://railwayz.info/photolines/photo/119385",
+        "station": "https://railwayz.info/photolines/station/11699",
+        "date": "2019-09-22",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": true,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3631822000",
+        "title": "Пассажирское здание",
+        "url": "https://railwayz.info/photolines/photo/76019",
+        "station": "https://railwayz.info/photolines/station/11699",
+        "date": "2015-08-19",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": true,
+        "decision": "external-reference-only"
+      },
+      {
+        "id": "3631822000",
+        "title": "Пассажирское здание",
+        "url": "https://railwayz.info/photolines/photo/56913",
+        "station": "https://railwayz.info/photolines/station/11699",
+        "date": "2014-10-04",
+        "author": "Удалённый пользователь",
+        "license": null,
+        "alreadyLinked": true,
+        "decision": "external-reference-only"
+      }
+    ]
+  },
+  "commons": {
+    "source": "https://commons.wikimedia.org/wiki/Category:Photos_from_Passenger's_companion_on_the_South-Eastern_Railways",
+    "countsByIssue": [
+      0,
+      10,
+      7
+    ],
+    "scope": "Сверены названия 17 выделенных изображений по трём выпускам «Спутника пассажира по Юго-Восточным железным дорогам». Полные PDF не скачивались и постранично не проверялись.",
+    "candidate": {
+      "id": "3631609003",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:Приёмный_покой_на_станции_Острогожск.jpg&oldid=1262300349",
+      "title": "Приёмный покой на станции Острогожск",
+      "author": "Чеховский В. по записи Викисклада",
+      "publicationYear": 1900,
+      "publication": "Спутник пассажира по юго-восточным железным дорогам. Выпуск 2. Составитель А. И. Родзевич",
+      "book": "https://rusneb.ru/catalog/000199_000009_003963161/",
+      "sourceStatus": "Public domain · PD-RusEmpire по карточке Викисклада",
+      "size": [
+        835,
+        514
+      ],
+      "identifier": "362511441590005",
+      "address": "Острогожск, Вокзальная улица, 28",
+      "support": [
+        "https://vif-vrn.ru/viewtopic.php?t=2163",
+        "https://base.garant.ru/413008033/"
+      ],
+      "possibleDuplicate": "В data/nearby.json есть одноимённая карточка PastVu № 213861. Тождество файлов не проверено.",
+      "decision": "hold",
+      "reason": "Подпись связывает кадр со станцией, но не показывает, что это сохранившаяся больница № 28. Нужна сверка с фотографией фасада или техническим паспортом. Авторство и статус первоисточника независимо не подтверждены."
+    },
+    "duplicates": [
+      "Вокзал станции Борисоглебск · 197522841",
+      "Станция Новохопёрск · 197513307",
+      "Мужская гимназия Борисоглебска · 197522837",
+      "Государственный банк Борисоглебска · 197522836"
+    ],
+    "other": "Станцию Поворино и мост через Хопёр нельзя приписать зданию госпиталя в Школьном переулке. Виды ущелья Шатрище не доказывают, что на них конкретный путепровод."
+  },
+  "records": [
+    {
+      "id": "3640015000",
+      "where": "Воронеж",
+      "title": "Комплекс станции Отрожка",
+      "address": "Деповский тупик, 1",
+      "visible": true,
+      "gaps": [],
+      "count": 1
+    },
+    {
+      "id": "3640092000",
+      "where": "Воронеж",
+      "title": "Водонапорная башня станции Графская",
+      "address": "Краснолесный, Нежинская улица",
+      "visible": false,
+      "gaps": [
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630012000",
+      "where": "Воронеж",
+      "title": "Железнодорожный вокзал станции «Графская»",
+      "address": "Краснолесный, Нежинская улица",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3600037000",
+      "where": "Воронеж",
+      "title": "Железнодорожные мастерские",
+      "address": "переулок Богдана Хмельницкого, 1",
+      "visible": false,
+      "gaps": [
+        "precision",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630043000",
+      "where": "Воронеж",
+      "title": "Жилой дом железнодорожников",
+      "address": "улица Богдана Хмельницкого, 13",
+      "visible": true,
+      "gaps": [],
+      "count": 4
+    },
+    {
+      "id": "3630044000",
+      "where": "Воронеж",
+      "title": "Жилой дом железнодорожников",
+      "address": "улица Богдана Хмельницкого, 15",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3640091000",
+      "where": "Воронеж",
+      "title": "Локомотивное депо",
+      "address": "улица Питомник, 10",
+      "visible": true,
+      "gaps": [],
+      "count": 1
+    },
+    {
+      "id": "3640052000",
+      "where": "Воронеж",
+      "title": "Здание железнодорожного училища",
+      "address": "Студенческая улица, 18",
+      "visible": true,
+      "gaps": [],
+      "count": 1
+    },
+    {
+      "id": "3630023000",
+      "where": "Воронеж",
+      "title": "Управление ЮВЖД",
+      "address": "проспект Революции, 18",
+      "visible": true,
+      "gaps": [],
+      "count": 23
+    },
+    {
+      "id": "3640016001",
+      "where": "Воронеж",
+      "title": "Железнодорожные мастерские",
+      "address": "улица Свердлова, 5",
+      "visible": false,
+      "gaps": [
+        "precision"
+      ],
+      "count": 1
+    },
+    {
+      "id": "3600033000",
+      "where": "Воронеж",
+      "title": "Здание малярного цеха железнодорожных мастерских",
+      "address": "улица Свердлова, 5",
+      "visible": false,
+      "gaps": [
+        "precision",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3640016004",
+      "where": "Воронеж",
+      "title": "Паровозный цех",
+      "address": "улица Свердлова, 5",
+      "visible": false,
+      "gaps": [
+        "precision",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630375000",
+      "where": "Анна",
+      "title": "Железнодорожный вокзал",
+      "address": "Транспортная улица, 3",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3630734000",
+      "where": "Борисоглебск",
+      "title": "Контора станции, где работал А.М. Горький",
+      "address": "Первомайская улица, 108",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 3
+    },
+    {
+      "id": "3600132000",
+      "where": "Борисоглебск",
+      "title": "Здание железнодорожного училища, где учился Герой Советского Союза В.А. Середин",
+      "address": "Первомайская улица, 66",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 7
+    },
+    {
+      "id": "3630729000",
+      "where": "Борисоглебск",
+      "title": "Казармы железнодорожные",
+      "address": "Первомайская улица, 70, 72, 74, 76, 78, 80, 82, 84",
+      "visible": false,
+      "gaps": [
+        "approximate",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630731000",
+      "where": "Борисоглебск",
+      "title": "Железнодорожная баня",
+      "address": "Первомайская улица, 86",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 2
+    },
+    {
+      "id": "3630732000",
+      "where": "Борисоглебск",
+      "title": "Железнодорожные медицинские службы",
+      "address": "Первомайская улица, 88",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 4
+    },
+    {
+      "id": "3600000706",
+      "where": "Борисоглебск",
+      "title": "Вокзал",
+      "address": "Первомайская улица, 90",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3630769000",
+      "where": "Борисоглебск",
+      "title": "Клуб железнодорожников",
+      "address": "Юбилейная улица, 2",
+      "visible": false,
+      "gaps": [
+        "approximate",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630691000",
+      "where": "Борисоглебск",
+      "title": "Железнодорожная больница (2 здания)",
+      "address": "улица Гагарина, 77 / улица Пешкова, 14",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 3
+    },
+    {
+      "id": "3600373000",
+      "where": "Митрофановка",
+      "title": "Здание железнодорожной станции «Ольгинская», где бывал писатель Л. Н. Толстой",
+      "address": "станция",
+      "visible": true,
+      "gaps": [],
+      "count": 4
+    },
+    {
+      "id": "3631286000",
+      "where": "Колодезный",
+      "title": "Железнодорожный вокзал",
+      "address": "ул. Советская, д. 1а",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3631312000",
+      "where": "Лиски",
+      "title": "Контора железнодорожной станции",
+      "address": "Привокзальная улица, 12",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631307000",
+      "where": "Лиски",
+      "title": "Железнодорожный вокзал",
+      "address": "Привокзальная улица, 16",
+      "visible": true,
+      "gaps": [],
+      "count": 8
+    },
+    {
+      "id": "3631311000",
+      "where": "Лиски",
+      "title": "Казармы железнодорожные ж/д станции",
+      "address": "Привокзальная улица, 9",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 1
+    },
+    {
+      "id": "3632540000",
+      "where": "Вязники",
+      "title": "Путепровод под железнодорожными путями у горы Шатрище",
+      "address": "в 20 м восточнее горы Шатрище, 200 м западнее остановочной платформы 154 км",
+      "visible": true,
+      "gaps": [],
+      "count": 2
+    },
+    {
+      "id": "3631318000",
+      "where": "Давыдовка",
+      "title": "Железнодорожный вокзал",
+      "address": "улица Филипченко, 9",
+      "visible": true,
+      "gaps": [],
+      "count": 7
+    },
+    {
+      "id": "3630290000",
+      "where": "Новохопёрск",
+      "title": "Железнодорожный вокзал",
+      "address": "улица МПС, 1",
+      "visible": true,
+      "gaps": [],
+      "count": 2
+    },
+    {
+      "id": "3630291000",
+      "where": "Новохопёрск",
+      "title": "Водонапорная башня",
+      "address": "улица Привокзальная, 11",
+      "visible": false,
+      "gaps": [
+        "approximate",
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630309000",
+      "where": "Елань-Колено",
+      "title": "Вокзал ж/д станции «Колено»",
+      "address": "улица Деревягина, 23",
+      "visible": true,
+      "gaps": [
+        "credit"
+      ],
+      "count": 1
+    },
+    {
+      "id": "3631609001",
+      "where": "Острогожск",
+      "title": "Здание конторы железнодорожной станции",
+      "address": "Вокзальная улица, 12 (12А)",
+      "visible": false,
+      "gaps": [
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631609000",
+      "where": "Острогожск",
+      "title": "Комплекс привокзальных построек",
+      "address": "Вокзальная улица, 12, 18, 28",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631609002",
+      "where": "Острогожск",
+      "title": "Казармы",
+      "address": "Вокзальная улица, 18",
+      "visible": false,
+      "gaps": [
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631609003",
+      "where": "Острогожск",
+      "title": "Больница",
+      "address": "Вокзальная улица, 28",
+      "visible": false,
+      "gaps": [
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631822000",
+      "where": "Панино",
+      "title": "Вокзал станции «Тулиново»",
+      "address": "ул. Железнодорожная, 3 К",
+      "visible": false,
+      "gaps": [
+        "photo"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3631941000",
+      "where": "Подгоренский",
+      "title": "Железнодорожный вокзал",
+      "address": "Вокзальная улица",
+      "visible": true,
+      "gaps": [],
+      "count": 1
+    },
+    {
+      "id": "3630364001",
+      "where": "Россошь",
+      "title": "Жилые дома",
+      "address": "Бульварная улица, 24, 26, 28, 30",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630364004",
+      "where": "Россошь",
+      "title": "Здание ремонтных мастерских",
+      "address": "Деповская улица, 1г",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630364003",
+      "where": "Россошь",
+      "title": "Контора железнодорожной станции",
+      "address": "Деповская улица, 1г",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630364002",
+      "where": "Россошь",
+      "title": "Электростанция",
+      "address": "Деповская улица, 1г",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3632685000",
+      "where": "Россошь",
+      "title": "Комплекс производственного водоснабжения ж/дорожной станции Россошь",
+      "address": "Линейная улица, 1, 2с/3",
+      "visible": false,
+      "gaps": [
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3600000569",
+      "where": "Россошь",
+      "title": "Железнодорожная Больница",
+      "address": "площадь Танкистов, 3",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    },
+    {
+      "id": "3630364000",
+      "where": "Россошь",
+      "title": "Ансамбль железнодорожной станции Россошь",
+      "address": "площадь Танкистов, 3, 7, Деповская улица, 1г",
+      "visible": false,
+      "gaps": [
+        "story"
+      ],
+      "count": 2
+    },
+    {
+      "id": "3600000568",
+      "where": "Россошь",
+      "title": "Вокзал",
+      "address": "площадь Танкистов, 7",
+      "visible": true,
+      "gaps": [],
+      "count": 3
+    },
+    {
+      "id": "3630364005",
+      "where": "Россошь",
+      "title": "Паровые мельницы",
+      "address": "",
+      "visible": false,
+      "gaps": [
+        "coordinates",
+        "date",
+        "photo",
+        "story"
+      ],
+      "count": 0
+    }
+  ]
+}

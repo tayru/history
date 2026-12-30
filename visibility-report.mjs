@@ -39,20 +39,20 @@ const fields = [
   'Статус', 'Число пробелов', 'Что уточнить', 'ID атласа', 'Название', 'Территория',
   'Населённый пункт', 'Адрес', 'Датировка', 'Спорные даты', 'Широта', 'Долгота',
   'Точность', 'Фотографии', 'Источник обложки', 'Автор', 'Лицензия', 'Источник справки',
-  'Областной каталог', 'Номер ЕГРОКН', 'Карточка музея',
+  'Областной каталог', 'Номер ЕГРОКН', 'Карточка музея', 'Карточка некрополя',
 ];
 function quote(value) {
   const text = String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
   return '"' + (/^[=+@-]/.test(text) ? "'" : '') + text.replaceAll('"', '""') + '"';
 }
 const table = [fields, ...rows.map(({ o, gaps, area }) => [
-  exhibits.has(o.id) ? 'В карточке музея' : visible.has(o.id) ? 'Показан' : 'Скрыт',
+  exhibits.has(o.id) ? 'В карточке музея' : o.burialAt ? 'В карточке некрополя' : visible.has(o.id) ? 'Показан' : 'Скрыт',
   gaps.length, gaps.map((k) => labels[k]).join(' · '),
   o.id, o.title, area, o.town ?? 'Воронеж', o.address, o.year,
   o.dates.filter((d) => !d.era).map((d) => d.date).join(', '), o.lat, o.lon,
   gaps.includes('coordinates') ? '' : ({ yes: 'Точные', no: 'Приблизительные' }[o.precise] || 'Неизвестна'),
   o.hasPicture ? 'Встроенное фото' : hasPhotoSource(o) ? 'Только ссылка' : 'Нет',
-  o.preview?.url, o.preview?.credit?.[0], o.preview?.credit?.[1], o.story?.url, o.regionUrl, o.reg, o.exhibitAt,
+  o.preview?.url, o.preview?.credit?.[0], o.preview?.credit?.[1], o.story?.url, o.regionUrl, o.reg, o.exhibitAt, o.burialAt,
 ])];
 function writeTable(name, entries) {
   const csv = entries.map((row) => row.map(quote).join(';')).join('\r\n');
@@ -91,7 +91,8 @@ writeTable('atlas-photo-queue', [
     links.length, ...links, ...Array(maxLinks - links.length).fill(''),
   ]),
 ]);
-console.log({ total: rows.length, visible: cat.length, exhibits: exhibits.size, hidden: rows.length - cat.length - exhibits.size });
+const burials = rows.filter(({ o }) => o.burialAt).length;
+console.log({ total: rows.length, visible: cat.length, exhibits: exhibits.size, burials, hidden: rows.length - cat.length - exhibits.size - burials });
 for (const [key, label] of Object.entries(labels)) {
   const matching = rows.filter(({ gaps }) => gaps.includes(key));
   console.log(label, matching.length, '· единственный пробел', matching.filter(({ gaps }) => gaps.length === 1).length);

@@ -57,15 +57,11 @@ const index = data('image-index'),
   regional = data('heritage'),
   imperial = data('imperial-photos');
 const cityIds = new Set(data('history').catalog.map((x) => x.id));
-const parts = data('research').ensembles;
+const { ensembles: parts, rejectedPhotoMatches } = data('research');
 const all = [...catalog.values()],
   errors = [],
   directCounts = new Map([...pilotPhotos].map(([id, items]) => [id, items.length])),
   blockedCounts = new Map();
-const contexts = new Set();
-for (const o of all)
-  for (const v of recordPhotos(album.collection, o.id))
-    if (v.context) contexts.add(o.id + '|collection/' + v.file + '.jpg');
 for (const [file, row] of photos) {
   const shown = row.mode === 'В атласе';
   if (shown && !file.startsWith('embedded/')) {
@@ -83,7 +79,7 @@ for (const [file, row] of photos) {
       errors.push({ file, issue: 'signature' });
   }
   for (const id of row.ids) {
-    if (shown && contexts.has(id + '|' + file)) continue;
+    if (shown && !row.directIds.has(id)) continue;
     const set = shown ? directCounts : blockedCounts;
     set.set(id, (set.get(id) || 0) + 1);
   }
@@ -160,7 +156,7 @@ const details = readDetails(),
       .filter(
         (o) =>
           o.reg &&
-          (album.collection[o.id]?.some((i) => !i.context) ||
+          (album.collection[o.id]?.some((i) => !i.context && !rejectedPhotoMatches?.[o.id]?.files.includes(i.file)) ||
             pilotPhotos.get(o.id)?.some(({ p }) => p.national?.reg === o.reg))
       )
       .map((o) => o.reg)

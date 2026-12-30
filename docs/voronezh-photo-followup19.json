@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-30",
+  "scope": "136 карточек с единственным пробелом photo. Целевой поиск по комплексам, архивным иллюстрациям и публикациям. Без повторного сопоставления по соседству.",
+  "policy": "Ссылки на публикации. Адреса иллюстраций только для сверки. Открытая лицензия не подтверждена.",
+  "approved": [],
+  "reports": [
+    {
+      "newSource": true,
+      "id": "3600542002",
+      "url": "https://riavrn.ru/districts/semiluksky/na-lermontovskom-dome-v-semilukskom-rayone-ustanovili-memorialnuyu-dosku/",
+      "author": "Елена Старкова",
+      "label": "Открытие доски на флигеле Потаповых в Новой Покровке, 2014",
+      "evidence": "В кадре фрагмент деревянного фасада, окно и доска. Статья называет конкретный флигель, не весь ансамбль.",
+      "images": [
+        "https://riavrn.ru/i/61/6183ad6dc407c954f5b2a889dbeb3716.jpg"
+      ],
+      "embed": false,
+      "license": null
+    },
+    {
+      "newSource": false,
+      "id": "3640054002",
+      "url": "https://riavrn.ru/projects/edinstvennye-i-nepovtorimye/zemstvo.html",
+      "author": "Михаил Кирьянов",
+      "creditSource": "https://riavrn.ru/projects/edinstvennye-i-nepovtorimye/",
+      "label": "Корпус земской управы на Фридриха Энгельса, 31а",
+      "evidence": "Жёлтый одноэтажный корпус у гостиницы. Серый трёхэтажный №29 в начале статьи исключён.",
+      "images": [
+        "https://riavrn.ru/projects/edinstvennye-i-nepovtorimye/images/tild3165-6463-4239-b135-666438383361__kir_7709.jpg",
+        "https://riavrn.ru/projects/edinstvennye-i-nepovtorimye/images/tild3564-6461-4463-a438-386662646330__kir_7711.jpg"
+      ],
+      "embed": false,
+      "license": null
+    },
+    {
+      "newSource": false,
+      "id": "3630609000",
+      "url": "https://riavrn.ru/news/zhiteli-bogucharskoy-zhuravki-pristupili-k-vosstanovleniyu-tserkvi/",
+      "author": "Любовь Герусова",
+      "label": "Сретенская церковь в Журавке в начале восстановления",
+      "evidence": "На первом снимке наружная кладка с куполом, на втором своды внутри храма.",
+      "images": [
+        "https://riavrn.ru/i/6c/6cca4096b42a314d23211ce8cb251e94.jpg",
+        "https://riavrn.ru/upload/medialibrary/7b2/7b29ea8587527fe69923b134096b889d.jpg"
+      ],
+      "embed": false,
+      "license": null
+    },
+    {
+      "newSource": false,
+      "id": "3640021000",
+      "url": "https://nashahistory.ru/node/5905",
+      "author": null,
+      "label": "Здание на Володарского, 39 в 1946–1949 годах",
+      "evidence": "Рисунок 3, точный адрес в подписи. Та же публикация есть в справке.",
+      "images": [
+        "https://nashahistory.ru/sites/default/files/3_151.jpg"
+      ],
+      "embed": false,
+      "license": null
+    }
+  ],
+  "excluded": [
+    [
+      "3600000688",
+      "https://putosvobozhdeniya.ru/osvobozhdenie/3-italyanskij-shtab/",
+      "Разные объекты в подписи архивного фото и в тексте. Детский сад и центр «Надежда» требуют дополнительной сверки."
+    ],
+    [
+      "3640059000",
+      "https://riavrn.ru/news/v-voronezhe-snesli-dorevolyutsionnoe-zdanie-byvshey-shkoly-na-ulitse-krasnoznamennaya/",
+      "На главном снимке техника на площадке сноса, самого дома нет."
+    ],
+    [
+      "3630234009",
+      "https://riavrn.ru/news/vsem-ponyatno-eto-ne-oshibka-chizhovskie-kazarmy-v-voronezhe-okazalis-pod-ugrozoy-snosa/",
+      "№171 к моменту репортажа снесён. Кадры других казарм не подходят."
+    ],
+    [
+      "3630248000",
+      "https://moe-online.ru/news/city/1020521",
+      "На снимке стела. В конце статьи отдельно подтверждён снос памятника «Катюше» 1972 года. Справку сохраняем без использования снимка."
+    ],
+    [
+      "3640071000",
+      "https://bvf.ru/forum/showthread.php?page=4&t=642950",
+      "Вложение 2852691 подписано как фото из интернета, автор не установлен. Есть сообщение о сносе дачи, требует проверки."
+    ],
+    [
+      "3640047000",
+      "https://vif-vrn.ru/viewtopic.php?start=20&t=417",
+      "Снимок Кольцовской, 62 упоминается в поисковой выдаче, прямой просмотр требует входа."
+    ],
+    [
+      "3600542000",
+      "https://ooptvrn.ru/oopt/urochishhe-semidubravnoe/",
+      "В описании названы церковь и флигель, общий вид ансамбля не подтверждён."
+    ]
+  ],
+  "domophoto": [
+    {
+      "id": "3640059000",
+      "u": "https://domophoto.ru/building/203759/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640086000",
+      "u": "https://domophoto.ru/building/81077/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640020000",
+      "u": "https://domophoto.ru/building/132487/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640070000",
+      "u": "https://domophoto.ru/building/175903/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640054002",
+      "u": "https://domophoto.ru/building/110242/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640036000",
+      "u": "https://domophoto.ru/building/119567/",
+      "err": "timeout"
+    },
+    {
+      "id": "3640038000",
+      "u": "https://domophoto.ru/building/119569/",
+      "err": "timeout"
+    },
+    {
+      "id": "3630107007",
+      "u": "https://domophoto.ru/building/124083/",
+      "err": "timeout"
+    },
+    {
+      "id": "3600000661",
+      "u": "https://domophoto.ru/building/136222/",
+      "err": "timeout"
+    },
+    {
+      "id": "3631868000",
+      "u": "https://domophoto.ru/building/274726/",
+      "err": "timeout"
+    },
+    {
+      "id": "3600000697",
+      "u": "https://domophoto.ru/building/203888/",
+      "err": "timeout"
+    },
+    {
+      "id": "3600542001",
+      "u": "https://domophoto.ru/building/219927/",
+      "err": "timeout"
+    },
+    {
+      "id": "3600542002",
+      "u": "https://domophoto.ru/building/219908/",
+      "err": "timeout"
+    }
+  ]
+}

@@ -23,7 +23,8 @@ export function indexEvidence(
   o.era = primaryPeriod(o);
   o.shot = dates[o.image];
   o.views = [...(additions[o.id] || []), ...other, ...(o.inspection || [])].sort(
-    (a, b) => frameYear(a) - frameYear(b)
+    // Show the site before its individual components, chronological within each group.
+    (a, b) => Number(!!a.part) - Number(!!b.part) || frameYear(a) - frameYear(b)
   );
   const frames = places[o.photo]?.frames || [];
   const extra = supplement.extra.filter((f) => f[5] === o.id);
@@ -69,7 +70,10 @@ export function indexEvidence(
   // Some records have a picture only in a story or the supplementary archive.
   const image = catalogueImages[o.image];
   const pastId = o.pastIds.find((id) => personal[id]);
-  const view = o.views.find((v) => v.src);
+  // Keep the gallery chronological. A regional copy must not replace a
+  // credited cover when the optional inspection album is enabled.
+  const view = o.views.find((v) => v.src && !v.regional && v.author && v.license && v.url)
+    || o.views.find((v) => v.src);
   const frame = [...frames, ...extra].find((f) => photos[f[0]]?.url);
   if (image) {
     o.preview = { src: image, url: catalogueSource(o), date: o.shot, credit: supplement.meta[o.image] };

@@ -124,3 +124,13 @@ test('Повторный импорт сохраняет проверенные 
     assert.deepEqual(result[reg].slice(0, 4), [after.file, after.author, after.license, after.terms]);
   }
 });
+
+test('Для Берёзовки проверена конкретная авторская загрузка до объединения дублей', () => {
+  const file = 'images/3600357000.jpg';
+  const proof = data('source-audit').evidence.find(o => o.file === file);
+  assert.equal(proof.artist, 'Sparklinn');
+  assert.equal(proof.license, 'CC BY-SA 4.0');
+  assert.equal(proof.originalSha1, 'fcc86471d023fd418138682070c85d45f5b8c27a');
+  assert.match(proof.note, /267640187.*296963630/);
+  assert.equal(digest(read(file)), 'f275e85c16309d8cac9bcd39b09ebd3022a00ffe51c6d7092625f49563452f34');
+});

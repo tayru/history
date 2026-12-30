@@ -28,6 +28,25 @@ async function mobile(t) {
   return page;
 }
 
+test('Упразднённые поселения сохраняют район и запрос, одноимённые посёлки не смешиваются', async (t) => {
+  const page = await mobile(t);
+  await page.tap('nav [data-nav=region]');
+  await page.tap('[data-rg=local]');
+  await page.selectOption('#rgArea', 'Терновский');
+  await page.fill('#rgQuery', 'Утиновка');
+  await page.tap('.removedLocalities');
+  assert.equal(await page.inputValue('#rgArea'), 'Терновский');
+  assert.equal(await page.inputValue('#rgQuery'), 'Утиновка');
+  assert.equal(await page.inputValue('#rgKind'), 'Упразднение');
+  assert.match(await page.innerText('#rgList'), /2 июля 1997/);
+  assert.doesNotMatch(await page.innerText('#rgTitleNote'), /нумерация домов/);
+  await page.tap('[data-rg=local]');
+  await page.selectOption('#rgArea', 'Таловский');
+  await page.waitForSelector('.rglocal');
+  assert.match(await page.innerText('#rgList'), /Утиновка/);
+  assert.equal(await page.locator('.removedLocalities').count(), 0);
+});
+
 test('На телефоне можно вернуться с полной карты, закрыть фильтры и продолжить с того же результата', async (t) => {
   const page = await mobile(t);
   await page.addStyleTag({ content: '* { -webkit-text-size-adjust: 125% !important }' });
@@ -145,6 +164,423 @@ test('Стрелки фотоисторий остаются под пальце
   }
 });
 
+test('Схема Чижовки меняет рубежи, сохраняет масштаб и выключается', async (t) => {
+  const page = await mobile(t);
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const gradient = proto.createRadialGradient;
+    const stroke = proto.stroke;
+    const text = proto.fillText;
+    window.diagram = { lines: [], washes: 0 };
+    proto.createRadialGradient = function (...args) {
+      if (this.canvas.id === 'canvas') window.diagram.washes++;
+      return gradient.apply(this, args);
+    };
+    proto.stroke = function (...args) {
+      if (this.canvas.id === 'canvas' && ['#af3025', '#20538c', '#553c69'].includes(this.strokeStyle))
+        window.diagram.lines.push(this.strokeStyle);
+      return stroke.apply(this, args);
+    };
+    proto.fillText = function (label, x, y, ...args) {
+      if (label === 'ул. Веры Фигнер') window.diagram.position = [x,y];
+      return text.call(this, label, x, y, ...args);
+    };
+  });
+  await page.goto('https://atlas.test/?plans=front&episode=1942-09-15-start');
+  await page.waitForFunction(() => window.diagram.washes >= 2);
+  for (const key of ['1942-09-15','1942-09-16']) {
+    await page.evaluate(() => { window.diagram = { lines: [], washes: 0 }; });
+    // The Uryv entry also falls on 16 September. Jump directly to the comparable city front.
+    if (key === '1942-09-16') await page.selectOption('.battleJump select', key);
+    else await page.tap('.battleDates > button:last-child');
+    await page.waitForURL(url => url.searchParams.get('episode') === key);
+    await page.waitForFunction(() => window.diagram.lines.length >= 4);
+    const state = await page.evaluate(() => window.diagram);
+    assert.ok(state.lines.includes('#af3025') && state.lines.includes('#20538c'));
+    assert.ok(state.washes >= 2);
+  }
+  await page.check('.battlePrevious input');
+  await page.waitForFunction(() => window.diagram.lines.includes('#553c69'));
+  const position = await page.evaluate(() => window.diagram.position);
+  await page.evaluate(() => { window.diagram = { lines: [], washes: 0 }; });
+  await page.tap('.frontKey');
+  await page.waitForFunction(() => window.diagram.position);
+  assert.deepEqual(await page.evaluate(() => window.diagram), { lines: [], washes: 0, position });
+  await page.tap('.frontKey');
+  await page.waitForFunction(() => window.diagram.washes >= 2);
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(url => url.searchParams.get('episode') === '1942-09-16-storozhevoe-don');
+  assert.equal(await page.locator('.frontKey').count(), 0);
+});
+
+async function trackMapLabels(page) {
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const original = proto.fillText;
+    window.labels = {};
+    proto.fillText = function (label, x, y, ...args) {
+      if (this.canvas.id === 'canvas') window.labels[label] = [x, y];
+      return original.call(this, label, x, y, ...args);
+    };
+  });
+}
+
+test('Хроника сохраняет масштаб соседних дат и разделяет близкие метки', async (t) => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  const open = key => page.goto('https://atlas.test/?plans=front&episode=' + key);
+  const marker = () => page.evaluate(() => window.labels['Ротонда']);
+  await open('1942-08-15');
+  const water = page.locator('.battleWater input');
+  await water.uncheck();
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-08-15-grove$/);
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-08-15-korotoyak$/);
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-08-16-korotoyak$/);
+  assert.equal(await water.count(), 0); // The city river plan does not cover Korotoyak.
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-08-16$/);
+  assert.equal(await water.isChecked(), false);
+  await water.check();
+  await open('1942-07-18');
+  await page.waitForFunction(() => window.labels['Ротонда']);
+  const initial = await marker();
+  await page.tap('#plus');
+  await page.waitForFunction(y => window.labels['Ротонда'][1] !== y, initial[1]);
+  const zoomed = await marker();
+  await page.evaluate(() => { window.labels = {}; window.handler = document.querySelector('#canvas').onpointerdown; });
+  // Compare city views directly. There is now an intervening episode on the Don.
+  await page.getByRole('combobox', { name: 'Выбрать эпизод хроники' }).selectOption('1942-07-19');
+  await page.waitForURL(/episode=1942-07-19$/);
+  await page.waitForFunction(() => window.labels['Ротонда']);
+  assert.deepEqual(await marker(), zoomed);
+  assert.ok(await page.evaluate(() => window.handler === document.querySelector('#canvas').onpointerdown));
+  await page.tap('#home');
+  await page.waitForFunction(y => window.labels['Ротонда'][1] === y, initial[1]);
+  await open('1943-01-25-square');
+  await page.waitForFunction(() => window.labels['Петровский сквер и ЮВЖД']);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.waitForFunction(() => window.labels['Петровский сквер'] && window.labels['Управление ЮВЖД']);
+});
+
+test('Сводка и карточка Ротонды сохраняют контекст хроники', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-07-18');
+  const source = await page.getAttribute('.battleBar article a', 'href');
+  assert.match(decodeURIComponent(source), /#:~:text=На 08 ч 00 мин 18 июля 1942 г$/);
+  await page.tap('.battlePlace');
+  await page.waitForSelector('#dialog .close');
+  assert.match(await page.innerText('#dialog'), /Ротонда/);
+  await page.tap('#dialog .close');
+  await page.waitForSelector('#dialog', { state: 'hidden' });
+  assert.equal(await page.innerText('.battleBar h3'), 'От больницы до станции');
+  assert.equal(new URL(page.url()).searchParams.get('episode'), '1942-07-18');
+});
+
+test('Хроника связывает бывшие поселения с картой и разделяет дату боя и выпуска сводки', async (t) => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-08-12');
+  await page.waitForFunction(() => window.labels['Подклетное ≈'] && window.labels['Роща Фигурная ≈']);
+  assert.match(await page.innerText('.battleBar article strong'), /12 августа 1942/);
+  assert.match(decodeURIComponent(await page.getAttribute('.battleBar article a', 'href')), /13 августа 1942 г$/);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-07-04');
+  await page.waitForFunction(() => window.labels['Кременчуг ≈']);
+  await page.tap('.battlePlace');
+  assert.equal(await page.innerText('dialog h2'), 'село Кременчуг');
+  await page.tap('dialog .formerLocation button');
+  await page.waitForSelector('.formerAtlas');
+  assert.match(await page.innerText('#rgLegend'), /Кременчуг/);
+});
+
+test('Северные ориентиры 232-й дивизии помещаются над лентой и ведут к Стублищу', async (t) => {
+  const page = await mobile(t);
+  await page.setViewportSize({width: 320, height: 568});
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-10-11');
+  for (const [key, labels] of [
+    ['1942-07-03-don', ['Новоживотинное ≈', 'Малышево']],
+    ['1942-07-05-don', ['Трушкино ≈', 'Старое Шилово']],
+    ['1942-07-19-pontoons', ['Хвощеватка ≈', 'Панская Гвоздёвка ≈', 'Благовещенка ≈']],
+    ['1942-07-31-don', ['Новоживотинное ≈', 'Ямное ≈', 'Новоподклетное ≈']],
+    ['1942-08-12-gubarevo', ['Губарёво ≈']],
+    ['1942-08-13-veduga', ['Губарёво ≈', 'Устье Ведуги ≈']],
+    ['1942-11-04', ['Устье Ведуги ≈', 'Благовещенка ≈']],
+    ['1942-11-06', ['Панская Гвоздёвка ≈']],
+    ['1942-09-02-don', ['Айдарово ≈']],
+    ['1942-09-13-don', ['Хвощеватка ≈']],
+    ['1942-09-19-don', ['Губарёво ≈', 'Устье Ведуги ≈']],
+    ['1942-10-11', ['Новоживотинное ≈', 'Моховатка ≈']],
+    ['1942-10-11-don', ['Устье Ведуги ≈', 'Старые Семилуки ≈', 'Новоподклетное ≈']],
+    ['1942-10-11-centre', ['Медовка ≈']],
+    ['1942-10-11-reserve', ['Кулешовка ≈', 'Панская Гвоздёвка ≈', 'Устье Ведуги ≈']],
+    ['1942-12-16-positions', ['Хвощеватка ≈', 'Панская Гвоздёвка ≈', 'Губарёво ≈']],
+    ['1942-12-01', ['Стублище ≈', 'Ямное ≈', 'Новоподклетное ≈']],
+  ]) {
+    await page.selectOption('.battleJump select', key);
+    await page.waitForFunction(names => {
+      const top = document.querySelector('#canvas').getBoundingClientRect().top;
+      const bottom = document.querySelector('.battleBar').getBoundingClientRect().top;
+      return names.every(name => window.labels[name] && window.labels[name][1] > 12 && window.labels[name][1] + top + 13 <= bottom);
+    }, labels);
+    assert.match(await page.getAttribute('.battleBar article a', 'href'), /sibvo1941-1945\.ru.*#:~:text=/);
+    if (key === '1942-09-19-don') assert.match(await page.innerText('.battlePlace'), /Братская могила в Губарёве/);
+    if (key === '1942-10-11') assert.match(await page.innerText('.battlePlace'), /Усадьба Веневитиновых/);
+  }
+  await page.tap('.battlePlace');
+  assert.equal(await page.innerText('dialog h2'), 'деревня Стублище');
+  assert.match(await page.innerText('dialog'), /Струблище/);
+});
+
+test('Хроника у устья Воронежа отделяет бывший посёлок от места переправы', async (t) => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  for (const day of ['07','11']) {
+    await page.goto('https://atlas.test/?plans=front&episode=1942-07-' + day + '-estuary');
+    const item = page.locator('.battleBar article');
+    await item.waitFor();
+    assert.match(await item.innerText(), day === '07' ? /Яковлевки/ : /точное место неизвестно/);
+    const names = day === '07' ? ['Семилуки ≈', 'Яковлевка ≈'] : ['Семилуки ≈'];
+    await page.waitForFunction(names => {
+      const top = document.querySelector('#canvas').getBoundingClientRect().top;
+      const bottom = document.querySelector('.battleBar').getBoundingClientRect().top;
+      return names.every(name => window.labels[name] && window.labels[name][1] + top + 13 <= bottom);
+    }, names);
+    assert.equal(await item.locator('a[href*="nashahistory.ru/node/5081"]').count(), 1);
+    assert.equal(await item.locator('a[href$="nm37-2.jpg"]').count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+test('Хроника переходит по месяцу и различает село, станцию и бывший посёлок Семилуки', async (t) => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-07-04');
+  const jump = page.getByRole('combobox', { name: 'Выбрать эпизод хроники' });
+  await jump.waitFor();
+  assert.equal(await jump.locator('optgroup').count(), 7);
+  assert.equal(await jump.locator('option').count(), await page.locator('.battleRail button').count());
+  const active = page.locator('.battleRail button[tabindex="0"]');
+  await page.tap('.battlePlay');
+  for (const [key, label] of [['1942-07-20-don','Старые Семилуки ≈'], ['1942-09-04-rail','Ст. Семилуки ≈'], ['1942-07-07-estuary','Семилуки ≈']]) {
+    await page.evaluate(() => { window.labels = {}; });
+    await jump.selectOption(key);
+    await page.waitForFunction(label => !!window.labels[label], label);
+    assert.equal(new URL(page.url()).searchParams.get('episode'), key);
+    assert.equal(await page.getAttribute('.battlePlay', 'aria-label'), 'Воспроизвести хронику');
+    assert.equal(await active.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.battleBar article').evaluate(el => el.scrollTop), 0);
+  }
+  await active.press('End');
+  assert.equal(await jump.inputValue(), '1943-01-25-flag');
+  await active.press('Home');
+  assert.equal(await jump.inputValue(), '1942-07-03-don');
+  await active.press('ArrowRight');
+  assert.equal(await jump.inputValue(), '1942-07-04-don');
+  await active.press('ArrowRight');
+  assert.equal(await jump.inputValue(), '1942-07-04');
+  await active.press('ArrowRight');
+  assert.equal(await jump.inputValue(), '1942-07-05');
+});
+
+test('Хроника различает станцию Воронеж-II, СХИ и два эпизода 4 января', async (t) => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-12-17');
+  await page.waitForFunction(() => window.labels['Воронеж-II'] && window.labels['СХИ']);
+  const jump = page.locator('.battleJump select');
+  const title = page.locator('.battleBar h3');
+  assert.match(await title.innerText(), /Воронеж-II/);
+  await jump.selectOption('1943-01-04');
+  assert.match(await title.innerText(), /бронепоездов/);
+  await page.tap('.battleDates > button:last-child');
+  assert.equal(await jump.inputValue(), '1943-01-04-plant');
+  assert.match(await title.innerText(), /восстановления завода/);
+  assert.equal(new URL(page.url()).searchParams.get('episode'), '1943-01-04-plant');
+});
+
+test('Хроника различает эпизоды одного дня и возвращает из карточки ориентира', async (t) => {
+  const page = await mobile(t);
+  const open = key => page.goto('https://atlas.test/?plans=front&episode=' + key);
+  await open('1942-08-07-north');
+  await page.waitForSelector('.battleRail');
+  const dates = await page.locator('.battleRail button').evaluateAll(buttons => buttons.map(b => b.ariaLabel));
+  assert.equal(new Set(dates).size, dates.length);
+  assert.equal(await page.innerText('.battleBar h3'), 'Оборона северной окраины');
+  for (const suffix of ['-storozhevoe', '-selyavnoe', '-korotoyak', '']) {
+    await page.tap('.battleDates > button:last-child');
+    await page.waitForURL(url => url.searchParams.get('episode') === '1942-08-07' + suffix);
+  }
+  assert.equal(await page.innerText('.battleBar h3'), 'Оборона левого берега');
+  for (const [key, title] of [['1942-07-07', /Колокольня/], ['1942-12-14', /сельскохозяйственного института/i]]) {
+    await open(key);
+    await page.tap('.battlePlace');
+    await page.waitForSelector('#dialog .close');
+    assert.match(await page.innerText('#dialog'), title);
+    await page.tap('#dialog .close');
+    await page.waitForSelector('#dialog', { state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.get('episode'), key);
+  }
+});
+
+test('«Малый Сатурн» сохраняет ориентиры при переходах по югу области', async t => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-12-12-don');
+  await page.waitForFunction(() => window.labels['Дерезовка ≈']);
+  assert.match(await page.innerText('.battleBar'), /12–14 декабря/);
+  for (const [key, labels] of [
+    ['1942-12-03-mamon', ['Верхний Мамон ≈']],
+    ['1942-12-11-bezim', ['Красно-Ореховое ≈']],
+    ['1942-12-16-saturn', ['Осетровка ≈']],
+    ['1942-12-18-dubovikovka-goly', ['Дубовиковка ≈', 'хутор Голый ≈']],
+    ['1942-12-17-filonovo', ['Гадючье ≈', 'Филоново ≈']],
+    ['1942-12-17-pisar', ['Писаревка ≈', 'Твердохлебовка ≈']],
+    ['1942-12-18-taly', ['Писаревка ≈', 'Талы ≈']],
+    ['1942-12-18-shur', ['Шуриновка ≈', 'Радченское ≈']],
+    ['1942-12-18-bog', ['Богучар ≈']],
+    ['1942-12-19-bog', ['Дядин ≈', 'Богучар ≈', 'Дьяченково ≈']],
+    ['1942-12-19-kalitva', ['Новая Калитва ≈', 'Кантемировка ≈']],
+    ['1942-12-19-rail', ['Рудаевка ≈', 'Кантемировка ≈']],
+    ['1942-12-19-road', ['Красногоровка ≈', 'Монастырщина ≈']],
+    ['1942-12-19-columns', ['Абросимово ≈', 'Мёдово ≈', 'Каразеево ≈']],
+    ['1942-12-19-krinitsa', ['Криница ≈', 'Хлебный ≈']],
+    ['1942-12-20-khlebny', ['Хлебный ≈']],
+  ]) {
+    await page.selectOption('.battleJump select', key);
+    await page.waitForFunction(names => {
+      const top = document.querySelector('#canvas').getBoundingClientRect().top;
+      const bottom = document.querySelector('.battleBar').getBoundingClientRect().top;
+      return names.every(name => window.labels[name] && window.labels[name][1] > 12 && window.labels[name][1] + top + 13 <= bottom);
+    }, labels);
+    assert.equal(new URL(page.url()).searchParams.get('episode'), key);
+  }
+  await page.tap('.battlePlace');
+  await page.waitForSelector('#dialog .close');
+  assert.match(await page.innerText('#dialog'), /Хлебный/);
+  await page.tap('#dialog .close');
+  await page.selectOption('.battleJump select', '1942-12-19-rail');
+  await page.tap('.battlePlace');
+  await page.waitForSelector('#dialog .close');
+  assert.match(await page.innerText('#dialog'), /Т-34/);
+});
+
+test('Бои на Дону привязаны к Петропавловке напротив Коротояка', async t => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-07-10-korotoyak');
+  await page.waitForFunction(() => window.labels['Петропавловка ≈'] && window.labels['Коротояк ≈']);
+  assert.match(await page.innerText('.battleBar article'), /Острогожского района/);
+  await page.locator('.battleJump select').selectOption('1942-07-17-korotoyak');
+  assert.match(await page.innerText('.battleBar article'), /сроки выполнения задачи/);
+});
+
+test('Январская хроника переключает область и город без потери ориентиров', async t => {
+  const page = await mobile(t);
+  await trackMapLabels(page);
+  await page.goto('https://atlas.test/?plans=front&episode=1943-01-11');
+  await page.waitForFunction(() => window.labels['Сторожевое Первое ≈']);
+  const jump = page.locator('.battleJump select');
+  for (const [key, labels] of [
+    ['1943-01-11-staff', ['Бобров ≈']],
+    ['1943-01-12', ['Селявное ≈', 'Урыв-Покровка ≈']],
+    ['1943-01-13', ['Чижовка', 'Подгорное']],
+    ['1943-01-13-bold', ['Урыв-Покровка ≈', 'Болдыревка ≈']],
+    ['1943-01-13-devitsa', ['Девица ≈']],
+    ['1943-01-14', ['Кантемировка ≈', 'Россошь ≈']],
+    ['1943-01-14-rail', ['Пухово ≈']],
+    ['1943-01-14-mastyugino', ['Сторожевое Первое ≈', 'Мастюгино ≈']],
+    ['1943-01-14-potud', ['Солдатское ≈']],
+    ['1943-01-15-yabl', ['Маслов Лог ≈', 'Яблочное ≈']],
+    ['1943-01-15-rep', ['Скорицкое ≈', 'Фабрицкое ≈', 'Комсомолец ≈']],
+    ['1943-01-18-ring', ['Костёнки ≈', 'Россошка ≈', 'Истобное ≈']],
+    ['1943-01-19-west', ['Острогожск ≈']],
+    ['1943-01-19-ski6', ['Бобров ≈', 'Давыдовка ≈']],
+    ['1943-01-19-rail', ['Евдаково ≈', 'Вокзал']],
+    ['1943-01-19-novo', ['Новопостояловка ≈']],
+    ['1943-01-20-ski4', ['Коршево ≈', 'Верхний Икорец ≈']],
+    ['1943-01-14-north', ['Сторожевое Первое ≈', 'Архангельское ≈', 'Костёнки ≈']],
+    ['1943-01-23-hamlets', ['Парничный ≈', 'Перерывный ≈', 'Прокудино ≈']],
+    ['1943-01-25-prokudino', ['Прокудино ≈']],
+    ['1943-01-25-two', ['Перерывный ≈', 'Парничный ≈']],
+    ['1943-01-20-counter', ['Прокудино ≈', 'Россошка ≈']],
+    ['1943-01-19-rossoshka', ['Россошка ≈', 'Прокудино ≈', 'Кочетовка ≈']],
+    ['1943-01-21-plan', ['Кулешовка ≈', 'Нижняя Ведуга ≈', 'Гремячье ≈']],
+    ['1943-01-23-grove', ['Прокудино ≈']],
+    ['1943-01-25-tanks', ['Кочетовка ≈', 'Семидесятное ≈']],
+    ['1943-01-20-ski8', ['Дмитриевка ≈', 'Тресоруково ≈']],
+    ['1943-01-15-night', ['Шрамовка ≈', 'пос. Копёнкина ≈']],
+    ['1943-01-15-kalitva', ['Чёрная Калитва ≈']],
+    ['1943-01-15-road', ['Автошкола ≈', 'Октябрьская площадь ≈']],
+    ['1943-01-15-hq', ['Октябрьская площадь, 20']],
+    ['1943-01-15-school', ['Школа № 3 ≈']],
+    ['1943-01-15-river', ['Сухая Россошь ≈']],
+    ['1943-01-15-station', ['Февральская улица ≈', 'Вокзал']],
+    ['1943-01-15-airfield', ['Вокзал', 'Красный Пахарь ≈']],
+    ['1943-01-16', ['Колокольня']],
+    ['1943-01-20', ['Острогожск ≈']],
+    ['1943-01-17', ['Станция Отрожка']],
+  ]) {
+    await page.evaluate(() => { window.labels = {}; });
+    await jump.selectOption(key);
+    await page.waitForFunction(names => {
+      const top = document.querySelector('#canvas').getBoundingClientRect().top;
+      const bottom = document.querySelector('.battleBar').getBoundingClientRect().top;
+      return names.every(name => window.labels[name] && window.labels[name][1] > 12 && window.labels[name][1] + top + 13 <= bottom);
+    }, labels);
+    assert.match(await page.innerText('.battleJump strong'), /января 1943/);
+    assert.equal(new URL(page.url()).searchParams.get('episode'), key);
+    assert.ok(await page.isHidden('#cityRetry'));
+    if (key === '1943-01-20-counter') {
+      // Both labels must be outside the arrow from the northern hamlet.
+      const distance = await page.evaluate(() => window.labels['Россошка ≈'][1] - window.labels['Прокудино ≈'][1]);
+      assert.ok(distance > 95);
+    }
+    if (key === '1943-01-23-grove') {
+      assert.deepEqual(await jump.locator('option[value^="1943-01-23"]').evaluateAll(list => list.map(o => o.value)),
+        ['1943-01-23', '1943-01-23-hamlets', '1943-01-23-flanks', '1943-01-23-grove', '1943-01-23-shi']);
+      await page.getByRole('button', { name: /хутор Прокудино/ }).tap();
+      assert.equal(await page.innerText('dialog h2'), 'хутор Прокудино');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('dialog[open]', { state: 'hidden' });
+    }
+    if (key === '1943-01-15-airfield') {
+      await page.getByRole('button', { name: /хутор Красный Пахарь/ }).tap();
+      assert.equal(await page.innerText('dialog h2'), 'хутор Красный Пахарь');
+      assert.match(await page.innerText('dialog'), /700 м/);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('dialog[open]', { state: 'hidden' });
+    }
+    if (key === '1943-01-15-station' || key === '1943-01-16') {
+      await page.tap('.battlePlace');
+      await page.waitForSelector('#dialog .close');
+      assert.match(await page.innerText('#dialog'), key.endsWith('station') ? /Вокзал/ : /Александра Невского/);
+      await page.tap('#dialog .close');
+      await page.waitForSelector('#dialog', { state: 'hidden' });
+      assert.equal(new URL(page.url()).searchParams.get('episode'), key);
+    }
+  }
+});
+
+test('Хроника открывает выбранный эпизод и сохраняет следующий после перезагрузки', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/?plans=front&episode=1942-10-03');
+  assert.equal(await page.innerText('.battleBar h3'), 'Рубеж на улице Некрасова');
+  await page.locator('.battleBar article a').last().scrollIntoViewIfNeeded();
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-10-05/);
+  await page.tap('.battleDates > button:last-child');
+  await page.waitForURL(/episode=1942-10-06/);
+  const title = await page.innerText('.battleBar h3');
+  await page.reload();
+  assert.equal(await page.innerText('.battleBar h3'), title);
+  await page.tap('#layers');
+  await page.waitForURL(url => !url.searchParams.has('episode'));
+  assert.ok(await page.isVisible('#plans'));
+});
+
 test('Панель планов, сравнение и подпись карты помещаются между вырезом и нижней границей', async (t) => {
   const page = await mobile(t);
   await page.setViewportSize({ width: 844, height: 390 });
@@ -154,6 +590,28 @@ test('Панель планов, сравнение и подпись карты
   });
   await page.tap('#atlasPlans');
   await page.tap('[data-plan="1910"]');
+  await page.tap('.battleEntry');
+  const episodeCount = await page.locator('.battleRail button').count();
+  assert.ok(episodeCount >= 95);
+  await page.tap('.battlePlay');
+  assert.equal(await page.getAttribute('.battlePlay', 'aria-label'), 'Пауза');
+  await page.tap('#canvas', {position: {x: 400, y: 120}});
+  assert.equal(await page.getAttribute('.battlePlay', 'aria-label'), 'Воспроизвести хронику');
+  for (let i = 0; i < episodeCount; i++) {
+    if (i) await page.tap('.battleDates > button:last-child');
+    assert.equal(await page.locator('.battleDates [aria-pressed=true]').count(), 1);
+    const active = page.locator('.battleDates [aria-pressed=true]');
+    assert.ok(await active.evaluate(el => {
+      const rail = el.parentElement.getBoundingClientRect();
+      const bounds = el.getBoundingClientRect();
+      return bounds.left >= rail.left - 1 && bounds.right <= rail.right + 1;
+    }));
+    assert.ok(await active.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight));
+    const date = await active.getAttribute('aria-label');
+    assert.ok((await page.innerText('.battleBar article')).includes(date));
+    assert.ok(await page.locator('.battleBar').evaluate(el => el.scrollHeight <= el.clientHeight));
+  }
+  await page.tap('#layers');
   assert.equal(await page.inputValue('.planChoices select'), '1910');
   assert.ok(await page.isVisible('#plans'));
   await page.tap('#planClose');
@@ -493,4 +951,196 @@ test('Назад из увеличенного снимка возвращает
   await page.tap('.storyDialog .close');
   await page.locator('dialog[open]').waitFor({ state: 'detached' });
   assert.equal(await page.locator('#gallery').isVisible(), true);
+});
+
+test('Упразднённые поселения открываются на основной карте по выборке и по отдельной записи', async (t) => {
+  const page = await mobile(t);
+  await page.tap('nav [data-nav=region]');
+  await page.tap('[data-rg=local]');
+  await page.tap('.removedLocalities');
+  await page.check('.mappedLocalities input');
+  await page.fill('#rgQuery', 'Бочаров');
+  assert.equal(await page.locator('.formerLocation').count(), 1);
+  await page.tap('.formerOverview');
+  await page.waitForSelector('.formerAtlas');
+  assert.equal(await page.innerText('#placeCount'), '1');
+  assert.equal(await page.innerText('.formerModes [aria-pressed=true]'), 'Сняты с учёта');
+  await page.waitForTimeout(100);
+  await page.tap('#rgCanvas');
+  assert.match(await page.innerText('dialog h2'), /Бочаров/);
+  assert.match(await page.innerText('dialog'), /примерное место/i);
+  await page.keyboard.press('Escape');
+  await page.tap('#leaveFormer');
+  await page.waitForSelector('.placeRow');
+  await page.tap('#atlasOptions');
+  await page.tap('#formerMap');
+  await page.waitForSelector('.formerAtlas');
+  assert.ok(Number(await page.innerText('#placeCount')) >= 31);
+  await page.fill('#rgQuery', 'Деев');
+  await page.waitForFunction(() => document.querySelector('#rgList h3')?.textContent === 'хутор Деев');
+  assert.match(await page.innerText('#rgList'), /Колодеевка/);
+  await page.fill('#rgQuery', '');
+  await page.getByRole('button', {name:'Исчезли',exact:true}).tap();
+  assert.ok(Number(await page.innerText('#placeCount')) >= 5);
+  await page.fill('#rgQuery', 'Подлесный');
+  await page.locator('.formerLocation button').first().tap();
+  await page.tap('#rgCanvas');
+  assert.match(await page.innerText('dialog h2'), /Подлесный/);
+  assert.match(await page.innerText('dialog'), /CC BY 4.0/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.keyboard.press('Escape');
+  await page.tap('#leaveFormer');
+  await page.waitForSelector('.epochPicker');
+  assert.equal(await page.locator('.formerAtlas').count(), 0);
+});
+
+test('Упразднённые поселения — переход из справочника центрирует конкретную точку даже в группе', async (t) => {
+  const page = await mobile(t);
+  await page.tap('nav [data-nav=region]');
+  await page.tap('[data-rg=local]');
+  await page.tap('.removedLocalities');
+  await page.fill('#rgQuery', 'Плесцо');
+  await page.locator('.formerLocation button').first().tap();
+  await page.waitForSelector('.formerAtlas');
+  await page.waitForFunction(() => document.querySelector('#rgLegend').textContent.includes('Плесцо'));
+  await page.tap('#rgCanvas');
+  assert.match(await page.innerText('dialog h2'), /Плесцо/);
+  await page.keyboard.press('Escape');
+  await page.tap('#rgFit');
+  await page.waitForFunction(() => document.querySelector('#rgLegend').textContent.includes('Примерные места'));
+  await page.goto('https://atlas.test/#vrn=51.3,40.5,6.1&fit=area&settlements=removed');
+  await page.waitForSelector('.formerModes button:nth-child(2)[aria-pressed=true]');
+  assert.equal(await page.locator('#rgList .renameEntry').filter({ hasText: 'Подлесный' }).count(), 0);
+});
+
+test('Упразднённые поселения на общем листе карты открываются каждое по своей ссылке', async (t) => {
+  const page = await mobile(t);
+  for (const [name, point] of [['деревня Стублище', '51.825,39.209'], ['деревня Рядное', '51.801,39.202']]) {
+    const site = encodeURIComponent('Семилукский/' + name);
+    await page.goto('https://atlas.test/#vrn=' + point + ',11.75&settlements=removed&site=' + site);
+    await page.waitForFunction(t => document.getElementById('rgLegend')?.textContent.includes(t), name);
+    await page.tap('#rgCanvas');
+    assert.equal(await page.innerText('dialog h2'), name);
+    assert.match(await page.innerText('dialog'), /500 м/);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('Присоединённые поселения отделены от исчезнувших, оба Репных доступны на телефоне', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/#vrn=51.67,39.2,10&fit=area&settlements=joined');
+  await page.waitForSelector('.formerModes button:nth-child(4)[aria-pressed=true]');
+  assert.equal(await page.innerText('#placeCount'), '50');
+  await page.fill('#rgQuery', 'Лушниковка');
+  assert.equal(await page.innerText('#rgList h3'), 'слобода Лушниковка → город Острогожск');
+  assert.ok(await page.locator('.formerModes').evaluate(el => el.scrollWidth <= el.clientWidth));
+  await page.fill('#rgQuery', 'Репное');
+  assert.deepEqual((await page.locator('#rgList h3').allTextContents()).sort(), [
+    'посёлок Репное → город Воронеж', 'село Репное → город Воронеж'
+  ]);
+  await page.locator('.formerLocation button').first().tap();
+  await page.waitForFunction(() => document.querySelector('#rgLegend').textContent.includes('Репное'));
+  await page.tap('#rgCanvas');
+  assert.match(await page.innerText('dialog'), /Присоединение/);
+  assert.doesNotMatch(await page.innerText('dialog'), /Исчезнувшее поселение/);
+});
+
+test('Упразднённые поселения — поиск по вариантам названия исключает совпадения с газетой и соседями', async (t) => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/#vrn=51.3,40.5,6.1&fit=area&settlements=all');
+  await page.waitForSelector('.formerAtlas');
+  await page.fill('#rgQuery', 'Заря');
+  assert.deepEqual(await page.locator('#rgList h3').allTextContents(), Array(3).fill('посёлок Заря'));
+  for (const area of ['Панинский', 'Новохопёрский', 'Таловский']) {
+    await page.fill('#rgQuery', 'Заря ' + area);
+    assert.equal(await page.innerText('#placeCount'), '1');
+    assert.ok((await page.innerText('#rgList')).includes(area));
+  }
+  await page.fill('#rgQuery', 'Восточный');
+  assert.equal(await page.innerText('#placeCount'), '0');
+  await page.fill('#rgQuery', 'Двойное');
+  assert.equal(await page.innerText('#rgList h3'), 'посёлок Двойной');
+  await page.locator('.formerLocation button').tap();
+  await page.tap('#rgCanvas');
+  assert.equal(await page.innerText('dialog h2'), 'посёлок Двойной');
+  assert.match(await page.innerText('dialog'), /Другие названия · Двойное/);
+  assert.match(await page.innerText('dialog'), /Восточный указаны отдельно/);
+});
+
+test('Упразднённые поселения и рассказы краеведов доступны из каталога раздельно', async (t) => {
+  const page = await mobile(t);
+  await page.tap('nav [data-nav=region]');
+  await page.tap('[data-rg=local]');
+  await page.selectOption('#rgArea','Аннинский');
+  await page.tap('.reportedLocalities');
+  assert.equal(await page.inputValue('#rgKind'),'Исчезнувшее поселение');
+  assert.equal(await page.inputValue('#rgArea'),'Аннинский');
+  await page.fill('#rgQuery','Селезнёв');
+  assert.match(await page.innerText('#rgList'),/Селезнёв/);
+  assert.equal(await page.locator('.formerOverview').count(),0);
+  await page.fill('#rgQuery','');
+  await page.check('.mappedLocalities input');
+  assert.doesNotMatch(await page.innerText('#rgList'),/Селезнёв/);
+  // The map includes all matching entries, even beyond the first directory page.
+  while (await page.isVisible('#rgNext')) {
+    const before = await page.locator('.formerLocation').count();
+    await page.tap('#rgNext');
+    assert.ok(await page.locator('.formerLocation').count() > before);
+  }
+  const count = await page.locator('.formerLocation').count();
+  assert.match(await page.innerText('.formerOverview'), new RegExp('· ' + count + ' →'));
+  assert.ok(count >= 12);
+  await page.tap('.formerOverview');
+  await page.waitForSelector('.formerAtlas');
+  assert.equal(await page.innerText('.formerModes [aria-pressed=true]'),'Исчезли');
+  assert.equal(Number(await page.innerText('#placeCount')),count);
+  await page.getByRole('button',{name:'Сняты с учёта'}).tap();
+  assert.match(await page.innerText('#rgList'),/Скляднев/);
+  assert.doesNotMatch(await page.innerText('#rgList'),/Селезнёв/);
+});
+
+test('На карте бывшие поселения можно включить напрямую и отфильтровать без панели', async t => {
+  const page = await mobile(t);
+  const control = page.locator('#settlementFilter');
+  await control.tap();
+  assert.deepEqual(await page.locator('#settlementChoices b').allTextContents(), ['266', '108', '108', '50']);
+  await page.keyboard.press('Escape');
+  assert.equal(await control.getAttribute('aria-expanded'), 'false');
+  for (const [i, expected] of [[4, '50'], [2, '108'], [3, '108'], [1, '266']]) {
+    await control.tap();
+    await page.tap('#settlementChoices button:nth-child(' + i + ')');
+    await page.waitForSelector('.formerAtlas');
+    assert.equal(await page.innerText('#placeCount'), expected);
+    assert.equal(await page.locator('.formerModes button:nth-child(' + i + ')').getAttribute('aria-pressed'), 'true');
+    assert.equal(await control.getAttribute('aria-expanded'), 'false');
+  }
+  await page.fill('#rgQuery', 'Мигеневка');
+  assert.match(await page.innerText('#rgList'), /Бодеевка/);
+  await page.locator('.formerLocation button').first().tap();
+  await page.tap('#rgCanvas');
+  assert.match(await page.innerText('dialog'), /сотен метров/);
+  await page.keyboard.press('Escape');
+  await page.tap('#leaveFormer');
+  await page.waitForSelector('.epochPicker');
+});
+
+test('Шилово — современный снимок и лицензия относятся к селу, а не к одноимённому посёлку', async t => {
+  const page = await mobile(t);
+  await page.goto('https://atlas.test/#vrn=51.5582005,39.153903,11.75&settlements=removed&site=' +
+    encodeURIComponent('Воронеж/село Шилово'));
+  await page.waitForFunction(() => document.getElementById('rgLegend').textContent.includes('Шилово'));
+  await page.tap('#rgCanvas');
+  const media = page.locator('dialog .formerMedia');
+  await media.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('dialog .formerMedia img')?.naturalWidth > 0);
+  assert.match(await media.innerText(), /2010.*CC BY-SA 3\.0/);
+  assert.match(await media.locator('img').getAttribute('src'), /21739878/);
+  await media.locator('.photoTerms button').tap();
+  assert.match(await media.innerText(), /Первоисточник/);
+  assert.equal(await page.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  await page.keyboard.press('Escape');
+  await page.tap('.formerModes button:nth-child(4)');
+  await page.fill('#rgQuery', 'Шилово');
+  assert.match(await page.innerText('#rgList'), /рабочий посёлок Шилово/);
+  assert.equal(await page.locator('#rgList .formerGallery').count(), 0);
 });

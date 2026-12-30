@@ -5,6 +5,8 @@ import { oldStreetId } from './street.mjs';
 const zoomAtUnit = 12;
 const number = /^\d{1,3}(?:\.\d{1,8})?$/;
 const format = (n) => Number(n.toFixed(7));
+// One historical sheet can locate several settlements. The citation is not an ID.
+export const formerKey = row => row.area + '/' + row.before;
 
 export function viewHash(view, state) {
   if (!view || ![view.X, view.Y, view.S].every(Number.isFinite) || view.S <= 0) return '';
@@ -12,6 +14,11 @@ export function viewHash(view, state) {
   const centre = [lat, lon, zoomAtUnit + Math.log2(view.S)].map(format).join(',');
   const params = new URLSearchParams();
   if (view.overview) params.set('fit', 'area');
+  if (state.former) {
+    params.set('settlements', state.former === 'all' ? 'all' :
+      state.former === 'Присоединение' ? 'joined' : state.former === 'Упразднение' ? 'removed' : 'reported');
+    if (view.formerSite && !view.overview) params.set('site', view.formerSite);
+  }
   if (state.oldCity) {
     params.set('old', '1');
     if (state.street) {
@@ -53,6 +60,20 @@ export function readView(hash, toPoint, options) {
     if (value && accept(value)) state[key] = value;
   };
   field('a', 'area', options.area);
+  const former = new Map([['joined', 'Присоединение'], ['removed', 'Упразднение'], ['reported', 'Исчезнувшее поселение'], ['all', 'all']])
+    .get(params.get('settlements'));
+  if (former) {
+    // Resolve only against the local catalogue. The link never supplies a source URL.
+    const site = !view.overview && params.get('site');
+    const row = site && options.formerPlaces?.find(r =>
+      r.locationHint && (!state.a || state.a === r.area) && (former === 'all' || former === r.kind) &&
+      formerKey(r) === site);
+    if (row) {
+      view.formerSite = site;
+      view.formerKey = site;
+    }
+    return { view, state: { ...state, former } };
+  }
   field('collection', 'collection', options.collection);
   field('epoch', 'era', options.era);
   if (params.get('lost') === '1') state.lost = true;

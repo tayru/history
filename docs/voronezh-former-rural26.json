@@ -1,0 +1,147 @@
+{
+  "checkedAt": "2026-12-30T08:06:36.816Z",
+  "policy": "Только переход к публикации с подписью источника. Свободные лицензии на фотографии не подтверждены. Не загружать изображения или превью. Даты публикации и исчезновения поселения не являются датами съёмки.",
+  "method": "Проверены страницы публикаций и подписи. Для matches изображения просмотрены в памяти, без постоянных копий. Сведения о месте подтверждены текстом и сопоставлены с data/region.json.",
+  "count": {
+    "links": 6,
+    "withLocation": 5,
+    "verifiedImages": 9,
+    "embedded": 0
+  },
+  "matches": [
+    {
+      "area": "Петропавловский",
+      "before": "хутор Артюхов",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "1979",
+      "locationUrl": "https://www.openstreetmap.org/node/3964503019",
+      "source": "Россошанская и Острогожская епархия",
+      "caption": "Памятный камень и часовня на месте хутора Артюхов",
+      "url": "https://roseparhia.ru/eprakhiya/kalacheevskoe-blagochinie.php/zdes-byl-khutor-artyukhov-1710-1979-gg-/",
+      "published": "2019-08-17",
+      "photoCredit": "Фотограф не установлен",
+      "verifiedImages": 3,
+      "evidence": "На основном снимке жители у памятного камня. В начале фоторепортажа видна часовня, у которой собрались земляки. Координаты в атласе относятся к хутору, не к часовне.",
+      "rights": "external-link-only",
+      "embed": false
+    },
+    {
+      "area": "Калачеевский",
+      "before": "хутор Арнаутов",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "1981 год",
+      "locationUrl": "https://www.openstreetmap.org/node/4018049236",
+      "source": "РИА «Воронеж»",
+      "caption": "Обновлённый обелиск на месте хутора Арнаутов",
+      "url": "https://riavrn.ru/districts/kalacheyevsky/pamyatnik-voinam-vov-obnovili-v-kalacheevskom-rajone/",
+      "published": "2023-10-06",
+      "photoCredit": "Снимок предоставил Иван Демиденко. Автор фотографии не указан.",
+      "verifiedImages": 1,
+      "evidence": "В тексте прямо указано место бывшего хутора. На фотографии человек у обелиска с фамилиями фронтовиков. Это воинский памятник, а не знак исчезнувшему хутору 1999 года.",
+      "rights": "external-link-only",
+      "embed": false
+    },
+    {
+      "area": "Аннинский",
+      "before": "посёлок Калиновка",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "",
+      "locationUrl": "https://www.geonames.org/554137",
+      "source": "Прибитюжье",
+      "caption": "Остатки посёлка Калиновка у Тойды",
+      "url": "https://online-anna.ru/anna03/poselok-kalinovka.php",
+      "published": null,
+      "photoCredit": "Фотограф не установлен",
+      "verifiedImages": 2,
+      "evidence": "В публикации прямо обозначены остатки посёлка. Видны ограда с крестами и заросший участок среди деревьев.",
+      "rights": "external-link-only",
+      "embed": false
+    },
+    {
+      "area": "Аннинский",
+      "before": "посёлок Кретовка",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "",
+      "locationUrl": "https://www.geonames.org/541068",
+      "source": "Прибитюжье",
+      "caption": "Пруд, на берегах которого стоял посёлок Кретовка",
+      "url": "https://online-anna.ru/anna03/mezhdureche-tishanka-kurlak.php",
+      "published": null,
+      "photoCredit": "Фотограф не установлен",
+      "verifiedImages": 1,
+      "evidence": "Посёлок находился на обоих берегах пруда. На фотографии видны водоём и дальний берег. Первый материал статьи представляет собой карту.",
+      "rights": "external-link-only",
+      "embed": false
+    },
+    {
+      "area": "Воробьёвский",
+      "before": "хутор Ломы",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "",
+      "locationUrl": "https://www.openstreetmap.org/node/747347183",
+      "source": "Прибитюжье",
+      "caption": "Мельница в ландшафтном парке на месте хутора Ломы",
+      "url": "https://online-anna.ru/anna01/hutor-lomy-v-vorobevskom-rajone.php",
+      "published": null,
+      "photoCredit": "Фотограф не установлен",
+      "verifiedImages": 1,
+      "evidence": "Вид на мельницу в парке. Её привезли из соседнего села уже после исчезновения хутора. Это не историческая постройка Ломов.",
+      "rights": "external-link-only",
+      "embed": false
+    },
+    {
+      "area": "Аннинский",
+      "before": "хутор Селезнёв",
+      "kind": "Исчезнувшее поселение",
+      "eventDate": "К 1933 году",
+      "locationUrl": null,
+      "source": "Прибитюжье",
+      "caption": "Поле на месте хутора Селезнёв",
+      "url": "https://online-anna.ru/anna03/hutor-seleznev.php",
+      "published": null,
+      "photoCredit": "Фотограф не установлен",
+      "verifiedImages": 1,
+      "evidence": "Первая фотография подписана как место хутора. Не путать с расположенной ниже схемой дворов и снимком лагеря. Точной метки нет.",
+      "rights": "external-link-only",
+      "embed": false
+    }
+  ],
+  "excluded": [
+    {
+      "before": "посёлок Свободный",
+      "area": "Аннинский",
+      "url": "https://online-anna.ru/anna03/poselok-svobodnyj.php",
+      "reason": "В подписи к иллюстрации упомянут посёлок Свободный. При визуальной проверке обнаружена схема земель, фотографии поселения нет."
+    },
+    {
+      "before": "посёлок Красный (Хлебородненский сельсовет)",
+      "area": "Аннинский",
+      "url": "https://online-anna.ru/anna03/poselok-svobodnyj.php",
+      "reason": "Иллюстрация Красновского пруда представляет собой фрагмент карты."
+    },
+    {
+      "before": "село Берёзовка",
+      "area": "Новохопёрский",
+      "url": "https://riavrn.ru/districts/novokhopyorsk/nash-kraj-kak-razvivayutsya-voronezhskie-derevni-berezovka/",
+      "reason": "Фотосерия посвящена населённому посёлку Берёзовка. Исчезнувшее село с тем же названием упоминается в воспоминаниях."
+    },
+    {
+      "before": "хутор Дружба",
+      "area": "Калачеевский",
+      "url": "https://communa.ru/obshchestvo/zemlyaki-_on_stavil_obeliski_umershim_khutoram/",
+      "reason": "Общая публикация газеты о памятных знаках не подтверждает, что снимок сделан именно на месте Дружбы, Коммуны, Куприянова, Лужков или Плоского."
+    },
+    {
+      "before": "посёлок Локтев",
+      "area": "Аннинский",
+      "url": "https://online-anna.ru/anna03/po-reke-berezovka.php",
+      "reason": "Снимок подписан как Лабутинский пруд. Посёлок Локтев стоял у другого пруда."
+    },
+    {
+      "before": "хутор Солонцы",
+      "area": "Богучарский",
+      "url": "https://boguchar-pamyat.ru/articles/246-ischeznuvshie-hutora-na-karte-genshtaba-za-1941-god.html",
+      "reason": "Картографическая иллюстрация, а не вид исчезнувшего хутора."
+    }
+  ]
+}

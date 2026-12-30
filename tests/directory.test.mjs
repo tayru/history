@@ -11,7 +11,7 @@ test('Карта и каталог показывают только полны�
   // Each record misses one requirement only, after applying catalogue corrections.
   const hidden = {
     coordinates: '3640055001',
-    approximate: '3600000412',
+    approximate: '3640132000',
     precision: '3640016001',
     date: '3630244003',
     photo: '3630378000',
@@ -29,7 +29,7 @@ test('Карта и каталог показывают только полны�
   const url = new URL('../dist/Voronezh.html', import.meta.url).href;
   const count = async () => Number((await page.innerText('#rgTotal')).replace(/\s/g, '').match(/\d+/)[0]);
   async function checkDirectory(atlas) {
-    assert.equal(await count(), 955);
+    assert.equal(await count(), 980);
     const filters = await page.locator('#rgState option').evaluateAll((options) =>
       options.map((o) => o.textContent.split(' · ')[0]));
     assert.deepEqual(filters, [
@@ -53,6 +53,12 @@ test('Карта и каталог показывают только полны�
       await page.fill('#rgQuery', '3630028000');
       assert.equal(await count(), 0);
       await page.click('.epochPicker button[value=""]');
+    }
+    // Burial IDs lead to a single verified location, never to an approximate grave marker.
+    for (const burial of ['3600000412', '3610014000', '3610015000']) {
+      await page.fill('#rgQuery', burial);
+      assert.equal(await count(), 1);
+      assert.equal(await page.locator('#rgList [data-rid]').getAttribute('data-rid'), '3600528000');
     }
     for (const [gap, key] of Object.entries(hidden)) {
       await page.fill('#rgQuery', key);

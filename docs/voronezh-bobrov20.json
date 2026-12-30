@@ -1,0 +1,566 @@
+{
+  "date": "2026-12-30",
+  "scope": "Бобровский район. Региональный просмотр, фильтр publicationGaps(o) содержит только credit. Снимки не копировались.",
+  "counts": {
+    "withCredit": 47,
+    "creditOnly": 38,
+    "city": 31,
+    "other": 7
+  },
+  "collections": [
+    "https://commons.wikimedia.org/wiki/Category:Bobrov",
+    "https://commons.wikimedia.org/wiki/Category:Buildings_in_Bobrov",
+    "https://commons.wikimedia.org/wiki/Category:Bobrovsky_District",
+    "https://commons.wikimedia.org/wiki/Category:Cultural_heritage_monuments_in_Bobrovsky_District"
+  ],
+  "method": "Сверка названий и адресов по четырём категориям Викисклада, выборочная проверка страниц файлов и архивных публикаций. Отсутствие совпадения относится только к этим подборкам. Известные ссылки PastVu оставлены для сверки.",
+  "approved": [],
+  "reports": [
+    {
+      "id": "3600107000",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_bank_building_Bobrov.jpg",
+      "evidence": "Название файла указывает на банк. В русской подписи автор обозначил памятник Ленину. На превью главный объект — скульптура, фасад банка не идентифицирован.",
+      "author": "Antolada",
+      "license": "CC BY-SA 3.0",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1239951745",
+      "embed": false
+    },
+    {
+      "id": "3600107000",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_bank_building_Bobrov_front.jpg",
+      "evidence": "Название файла указывает на банк. В русской подписи автор обозначил памятник Ленину. На превью фронтальный вид скульптуры. Фасад банка за ней не идентифицирован.",
+      "author": "Antolada",
+      "license": "CC BY-SA 3.0",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1239951734",
+      "embed": false
+    },
+    {
+      "id": "3630437000",
+      "url": "https://etoretro.ru/pic50882.htm",
+      "evidence": "Бобров, 22 Января, мужская гимназия, начало XX века. Публикация алексюлия от 24 апреля 2013 года. Автор оригинала, первая публикация и условия перепечатки не указаны. Возможен повтор снимка с PastVu.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630455000",
+      "url": "https://commons.wikimedia.org/wiki/File:Памятная_табличка_(Суворин_А._С.).jpg",
+      "evidence": "В подписи начальная школа в Коршеве, № 3630496000. Дом Сувориных находится в Боброве.",
+      "author": "Greta Aleksandrovna2",
+      "license": "CC BY-SA 4.0",
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630444000",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirova_30_Bobrov.jpg",
+      "evidence": "На странице указан адрес Кирова, 30. Нужен № 28.",
+      "author": "Antolada",
+      "license": "CC BY-SA 3.0",
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630334002",
+      "url": "https://commons.wikimedia.org/wiki/File:Усадьба_Аносова,_Пролетарская_улица,_62,_Бобров,_Бобровский_район,_Воронежская_область.jpg",
+      "evidence": "Общий снимок соответствует № 62. Флигель № 64 не подтверждён.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630331002",
+      "url": "https://commons.wikimedia.org/wiki/File:Усадьба_Хлоповых,_улица_22_Января,_128,_Бобров,_Бобровский_район,_Воронежская_область.jpg",
+      "evidence": "Дом № 128 уже представлен в атласе. Отдельный флигель по адресу улица 22 Января, 128/1 не установлен.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630331003",
+      "url": "https://commons.wikimedia.org/wiki/File:Усадьба_Хлоповых,_улица_22_Января,_128,_Бобров,_Бобровский_район,_Воронежская_область.jpg",
+      "evidence": "Дом № 128 уже представлен в атласе. Отдельный флигель по адресу улица 22 Января, 130 не установлен.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630495000",
+      "url": "https://commons.wikimedia.org/w/index.php?oldid=1169333307",
+      "evidence": "По проверке data/links-only.json это мемориал 1941–1945 годов рядом с обелиском на могиле 1930 года.",
+      "author": "Greta Aleksandrovna2",
+      "license": "CC BY-SA 4.0",
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630495000",
+      "url": "https://commons.wikimedia.org/?curid=110561425",
+      "evidence": "Обелиск в Коршеве есть в data/collection.json. Повторно подтвердить условия публикации изображения самого объекта не удалось. Подпись и лицензия по локальной записи.",
+      "author": "Greta Aleksandrovna2",
+      "license": "CC BY-SA 4.0",
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3630437000",
+      "url": "https://pastvu.com/p/2271773",
+      "evidence": "Уже связана в атласе. Страница соответствует названию. Открытая лицензия снимка не подтверждена.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3600108000",
+      "url": "https://pastvu.com/p/2278829",
+      "evidence": "Уже связана в атласе. Страница соответствует названию. Открытая лицензия снимка не подтверждена.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3600000610",
+      "url": "https://pastvu.com/p/2096778",
+      "evidence": "Уже связана в атласе. Страница соответствует названию. Открытая лицензия снимка не подтверждена.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    },
+    {
+      "id": "3600000611",
+      "url": "https://pastvu.com/p/194828",
+      "evidence": "Уже связана в атласе. Страница соответствует названию. Открытая лицензия снимка не подтверждена.",
+      "author": null,
+      "license": null,
+      "revision": null,
+      "embed": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "3630453000",
+      "reg": "361510214280005",
+      "title": "Дом Сиротина",
+      "town": "Бобров",
+      "address": "Комсомольская улица, 30",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3854",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630454000",
+      "reg": "361410070060005",
+      "title": "Учительская семинария",
+      "town": "Бобров",
+      "address": "Комсомольская улица, 38 (38/1)",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3856",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630455000",
+      "reg": "361410074780005",
+      "title": "Дом Сувориных, где останавливался А.П. Чехов",
+      "town": "Бобров",
+      "address": "Краснофлотская улица, 37",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3862",
+      "regionalPhotos": 1,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630334002",
+      "reg": "361610909690015",
+      "title": "Флигель",
+      "town": "Бобров",
+      "address": "Пролетарская улица, 64",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3876",
+      "regionalPhotos": 2,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630461000",
+      "reg": "361410064500005",
+      "title": "Дворянское собрание",
+      "town": "Бобров",
+      "address": "Пролетарская улица, 76",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3882",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630331002",
+      "reg": "361710910970035",
+      "title": "Флигель",
+      "town": "Бобров",
+      "address": "улица 22 Января, 128/1",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3818",
+      "regionalPhotos": 1,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630331003",
+      "reg": "361710910970015",
+      "title": "Флигель",
+      "town": "Бобров",
+      "address": "улица 22 Января, 130",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3818",
+      "regionalPhotos": 1,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630439000",
+      "reg": "361510214970005",
+      "title": "Дом Котляренко",
+      "town": "Бобров",
+      "address": "улица 22 Января, 134",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3822",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630437000",
+      "reg": "361510214730005",
+      "title": "Здание мужской гимназии",
+      "town": "Бобров",
+      "address": "улица 22 Января, 73 (73А)",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3816",
+      "regionalPhotos": 3,
+      "candidates": 2,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630429000",
+      "reg": "361510214400005",
+      "title": "Дом Мирошникова",
+      "town": "Бобров",
+      "address": "улица Авдеева, 44",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3794",
+      "regionalPhotos": 1,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630430000",
+      "reg": "361510211300005",
+      "title": "Дом Сиротина",
+      "town": "Бобров",
+      "address": "улица Авдеева, 52",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3796",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630431000",
+      "reg": "361410063600005",
+      "title": "Дом Никифорова",
+      "town": "Бобров",
+      "address": "улица Авдеева, 54",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3798",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630432000",
+      "reg": "361410065210005",
+      "title": "Дом Кусакина",
+      "town": "Бобров",
+      "address": "улица Авдеева, 56",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3800",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630433000",
+      "reg": "361410063620005",
+      "title": "Баня",
+      "town": "Бобров",
+      "address": "улица Авдеева, 58",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3802",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630435000",
+      "reg": "361710911140005",
+      "title": "Жилой дом Тюрикова, в котором размещался штаб Воронежского фронта",
+      "town": "Бобров",
+      "address": "улица Алексеевского, 17 (во дворе)",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3806",
+      "regionalPhotos": 4,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630441000",
+      "reg": "361410061560005",
+      "title": "Дом купца Язвицкого с лавкой и воротами",
+      "town": "Бобров",
+      "address": "улица Кирова, 19",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3826",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630443000",
+      "reg": "361410075430005",
+      "title": "Пожарная часть лесного склад с каланчой",
+      "town": "Бобров",
+      "address": "улица Кирова, 20",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3830",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630442000",
+      "reg": "361510214350005",
+      "title": "Дом Мирошникова",
+      "town": "Бобров",
+      "address": "улица Кирова, 20, во дворе",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3828",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630005000",
+      "reg": "361410065270005",
+      "title": "Дом Князева",
+      "town": "Бобров",
+      "address": "улица Кирова, 25",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3832",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630444000",
+      "reg": "361610564320005",
+      "title": "Магазины Аносова и Леонова",
+      "town": "Бобров",
+      "address": "улица Кирова, 28",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3834",
+      "regionalPhotos": 2,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630446000",
+      "reg": "361510214310005",
+      "title": "Рейнсковый погреб Буланова. Первый музей города",
+      "town": "Бобров",
+      "address": "улица Кирова, 51",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3838",
+      "regionalPhotos": 5,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630447000",
+      "reg": "361510214390005",
+      "title": "Жилой дом Малышева",
+      "town": "Бобров",
+      "address": "улица Кирова, 53",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3840",
+      "regionalPhotos": 1,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630449000",
+      "reg": "361510214290005",
+      "title": "Дом Бурляева с трактиром",
+      "town": "Бобров",
+      "address": "улица Кирова, 59 / улица Алексеевского, 31",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3844",
+      "regionalPhotos": 1,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630450000",
+      "reg": "361410074760005",
+      "title": "Ссыпка хлеба Крыловых",
+      "town": "Бобров",
+      "address": "улица Кирова, 69",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3848",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630451000",
+      "reg": "361410065330005",
+      "title": "Доходный дом Чершенина",
+      "town": "Бобров",
+      "address": "улица Кирова, 77",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3850",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630452000",
+      "reg": "361510214300005",
+      "title": "Дом нотариуса Дрыгина",
+      "town": "Бобров",
+      "address": "улица Кирова, 79",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3852",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3600107000",
+      "reg": "361510214840005",
+      "title": "Здание коммерческого банка",
+      "town": "Бобров",
+      "address": "улица Красная Печать, 25 / площадь Ленина, 25",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3860",
+      "regionalPhotos": 3,
+      "candidates": 2,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630004000",
+      "reg": "361410066300005",
+      "title": "Училище приходское мужское",
+      "town": "Бобров",
+      "address": "улица Красная Печать, 27 / улица Авдеева, 27",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3858",
+      "regionalPhotos": 5,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3600108000",
+      "reg": "361410064520005",
+      "title": "Цейхгауз",
+      "town": "Бобров",
+      "address": "улица Свободы, 30",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3884",
+      "regionalPhotos": 3,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3630462000",
+      "reg": "361410206170005",
+      "title": "Дом Тихонова",
+      "town": "Бобров",
+      "address": "улица Спартака, 60",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3886",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630463000",
+      "reg": "361610564310005",
+      "title": "Дом Калашникова",
+      "town": "Бобров",
+      "address": "улица Спартака, 74",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3888",
+      "regionalPhotos": 3,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630466000",
+      "reg": "361711335090005",
+      "title": "Братская могила № 390",
+      "town": "Верхний Икорец",
+      "address": "центр",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3894",
+      "regionalPhotos": 1,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3630495000",
+      "reg": "361711335220005",
+      "title": "Братская могила",
+      "town": "Коршево",
+      "address": "Советская улица, 155Б",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3898",
+      "regionalPhotos": 1,
+      "candidates": 2,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3600000496",
+      "reg": "361410213980005",
+      "title": "Покровская церковь",
+      "town": "Липовка",
+      "address": "ул. Комсомольская, 9 \"А\"",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3902",
+      "regionalPhotos": 1,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3610033000",
+      "reg": "361620539380006",
+      "title": "Ансамбль Чесменского конного завода",
+      "town": "Чесменка",
+      "address": "",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6006",
+      "regionalPhotos": 28,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3600000609",
+      "reg": "361410211640005",
+      "title": "Церковь Рождества Пресвятой Богородицы",
+      "town": "Шестаково",
+      "address": "улица Калинина, 12",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3915",
+      "regionalPhotos": 2,
+      "candidates": 0,
+      "status": "no-match-in-checked-collections"
+    },
+    {
+      "id": "3600000610",
+      "reg": "361510222120005",
+      "title": "Никольская церковь",
+      "town": "Шишовка",
+      "address": "Большая Советская улица, 117а",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3917",
+      "regionalPhotos": 1,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    },
+    {
+      "id": "3600000611",
+      "reg": "361410140290005",
+      "title": "Успенская церковь",
+      "town": "Ясенки",
+      "address": "ул. Комсомольская, д. 23-А",
+      "source": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3921",
+      "regionalPhotos": 2,
+      "candidates": 1,
+      "status": "reviewed-no-replacement"
+    }
+  ]
+}

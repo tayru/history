@@ -127,7 +127,7 @@ function Booking({ failed, retry, cancel }) {
 function clearPlanParams() {
   const url = new URL(window.location.href);
   if (!url.searchParams.has('plans')) return;
-  for (const key of ['plans', 'blend', 'amount', 'right', 'tram']) url.searchParams.delete(key);
+  for (const key of ['plans', 'blend', 'amount', 'right', 'tram', 'episode']) url.searchParams.delete(key);
   history.replaceState(history.state, '', url);
 }
 function App() {
@@ -158,7 +158,7 @@ function App() {
     () => !window.location.hash && new URLSearchParams(window.location.search).get('plans')
   );
   const initialYear = overlayYears.find((year) => String(year) === requestedPlan);
-  const startPlans = requestedPlan === 'all' || !!initialYear;
+  const startPlans = requestedPlan === 'all' || requestedPlan === 'front' || !!initialYear;
   const shareMap = useRef(null);
   const [sharedMap, setSharedMap] = useState(() =>
     window.location.hash.startsWith('#vrn=') ? window.location.hash : ''
@@ -229,7 +229,9 @@ function App() {
           send(null);
         }
       } else if (!hash || hash === '#voronezh' || hash.startsWith('#region=') || linked[0]?.type === 'record') {
-        const national = !voronezhOnly && (!hash || hash.startsWith('#region='));
+        // Back from an episode's place or settlement restores the plan URL without a hash.
+        const returningToPlan = !hash && startPlans && new URLSearchParams(window.location.search).has('plans');
+        const national = !voronezhOnly && !returningToPlan && (!hash || hash.startsWith('#region='));
         preferredMap.current = national;
         setEmpire(national);
         if (national) setRoute(readRoute(hash));
@@ -256,6 +258,7 @@ function App() {
     i: 0,
     action: startPlans ? 'plans' : '',
     initialYear,
+    battle: requestedPlan === 'front',
   });
   const [searchState, setSearchState] = useState({ q: '', group: '', limit: 20 });
   const [empire, setEmpire] = useState(

@@ -1,0 +1,882 @@
+{
+  "checked": "2026-12-30",
+  "input": "docs/voronezh-photo-geosearch.json",
+  "scope": "Воронеж. Проверены заголовки, описания и поля лицензий по локальной копии данных Commons. Выборочно просмотрены миниатюры. Координата съёмки не доказывает, что в кадре нужный объект.",
+  "metadata": "dist/candidate-meta/{commonsPageId}.json",
+  "source": "https://commons.wikimedia.org/?curid=",
+  "statistics": {
+    "objects": 40,
+    "files": 256,
+    "uniqueSha1": 256,
+    "visualChecks": 35,
+    "links": 321,
+    "decisions": {
+      "visualNoMatch": 54,
+      "notIdentified": 199,
+      "sculpture": 5,
+      "unclear": 62,
+      "probablySculpture": 1
+    },
+    "approvedForEmbedding": 0
+  },
+  "decisionLegend": {
+    "sculpture": "Подтверждён памятник. Права на скульптуру не подтверждены. Только ссылка.",
+    "probablySculpture": "Вероятно, памятник Пятницкому. Требуется сверка кадра и прав.",
+    "visualNoMatch": "Кадр проверен. Идентификация нужного объекта не подтверждена.",
+    "unclear": "Общие метаданные. Нужна дополнительная визуальная сверка.",
+    "notIdentified": "Заголовок и описание не подтверждают объект. Наличие его на заднем плане не исключено."
+  },
+  "rights": "Лицензия относится к файлу в карточке Викисклада. Она не доказывает права на иные произведения в кадре. Ни одну запись этого отчёта не импортировать автоматически.",
+  "exclusions": [
+    {
+      "id": "3640020000",
+      "reason": "Одноэтажный дом. На фото 59066362 за оградой видны два этажа.",
+      "source": "https://domophoto.ru/building/132487/",
+      "references": [
+        "https://domophoto.ru/photo/94791/",
+        "https://domophoto.ru/photo/94792/"
+      ]
+    },
+    {
+      "id": "3640027000",
+      "reason": "Дом Перетокина двухэтажный, с деревянным верхним этажом. 179203698 не позволяет подтвердить совпадение.",
+      "source": "https://nashahistory.ru/materials/kak-tom-soyer-v-voronezhe-pokrasil-dom"
+    },
+    {
+      "id": "3640112000",
+      "reason": "Не установлено соответствие домов на снимках с описанием дома чекистов.",
+      "source": "https://riavrn.ru/news/legendy-voronezha-dom-chekistov/"
+    },
+    {
+      "id": "3640026001",
+      "reason": "Снимки 110789 и 110796 из ДомоФото показывают комплекс котельной и уже используются у 3640026000. Отдельный старый краснокирпичный корпус не идентифицирован.",
+      "source": "https://en-air.ru/za-chashkoj-chaya/progulki-po-voronezhu/#attachment_3546"
+    }
+  ],
+  "fileColumns": ["commonsPageId", "filename", "author", "license", "licenseUrl", "visualNote"],
+  "files": [
+    [58933333, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (31).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [35901878, "Сакко и Ванцетти 50.JPG", "Rfedorov", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [156307206, "Voronezh 20241205 201636.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Угол на улице Грибоедова"],
+    [179786159, "Voronezh 20251212 235947.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Сквер учёных у ВГУ"],
+    [6606627, "ТролЗа в ВРН 303.JPG", "Фазиль Гадалов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "Троллейбус"],
+    [53303639, "Ул. Таранченко - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Вид вдоль улицы Таранченко"],
+    [59066270, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (42).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Главный корпус ВГУ"],
+    [52362172, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast' Russia - panoramio - EuguenyIr (1).jpg", "EuguenyIr", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Главный корпус ВГУ"],
+    [36479859, "Никитинская-41 iii.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59066439, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (55).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Решётка на Каменном мосту и Воскресенская церковь"],
+    [59066391, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (51).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Кирпичная арка Каменного моста"],
+    [59066411, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (53).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Каменный мост и Воскресенская церковь"],
+    [59066405, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (52).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Благовещенский собор"],
+    [36481607, "25 Октября-17а ii-f.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54479490, "Воронеж. 4 сорта сирени. Ул.Чернышевского - panoramio.jpg", "Vadim Indeikin", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5204650, "Ленин у ВМЗ.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5198929, "KBHA.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5204635, "Воронежский механический завод.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5198937, "Voroshilova street.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [52774140, "Памятник Пушкину - panoramio - Наталья Филатова.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [36510747, "Фр.Энгельса-52 vi-f.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54980963, "Театр оперы и балета - panoramio (3).jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [7098955, "Памятник Пушкину Воронеж.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4563823, "Гостиница Воронеж.JPG", "Insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16642124, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-11.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16642069, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-10.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641369, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-02.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641415, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-03.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16642013, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-09.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16501140, "Group photo of Wikimedians from Wikiconference 2011.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641982, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-08.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641266, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-01.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641625, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-06.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641534, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-04.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641586, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-05.jpg", "Знанибус", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [16641943, "20110820-Russian Wikiconf-2011 in Voronezh by Vlsergey-07.jpg", "Vlsergey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", null],
+    [60679221, "Площадь Ленина - panoramio (26).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [54980985, "Театр оперы и балета - panoramio (4).jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59066184, "Leninskiy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (2).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59066194, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (39).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [54980947, "Дом профсоюзов - panoramio.jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53158248, "Дом с телеграфом - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [5387868, "Administration of Voronezh Region.JPG", "Фазиль Гадалов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59163532, "Площадь Ленина - panoramio (25).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163536, "Кольцовский сквер в мае - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211038, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (78).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59066173, "Leninskiy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (1).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59210979, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (75).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [7099015, "Памятник Ленину Воронеж.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [57143819, "Lenin Greets the Dawn - panoramio.jpg", "Gonzo Gooner", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211007, "Leninskiy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (11).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163554, "Памятник А. В. Кольцову - panoramio (2).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [15220541, "Lenin Square in Voronezh.jpg", "Obakeneko", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59210983, "Leninskiy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (9).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211002, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (77).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [60678879, "Площадь Ленина. Здание администрации Воронежской области - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [60679210, "Площадь Ленина январским утром - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [141897241, "Воронежский театр оперы и балета Voronezh State Theater of Opera (28056599998).jpg", "Anna Novikova from Budva, Montenegro", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", null],
+    [59125030, "Кольцовский сквер. Памятник А. В. Кольцову - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [60678889, "Площадь Ленина. Воронежская областная универсальная научная библиотека им. И.С.Никитина - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [54980968, "Памятник кольцову - panoramio.jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [60679216, "Новогодняя ёлка на площади Ленина - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59125064, "Памятник А. В. Кольцову - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59066141, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (34).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59124946, "Памятник И.А. Бунину - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [2874448, "Фонтан в Кольцовском сквере.JPG", "Шалин", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4563808, "Фонтан в Кольцовском сквере 2006.JPG", "Insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59210996, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (76).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163528, "Кольцовский сквер - panoramio (3).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [6737475, "Памятник Кольцову.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4052231, "Гостиница Брно.JPG", "Шалин", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [6581608, "Никитинская библиотека.JPG", "Фазиль Гадалов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [60678875, "Корабль «Евразия» в Кольцовском сквере. - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [19389699, "A cozy place in Voronezh.jpg", "Terranik", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [6920122, "Sozvezdie VRN.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [53158235, "Основателю великого хора - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53118336, "Проспект Революции. Памятник М. Е. Пятницкому. - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Бюст с надписью «Пятницкому М. Е.»"],
+    [53118341, "Проспект Революции. Солнечные часы - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53118338, "Проспект Революции. Памятник М. Е. Пятницкому. - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Памятник Пятницкому, общий план"],
+    [156124854, "Plaque to A. Rybakin.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [59163407, "Проспект Революции - panoramio (3).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [156124429, "Voronezh 20241202 232345.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [54537203, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (4).jpg", "alexandergroshev", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [156113261, "Voronezh 20241202 152157.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [141897149, "Памятник Белому Биму и кукольный театр (41883614512).jpg", "Anna Novikova from Budva, Montenegro", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", null],
+    [54479427, "Парящий камень. Воронеж. Май 2011 - panoramio.jpg", "Vadim Indeikin", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [156147906, "Plaque to Rastropovich.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [4738414, "Фонтан в сквере у десперадо.JPG", "Лазарева Татьяна", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [6763038, "ВАИУ.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "Фасад авиационно-инженерного университета, указанные в реестре строения не опознаны"],
+    [53621029, "Воронеж - panoramio (2).jpg", "Андрей Бобровский", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Светлое здание с красной кровлей, нет идентификации с корпусами завода Столля"],
+    [53620938, "Воронеж - panoramio.jpg", "Андрей Бобровский", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Гаражи и проезд"],
+    [53621051, "Воронеж - panoramio (3).jpg", "Андрей Бобровский", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Городская панорама с башней ЮВЖД"],
+    [53621022, "Воронеж - panoramio (1).jpg", "Андрей Бобровский", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Здание управления ЮВЖД вдали"],
+    [19692980, "Пьяный подшипник.JPG", "Artyom 4 wm", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [36521952, "Бехтерева-6.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59066362, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (48).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Двухэтажный дом за стеной. Дом Фролова одноэтажный по ДомоФото"],
+    [59066383, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (49).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Подпорная стена"],
+    [59066386, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (50).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Двухэтажное здание с воротами"],
+    [6618429, "Гимназия Кольцова.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [156164056, "Plaque to Strelyuk.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [156102526, "Voronezh 20241202 091416.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Улица с башней вдали, нет подтверждения фасада Володарского, 39"],
+    [59066220, "Leninskiy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (3).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Современное общественное здание, фасад ОГПУ не подтверждён"],
+    [56815522, "НИКОЛЬСКИЙ ХРАМ - panoramio.jpg", "Pavel.Shulekin", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Колокольня Никольской церкви"],
+    [177072035, "Бунин (Воронеж).jpg", "DILIN", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [54479479, "\"Там средь реки возвышается столб\". Воронеж - panoramio.jpg", "Vadim Indeikin", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54537205, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (5).jpg", "alexandergroshev", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Вид на водохранилище"],
+    [95155795, "Жилой дом мещанина Окупова.jpg", "Софья Новикова", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [54537209, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (6).jpg", "alexandergroshev", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Спуск к водохранилищу"],
+    [179212171, "Voronezh 20251130 115549.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Вид вниз по улице, дом под вопросом"],
+    [179203698, "Voronezh 20251130 100658.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Одноэтажные дома и спуск"],
+    [36521655, "20 лет ВЛКСМ-40 vii.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [53103516, "Петровский сквер. ТЦ \"Петровский пассаж\" - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163389, "Фонтан в Петровском сквере - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163397, "Фонтан в Петровском сквере - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211098, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (82).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163382, "Петровский сквер - panoramio (3).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211091, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (81).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [156123587, "Voronezh 20241202 224136.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [53103509, "Петровский сквер. Фонтан - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [141897072, "Памятник Петру I Peter I monument (41209610674).jpg", "Anna Novikova from Budva, Montenegro", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", null],
+    [53103504, "Петровский сквер. ТЦ \"Петровский пассаж\" - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [2428068, "Фонтан у Петра 1.JPG", "Шалин", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", null],
+    [53158598, "Корабельные пушки - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53080521, "Петровский сквер. Памятник Петру I - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [52791005, "Петровский сквер - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53080511, "Петровский сквер. Памятник петру I - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53103545, "Управление ЮВЖД. - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53080500, "Петровский сквер - panoramio (2).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53158613, "Шпили - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59163391, "Петровский сквер - panoramio (4).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [4563837, "Пушка в Петровском сквере.JPG", "Insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [3632656, "Снеговик у Петровского пассажа.JPG", "Шалин", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [53080489, "Петровский сквер - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [7105642, "Revolution Avenue 20090622.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [156123715, "Plaque to Akhmatova.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [59066479, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (57).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53158606, "Здесь будет флот... - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [2652875, "Памятник Петру 1.JPG", "Шалин", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59066460, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (56).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59210942, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (71).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59210934, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (70).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59210968, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (73).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [36306688, "\"Воронежский дворец\".JPG", "Алистратова Надежда", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [52797538, "Художественный музей им. Крамского - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [59211082, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (80).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [5764292, "ЮВЖД 8.06.2008.JPG", "Шалин", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59066430, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (54).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [30033285, "В.Н. Эйтингон.JPG", "Никитааа", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59163486, "Проспект Революции - panoramio (4).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [177081275, "Мемориальный комплекс. Воронеж.jpg", "DILIN", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [156124196, "Voronezh 20241202 231435.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", null],
+    [54981296, "Памятник победы - panoramio.jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [4986492, "TulinHouse2008.JPG", "Сэл", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640706, "20110821-Russian Wikiconf-2011 in Voronezh-54.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640775, "20110821-Russian Wikiconf-2011 in Voronezh-56.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640230, "20110821-Russian Wikiconf-2011 in Voronezh-48.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638624, "20110821-Russian Wikiconf-2011 in Voronezh-40.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640359, "20110821-Russian Wikiconf-2011 in Voronezh-51.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640773, "20110821-Russian Wikiconf-2011 in Voronezh-55.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639881, "20110821-Russian Wikiconf-2011 in Voronezh-50.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639681, "20110821-Russian Wikiconf-2011 in Voronezh-43.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640626, "20110821-Russian Wikiconf-2011 in Voronezh-53.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638617, "20110821-Russian Wikiconf-2011 in Voronezh-35.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640103, "20110821-Russian Wikiconf-2011 in Voronezh-47.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639683, "20110821-Russian Wikiconf-2011 in Voronezh-44.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639866, "20110821-Russian Wikiconf-2011 in Voronezh-49.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640772, "20110821-Russian Wikiconf-2011 in Voronezh-57.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638622, "20110821-Russian Wikiconf-2011 in Voronezh-39.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638613, "20110821-Russian Wikiconf-2011 in Voronezh-34.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638621, "20110821-Russian Wikiconf-2011 in Voronezh-38.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639357, "20110821-Russian Wikiconf-2011 in Voronezh-42.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640447, "20110821-Russian Wikiconf-2011 in Voronezh-52.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639358, "20110821-Russian Wikiconf-2011 in Voronezh-41.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638618, "20110821-Russian Wikiconf-2011 in Voronezh-36.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16640137, "20110821-Russian Wikiconf-2011 in Voronezh-46.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16639680, "20110821-Russian Wikiconf-2011 in Voronezh-45.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [16638619, "20110821-Russian Wikiconf-2011 in Voronezh-37.jpg", "BMan", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59163393, "Площадь Победы - panoramio (8).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53118288, "Площадь Победы. Мемориал защитникам города - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [40600645, "Воронежское водохранилище с набережной Массалитинова. День города. (2).jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [40600643, "Воронежское водохранилище с набережной Массалитинова. День города. (3).jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [40600644, "Воронежское водохранилище с набережной Массалитинова. День города.jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [40600647, "Воронежское водохранилище с набережной Массалитинова. День города. (4).jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [40600646, "Воронежское водохранилище с набережной Массалитинова. День города. (1).jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [40600642, "Воронежское водохранилище с набережной Массалитинова. День города. (0).jpg", "Insider", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [54291270, "Соколы России над Воронежским водохранилищем - panoramio (1).jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291263, "Катер на водохранилище - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291235, "Вид на Чернавский мост с набережной Массалитинова - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291242, "Вид на Левый берег с набережной Массалитинова - panoramio (1).jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291285, "Птица в небе - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291226, "Алексеево-Акатов женский монастырь - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291248, "Придаченская дамба с набережной Массалитинова - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [17231178, "Соколы России над Воронежским водохранилищем.jpg", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291212, "Вид на Левый берег с набережной Массалитинова - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [54291259, "Соколы России над Воронежским водохранилищем - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [28620326, "Sakko i vancetti 75,2.jpg", "Андрей Липов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [53072309, "Фенко и СДМ-банк(Исм.Альберт) - panoramio.jpg", "Альберт Исмаилов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [127831161, "Voronezh. Central Market P7241263 3950.jpg", "Alexxx1979", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [59067460, "Строится Центральный рынок.jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [36525835, "Пушкинская-12.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [141897102, "Дом, где родился Бунин Bunin was born in this house (41209611624).jpg", "Anna Novikova from Budva, Montenegro", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", null],
+    [28757460, "Nikolaevskaya progimnaziya.JPG", "Андрей Липов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [53118342, "Проспект Революции - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [5635355, "Voronezh Zoo Out.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635186, "Voronezh Zoo Alligator.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635156, "Voronezh Zoo Aqua2.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635287, "Voronezh Zoo Camel.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635223, "Voronezh Zoo Lama.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635202, "Voronezh Zoo Piton.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635125, "Voronezh Zoo Aqua.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635335, "Voronezh Zoo Orel.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635078, "Voronezh Zoo Main.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [5635318, "Voronezh Zoo Sad.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [2580615, "В парке авиастро..JPG", "Шалин", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4734152, "Арт-Отель.jpg", "Фазиль Гадалов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Арт-отель"],
+    [53303487, "Ул. Дзержинского - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Вид улицы Дзержинского"],
+    [53303491, "Ул. Дзержинского - panoramio (2).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Вид улицы Дзержинского"],
+    [126582406, "Voronezh 20221213 141545.jpg", "Bogdanov-62", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "Входная группа театра"],
+    [56647169, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (29).jpg", "Anatoly Dushin", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "Каменный мост"],
+    [179306502, "Voronezh 20251202 142338.jpg", "Bogdanov-62", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "Входная группа театра"],
+    [6896925, "Парк у кинотеатра Спартак.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4717997, "Каменный мост 2.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [58968598, "Дом актера - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [58968618, "Дом актера - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [58968605, "Театр юного зрителя - panoramio (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [4717966, "Каменный мост.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [79012934, "Парк имени Дзержинского, Воронеж.jpg", "Kemal KOZBAEV", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [54980874, "Арт-отель - panoramio.jpg", "Alexey Elfimov", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "Арт-отель"],
+    [141897182, "Вид с Каменного моста (41883615672).jpg", "Anna Novikova from Budva, Montenegro", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "Каменный мост и Воскресенская церковь"],
+    [36479084, "Карла Маркса-48 ii-f.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [58968666, "Каменный мост - panoramio (4).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53190506, "Каменный мост - panoramio.jpg", "insider51", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [53303568, "Дом на пересечении ул. Карла Маркса и Орджоникидзе около Каменного моста - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [141784274, "Plaque to N. Levkin.jpg", "Bogdanov-62", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [141784119, "Plaque to Gh. Perekhrestov.jpg", "Bogdanov-62", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [141776969, "Plaque to P. Shumeiko.jpg", "Bogdanov-62", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [141934959, "Voronezh 20231209 165804.jpg", "Bogdanov-62", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [127149655, "Plaque to MD Matveenko.jpg", "Bogdanov-62", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [127148615, "Plaque to Heroes in Voronezh.jpg", "Bogdanov-62", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", null],
+    [115921272, "ВГМУ (ВГМИ) -2.jpg", "GennadyL", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [52791085, "Парк \"Орленок\" - panoramio - Наталья Филатова (1).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [52791031, "Парк \"Орленок\" - panoramio - Наталья Филатова.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [52797364, "Кафедральный собор Благовещенья Пресвятой Богородицы - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [54217135, "ДНК и Храм Божий - panoramio.jpg", "Alkhimov Maxim", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [115921303, "ВГМУ (ВГМИ) -3.jpg", "GennadyL", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", null],
+    [52791067, "Фонтан в парке \"Орленок\" - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [53103616, "Парк Орленок. Клумбы - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [7105693, "Улица Мира.JPG", "Timur Mamedrzaev", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [52791100, "Парк \"Орленок\" - panoramio - Наталья Филатова (3).jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [52791059, "Парк \"Орленок\". Клумбы - panoramio.jpg", "Наталья Филатова", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [54485039, "Стела \"Слава советской науке\" (памятник ДНК) и Благовещенский кафедральный собор. Воронеж. Май 2011 - panoramio.jpg", "Vadim Indeikin", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [59067263, "Tsentralnyy rayon, Voronez, Voronezhskaya oblast', Russia - panoramio (61).jpg", "Анатолий Таранцов", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", null],
+    [28757198, "Gimnaziya Morozovoy1.jpg", "Андрей Липов", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [4645679, "Строительство ДЦ Premier.JPG", "Insider", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [36479353, "Фр.Энгельса-21 viii-f.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null],
+    [36479369, "Фр.Энгельса-19 iii.jpg", "Павел Кулинич", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", null]
+  ],
+  "candidateColumns": ["commonsPageId", "distanceMetres", "decision"],
+  "byCard": {
+    "3600000658": {
+      "title": "Жилой дом",
+      "address": "улица Коммунаров, 33",
+      "candidates": [
+        [58933333, 157, "unclear"]
+      ]
+    },
+    "3600000661": {
+      "title": "Жилой дом",
+      "address": "улица Сакко и Ванцетти, 25 / Трудовая улица",
+      "candidates": [
+        [35901878, 51, "notIdentified"],
+        [156307206, 126, "visualNoMatch"]
+      ]
+    },
+    "3630001000": {
+      "title": "Вознесенская церковь",
+      "address": "улица Володарского, 40",
+      "candidates": [
+        [179786159, 54, "visualNoMatch"],
+        [6606627, 71, "visualNoMatch"],
+        [53303639, 89, "visualNoMatch"],
+        [59066270, 133, "visualNoMatch"],
+        [52362172, 142, "visualNoMatch"]
+      ]
+    },
+    "3630081006": {
+      "title": "Дворовая постройка",
+      "address": "Никитинская улица, 43/2",
+      "candidates": [
+        [36479859, 102, "notIdentified"]
+      ]
+    },
+    "3630226000": {
+      "title": "Дом с лечебницей врача Грейденберга, где работал врач Русанов",
+      "address": "улица 25 Октября, 15",
+      "candidates": [
+        [59066439, 22, "visualNoMatch"],
+        [59066391, 30, "visualNoMatch"],
+        [59066411, 61, "visualNoMatch"],
+        [59066405, 83, "visualNoMatch"],
+        [36481607, 99, "notIdentified"],
+        [54479490, 158, "notIdentified"]
+      ]
+    },
+    "3630253000": {
+      "title": "Памятник В.И. Ленину",
+      "address": "улица Ворошилова, 22",
+      "candidates": [
+        [5204650, 32, "sculpture"],
+        [5198929, 34, "notIdentified"],
+        [5204635, 63, "notIdentified"],
+        [5198937, 63, "notIdentified"]
+      ]
+    },
+    "3630257000": {
+      "title": "Памятник А.С. Пушкину",
+      "address": "площадь Ленина, Пушкинский сквер",
+      "candidates": [
+        [52774140, 11, "sculpture"],
+        [36510747, 24, "notIdentified"],
+        [54980963, 33, "unclear"],
+        [7098955, 35, "sculpture"],
+        [4563823, 43, "notIdentified"],
+        [16642124, 45, "notIdentified"],
+        [16642069, 45, "notIdentified"],
+        [16641369, 45, "notIdentified"],
+        [16641415, 45, "notIdentified"],
+        [16642013, 45, "notIdentified"],
+        [16501140, 45, "notIdentified"],
+        [16641982, 45, "notIdentified"],
+        [16641266, 45, "notIdentified"],
+        [16641625, 45, "notIdentified"],
+        [16641534, 45, "notIdentified"],
+        [16641586, 45, "notIdentified"],
+        [16641943, 45, "notIdentified"],
+        [60679221, 46, "unclear"],
+        [54980985, 48, "unclear"],
+        [59066184, 64, "unclear"],
+        [59066194, 68, "unclear"],
+        [54980947, 71, "notIdentified"],
+        [53158248, 73, "notIdentified"],
+        [5387868, 79, "notIdentified"],
+        [59163532, 107, "unclear"],
+        [59163536, 108, "notIdentified"],
+        [59211038, 110, "unclear"],
+        [59066173, 121, "unclear"],
+        [59210979, 122, "unclear"],
+        [7099015, 123, "notIdentified"],
+        [57143819, 124, "notIdentified"],
+        [59211007, 125, "unclear"],
+        [59163554, 127, "unclear"],
+        [15220541, 128, "notIdentified"],
+        [59210983, 131, "unclear"],
+        [59211002, 132, "unclear"],
+        [60678879, 133, "notIdentified"],
+        [60679210, 134, "notIdentified"],
+        [141897241, 135, "notIdentified"],
+        [59125030, 136, "notIdentified"],
+        [60678889, 138, "notIdentified"],
+        [54980968, 139, "notIdentified"],
+        [60679216, 139, "notIdentified"],
+        [59125064, 141, "notIdentified"],
+        [59066141, 143, "unclear"],
+        [59124946, 144, "notIdentified"],
+        [2874448, 144, "notIdentified"],
+        [4563808, 144, "notIdentified"],
+        [59210996, 148, "unclear"],
+        [59163528, 149, "unclear"],
+        [6737475, 149, "notIdentified"],
+        [4052231, 150, "notIdentified"],
+        [6581608, 150, "notIdentified"],
+        [60678875, 157, "notIdentified"],
+        [19389699, 157, "notIdentified"],
+        [6920122, 158, "notIdentified"]
+      ]
+    },
+    "3630262000": {
+      "title": "Памятник М.Е. Пятницкому",
+      "address": "проспект Революции, 32",
+      "candidates": [
+        [53158235, 10, "probablySculpture"],
+        [53118336, 24, "sculpture"],
+        [53118341, 24, "notIdentified"],
+        [53118338, 25, "sculpture"],
+        [156124854, 54, "notIdentified"],
+        [59163407, 56, "unclear"],
+        [156124429, 74, "unclear"],
+        [54537203, 99, "unclear"],
+        [156113261, 106, "unclear"],
+        [141897149, 106, "notIdentified"],
+        [54479427, 130, "notIdentified"],
+        [156147906, 140, "notIdentified"],
+        [4738414, 155, "notIdentified"]
+      ]
+    },
+    "3630301004": {
+      "title": "Здание одиночных карцеров и лазарета",
+      "address": "улица Старых Большевиков, 54А (лит. 2/1 по генеральному плану военного городка № 2)",
+      "candidates": [
+        [6763038, 127, "visualNoMatch"]
+      ]
+    },
+    "3630301005": {
+      "title": "Здание офицерских квартир",
+      "address": "улица Старых Большевиков, 54А (лит. 2/5, 2/65, 2/10 по генеральному плану военного городка № 2)",
+      "candidates": [
+        [6763038, 74, "visualNoMatch"]
+      ]
+    },
+    "3640002000": {
+      "title": "Манеж",
+      "address": "улица Старых Большевиков, 54А",
+      "candidates": [
+        [6763038, 68, "visualNoMatch"]
+      ]
+    },
+    "3640002001": {
+      "title": "Здание для горнистов и барабанщиков, оружейных и вещевых цейхгаузов, морга",
+      "address": "улица Старых Большевиков, 54А",
+      "candidates": [
+        [6763038, 54, "visualNoMatch"]
+      ]
+    },
+    "3640009000": {
+      "title": "Комплекс трубочного завода В.Г. Столля",
+      "address": "улица Революции 1905 года, 31, 33",
+      "candidates": [
+        [53621029, 84, "visualNoMatch"],
+        [53620938, 86, "visualNoMatch"],
+        [53621051, 100, "visualNoMatch"],
+        [53621022, 106, "visualNoMatch"]
+      ]
+    },
+    "3640009001": {
+      "title": "Административно-производственный корпус",
+      "address": "улица Революции 1905 года, 31",
+      "candidates": [
+        [53621029, 106, "visualNoMatch"],
+        [53620938, 108, "visualNoMatch"],
+        [53621051, 121, "visualNoMatch"],
+        [53621022, 128, "visualNoMatch"]
+      ]
+    },
+    "3640009002": {
+      "title": "Подсобное здание",
+      "address": "улица Революции 1905 года, 33",
+      "candidates": [
+        [53621029, 102, "visualNoMatch"],
+        [53620938, 103, "visualNoMatch"],
+        [53621051, 119, "visualNoMatch"],
+        [53621022, 122, "visualNoMatch"]
+      ]
+    },
+    "3640009003": {
+      "title": "Склад",
+      "address": "улица Революции 1905 года, 33",
+      "candidates": [
+        [53621029, 81, "visualNoMatch"],
+        [53620938, 82, "visualNoMatch"],
+        [53621051, 98, "visualNoMatch"],
+        [53621022, 102, "visualNoMatch"]
+      ]
+    },
+    "3640012000": {
+      "title": "Комплекс машиностроительного литейного и котельного завода «Рихард Поле»",
+      "address": "Московский проспект, 11",
+      "candidates": [
+        [19692980, 68, "notIdentified"]
+      ]
+    },
+    "3640012004": {
+      "title": "Сборочная мастерская",
+      "address": "Московский проспект, 11/22",
+      "candidates": [
+        [19692980, 152, "notIdentified"]
+      ]
+    },
+    "3640020000": {
+      "title": "Жилой дом А.А. Фролова",
+      "address": "улица Бехтерева, 1",
+      "candidates": [
+        [36521952, 13, "notIdentified"],
+        [59066362, 51, "visualNoMatch"],
+        [59066383, 58, "visualNoMatch"],
+        [59066386, 98, "visualNoMatch"]
+      ]
+    },
+    "3640021000": {
+      "title": "Здание ОГПУ",
+      "address": "улица Володарского, 39",
+      "candidates": [
+        [6618429, 106, "notIdentified"],
+        [156164056, 109, "notIdentified"],
+        [156102526, 110, "visualNoMatch"],
+        [179786159, 115, "visualNoMatch"],
+        [59066220, 123, "visualNoMatch"],
+        [6606627, 141, "visualNoMatch"],
+        [52362172, 160, "visualNoMatch"]
+      ]
+    },
+    "3640025000": {
+      "title": "Дом почётного гражданина В.А. Киршевского",
+      "address": "Сиреневая улица, 6",
+      "candidates": [
+        [56815522, 158, "visualNoMatch"]
+      ]
+    },
+    "3640026001": {
+      "title": "Здание электростанции",
+      "address": "улица Софьи Перовской, 7",
+      "candidates": [
+        [177072035, 138, "notIdentified"],
+        [54479479, 154, "notIdentified"]
+      ]
+    },
+    "3640027000": {
+      "title": "Жилой дом Н.Т. Перетокина",
+      "address": "улица Таранченко, 20",
+      "candidates": [
+        [56815522, 55, "visualNoMatch"],
+        [54537205, 107, "visualNoMatch"],
+        [95155795, 107, "notIdentified"],
+        [54537209, 110, "visualNoMatch"],
+        [179212171, 148, "visualNoMatch"],
+        [179203698, 160, "visualNoMatch"]
+      ]
+    },
+    "3640029000": {
+      "title": "Жилой дом фабриканта Н.Я. Гарденина",
+      "address": "Театральная улица, 2",
+      "candidates": [
+        [36521655, 86, "notIdentified"]
+      ]
+    },
+    "3640031000": {
+      "title": "Дом подполковника Кислянского",
+      "address": "улица 20 лет ВЛКСМ, 54",
+      "candidates": [
+        [53103516, 32, "unclear"],
+        [59163389, 35, "notIdentified"],
+        [59163397, 38, "unclear"],
+        [59211098, 42, "unclear"],
+        [59163382, 43, "unclear"],
+        [59211091, 45, "unclear"],
+        [156123587, 50, "unclear"],
+        [53103509, 51, "notIdentified"],
+        [141897072, 53, "notIdentified"],
+        [53103504, 57, "notIdentified"],
+        [2428068, 61, "notIdentified"],
+        [53158598, 65, "notIdentified"],
+        [53080521, 66, "notIdentified"],
+        [52791005, 72, "notIdentified"],
+        [53080511, 72, "notIdentified"],
+        [53103545, 74, "notIdentified"],
+        [53080500, 77, "unclear"],
+        [53158613, 78, "notIdentified"],
+        [59163391, 80, "unclear"],
+        [4563837, 80, "notIdentified"],
+        [3632656, 80, "notIdentified"],
+        [53080489, 82, "unclear"],
+        [7105642, 83, "notIdentified"],
+        [156123715, 83, "notIdentified"],
+        [59066479, 87, "unclear"],
+        [53158606, 94, "notIdentified"],
+        [2652875, 99, "notIdentified"],
+        [59066460, 101, "unclear"],
+        [59210942, 121, "unclear"],
+        [59210934, 123, "unclear"],
+        [59210968, 126, "unclear"],
+        [36306688, 126, "notIdentified"],
+        [52797538, 127, "notIdentified"],
+        [59211082, 139, "unclear"],
+        [5764292, 143, "notIdentified"],
+        [59066430, 151, "unclear"],
+        [30033285, 152, "notIdentified"]
+      ]
+    },
+    "3640032000": {
+      "title": "Дом мещанки Поляковой",
+      "address": "улица 20 лет ВЛКСМ, 55",
+      "candidates": [
+        [156123587, 61, "unclear"],
+        [59163391, 76, "unclear"],
+        [7105642, 77, "notIdentified"],
+        [156123715, 89, "notIdentified"],
+        [59163382, 96, "unclear"],
+        [59163486, 99, "unclear"],
+        [2428068, 99, "notIdentified"],
+        [59211082, 101, "unclear"],
+        [59163389, 101, "notIdentified"],
+        [59163397, 101, "unclear"],
+        [4563837, 104, "notIdentified"],
+        [3632656, 104, "notIdentified"],
+        [53103509, 104, "notIdentified"],
+        [177081275, 109, "notIdentified"],
+        [59211091, 111, "unclear"],
+        [53103516, 113, "unclear"],
+        [2652875, 113, "notIdentified"],
+        [141897072, 113, "notIdentified"],
+        [59211098, 114, "unclear"],
+        [52791005, 115, "notIdentified"],
+        [53103504, 116, "notIdentified"],
+        [53080521, 121, "notIdentified"],
+        [156124196, 123, "unclear"],
+        [53080511, 124, "notIdentified"],
+        [53158613, 125, "notIdentified"],
+        [54981296, 129, "notIdentified"],
+        [53158598, 130, "notIdentified"],
+        [53103545, 130, "notIdentified"],
+        [53080500, 133, "unclear"],
+        [59210968, 134, "unclear"],
+        [53158606, 135, "notIdentified"],
+        [4986492, 137, "notIdentified"],
+        [53080489, 138, "unclear"],
+        [30033285, 140, "notIdentified"],
+        [16640706, 141, "notIdentified"],
+        [16640775, 141, "notIdentified"],
+        [16640230, 141, "notIdentified"],
+        [16638624, 141, "notIdentified"],
+        [16640359, 141, "notIdentified"],
+        [16640773, 141, "notIdentified"],
+        [16639881, 141, "notIdentified"],
+        [16639681, 141, "notIdentified"],
+        [16640626, 141, "notIdentified"],
+        [16638617, 141, "notIdentified"],
+        [16640103, 141, "notIdentified"],
+        [16639683, 141, "notIdentified"],
+        [16639866, 141, "notIdentified"],
+        [16640772, 141, "notIdentified"],
+        [16638622, 141, "notIdentified"],
+        [16638613, 141, "notIdentified"],
+        [16638621, 141, "notIdentified"],
+        [16639357, 141, "notIdentified"],
+        [16640447, 141, "notIdentified"],
+        [16639358, 141, "notIdentified"],
+        [16638618, 141, "notIdentified"],
+        [16640137, 141, "notIdentified"],
+        [16639680, 141, "notIdentified"],
+        [16638619, 141, "notIdentified"],
+        [59066479, 142, "unclear"],
+        [36306688, 150, "notIdentified"],
+        [59163393, 158, "unclear"],
+        [59210942, 158, "unclear"],
+        [53118288, 159, "notIdentified"]
+      ]
+    },
+    "3640038000": {
+      "title": "Дом, где жил санитарный врач И.И. Моллесон",
+      "address": "Батуринская улица, 26",
+      "candidates": [
+        [58933333, 147, "unclear"]
+      ]
+    },
+    "3640040000": {
+      "title": "Дом учителя А.С. Осипова",
+      "address": "Крестьянская улица, 43",
+      "candidates": [
+        [40600645, 122, "notIdentified"],
+        [40600643, 122, "notIdentified"],
+        [40600644, 122, "notIdentified"],
+        [40600647, 122, "notIdentified"],
+        [40600646, 122, "notIdentified"],
+        [40600642, 122, "notIdentified"],
+        [54291270, 127, "unclear"],
+        [54291263, 130, "notIdentified"],
+        [54291235, 130, "notIdentified"],
+        [54291242, 131, "unclear"],
+        [54291285, 132, "notIdentified"],
+        [54291226, 132, "notIdentified"],
+        [54291248, 133, "notIdentified"],
+        [17231178, 145, "notIdentified"],
+        [54291212, 146, "notIdentified"],
+        [54291259, 150, "notIdentified"]
+      ]
+    },
+    "3640043000": {
+      "title": "Усадьба А.В. Шестопаловой",
+      "address": "улица Освобождения Труда, 16, 16А",
+      "candidates": [
+        [28620326, 142, "notIdentified"]
+      ]
+    },
+    "3640043001": {
+      "title": "Жилой дом купчихи А В. Шестопаловой",
+      "address": "улица Освобождения Труда, 16",
+      "candidates": [
+        [28620326, 138, "notIdentified"]
+      ]
+    },
+    "3640043002": {
+      "title": "Флигель",
+      "address": "улица Освобождения Труда, 16А",
+      "candidates": [
+        [28620326, 134, "notIdentified"]
+      ]
+    },
+    "3640047000": {
+      "title": "Жилой дом купца Н.Н. Паньшина",
+      "address": "Кольцовская улица, 62",
+      "candidates": [
+        [53072309, 159, "notIdentified"]
+      ]
+    },
+    "3640048000": {
+      "title": "Завод искусственных фруктовых и минеральных вод",
+      "address": "улица Куколкина, 7а",
+      "candidates": [
+        [127831161, 105, "notIdentified"],
+        [59067460, 118, "notIdentified"],
+        [36525835, 146, "notIdentified"]
+      ]
+    },
+    "3640049000": {
+      "title": "Дом, где жил врач А.Г. Русанов",
+      "address": "проспект Революции, 4а",
+      "candidates": [
+        [141897102, 107, "notIdentified"]
+      ]
+    },
+    "3640054002": {
+      "title": "Корпус управы",
+      "address": "улица Фридриха Энгельса, 31а",
+      "candidates": [
+        [28757460, 47, "notIdentified"],
+        [4738414, 74, "notIdentified"],
+        [54479427, 111, "notIdentified"],
+        [141897149, 118, "notIdentified"],
+        [53118342, 143, "notIdentified"],
+        [54537203, 145, "unclear"],
+        [53118341, 146, "notIdentified"],
+        [53158235, 157, "notIdentified"]
+      ]
+    },
+    "3640076000": {
+      "title": "Здание церковно-приходской школы",
+      "address": "улица Димитрова, 47",
+      "candidates": [
+        [6763038, 109, "visualNoMatch"]
+      ]
+    },
+    "3640086000": {
+      "title": "Жилой дом рабочих авиационного завода",
+      "address": "улица Циолковского, 15",
+      "candidates": [
+        [5635355, 91, "notIdentified"],
+        [5635186, 91, "notIdentified"],
+        [5635156, 91, "notIdentified"],
+        [5635287, 91, "notIdentified"],
+        [5635223, 91, "notIdentified"],
+        [5635202, 91, "notIdentified"],
+        [5635125, 91, "notIdentified"],
+        [5635335, 91, "notIdentified"],
+        [5635078, 91, "notIdentified"],
+        [5635318, 91, "notIdentified"],
+        [2580615, 113, "notIdentified"]
+      ]
+    },
+    "3640112000": {
+      "title": "Жилой дом ОГПУ",
+      "address": "улица Володарского, 70",
+      "candidates": [
+        [4734152, 35, "visualNoMatch"],
+        [53303487, 66, "visualNoMatch"],
+        [53303491, 69, "visualNoMatch"],
+        [126582406, 86, "visualNoMatch"],
+        [56647169, 88, "visualNoMatch"],
+        [179306502, 94, "visualNoMatch"],
+        [6896925, 94, "notIdentified"],
+        [4717997, 106, "notIdentified"],
+        [58968598, 109, "notIdentified"],
+        [58968618, 109, "unclear"],
+        [58968605, 112, "unclear"],
+        [4717966, 125, "notIdentified"],
+        [79012934, 128, "notIdentified"],
+        [156102526, 130, "visualNoMatch"],
+        [6618429, 135, "notIdentified"],
+        [54980874, 138, "visualNoMatch"],
+        [141897182, 141, "visualNoMatch"],
+        [36479084, 141, "notIdentified"],
+        [58968666, 147, "unclear"],
+        [53190506, 147, "notIdentified"],
+        [53303568, 152, "notIdentified"]
+      ]
+    },
+    "3640129000": {
+      "title": "Место, где находилось здание Воронежского кадетского корпуса",
+      "address": "улица Феоктистова, 4",
+      "candidates": [
+        [141784274, 68, "notIdentified"],
+        [141784119, 93, "notIdentified"],
+        [141776969, 93, "notIdentified"],
+        [141934959, 119, "unclear"],
+        [127149655, 123, "notIdentified"],
+        [127148615, 132, "notIdentified"],
+        [115921272, 135, "notIdentified"],
+        [52791085, 143, "notIdentified"],
+        [52791031, 146, "notIdentified"],
+        [52797364, 148, "notIdentified"],
+        [54217135, 149, "notIdentified"],
+        [115921303, 150, "notIdentified"],
+        [52791067, 151, "notIdentified"],
+        [53103616, 151, "notIdentified"],
+        [7105693, 152, "notIdentified"],
+        [52791100, 154, "notIdentified"],
+        [52791059, 156, "notIdentified"],
+        [54485039, 157, "notIdentified"],
+        [59067263, 158, "unclear"]
+      ]
+    },
+    "3640130000": {
+      "title": "Место, где находилось здание «Свободного театра» (позднее «Театра вольных мастеров» и «Молодого театра»)",
+      "address": "улица Комиссаржевской, 7",
+      "candidates": [
+        [28757198, 40, "notIdentified"],
+        [4645679, 115, "notIdentified"],
+        [36479353, 125, "notIdentified"],
+        [54479427, 132, "notIdentified"],
+        [36479369, 154, "notIdentified"]
+      ]
+    }
+  },
+  "retry": [
+    "3640059000"
+  ]
+}

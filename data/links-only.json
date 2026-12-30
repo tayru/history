@@ -1,4 +1,88 @@
 {
+  "images/3632647000.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:CEy_-DhGdwM.jpg",
+    "reason": "Копанки. На снимке видна скульптура солдата. Права на скульптуру требуют отдельной проверки.",
+    "checked": "2026-12-26T12:30:36Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=842704561",
+    "originalSha1": "0dbaf2c682477522284fb63cf86a8756803d933f",
+    "copySha256": "d062de5153715a7343a29b73d2fc3039fe5ce75757684da30081273d33e5e03a",
+    "evidence": {
+      "file": "images/3632647000.jpg",
+      "checked": "2026-12-26T12:30:36Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=842704561",
+      "originalSha1": "0dbaf2c682477522284fb63cf86a8756803d933f",
+      "sourceTitle": "CEy -DhGdwM",
+      "license": "CC BY-SA 4.0",
+      "artist": "Александр Ховансков",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "2a8821ed3460049d591f8559bbf70ed7095febb1ba3f4bff3ba18188346550be"
+    }
+  },
+  "collection/110223603.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:FbulNRCMh3I.jpg",
+    "reason": "Копанки. На снимке видна скульптура солдата. Права на скульптуру требуют отдельной проверки.",
+    "checked": "2026-12-26T12:27:13Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1250122154",
+    "originalSha1": "8c2c6f7ca0115e8f17e6ea5ca5c27539b8a99f32",
+    "copySha256": "c2eea734af2aece3393c8fbf37976b867f646750b345fba469fe4171aafdbad0",
+    "evidence": {
+      "file": "collection/110223603.jpg",
+      "checked": "2026-12-26T12:27:13Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1250122154",
+      "originalSha1": "8c2c6f7ca0115e8f17e6ea5ca5c27539b8a99f32",
+      "sourceTitle": "FbulNRCMh3I",
+      "license": "CC BY-SA 4.0",
+      "artist": "Александр Ховансков",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "e45791a11ae8360d72272c4776d3fb59a182342f0c7e4c92823e3edeedbd2bb0"
+    }
+  },
+  "collection/110223604.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:DlUahJibdw8.jpg",
+    "reason": "Копанки. На снимке видна скульптура солдата. Права на скульптуру требуют отдельной проверки.",
+    "checked": "2026-12-26T12:27:13Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158014689",
+    "originalSha1": "18ef825020bdb1bdd03b512ae63e1d9165e162bd",
+    "copySha256": "b9bd22810f35fa46373ffd34f8978f6f5aa812b79fc16c221c34999fea43de36",
+    "evidence": {
+      "file": "collection/110223604.jpg",
+      "checked": "2026-12-26T12:27:13Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1158014689",
+      "originalSha1": "18ef825020bdb1bdd03b512ae63e1d9165e162bd",
+      "sourceTitle": "DlUahJibdw8",
+      "license": "CC BY-SA 4.0",
+      "artist": "Александр Ховансков",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "85fbc0a6f428cc9f19938c53e4017eda4f67903798fdfbf5d8a89a9688acf098"
+    }
+  },
+  "collection/110223606.jpg": {
+    "url": "https://commons.wikimedia.org/wiki/File:OaAHSEKLE_4.jpg",
+    "reason": "Копанки. На снимке видна скульптура солдата. Права на скульптуру требуют отдельной проверки.",
+    "checked": "2026-12-26T12:27:13Z",
+    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1079072001",
+    "originalSha1": "e5c888d3edc1f62e91f6943031c54dbb9dac8556",
+    "copySha256": "1a1bdd79c336f11646e0ba7bf90cf63dcc0bd4805e488857f6b7e922c0a033dd",
+    "evidence": {
+      "file": "collection/110223606.jpg",
+      "checked": "2026-12-26T12:27:13Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1079072001",
+      "originalSha1": "e5c888d3edc1f62e91f6943031c54dbb9dac8556",
+      "sourceTitle": "OaAHSEKLE 4",
+      "license": "CC BY-SA 4.0",
+      "artist": "Александр Ховансков",
+      "note": "",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "45097e8041b64f895b1e0edadc181241cb5e5dab5c78192020d8305b33024a50"
+    }
+  },
   "22.jpg": {
     "url": "https://commons.wikimedia.org/wiki/File:Voronezh_lenin_sq_1943.jpg",
     "reason": "Снимок 1943 года. Автор неизвестен, ссылка ведёт в каталог изображений кинотеатра. Нет подтверждения права загрузившего выбрать CC."
@@ -531,15 +615,6 @@
     "revision": "https://commons.wikimedia.org/w/index.php?oldid=1154362008",
     "originalSha1": "457ab854016e3b14d81df838d985c96db195153d",
     "copySha256": "5723dccca0f4b721f75fa33c320d6d76aefef013a1d7d548354b2c2a84550103"
-  },
-  "images/3600357000.jpg": {
-    "url": "https://commons.wikimedia.org/wiki/File:Beryozovka_chirch.jpg",
-    "reason": "На странице файла указана необходимость проверки переноса между проектами. До уточнения оставлена ссылка.",
-    "warning": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
-    "checked": "2026-12-19T15:55:20Z",
-    "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
-    "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
-    "copySha256": "f275e85c16309d8cac9bcd39b09ebd3022a00ffe51c6d7092625f49563452f34"
   },
   "images/3630253000.jpg": {
     "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D1%83_%D0%92%D0%9C%D0%97.JPG",

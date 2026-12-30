@@ -1,4 +1,6 @@
 import { hasPhotoSource } from './photoSources.mjs';
+import { FormerLocality, FormerSymbol, FormerMedia, FormerSources } from './FormerLocality';
+import { formerKey } from './voronezhView.mjs';
 import { PhotoComparison } from './ComparisonSlider';
 import { tryNextImage } from './commonsThumbs.mjs';
 import { dateLabel } from './dateMeaning.mjs';
@@ -115,7 +117,9 @@ function recordLocation(o, intro, national) {
 }
 
 function formerLabel(row, multiple, locality) {
-  if (row.kind === 'Исторический адрес') return row.kind;
+  if (row.documentVariant) return 'Название в документе';
+  if (row.kind === 'Исторический адрес' || row.kind === 'Местное название') return row.kind;
+  if (row.kind === 'Местность') return 'Историческая местность';
   if (locality) return 'Прежнее название населённого пункта';
   if (row.kind === 'Участок улицы') return 'Прежнее название участка · ' + row.after;
   if (multiple || row.scope === 'section') return 'Прежнее название · ' + row.after;
@@ -179,6 +183,7 @@ export function Row({
   atlas = false,
   history = false,
   onDetail,
+  onFormer,
   onPin,
   preview,
   rightsFlag,
@@ -364,11 +369,15 @@ export function Row({
   return (
     <article className="rgEntry renameEntry">
       <small>
+        {x.locationHint && <FormerSymbol kind={x.kind} />}
         {[x.date, x.localType || x.kind, areaLabel(x.area), x.scope !== 'locality' && x.place !== x.area && x.place].filter(Boolean).join(' · ')}
       </small>
-      <h3>{[x.before, x.after].filter(Boolean).join(' → ')}</h3>
+      <h3>{x.documentVariant ? x.after + ' · ' + x.before : [x.before, x.after].filter(Boolean).join(' → ')}</h3>
       {x.aliases?.length > 0 && <p>Другие названия · {x.aliases.join(' · ')}</p>}
       {x.note && <p>{x.note}</p>}
+      {x.story && <p>{x.story}</p>}
+      <FormerMedia row={x} compact />
+      {x.locationHint && <FormerLocality key={formerKey(x)} row={x} onMap={onFormer && (() => onFormer(x))} />}
       {linked?.size > 0 && (
         <div className="rgActions">
           <button
@@ -391,7 +400,7 @@ export function Row({
             </button>
           </div>
         )}
-      <Refs items={x.sources} />
+      <FormerSources row={x} />
     </article>
   );
 }
@@ -791,7 +800,8 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
   const [article, retryArticle] = useArticle(o.article);
   const own = o.views.filter((v) => !inPair(v.src));
   const exhibitImages = (o.exhibits || []).map((item) => item.image);
-  const remaining = [...own, ...o.contextPhotos, ...exhibitImages];
+  const burialImages = (o.burials || []).map((item) => item.image);
+  const remaining = [...own, ...o.contextPhotos, ...exhibitImages, ...burialImages];
   const otherPast = o.pastIds.filter((cid) => {
     if (personal[cid]) return !inPair(personal[cid]);
     return !o.imperialPhotos?.some(({ url }) => url === 'https://pastvu.com/p/' + cid);
@@ -1059,7 +1069,7 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   date={cover.date || cover.frame?.[2]}
                   url={cover.url}
                 />
-                {((cover.src === img && o.imageCaption) || cover.part || (cover.url?.startsWith('https://vrn-heritage.ru/') && cover.title !== o.title)) && cover.title && (
+                {(cover.showCaption || (cover.src === img && o.imageCaption) || cover.part || (cover.url?.startsWith('https://vrn-heritage.ru/') && cover.title !== o.title)) && cover.title && (
                   <p className="hsource">{cover.title}</p>
                 )}
                 <PhotoNote item={cover} />
@@ -1183,12 +1193,31 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   {o.story.sources?.map(({ url, label }) => (
                     <Fragment key={url}> · <Link url={url}>{label}</Link></Fragment>
                   ))}
-                  {o.story.photoReport && (
+                  {o.story.photoReport && o.story.photoReport.url !== o.story.url && (
                     <> · <Link url={o.story.photoReport.url}>{o.story.photoReport.label}</Link></>
                   )}
                 </p>
               </div>
             )}
+            {o.burials?.map(({ id, name, title, year, dating, story, image }) => (
+              <details key={id} className="burialNote">
+                <summary>{name}</summary>
+                <div className="exhibitBody">
+                  <button type="button" onClick={() => open(image.src)} aria-label={'Увеличить фото · ' + title}>
+                    <img loading="lazy" decoding="async" src={image.src} alt={title} />
+                  </button>
+                  <div>
+                    <strong>{dating?.note || 'Год захоронения · ' + year}</strong>
+                    <p>{story.text}</p>
+                  </div>
+                </div>
+                <p className="hsource">
+                  <PhotoCredit credit={[image.author, image.license, image.terms]} url={image.url} date={image.date} />
+                  {' · '}<Link url={story.url}>{story.source}</Link>
+                  {dating?.url && dating.url !== story.url && <> · <Link url={dating.url}>Датировка</Link></>}
+                </p>
+              </details>
+            ))}
             {o.exhibits?.map((e) => (
               <section key={e.id} className="museumExhibit">
                 <h3>{e.title}</h3>
@@ -1306,6 +1335,9 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
                   </p>
                 </>
               )}
+              {burialImages.length > 0 && (
+                <Collection open={open} items={burialImages} heading="Захоронения" />
+              )}
               {exhibitImages.length > 0 && (
                 <Collection open={open} items={exhibitImages} heading="Экспонаты музея" />
               )}
@@ -1395,6 +1427,9 @@ export function Record({ id, snapshot, sequence, activeEra, national, onLocate, 
               </div>
             )}
 
+            {o.addressSource && !o.addressSource.formatOnly && (
+              <p className="hsource"><Link url={o.addressSource.url}>Источник адреса</Link> · {o.addressSource.note}</p>
+            )}
             {o.registryAddress && <p className="hsource">Адрес по ЕГРОКН</p>}
             {o.governmentAddress && (
               <p className="hsource">

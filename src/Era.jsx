@@ -89,7 +89,7 @@ export function RecordDates({ o, large = false, periods = recordPeriods(o) }) {
     : large && o.laterDate ? [...periods, o.laterDate] : periods;
   const info = periods.length === 1 && dateLabel(o);
   return items.map(({ date, era, label }, i) => {
-    const event = separate && phaseLabel(o, date);
+    const event = (separate || (large && o.laterDate && !label)) && phaseLabel(o, date);
     const prefix = label || (i === 0 && info?.label);
     return (
       <span className="datedEra" key={i}>

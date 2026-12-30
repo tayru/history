@@ -1,4 +1,4 @@
-import { recordPhotos } from './src/sharedHouses.mjs';
+import { correctShopPhoto, recordPhotos } from './src/sharedHouses.mjs';
 import { archiveCredit } from './src/photoCredits.mjs';
 import { checkCredit } from './public-rights.mjs';
 import { municipalPhotos } from './municipal-photos.mjs';
@@ -12,8 +12,9 @@ export function inventory(load) {
   const linked = data('links-only');
   const { catalog: region, library } = data('region');
   const regionalIds = new Set(region.map((o) => o.id));
-  const items = [...data('history').catalog, ...region];
+  const items = [...data('history').catalog, ...region].map(o => ({ ...o }));
   const catalog = new Map(items.map((o) => [o.id, o]));
+  correctShopPhoto(catalog);
   const credits = data('photos'),
     sup = data('supplement'),
     index = data('image-index'),
@@ -53,6 +54,7 @@ export function inventory(load) {
     const record = photos.get(file) || {
       file,
       ids: new Set(),
+      directIds: new Set(),
       url,
       author,
       license,
@@ -63,6 +65,7 @@ export function inventory(load) {
     assert.equal(record.url, url, file);
     assert.deepEqual([record.author, record.license, record.terms], [author, license, terms], file);
     if (id) record.ids.add(id);
+    if (direct && id) record.directIds.add(id);
     if (direct && id && mode === 'В атласе') {
       local.add(id);
       if (url.startsWith(wiki)) commons.add(id);
@@ -86,7 +89,7 @@ export function inventory(load) {
         terms,
         undefined,
         title,
-        research.contextImages?.[obj.id]?.image !== n
+        research.contextImages?.[obj.id]?.image !== n && research.rejectedPhotoMatches?.[obj.id]?.image !== n
       );
     }
     for (const v of recordPhotos(collection, o.id))
@@ -99,7 +102,7 @@ export function inventory(load) {
         v.terms,
         undefined,
         v.title,
-        !v.context
+        !v.context && !research.rejectedPhotoMatches?.[o.id]?.files.includes(v.file)
       );
   }
   for (const [id, list] of Object.entries(additions))
@@ -196,6 +199,19 @@ export function inventory(load) {
     assert.ok(!originals.has(p.sha256), p.source);
     originals.add(p.sha256);
     attach(p.place, entry, p);
+    // Two churches named in the description of the same ensemble (inspection 4548).
+    // Reuse only the verified exterior views, retaining each building's credit.
+    if (entry.id === '224977' || entry.id === '224975') {
+      const old = entry.id === '224977';
+      const ensemble = catalog.get('3630574000');
+      assert.deepEqual([ensemble.reg, ensemble.town, ensemble.address],
+        ['361520333440005', 'Переволочное', 'улица Калинина, 1а']);
+      assert.equal(p.place, old ? '3600000487' : '3600000488');
+      assert.equal(p.sha256, old
+        ? 'd752e1a4fc50643b4be03fca231b2c81d82ba348c23bd908a0f37d5814be006f'
+        : 'ab14834d5a703ed77a6a08e8fdfffbba977f453cd70f02382d39a2efd3df4d83');
+      attach(ensemble.id, entry, p);
+    }
     // Both facades are in one photograph. The corner bank and the house across the
     // gateway share a registry number, so it cannot identify either on its own.
     // https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4092

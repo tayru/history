@@ -79,6 +79,21 @@ export function oldNamesIndex(rows) {
 const townKey = (area, town) => area + '/' + clean(town);
 const noType = (s) => s.replace(/^(?:город|село|пос[её]лок|хутор|деревня|слобода) /i, '');
 
+// Current postal and catalogue spellings, not historical renames. Never apply
+// these substitutions to a query globally (Новая Усмань also has 20 лет ВЛКСМ).
+const addressForms = new Map();
+for (const [area, town, ...forms] of [
+  ['Воронеж', 'Воронеж', 'улица 20 лет ВЛКСМ', 'улица 20-летия ВЛКСМ'],
+  ['Воронеж', 'Воронеж', 'улица Освобождения Труда', 'улица Освобождение труда'],
+  ['Воронеж', 'Воронеж', 'Мало-Терновая улица', 'Малая Терновая улица'],
+  ['Воронеж', 'Воронеж', 'Севастьяновский съезд', 'Севостьяновский съезд',
+    'улица Севастьяновский съезд', 'улица Севостьяновский съезд'],
+  ['Острогожский', 'Острогожск', 'бульвар Крамского', 'улица Крамского'],
+]) {
+  const keys = forms.map((name) => streetKey(clean(name))[0]);
+  for (const key of keys) addressForms.set(townKey(area, town) + '/' + key, keys);
+}
+
 // The regional catalogue has town names but does not disambiguate e.g. the city
 // and the village of Liski. Keep their histories on the typed locality records.
 export function localityIndex(local, renames) {
@@ -144,7 +159,9 @@ export function addressIndex(catalog, renames, city, older) {
       continue;
     }
     if (x.scope === 'street' || (x.scope === 'section' && x.only?.length)) {
-      const key = townKey(x.area, x.place) + '/' + streetKey(clean(x.after))[0];
+      const prefix = townKey(x.area, x.place) + '/';
+      const name = streetKey(clean(x.after))[0];
+      const key = prefix + (addressForms.get(prefix + name)?.[0] || name);
       if (!regional.has(key)) regional.set(key, []);
       regional.get(key).push(x);
       prefixes.add(clean(x.place));
@@ -173,18 +190,37 @@ export function addressIndex(catalog, renames, city, older) {
       }
     }
     if (!o.address) continue;
+    if (o.town) prefixes.add(clean(o.town));
+    const urban = o.area === city;
+    const prefix = urban || o.town ? townKey(o.area || o.district, o.town || city) + '/' : null;
     let names = [];
-    for (const part of o.address.split(/[,;]|\s+\/\s+/)) {
+    // Keep the main number, never reuse numbers from a note or an uncertain
+    // parenthetical variant. A second full address is parsed separately below.
+    let address = o.address.replace(
+      /([,;]\s*\d{1,3}[а-я]?)\s*\((?:(?:на площади |лит\. )[^()]+|площадь [^(),]+|\d{1,3}[а-я]?)\)\s*$/i,
+      '$1'
+    );
+    // A corner building can have a second complete address in parentheses.
+    // Split only typed streets so catalogue notes can't create house numbers.
+    address = address.replace(/([,;]\s*\d{1,3}[а-я]?)\s*\(([^()]+),\s*([^(),]+)\)$/i,
+      (whole, first, street, second) =>
+        types.test(clean(street)) && house.test(clean(second))
+          ? first + '; ' + street + ', ' + second : whole
+    );
+    for (const part of address.split(/[,;]|\s+\/\s+/)) {
       const text = clean(part);
       if (!text) continue;
       if (!house.test(text)) {
         names = streetKey(text);
-        if (o.area === city || o.town) {
-          const urban = o.area === city;
-          const scoped = regional
-            .get(townKey(o.area || o.district, urban ? city : o.town) + '/' + names[0])
+        if (prefix) {
+          const forms = addressForms.get(prefix + names[0]);
+          if (forms) {
+            o.addressVariants = [o.addressVariants, ...forms].filter(Boolean).join(' ');
+            names = [...new Set(forms.flatMap(streetKey))];
+          }
+          const scoped = regional.get(prefix + names[0])
             ?.filter((row) => !row.only || row.only.includes(o.id));
-          const legacy = urban && older?.(text, o.lat, o.lon);
+          const legacy = urban && older?.(forms?.[0] || text, o.lat, o.lon);
           const verified = legacy?.length ? [...legacy, ...(scoped || [])] : scoped;
           const aliases =
             verified?.flatMap((x) => [x.before, ...(x.aliases || [])]) ??
@@ -222,10 +258,11 @@ export function addressIndex(catalog, renames, city, older) {
     const houses = streets.get(key);
     // Historical numbers can differ from modern ones. Resolve conflicts within each town.
     if (exact) {
-      const covered = new Set([...exact].map((o) => clean(o.town || city)));
+      const location = (o) => townKey(o.area || o.district, o.town || city);
+      const covered = new Set([...exact].map(location));
       const results = new Set(exact);
       for (const o of houses?.get(number) || []) {
-        if (!covered.has(clean(o.town || city))) results.add(o);
+        if (!covered.has(location(o))) results.add(o);
       }
       return town ? new Set([...results].filter((o) => clean(o.town || city) === town)) : results;
     }

@@ -39,6 +39,12 @@ test('Парк усадьбы отличен от больничного, в Т�
   const park = coordinates['3630369004'];
   const hospitalPark = coordinates['3630367008'] || catalog.get('3630367008');
   assert.equal(park.url, 'https://www.openstreetmap.org/way/948651922');
+  const reviewed = read('research').reviewedCoordinates['3630369004'];
+  assert.equal(reviewed.reg, '361620568990055');
+  assert.equal(catalog.get('3630369004').title, 'Парк');
+  assert.equal(reviewed.url, park.url + '/history/10');
+  assert.deepEqual([reviewed.lat, reviewed.lon], [park.lat, park.lon]);
+  assert.match(reviewed.note, /внутри парка/);
   assert.ok(park.lat - hospitalPark.lat > 0.003 && park.lat - hospitalPark.lat < 0.006);
   const site = coordinates['3600000656'];
   assert.equal(catalog.get('3600000656').lost, true);

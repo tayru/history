@@ -13,6 +13,7 @@ import { regionalMedia } from './regional-media.mjs';
 import { transportJSON } from './transport.mjs';
 import { permissionsFor } from './regional-access.mjs';
 import { atlasRoot, readingPages, voronezhRoot } from './pages.mjs';
+import { nekrasovSection } from './src/battleGeography.mjs';
 import { streetLines } from './src/streetLines.mjs';
 import { dirname } from 'node:path';
 import { inventory, publicCredits, digest } from './media-inventory.mjs';
@@ -42,6 +43,29 @@ const data = Object.fromEntries(
     'past-extra',
   ].map((k) => [k, json(k)])
 );
+// Keep these short street traces available even when the map uses overview tiles.
+const battleNames = [
+  'ул. 8 Марта', 'ул. Ленина', 'ул. Коммунаров', 'ул. Комиссаржевской',
+  'Никитинская улица', 'просп. Революции', 'ул. Карла Маркса', 'ул. Софьи Перовской',
+  'ул. Льва Толстого', 'Гродненская улица', 'ул. Веры Фигнер', 'ул. Одоевского',
+  'Невский переулок', 'ул. Чехова', 'ул. Чапаева',
+  'Плехановская улица', 'ул. 20-летия Октября', 'ул. Сакко и Ванцетти',
+  'ул. Степана Разина', 'Большая Чернавская улица', 'ул. Помяловского',
+];
+data.geo.battleStreets = Object.fromEntries(battleNames.map(name => {
+  const traces = data.geo.labels.filter(row => row[0] === name).map(row => row[2]);
+  if (!traces.length) throw Error('Нет улицы для военной хроники: ' + name);
+  return [name, traces];
+}));
+data.geo.nekrasovSection = nekrasovSection(data.geo.labels);
+const metro = json('metro');
+// Restrict the trace to the Rossosh tile. Voronezh also has a street with this name.
+const rossoshStreet = metro['15,106'].labels.filter(([name]) => name === 'ул. Карла Либкнехта');
+if (rossoshStreet.length !== 1) throw Error('Проверьте участок улицы Карла Либкнехта в Россоши');
+data.geo.battleStreets.rossoshLiebknecht = [rossoshStreet[0][2]];
+data.geo.battleStreets.rossoshFebruary = ['16,106', '16,107', '17,106', '17,107']
+  .flatMap(key => metro[key].labels.filter(([name]) => name === 'Февральская улица').map(row => row[2]));
+if (!data.geo.battleStreets.rossoshFebruary.length) throw Error('Нет Февральской улицы в Россоши');
 data.geo.streetGeometry = json('street-geometry');
 data.geo.streetLines = streetLines(json('old-streets'), [
   ...data.geo.labels,
@@ -49,7 +73,7 @@ data.geo.streetLines = streetLines(json('old-streets'), [
 ]);
 // Separate compressed blocks keep the atlas offline while decoding only the current viewport.
 data.geo.blocks = Object.fromEntries(
-  Object.entries({ ...json('metro'), ...json('area') }).map(([key, tile]) => [
+  Object.entries({ ...metro, ...json('area') }).map(([key, tile]) => [
     key,
     deflateRawSync(JSON.stringify(tile)).toString('base64'),
   ])
@@ -186,6 +210,19 @@ const municipalIds = new Set();
 data.images = Object.fromEntries(
   Object.entries(index).map(([name, id]) => [name, image('images/' + id)])
 );
+// An ensemble and one of its buildings can have the same photo. Only share
+// the asset when its bytes match, retaining each caption and credit.
+if (web) {
+  const imagePaths = new Map(Object.values(data.images).map(path => [reviewed.get(path).hash, path]));
+  for (const album of Object.values(data.research.additions)) {
+    for (const photo of album) {
+      const embedded = /^data:image\/(?:jpeg|png);base64,(.+)$/.exec(photo.src);
+      if (!embedded) continue;
+      const path = imagePaths.get(digest(Buffer.from(embedded[1], 'base64')));
+      if (path) photo.src = path;
+    }
+  }
+}
 function publishLocalPhoto({ id, file, bytes, p }) {
   if (web || local) {
     const url = (local ? 'atlas-files/' : '') + file;
@@ -638,7 +675,7 @@ if (web) {
       id: o.id,
       reg: o.reg,
       story: data.research.stories[o.id],
-      items: bridgePhotos(o, data.collection, data.images),
+      items: bridgePhotos(o, data.collection, data.images, data.research.research.rejectedPhotoMatches?.[o.id]),
     }));
   const {
     walkPreview,

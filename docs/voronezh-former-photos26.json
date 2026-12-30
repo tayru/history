@@ -1,0 +1,1166 @@
+{
+  "checkedAt": "2026-12-30T08:02:35.076Z",
+  "scope": "data/region.json · renames с locationHint, Воронеж и область",
+  "count": {
+    "locationHints": 265,
+    "eligibleSettlements": 18,
+    "eligiblePhotos": 22,
+    "excludedPhotos": 6,
+    "distinctFiles": 28,
+    "allMatchedSettlements": 23
+  },
+  "roles": {
+    "landmark": "Современный снимок документированного ориентира. Не панорама исторического поселения.",
+    "archiveContext": "Старый снимок станции. Не использовать как вид современного здания вокзала или снимок посёлка под более поздним названием.",
+    "review": "Не публиковать автоматически. Требуется дополнительная проверка привязки или прав на изображённый объект."
+  },
+  "method": "Сверены название поселения, историческая справка, адрес и местный ориентир. Просмотрены снимки, проверены SHA-256 по CREDITS.csv, автор и версия лицензии по source-audit.json и через API Викисклада, SHA-1 оригиналов. Расстояния приведены до точки объекта, а не до камеры. Совпадение только по расстоянию исключено.",
+  "usage": "Привязка по area, before, eventDate и locationUrl. В подпись выводить caption, год фотографии, автора, ссылку url, лицензию и terms. Не переносить дату присоединения на фотографию. При изменении изображения указать правки. Использовать уже имеющийся file. Поле original служит для проверки.",
+  "matches": [
+    {
+      "area": "Воронеж",
+      "before": "слобода Чижовка",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1929",
+      "locationUrl": "https://www.openstreetmap.org/node/2912553416",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · пригородные слободы",
+          "https://vrnency.ru/vol-1/ve-1-p/a-00232-p"
+        ],
+        [
+          "ВГТУ · археологические исследования территории Чижовки, с. 90–91",
+          "https://cchgeu.ru/upload/science/nauchnye-izdaniya/voprosy-upravleniya-nedvizhimostyu-zemleustroystva-i-geodezii/%E2%84%96%201%202022%20%D0%92%D0%BE%D0%BF%D1%80%D0%A3%D0%9D%D0%97%D0%B8%D0%93.pdf#page=92"
+        ]
+      ],
+      "id": "3630234011",
+      "object": "Здание казармы",
+      "address": "Краснознамённая улица, 101",
+      "distanceToHintMetres": 1370,
+      "caption": "Чижовские казармы, Краснознамённая улица, 101",
+      "reason": "В справке о Чижовских казармах корпус на Краснознамённой связан с военным городком на Чижовке.",
+      "role": "landmark",
+      "objectSource": "https://riavrn.ru/news/vsem-ponyatno-eto-ne-oshibka-chizhovskie-kazarmy-v-voronezhe-okazalis-pod-ugrozoy-snosa/",
+      "file": "images/3630234011.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B0%D1%80%D0%BC%D1%8B._%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B7%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%2C_101.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "8cba339fead45c5166b9492640e349ac780fd846d18013a5a3aeee4213a1f37f",
+      "originalSha1": "6fb16cb969dffacb29ec6bad8dfaf2e5633073cc",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246623351",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BA%D0%B0%D0%B7%D0%B0%D1%80%D0%BC%D1%8B._%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B7%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%2C_101.JPG",
+      "pageId": 43819074,
+      "originalDate": "2015-09-28",
+      "commonsTitle": "File:Здание казармы. улица Краснознаменная, 101.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "слобода Чижовка",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1929",
+      "locationUrl": "https://www.openstreetmap.org/node/2912553416",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · пригородные слободы",
+          "https://vrnency.ru/vol-1/ve-1-p/a-00232-p"
+        ],
+        [
+          "ВГТУ · археологические исследования территории Чижовки, с. 90–91",
+          "https://cchgeu.ru/upload/science/nauchnye-izdaniya/voprosy-upravleniya-nedvizhimostyu-zemleustroystva-i-geodezii/%E2%84%96%201%202022%20%D0%92%D0%BE%D0%BF%D1%80%D0%A3%D0%9D%D0%97%D0%B8%D0%93.pdf#page=92"
+        ]
+      ],
+      "id": "3640062000",
+      "object": "Чижовская земская больница",
+      "address": "улица 20-летия Октября, 82",
+      "distanceToHintMetres": 1732,
+      "caption": "Здание Чижовской земской больницы",
+      "reason": "Историческое название сохранилось в названии больницы. Снимок показывает состояние здания в 2018 году.",
+      "role": "landmark",
+      "objectSource": "https://vif-vrn.ru/viewtopic.php?t=286",
+      "file": "images/3640062000.jpg",
+      "author": "Kate Grobo",
+      "date": "2018",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B8%D0%B6%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%2C_%D0%B3._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "003a49939d0c48789493077138d1c610eceae687bc8be36dd5600f12f75abfb8",
+      "originalSha1": "8355e4672f94e64883f5d1cc5a7a70455da9e900",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=708376370",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/%D0%A7%D0%B8%D0%B6%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%2C_%D0%B3._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6.jpg",
+      "pageId": 72836516,
+      "originalDate": "2018-09-07",
+      "commonsTitle": "File:Чижовская земская больница, г. Воронеж.jpg"
+    },
+    {
+      "area": "Бобровский",
+      "before": "село Азовка",
+      "after": "город Бобров",
+      "kind": "Присоединение",
+      "eventDate": "10 марта 1977",
+      "locationUrl": "https://www.openstreetmap.org/node/2752318567",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Азовка",
+          "https://vrnency.ru/vol-1/ve-1-a/a-00090-a"
+        ],
+        [
+          "С. А. Попов · решения № 143 и № 772, с. 5 PDF",
+          "https://www.gramota.net/article/phil20240626/pdf#page=5"
+        ],
+        [
+          "Архивная служба области · документы Азовского сельсовета, фонд 706",
+          "https://www.arsvo.ru/arhivnye_uchrezhdeniya/kuvo_gaopi_vo/nauchnospravochnyj_apparat/spisok-fondov-gaopi-vo/"
+        ]
+      ],
+      "id": "3600000494",
+      "object": "Покровская церковь",
+      "address": "слобода Азовка",
+      "distanceToHintMetres": 1030,
+      "caption": "Покровская церковь в Азовке, Бобров",
+      "reason": "В адресе храма прямо указана слобода Азовка. В областном каталоге указаны храм и его расположение на склоне.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3892",
+      "file": "collection/53716981.jpg",
+      "author": "Igor Togidnyy",
+      "date": "2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Abandoned_church_-_panoramio_(1).jpg",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0",
+      "sha256": "0e8bc791a0de8b3987a10cde1de3a6f54e25abd0d63886748b9666cdc89d34c2",
+      "originalSha1": "e3a79c04311d54f9606b42e798d48c2c67ef4ec6",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=779551179",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Abandoned_church_-_panoramio_%281%29.jpg",
+      "pageId": 53716981,
+      "originalDate": "2011-07-15",
+      "commonsTitle": "File:Abandoned church - panoramio (1).jpg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Отрожки",
+      "after": "посёлок Отрожка",
+      "kind": "Присоединение",
+      "eventDate": "1934",
+      "locationUrl": "https://www.openstreetmap.org/way/53023624",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Отрожка",
+          "https://vrnency.ru/vol-1/ve-1-o/a-00070-o"
+        ]
+      ],
+      "id": "3600083000",
+      "object": "Казанская церковь",
+      "address": "улица Суворова, 79",
+      "distanceToHintMetres": 5,
+      "caption": "Казанская церковь на улице Суворова, 79. Вид с воздуха",
+      "reason": "Храм указан ориентиром села Отрожки. Одноимённый железнодорожный посёлок находился севернее.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3202",
+      "file": "collection/43868607.jpg",
+      "author": "Insider",
+      "date": "2013",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D1%81_%D0%B2%D0%B5%D1%80%D1%82%D0%BE%D0%BB%D1%91%D1%82%D0%B0.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "672d8871b00b657646ca684a185e59882c59b3035b1953108d7aa88e65fdb70c",
+      "originalSha1": "783a3989571501355cdc9e1abcd0331ee63ca034",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1289486302",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D1%81_%D0%B2%D0%B5%D1%80%D1%82%D0%BE%D0%BB%D1%91%D1%82%D0%B0.JPG",
+      "pageId": 43868607,
+      "originalDate": "2013-10-24",
+      "commonsTitle": "File:Ансамбль Казанской церкви с вертолёта.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "посёлок Толши",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/3727498092",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630011000",
+      "object": "Спасо-Преображенский Толшевский монастырь",
+      "address": "Толши, улица Центральная Усадьба",
+      "distanceToHintMetres": 291,
+      "caption": "Спасо-Преображенский Толшевский монастырь",
+      "reason": "В адресе ансамбля указаны Толши и улица Центральная Усадьба.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3214",
+      "file": "collection/51037846.jpg",
+      "author": "Елена Ч.",
+      "date": "2012",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D0%BB%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "8a45c848082f4e6f1acc7e209bcc292c4fdd86a2895918ddb9b396a194a42bfb",
+      "originalSha1": "4fb733c768528ca8275970916a14bec839f255a7",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1249616870",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/66/%D0%A2%D0%BE%D0%BB%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C.jpg",
+      "pageId": 51037846,
+      "originalDate": "2012-09-09",
+      "commonsTitle": "File:Толшевский монастырь.jpg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "рабочий посёлок Краснолесный",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/336140449",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630012000",
+      "object": "Железнодорожный вокзал станции «Графская»",
+      "address": "Краснолесный, Нежинская улица",
+      "distanceToHintMetres": 327,
+      "caption": "Здание вокзала станции Графская",
+      "reason": "Адрес вокзала в Краснолесном на Нежинской улице.",
+      "role": "landmark",
+      "objectSource": "https://vrn-6.ucoz.ru/index/stancija_grafskaja/0-63",
+      "file": "images/3630012000.jpg",
+      "author": "TvVoronezh",
+      "date": "2017",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%93%D1%80%D0%B0%D1%84%D1%81%D0%BA%D0%B0%D1%8F._%D0%A4%D0%B5%D0%B2%D1%80%D0%B0%D0%BE%D1%8C_2017_%D0%B3..jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "2f43376ca84ecce3b7a30994577c65a4cbf2408b43f3b1f83188441ba5bb898f",
+      "originalSha1": "d9ad60814190ec6d1ccc9f4e677b501b7946ff59",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1278749990",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d7/%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%93%D1%80%D0%B0%D1%84%D1%81%D0%BA%D0%B0%D1%8F._%D0%A4%D0%B5%D0%B2%D1%80%D0%B0%D0%BE%D1%8C_2017_%D0%B3..jpg",
+      "pageId": 64554533,
+      "originalDate": "2017-12-03",
+      "commonsTitle": "File:Станция Графская. Февраоь 2017 г..jpg",
+      "dateNote": "В названии файла указан февраль, в поле даты 3 декабря. Для подписи выбран только год."
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Малышево",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/336140606",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630016000",
+      "object": "Церковь Рождества Христова",
+      "address": "Малышево, Школьная улица, 71А",
+      "distanceToHintMetres": 691,
+      "caption": "Церковь Рождества Христова в Малышеве",
+      "reason": "В названии фотографии и адресе совпадает село Малышево, церковь на Школьной улице.",
+      "role": "landmark",
+      "objectSource": "https://www.vob-eparhia.ru/m/doc.php?d=12446",
+      "file": "images/3630016000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0._%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2%D0%BE.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "d040b80d276775494ce15f6b385e24b260ca0510023d7fe2f2017d78e5a13044",
+      "originalSha1": "ee1f07641194b31ef4deb2481f4904faf33eba28",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246858743",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/13/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0._%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2%D0%BE.JPG",
+      "pageId": 43852679,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Церковь Рождества Христова. Малышево.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Малышево",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/336140606",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630015000",
+      "object": "Школа земская",
+      "address": "Малышево, Лесная улица, 52",
+      "distanceToHintMetres": 688,
+      "caption": "Земская школа в Малышеве",
+      "reason": "Название снимка и адрес школы на Лесной улице указывают на Малышево.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3727",
+      "file": "images/3630015000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%B0%D1%8F._%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2%D0%BE.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "8026d69deccf105749fea91ebc254dbbe40c5d012def76da4cc8a96f65e8a574",
+      "originalSha1": "e4ddcf0772571b7091e7e9f3b4d169ff2c4f636e",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246870658",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%B0%D1%8F._%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2%D0%BE.JPG",
+      "pageId": 43852760,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Школа земская. Малышево.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Репное",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/1658873184",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ],
+        [
+          "Воронежская энциклопедия · село Репное",
+          "https://vrnency.ru/vol-1/ve-1-r/a-00004-r"
+        ]
+      ],
+      "id": "3600000653",
+      "object": "Церковь Михаила Архангела",
+      "address": "Репное, Репненская улица, 80А",
+      "distanceToHintMetres": 92,
+      "caption": "Михаило-Архангельская церковь в Репном",
+      "reason": "Церковь расположена в бывшем селе Репное, а одноимённый посёлок у пансионата находился севернее.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3265",
+      "file": "collection/43855397.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D0%B0._%D0%A0%D0%B5%D0%BF%D0%BD%D0%BE%D0%B5.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "8bdffd736473d319d00be2470ad6fc20df1cf38aa7dd3eff67b371c5bba429b4",
+      "originalSha1": "fd87f4731c781ce1c92ad5ecb5f8decd37ea69f3",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246855649",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D0%B0._%D0%A0%D0%B5%D0%BF%D0%BD%D0%BE%D0%B5.JPG",
+      "pageId": 43855397,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Церковь Михаила Архангела. Репное.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Репное",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/1658873184",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ],
+        [
+          "Воронежская энциклопедия · село Репное",
+          "https://vrnency.ru/vol-1/ve-1-r/a-00004-r"
+        ]
+      ],
+      "id": "3630028000",
+      "object": "Школа приходская",
+      "address": "Репное, Репненская улица",
+      "distanceToHintMetres": 140,
+      "caption": "Приходская школа в Репном",
+      "reason": "Школа стоит рядом с Михаило-Архангельским храмом бывшего села.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=12565",
+      "file": "images/3630028000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%BF%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2_%D0%A0%D0%B5%D0%BF%D0%BD%D0%BE%D0%BC.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "467f788a0ff9c4db98b8252d88602509ccd739ec12897ba7ae8d1ebe188b2695",
+      "originalSha1": "551c4651a227c1b2a5710e920d7ed74ac04efc3c",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246870758",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e8/%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%BF%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2_%D0%A0%D0%B5%D0%BF%D0%BD%D0%BE%D0%BC.JPG",
+      "pageId": 43855506,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Школа приходская в Репном.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Таврово",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/676765528",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3600036000",
+      "object": "Тавровская крепость (бастион), сооруженная по указанию Петра I",
+      "address": "Таврово, Тавровская улица",
+      "distanceToHintMetres": 482,
+      "caption": "Тавровский затон на месте верфи",
+      "reason": "В названии снимка указан затон. Изображение не подтверждает сохранность конкретного бастиона.",
+      "role": "landmark",
+      "objectSource": "https://vestivrn.ru/news/2023/06/28/v-voronezhskom-mikroraione-nashli-ukrepleniya-tavrovskoi-kreposti/",
+      "file": "images/3600036000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B0%D0%B2%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D1%82%D0%BE%D0%BD_-_%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8_%D0%A2%D0%B0%D0%B2%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%B2%D0%B5%D1%80%D1%84%D0%B8.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "a7376214b29aea4aa4555ec2610fc427cdb3f71e0a58b255a0610232d03384aa",
+      "originalSha1": "fb2cdb5eb714b6914db003dd74050adfe9dc646d",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246783617",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%A2%D0%B0%D0%B2%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D1%82%D0%BE%D0%BD_-_%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8_%D0%A2%D0%B0%D0%B2%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%B2%D0%B5%D1%80%D1%84%D0%B8.JPG",
+      "pageId": 43854029,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Тавровский затон - остатки Тавровской верфи.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Шилово",
+      "after": "",
+      "kind": "Упразднение",
+      "eventDate": "15 июля 1976",
+      "locationUrl": "https://www.openstreetmap.org/node/3328153160",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Шилово, рабочий посёлок",
+          "https://www.vrnency.ru/vol-1/ve-1-sh/a-00001-sh"
+        ],
+        [
+          "РИА Воронеж · Братская могила на Шиловском плацдарме",
+          "https://riavrn.ru/news/proekt-ria-voronezh-gde-etot-pamyatnik-bratskaya-mogila-na-shilovskom-platsdarme/"
+        ]
+      ],
+      "id": "3630141000",
+      "object": "Колокольня Митрофановской церкви",
+      "address": "Шилово, плацдарм",
+      "distanceToHintMetres": 33,
+      "caption": "Колокольня Митрофановской церкви на месте села Шилово",
+      "reason": "Осталась на месте села, упразднённого в 1976 году. Не путать с рабочим посёлком Шилово.",
+      "role": "landmark",
+      "objectSource": "https://riavrn.ru/news/proekt-ria-voronezh-gde-etot-pamyatnik-bratskaya-mogila-na-shilovskom-platsdarme/",
+      "file": "collection/21739878.jpg",
+      "author": "Insider",
+      "date": "2010",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D0%9C%D0%B8%D1%82%D1%80%D0%BE%D1%84%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%A8%D0%B8%D0%BB%D0%BE%D0%B2%D0%BE.jpg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "b9a09a65158d38700586c433335df53bbaf1f6133c521d8a562c8f3989761fd1",
+      "originalSha1": "2889b18a35cbf59e28f9eee5a519507235f7590d",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1221073521",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%D0%9A%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D0%9C%D0%B8%D1%82%D1%80%D0%BE%D1%84%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%A8%D0%B8%D0%BB%D0%BE%D0%B2%D0%BE.jpg",
+      "pageId": 21739878,
+      "originalDate": "2010-04-16",
+      "commonsTitle": "File:Колокольня церкви Митрофания в Шилово.jpg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Боровое",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1965",
+      "locationUrl": "https://www.openstreetmap.org/node/305635246",
+      "settlementSources": [
+        [
+          "ВГТУ · «Лингвистика и межкультурная коммуникация», статья «Боровое»",
+          "https://cchgeu.ru/upload/science/nauchnye-izdaniya/lingvistika-i-mezhkulturnaya-kommunikatsiya/AV_43%D1%81%20%D0%B4%D0%BE%D0%B8%20%281%29%20%281%29.pdf#page=54"
+        ]
+      ],
+      "id": "3630010000",
+      "object": "Троицкая церковь",
+      "address": "Боровое, улица Павлуновского, 16",
+      "distanceToHintMetres": 542,
+      "caption": "Троицкая церковь в Боровом",
+      "reason": "В названии снимка и адресе указано Боровое, храм на улице Павлуновского.",
+      "role": "landmark",
+      "objectSource": "https://www.vob-eparhia.ru/index.php?d=11565",
+      "file": "collection/43855833.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B2_%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%BC.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "b910d81d3813395c9cc305b1d0add55c45c995231331e54af9ac6d0431569795",
+      "originalSha1": "f2fb79916ae61fca449a249d419ba198340fb4e2",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1285690591",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f7/%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B2_%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%BC.JPG",
+      "pageId": 43855833,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Троицкая церковь в Боровом.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Боровое",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1965",
+      "locationUrl": "https://www.openstreetmap.org/node/305635246",
+      "settlementSources": [
+        [
+          "ВГТУ · «Лингвистика и межкультурная коммуникация», статья «Боровое»",
+          "https://cchgeu.ru/upload/science/nauchnye-izdaniya/lingvistika-i-mezhkulturnaya-kommunikatsiya/AV_43%D1%81%20%D0%B4%D0%BE%D0%B8%20%281%29%20%281%29.pdf#page=54"
+        ]
+      ],
+      "id": "3630009000",
+      "object": "Приходская школа",
+      "address": "Боровое, улица Героев России, 35",
+      "distanceToHintMetres": 213,
+      "caption": "Приходская школа в Боровом",
+      "reason": "В названии снимка и адресе указано Боровое, школа на улице Героев России.",
+      "role": "landmark",
+      "objectSource": "https://moe-online.ru/news/city/358784",
+      "file": "images/3630009000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D0%BA%D0%BE%D0%BB%D0%B0_%D0%B2_%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%BC.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "972973b11b94d2cd5785085ee4ff57488eed04f0425df11005a0b574995b6a6a",
+      "originalSha1": "310d37dd9adcfc21d5acd9c1fb7f3cd8fc37acb8",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246754309",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D0%BA%D0%BE%D0%BB%D0%B0_%D0%B2_%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%BC.JPG",
+      "pageId": 43855824,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Приходская школа в Боровом.JPG"
+    },
+    {
+      "area": "Острогожский",
+      "before": "слобода Пески",
+      "after": "город Острогожск",
+      "kind": "Присоединение",
+      "eventDate": "1957",
+      "locationUrl": "https://www.openstreetmap.org/way/96848402",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · город Острогожск",
+          "https://www.vrnency.ru/vol-1/ve-1-o/a-00032-o"
+        ],
+        [
+          "Хроника Острогожска · 1957 год, с. 169",
+          "https://www.ostrogozhsk.ru/history/dvizhok/data/attach/271/ostrogozhsk.pdf#page=173"
+        ],
+        [
+          "Областной каталог · церковь на Песках",
+          "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5079"
+        ]
+      ],
+      "id": "3610037000",
+      "object": "Архангельская церковь (церковь Чуда Михаила Архангела на Песках)",
+      "address": "Песчаная улица, 10",
+      "distanceToHintMetres": 10,
+      "caption": "Церковь Михаила Архангела на Песках, Острогожск",
+      "reason": "Наименование слободы сохранилось в названии храма на Песчаной, 10.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=5079",
+      "file": "images/3610037000.jpg",
+      "author": "Елена Ч.",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D0%B0_%D0%BD%D0%B0_%D0%9F%D0%B5%D1%81%D0%BA%D0%B0%D1%85_%D0%B2_%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B3%D0%BE%D0%B6%D1%81%D0%BA%D0%B5.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "0c279cecbb63ca2dbf59c8d4adb4e3f9166add495b5df707c7c1d000de47121b",
+      "originalSha1": "fbe8d4073ef45cfc8ebe2d396fdca633d9cf2f49",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1189441509",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c7/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0_%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D0%B0_%D0%BD%D0%B0_%D0%9F%D0%B5%D1%81%D0%BA%D0%B0%D1%85_%D0%B2_%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B3%D0%BE%D0%B6%D1%81%D0%BA%D0%B5.jpg",
+      "pageId": 51130967,
+      "originalDate": "2015-04-11",
+      "commonsTitle": "File:Церковь Михаила Архангела на Песках в Острогожске.jpg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "слобода Придача",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "5 апреля 1930",
+      "locationUrl": "https://www.openstreetmap.org/way/53013202",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · пригородные слободы",
+          "https://vrnency.ru/vol-1/ve-1-p/a-00232-p"
+        ],
+        [
+          "Придача и Монастырщенка · 5 апреля 1930 года",
+          "https://bloknot-voronezh.ru/news/90-let-nazad-v-sostav-voronezha-voshli-dve-levober-1209070"
+        ],
+        [
+          "РИА «Воронеж» · решение президиума исполкома ЦЧО",
+          "https://riavrn.ru/media/editions/pdf/iblock/6bd/6bdf773c7ce88595623e168c4653ba88.pdf#page=12"
+        ]
+      ],
+      "id": "3632373000",
+      "object": "Церковь Рождества Христова",
+      "address": "улица Димитрова, 51",
+      "distanceToHintMetres": 7,
+      "caption": "Церковь Рождества Христова на Придаче. Вид сверху",
+      "reason": "Храм на Димитрова, 51, существовал до присоединения слободы.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3657",
+      "file": "collection/45138829.jpg",
+      "author": "Natalia13 06",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0_%D0%BD%D0%B0_%D0%9F%D1%80%D0%B8%D0%B4%D0%B0%D1%87%D0%B5.jpeg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "bf05bad9d7ec4d5cc47955d109d36f356bb1e600347fd1d20e82d1f8b7ce0fcd",
+      "originalSha1": "cee265c4d9f870635b179e3cf69220ad3647596e",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=463273719",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2c/%D0%A5%D1%80%D0%B0%D0%BC_%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0_%D0%BD%D0%B0_%D0%9F%D1%80%D0%B8%D0%B4%D0%B0%D1%87%D0%B5.jpeg",
+      "pageId": 45138829,
+      "originalDate": "2015-11-18",
+      "commonsTitle": "File:Храм Рождества Христова на Придаче.jpeg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "слобода Монастырщенка",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "5 апреля 1930",
+      "locationUrl": "https://www.openstreetmap.org/way/41603313",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · пригородные слободы",
+          "https://vrnency.ru/vol-1/ve-1-p/a-00232-p"
+        ],
+        [
+          "Придача и Монастырщенка · 5 апреля 1930 года",
+          "https://bloknot-voronezh.ru/news/90-let-nazad-v-sostav-voronezha-voshli-dve-levober-1209070"
+        ],
+        [
+          "РИА «Воронеж» · решение президиума исполкома ЦЧО",
+          "https://riavrn.ru/media/editions/pdf/iblock/6bd/6bdf773c7ce88595623e168c4653ba88.pdf#page=12"
+        ]
+      ],
+      "id": "3630014000",
+      "object": "Успенская церковь",
+      "address": "Ленинский проспект, 41",
+      "distanceToHintMetres": 9,
+      "caption": "Успенская церковь на Монастырщенке",
+      "reason": "Успенский храм на Ленинском проспекте, 41 прямо указан ориентиром слободы.",
+      "role": "landmark",
+      "objectSource": "https://azbyka.org/otechnik/Ignatij_Semenov/arhiepiskop-ignatij-put-ot-petrozavodska-do-voronezha/",
+      "file": "images/3630014000.jpg",
+      "author": "Insider",
+      "date": "2009",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%BD%D0%B0_%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%89%D0%B5%D0%BD%D0%BA%D0%B5.JPG",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "aeb4937d8eb99e2f86c3216941c83f7a4abd6afe72e6bcf0f6899014b08dd529",
+      "originalSha1": "45a18943ab752100412ebd920e5ee8e3930ebdbe",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1223238295",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%BD%D0%B0_%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%89%D0%B5%D0%BD%D0%BA%D0%B5.JPG",
+      "pageId": 21744002,
+      "originalDate": "2009-01-03",
+      "commonsTitle": "File:Успенская церковь на Монастырщенке.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "Троицкая слобода",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1927",
+      "locationUrl": "https://www.openstreetmap.org/way/40977553",
+      "settlementSources": [
+        [
+          "Воронежский краеведческий вестник, вып. 21 · официальное включение, с. 8",
+          "https://vrnlib.ru/wp-content/uploads/2019/12/kr_vest21.pdf#page=8"
+        ],
+        [
+          "Государственный архив Воронежской области · путеводитель",
+          "https://arsvo.ru/files/putevoditel_gavo.pdf#page=109"
+        ],
+        [
+          "Воронежский ГАУ · основание института",
+          "https://www.vsau.ru/foundation-shi/"
+        ]
+      ],
+      "id": "3610013001",
+      "object": "Главный корпус (учебный)",
+      "address": "улица Мичурина, 1",
+      "distanceToHintMetres": 34,
+      "caption": "Главный корпус Воронежского сельскохозяйственного института",
+      "reason": "Центральный корпус на улице Мичурина, 1 построен на землях Троицкой слободы.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3070",
+      "file": "collection/21829182.jpg",
+      "author": "Елена Смольянинова",
+      "date": "2012",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B3%D1%80%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82_-_%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5.JPG",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "c1060278ec5bb8224c9669aa22575e951acff646f0b7bee2bed86a36f63593b4",
+      "originalSha1": "abd401852053a1b896ebaf7a1dd15e72e8581985",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=709224027",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B3%D1%80%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82_-_%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5.JPG",
+      "pageId": 21829182,
+      "originalDate": "2012-09-30",
+      "commonsTitle": "File:Воронежский государственный аграрный университет - главное здание.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "рабочий посёлок Отрожка",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "27 августа 1939",
+      "locationUrl": "https://www.openstreetmap.org/node/7221063803",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Отрожка",
+          "https://vrnency.ru/vol-1/ve-1-o/a-00070-o"
+        ],
+        [
+          "«Вести Воронеж» · 27 августа 1939 года",
+          "https://vestivrn.ru/tv/2017/08/27/27-avgusta-1939-goda-sostoyalos-prisoedinenie-otrozhki-k-voronezhu_2017-8-27_11-5/"
+        ],
+        [
+          "Отрожка · указ Президиума Верховного Совета РСФСР",
+          "https://vrnbiz.ru/otrozhka-vklyuchena-v-sostav-voronezha"
+        ]
+      ],
+      "id": "3640015000",
+      "object": "Комплекс станции Отрожка",
+      "address": "Деповский тупик, 1",
+      "distanceToHintMetres": 346,
+      "caption": "Депо и пути станции Отрожка",
+      "reason": "Станционный комплекс на Деповском тупике относится к железнодорожному посёлку. Использовать отдельно от старого села Отрожки.",
+      "role": "landmark",
+      "objectSource": "https://museum-vrn.ru/muzej/novosti/stanciya-otrozhka-i-e-istoriya/",
+      "file": "images/3640015000.jpg",
+      "author": "Yuliusnt",
+      "date": "2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Depovsky_tupik%2C_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "4af316c350265d2e3bdcdc2d4120b9384e9ddd54b80de0f8cba6448c5aabe96b",
+      "originalSha1": "901d4830939b21e02a7e1691be672b7cc1593a9c",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1201310318",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Depovsky_tupik%2C_1.jpg",
+      "pageId": 110223527,
+      "originalDate": "2021-09-07",
+      "commonsTitle": "File:Depovsky tupik, 1.jpg"
+    },
+    {
+      "area": "Новоусманский",
+      "before": "село Выкрестово",
+      "after": "посёлок Отрадное",
+      "kind": "Присоединение",
+      "eventDate": "20 сентября 1968",
+      "locationUrl": "https://www.openstreetmap.org/node/3328172657",
+      "settlementSources": [
+        [
+          "С. А. Попов · решения № 143 и № 772, с. 5 PDF",
+          "https://www.gramota.net/article/phil20240626/pdf#page=5"
+        ],
+        [
+          "Воронежская энциклопедия · Отрадное",
+          "https://vrnency.ru/vol-1/ve-1-o/a-00027-o"
+        ],
+        [
+          "Army Map Service · NM 37-2 · составлен в 1953 г. · JPG",
+          "https://maps.lib.utexas.edu/maps/ams/eastern_europe/txu-oclc-6519747-nm37-2.jpg"
+        ]
+      ],
+      "id": "3631452000",
+      "object": "Покровская церковь",
+      "address": "Советская улица, 41",
+      "distanceToHintMetres": 274,
+      "caption": "Покровская церковь в Выкрестове, ныне части Отрадного",
+      "reason": "Источники связывают строительство Покровской церкви с селом Выкрестово.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6086",
+      "file": "collection/174256227.jpg",
+      "author": "Peony7Rose",
+      "date": "2021",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B0_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B8_%D1%87%D0%B0%D1%81%D0%BE%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D1%8F.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "8363f28656246ad26edea4ecc9c2231494a8506c7708ddc8d33dbcddf5a2dbfc",
+      "originalSha1": "fbcc18b6620674d39550ee3aa84a279549ce912e",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1089327732",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%D0%A5%D1%80%D0%B0%D0%BC_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%B0_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B8_%D1%87%D0%B0%D1%81%D0%BE%D0%B2%D0%BD%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D1%8F.jpg",
+      "pageId": 174256227,
+      "originalDate": "2021-04-24",
+      "commonsTitle": "File:Храм Покрова Пресвятой Богородицы и часовня Святого Георгия.jpg"
+    },
+    {
+      "area": "Лискинский",
+      "before": "село Новопокровское",
+      "after": "посёлок Свобода",
+      "kind": "Присоединение",
+      "eventDate": "31 января 1928",
+      "locationUrl": "https://www.openstreetmap.org/way/95672577",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Лиски",
+          "https://vrnency.ru/vol-1/ve-1-l/a-00032-l"
+        ],
+        [
+          "ВГТУ · альманах, вып. 12, с. 141–142, постановление ВЦИК от 31 января 1928 года",
+          "https://cchgeu.ru/university/muzey-inzhenernogo-dela/publikatsii/almanah-12-1.pdf#page=142"
+        ],
+        [
+          "Покровская церковь в Новопокровском",
+          "https://sobory.ru/article/?object=06839"
+        ]
+      ],
+      "id": "3600368000",
+      "object": "Покровская церковь",
+      "address": "Пролетарская улица, 77",
+      "distanceToHintMetres": 20,
+      "caption": "Колокольня Покровской церкви в Лисках",
+      "reason": "Храм села Новопокровского документирован до его объединения с посёлком.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6066",
+      "file": "collection/95528511.jpg",
+      "author": "Aleksandra057",
+      "date": "2020",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9B%D0%B8%D1%81%D0%BA%D0%B8_2020_%D0%B3_%D0%A4%D0%BE%D1%82%D0%BE_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "49e3a39dbcfd0e991a28caf0e9182e08eab492f8602c239bb7eb1ccb6c85a7e0",
+      "originalSha1": "c79627825cbab68b27991509c860d2d317ec248e",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1007602212",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/35/%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9B%D0%B8%D1%81%D0%BA%D0%B8_2020_%D0%B3_%D0%A4%D0%BE%D1%82%D0%BE_1.jpg",
+      "pageId": 95528511,
+      "originalDate": "2020-08-11",
+      "commonsTitle": "File:Покровская церковь Лиски 2020 г Фото 1.jpg"
+    },
+    {
+      "area": "Лискинский",
+      "before": "пристанционный посёлок Лиски",
+      "after": "посёлок Свобода",
+      "kind": "Присоединение",
+      "eventDate": "31 января 1928",
+      "locationUrl": "https://www.openstreetmap.org/way/113160491",
+      "settlementSources": [
+        [
+          "Воронежская энциклопедия · Лиски",
+          "https://vrnency.ru/vol-1/ve-1-l/a-00032-l"
+        ],
+        [
+          "ВГТУ · альманах, вып. 12, с. 141–142, постановление ВЦИК от 31 января 1928 года",
+          "https://cchgeu.ru/university/muzey-inzhenernogo-dela/publikatsii/almanah-12-1.pdf#page=142"
+        ],
+        [
+          "История старого вокзала и посёлка у привокзальной площади",
+          "https://xn--80aabjhkiabkj9b0amel2g.xn--p1ai/post/jeleznaya-doroga-i-vokzal-v-liskah-%E2%80%94-istoriya-dlinoy-v-poltora-stoletiya-2047"
+        ]
+      ],
+      "id": "3631307000",
+      "object": "Железнодорожный вокзал",
+      "address": "Привокзальная улица, 16",
+      "distanceToHintMetres": 26,
+      "caption": "Старое здание вокзала в Лисках",
+      "reason": "Посёлок вырос у станции. Это не одноимённое село на противоположном берегу.",
+      "role": "landmark",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=6064",
+      "file": "collection/95502863.jpg",
+      "author": "Aleksandra057",
+      "date": "2020",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%9B%D0%B8%D1%81%D0%BA%D0%B8_2020_%D0%B3.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "eea4729240cf76492c69574cdbd939f1bc324d086100a7376bd7a30fa45b82bc",
+      "originalSha1": "aabf63a4dbd1519cff4a62a849c1eda278fb5de3",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1199011636",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%9B%D0%B8%D1%81%D0%BA%D0%B8_2020_%D0%B3.jpg",
+      "pageId": 95502863,
+      "originalDate": "2020-08-11",
+      "commonsTitle": "File:Железнодорожный вокзал Лиски 2020 г.jpg"
+    }
+  ],
+  "withheld": [
+    {
+      "area": "Воронеж",
+      "before": "рабочий посёлок Краснолесный",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/336140449",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630012000",
+      "object": "Железнодорожный вокзал станции «Графская»",
+      "address": "Краснолесный, Нежинская улица",
+      "distanceToHintMetres": 327,
+      "caption": "Станция Графская до постройки нынешнего вокзала",
+      "reason": "На снимке станция. Современное название места относится к более позднему времени.",
+      "role": "archiveContext",
+      "objectSource": "https://vrn-6.ucoz.ru/index/stancija_grafskaja/0-63",
+      "file": "collection/63808876.jpg",
+      "author": "Альберт Генрих Иванович Мей",
+      "date": "ок. 1868",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%BE-%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_09_%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%93%D1%80%D0%B0%D1%84%D1%81%D0%BA%D0%B0%D1%8F.jpg",
+      "license": "Public domain",
+      "terms": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%BE-%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_09_%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%93%D1%80%D0%B0%D1%84%D1%81%D0%BA%D0%B0%D1%8F.jpg",
+      "sha256": "27d1abd9bca9f459f62d12dec696005d3112260b817121789beaaf0ac7658926",
+      "originalSha1": "1c72d005419c107f462f9a5524d10b6e2731224f",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1267810435",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/80/%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%BE-%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_09_%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%93%D1%80%D0%B0%D1%84%D1%81%D0%BA%D0%B0%D1%8F.jpg",
+      "pageId": 63808876,
+      "originalDate": "ок. 1868",
+      "commonsTitle": "File:Воронежско-Козловская железная дорога 09 Станция Графская.jpg",
+      "dateNote": "На копии виден знак bvi.ru. Статус оригинала указан по Викискладу. До отдельной проверки цифровой копии только ссылка."
+    },
+    {
+      "area": "Воронеж",
+      "before": "рабочий посёлок Сомово",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/305635498",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630222000",
+      "object": "Дача в стиле модерн",
+      "address": "Сомово, Дубовая улица, 36",
+      "distanceToHintMetres": 1318,
+      "caption": "Дача Вассермана на Дубовой улице, квартал Дубовка",
+      "reason": "Дача по адресу Сомово, Дубовая, 36. В исторической справке место названо Дубовкой.",
+      "role": "review",
+      "objectSource": "https://vestivrn.ru/news/2023/08/25/v-voronezhe-snesli-dachu-vassermana/",
+      "file": "images/3630222000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B0%D1%87%D0%B0_%D0%92%D0%B0%D1%81%D1%81%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B0_%D0%B2_%D1%81%D1%82%D0%B8%D0%BB%D0%B5_%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "efe64cfe931785a332c7ec0cfd3aca84e1f3db063f93e333e3ba183ff462f655",
+      "originalSha1": "e66185feb1e773e8d24e8cb0d4a18a668647b9c6",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246574275",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/%D0%94%D0%B0%D1%87%D0%B0_%D0%92%D0%B0%D1%81%D1%81%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B0_%D0%B2_%D1%81%D1%82%D0%B8%D0%BB%D0%B5_%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD.JPG",
+      "pageId": 43855638,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Дача Вассермана в стиле модерн.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "посёлок Подклетный",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/811379506",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3640094000",
+      "object": "Братская могила № 564",
+      "address": "Подклетный, Подклетненская улица",
+      "distanceToHintMetres": 141,
+      "caption": "Воинское захоронение № 564 в Подклетном",
+      "reason": "В адресе указан посёлок Подклетный на Подклетненской улице. Не переносить к селу Подклетное.",
+      "role": "review",
+      "file": "images/3640094000.jpg",
+      "author": "Серегина",
+      "date": "2025",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96564_%D1%84%D0%BE%D1%82%D0%BE.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "dd48dd981766e8c2510893c99dcdfd4215d553dd56b0fbc7d1e286b5bb87ff19",
+      "originalSha1": "0881f3e570e6a36e58f2cc9731447b270e2027d4",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1227089358",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96564_%D1%84%D0%BE%D1%82%D0%BE.jpg",
+      "pageId": 179714984,
+      "originalDate": "2025-12-11",
+      "commonsTitle": "File:Братская могила №564 фото.jpg"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Масловка",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/325095043",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630192000",
+      "object": "Братская могила № 211",
+      "address": "Масловка, улица 206 стрелковой дивизии, 308",
+      "distanceToHintMetres": 864,
+      "caption": "Захоронение № 211 в Масловке",
+      "reason": "Адрес и историческая справка указывают центр Масловки. Требуется отдельная проверка изображения мемориала.",
+      "role": "review",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=8987",
+      "file": "images/3630192000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_211._%D0%9E%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "11b3dffe52dea4a26b768d522fc76341a9e30900cdd7f2b57ef68f15601505bf",
+      "originalSha1": "405d6e2dec4797ebff47a4b0e5b8c83cb86de16a",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246498515",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d1/%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_211._%D0%9E%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4.JPG",
+      "pageId": 43854331,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Братская могила № 211. Общий вид.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Никольское",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/864337821",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630189000",
+      "object": "Братская могила № 201",
+      "address": "Никольское, Никольская улица",
+      "distanceToHintMetres": 1017,
+      "caption": "Захоронение № 201 в Никольском",
+      "reason": "Захоронение у Никольской улицы. Требуется отдельная проверка изображения мемориала.",
+      "role": "review",
+      "objectSource": "https://proza.ru/2024/01/28/965",
+      "file": "images/3630189000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_201._%D0%9E%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "31883ed02d643479ce333e055fbfad395370b43519eccf1e62a6cb2600fbb6db",
+      "originalSha1": "919a3e4289b939bff6904c67517bdb7279678f21",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246498465",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_201._%D0%9E%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4.JPG",
+      "pageId": 43854461,
+      "originalDate": "2015-09-26",
+      "commonsTitle": "File:Братская могила № 201. Общий вид.JPG"
+    },
+    {
+      "area": "Воронеж",
+      "before": "село Подгорное",
+      "after": "город Воронеж",
+      "kind": "Присоединение",
+      "eventDate": "1 января 2011",
+      "locationUrl": "https://www.openstreetmap.org/node/2661690389",
+      "settlementSources": [
+        [
+          "Гарант · Закон № 136-ОЗ",
+          "https://base.garant.ru/18133050/"
+        ],
+        [
+          "Закон Воронежской области № 136-ОЗ · перечень населённых пунктов",
+          "https://docs.cntd.ru/document/469702421"
+        ]
+      ],
+      "id": "3630194000",
+      "object": "Братская могила № 291",
+      "address": "Подгорное, улица 1 Мая, 35",
+      "distanceToHintMetres": 474,
+      "caption": "Захоронение № 291 в Подгорном",
+      "reason": "В справке упоминается сельское кладбище Подгорного. Требуется отдельная проверка изображения мемориала.",
+      "role": "review",
+      "objectSource": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=8991",
+      "file": "images/3630194000.jpg",
+      "author": "Insider",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_291.JPG",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "2ecf837a980e870e66178857a81d635e00d5ef378d494b4a01071935964180fe",
+      "originalSha1": "458461cff5aa94dbfdd1669b5eb5b53389bec80e",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1246498601",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/63/%D0%91%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%E2%84%96_291.JPG",
+      "pageId": 43777729,
+      "originalDate": "2015-09-27",
+      "commonsTitle": "File:Братская могила № 291.JPG"
+    }
+  ],
+  "excluded": [
+    {
+      "before": "село Подклетное",
+      "id": "3630195000",
+      "reason": "Центральная скульптура мемориала. Лицензия на фотографию не подтверждает права на скульптуру."
+    },
+    {
+      "before": "село Семилукские Выселки",
+      "id": "3630202000",
+      "reason": "В центре кадра скульптура. Нет отдельного подтверждения прав."
+    },
+    {
+      "before": "слобода Лушниковка",
+      "id": "3600000579",
+      "reason": "В основном наборе не найдено свободное фото школы. Год и авторские права открытых публикаций дополнительно проверять.",
+      "url": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=9829"
+    }
+  ]
+}

@@ -75,16 +75,40 @@ test('Изваяния открываются в музее, старые ссы
   await page.fill('#rgQuery', 'Половецкие каменные бабы');
   assert.equal(await page.innerText('#placeCount'), '1');
   assert.match(await page.innerText('[data-rid="3600335000"]'), /Краеведческий музей/);
+  await page.fill('#rgQuery', 'Елизавета Милицына');
+  await page.waitForSelector('[data-rid="3600528000"]');
+  await page.goto(base + '#place=3610015000');
+  await page.waitForURL(base + '#place=3600528000');
+  await page.waitForSelector('.burialNote summary');
+  const graves = page.locator('.burialNote');
+  assert.equal(await graves.count(), 3);
+  const nikitin = graves.filter({ hasText: 'Иван Никитин' });
+  await nikitin.locator('summary').click();
+  assert.match(await nikitin.innerText(), /1863 году.*установили/);
+  await nikitin.locator('img').evaluate(img => img.decode());
+  await nikitin.getByRole('button', { name: /Увеличить фото/ }).click();
+  await page.waitForSelector('#photoViewer[open]');
+  assert.match(await page.innerText('#photoViewer'), /Никитина/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#photoViewer', { state: 'detached' });
+  await page.click('dialog .close');
   // Keep the first map link a cold start, then follow bookmarks in the same offline document.
   const map = base + '?check=bookmarks';
   for (const before of ['Царство', 'Имперский']) {
     await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent(before));
     assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
-    assert.equal(await page.innerText('#placeCount'), '784');
+    assert.equal(await page.innerText('#placeCount'), '803');
   }
   await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Революция'));
   assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'С 1917 года');
-  assert.equal(await page.innerText('#placeCount'), '150');
+  assert.equal(await page.innerText('#placeCount'), '151');
+  await page.goto(map + '#vrn=50.86,39.07,15&era=' + encodeURIComponent('Революция') +
+    '&focus=3600217000');
+  assert.equal(await page.getAttribute('.epochPicker button[aria-pressed=true]', 'value'), 'Дореволюционный');
+  await page.goto(map + '#place=3600217000');
+  await page.waitForSelector('.recordEra .eraBadge');
+  assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
+  assert.match(await page.innerText('.recordEra'), /1913.*Провозглашение советской власти.*1917/s);
   for (const [id, filter] of [['3630029001', 'Дореволюционный'], ['3630258000', 'С 1917 года']]) {
     await page.goto(map + '#vrn=51.66,39.2,15&era=' + encodeURIComponent('Современный') +
       '&focus=' + id);
@@ -104,6 +128,10 @@ test('Изваяния открываются в музее, старые ссы
   await page.waitForSelector('.recordEra .eraBadge');
   assert.equal(await page.locator('.recordEra .eraBadge').count(), 1);
   assert.match(await page.innerText('.recordEra'), /1712–1720.*Строительство каменного храма.*1749–1755.*колокольни/s);
+  await page.goto(map + '#place=3630211000');
+  await page.waitForSelector('#recordIntro h2:has-text("Вантит")');
+  assert.match(await page.innerText('#recordIntro .etop'), /Археология/iu);
+  assert.match(await page.innerText('.recordSheet figcaption'), /Dr Jorgen.*CC0.*Лысая гора.*курганы не различимы/s);
 });
 
 test('Маленькие фото не заменяют оригинал в карточке, недоступная миниатюра восстанавливается', async t => {

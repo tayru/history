@@ -1,0 +1,228 @@
+#plans .battleEntry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  color: white;
+  background: #253441;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 4px;
+}
+#plans .battleEntry span {
+  color: #f5d69c;
+  font-size: 12px;
+}
+#plans .battleEntry:hover {
+  background: #065d7d;
+}
+#timebar.battleBar {
+  display: block;
+  width: min(660px, calc(100% - 24px - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right))));
+  height: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  padding: 0;
+  z-index: 3;
+  overflow: hidden;
+  bottom: calc(21px + env(safe-area-inset-bottom));
+  text-align: left;
+}
+.battleDates {
+  display: grid;
+  grid-template-columns: 40px 40px minmax(0, 1fr) 40px;
+  background: #202931;
+  padding: 4px;
+}
+.battleDates .battlePlay {
+  color: #f6dfa9;
+}
+.battleRail {
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.battleRail button span {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.battleBar .battlePlace {
+  padding: 0;
+  color: #005e80;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.battleRail button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  white-space: nowrap;
+  line-height: 1.16;
+  flex: 0 0 calc(100% / var(--visible-dates, 5));
+}
+.battleDates button {
+  color: white;
+  min-width: 0;
+  height: 42px;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 0;
+}
+#timebar .battleDates button:hover {
+  background: #394755;
+  color: white;
+}
+#timebar .battleDates button[aria-pressed='true'] {
+  background: #f6dfa9;
+  color: #222;
+}
+.battleDates button:disabled {
+  opacity: 0.4;
+}
+.battleDates button:focus-visible {
+  outline: 2px solid #009bca;
+  outline-offset: -2px;
+}
+.battleBar article {
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  height: 208px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.battleBar strong {
+  color: #8d361f;
+  font-size: 13px;
+}
+.battleJump {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 32px;
+  margin: -4px 0 0;
+  color: #8d361f;
+}
+.battleJump strong {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.battleJump svg { flex: none; }
+#timebar .battleJump select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+.battleJump:focus-within { outline: 2px solid #005e80; outline-offset: 2px; }
+.battleBar h3 {
+  font:
+    700 23px/1.16 Georgia,
+    serif;
+  margin: 3px 0;
+}
+.battleBar p {
+  margin: 6px 0;
+}
+.battleBar small,
+.battleBar a {
+  font-size: 12px;
+}
+.battleBar small {
+  color: #665f56;
+}
+.battleBar a {
+  text-decoration: underline;
+  color: #005e80;
+}
+@media (max-width: 600px) {
+  .battleDates {
+    grid-template-columns: 34px 34px minmax(0, 1fr) 34px;
+  }
+  .battleDates button {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+  .battleBar article {
+    height: min(254px, 34dvh);
+    padding: 10px 14px;
+  }
+  .battleBar h3 {
+    font-size: 20px;
+  }
+}
+@media (max-height: 600px) {
+  .battleBar article {
+    height: 24dvh;
+    padding: 6px 12px;
+  }
+  .battleDates button {
+    height: 34px;
+  }
+}
+
+#timebar .frontKey {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.5vw, 18px);
+  height: 36px;
+  border-bottom: 1px solid #ded9ce;
+  background: #f7f3e9;
+  font-size: 12px;
+  color: #202931;
+}
+.frontKey span:first-child { order: 1; color: #005e80; text-decoration: underline; }
+.frontRed::before, .frontBlue::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  border-top: 3px solid #af3025;
+  margin-right: 5px;
+}
+.frontBlue::before { border-top: 3px dashed #20538c; }
+.battleBar .frontKey + article { height: 172px; }
+@media (max-width: 600px) {
+  .battleBar .frontKey + article { height: calc(min(254px, 34dvh) - 36px); }
+}
+@media (max-height: 600px) {
+  #timebar .frontKey { height: 30px; }
+  .battleBar .frontKey + article { height: max(56px, calc(24dvh - 30px)); }
+}
+
+.battleWater {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding-inline: 8px;
+  color: #15566d;
+  background: #e5f1f3;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.battleWater input { margin: 0; width: 16px; height: 16px; accent-color: #216379; }
+@media (min-width: 720px) { .battleWater { float: right; } }
+
+.battlePrevious { color: #553c69; background: #f0ebf4; }
+.battlePrevious input { accent-color: #553c69; }
+.battlePrevious::after { content: ''; width: 22px; border-top: 3px dashed currentColor; }

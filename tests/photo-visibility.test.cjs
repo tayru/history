@@ -32,9 +32,59 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(cat.length, idMap.size);
   const { dataIndex, districts, photoObjects, settle, oldVoronezh, avenue } = m.exports;
   assert.equal(fullCatalog.length, 4334);
-  assert.equal(cat.length, 955);
-  assert.equal(archiveData.catalog.length, 543);
-  assert.equal(regionData.catalog.length, 412);
+  assert.equal(cat.length, 980);
+  assert.equal(archiveData.catalog.length, 550);
+  assert.equal(idMap.has('3630238005'), false);
+  assert.ok(idMap.has('3630238003'));
+  assert.equal(fullCatalog.find(o => o.id === '3630967000').lon, 39.9956434);
+  assert.equal(idMap.get('3632645000').year, '1942–1943 гг.');
+  assert.equal(idMap.get('3632645000').address, 'улица Центральная, 11');
+  assert.deepEqual(idMap.get('3632647000').views.map(v=>v.file).sort(), ['110223607','110223610']);
+  assert.match(idMap.get('3632647000').story.text, /августе 1942/);
+  assert.equal(fullCatalog.find(o => o.id === '3632647000').year, '1943 г.');
+  const parkSite = idMap.get('3631294000');
+  assert.equal(parkSite.year, '1828 г.');
+  assert.equal(parkSite.precise, 'yes');
+  assert.equal(parkSite.views[0].license, 'Public domain');
+  assert.match(parkSite.locationSource.url, /#page=84$/);
+  assert.ok(idMap.get('3600528000').lon - parkSite.lon > 0.003);
+  const patriots = idMap.get('3630244000');
+  assert.equal(patriots.views.filter(v => v.part?.startsWith('3630244')).length, 12);
+  assert.equal(patriots.year, '1969 г.');
+  assert.equal(patriots.views[0].file, '51188119');
+  assert.ok(patriots.views.every(v => v.src && v.author && v.license));
+  assert.equal(idMap.has('3630244003'), false);
+  const cemetery = idMap.get('3630740000');
+  assert.equal(cemetery.year, '1942 г.');
+  assert.ok(cemetery.views.every(v => v.author === 'Sharonavt' && v.license === 'CC BY-SA 4.0'));
+  assert.equal(cemetery.pictureCount, 5);
+  for (const id of ['3600000395', '3630333003']) {
+    assert.equal(fullCatalog.find(o => o.id === id).hasPicture, false);
+  }
+  const vantit = idMap.get('3630211000');
+  assert.equal(vantit.placeType, 'Археология');
+  assert.equal(vantit.views[0].showCaption, true);
+  assert.equal(vantit.preview.src, 'collection/15473427.jpg');
+  assert.deepEqual(vantit.preview.credit.slice(0, 2), ['Dr Jorgen', 'CC0']);
+  assert.match(vantit.views[0].title, /Лысая гора/);
+  const shelter = idMap.get('3640024000');
+  assert.equal(shelter.preview.src, 'images/3610018000.jpg');
+  assert.equal(shelter.preview.url, idMap.get('3610018000').preview.url);
+  assert.deepEqual(shelter.preview.credit.slice(0, 2), ['Анатолий Ионкин', 'CC BY-SA 3.0']);
+  assert.match(shelter.views[0].title, /переднем плане/);
+  assert.equal(shelter.pair, false);
+  const wing = idMap.get('3600334001');
+  assert.equal(wing.title, 'Крыло флигеля усадьбы Афанасьева');
+  assert.equal(wing.year, 'XIX в.');
+  assert.equal(wing.preview.src, 'collection/43771690.jpg');
+  assert.equal(regionData.catalog.length, 430);
+  assert.deepEqual(idMap.get('3600217000').preview.credit.slice(0, 2), ['Pskovskij', 'CC0']);
+  assert.deepEqual(idMap.get('3600229001').preview.credit.slice(0, 2), ['FORTEPAN / Unknown · № 73956', 'CC BY-SA 3.0']);
+  const tishanka = idMap.get('3630369004');
+  assert.equal(tishanka.reg, '361620568990055');
+  assert.deepEqual(tishanka.preview.credit.slice(0, 2), ['Ariadna727', 'CC BY-SA 4.0']);
+  assert.equal(tishanka.precise, 'yes');
+  assert.ok(!idMap.has('3630369000'));
   assert.equal(idMap.get('3630234011').year, '1910–1914 гг.');
   const stall = fullCatalog.find(o => o.id === '3630271001');
   assert.ok(stall.contextPhotos.some(v => v.file === '59066692' && v.context));
@@ -48,7 +98,25 @@ test('Объекты Воронежа и области доступны во в
   assert.match(idMap.get('3640058000').story.text, /авиаузел/);
   assert.ok(idMap.get('3610053002').views.some(v => v.file === '28631097' && v.author && v.license));
   assert.equal(idMap.has('3630803000'), false);
-  assert.equal(idMap.has('3630804000'), false);
+  const shop = idMap.get('3630804000');
+  assert.equal(shop.reg, '361410159810005');
+  assert.equal(shop.year, 'нач. XIX в.');
+  assert.equal(shop.catalogYear, 'кон. XIX в.');
+  assert.match(shop.yearUrl, /LAW_250578/);
+  assert.match(shop.yearNote, /начало XX/);
+  for (const [group, building] of [['3630034000', '3630034001'], ['3630327000', '3600038000']]) {
+    const ref = idMap.get(building), site = idMap.get(group);
+    assert.deepEqual([site.lat, site.lon], [ref.lat, ref.lon]);
+    assert.ok(site.locationSource.note.includes(ref.reg));
+    assert.notEqual(site.reg, ref.reg);
+  }
+  assert.match(idMap.get('3630364000').story.text, /локомотивное депо/);
+  assert.match(idMap.get('3600352000').story.text, /нечётной стороне/);
+  const gardenin = idMap.get('3600352000');
+  assert.equal(gardenin.preview.src, idMap.get('3600352001').preview.src);
+  assert.equal(gardenin.views[0].author, 'Ku6epKpa6');
+  assert.equal(gardenin.views[1].author, 'Insider');
+  assert.notEqual(gardenin.views[1].src, idMap.get('3600352002').preview.src);
   assert.equal(fullCatalog.find(o => o.id === '3630803000').hasPicture, false);
   const reassigned = fullCatalog.find(o => o.id === '3630804000');
   assert.equal(reassigned.image, 'Лавка_16 (14).jpg');
@@ -66,7 +134,9 @@ test('Объекты Воронежа и области доступны во в
   assert.equal(forest.registerEntry, undefined);
   assert.equal(park.registerEntry.position, 125);
   assert.equal(park.registerEntry.page, 6);
-  assert.equal(cat.filter(o => o.registerEntry).length, 754);
+  assert.equal(cat.filter(o => o.registerEntry).length, 773);
+  for (const [id, position] of [['3630270000', 1706], ['3630271000', 1707], ['3600223001', 1821]])
+    assert.equal(idMap.get(id).registerEntry.position, position);
   const station = cat.find(o => o.id === '3630290000');
   assert.equal(station.year, 'кон. XIX в.');
   assert.equal(station.catalogYear, 'нач. XX в.');
@@ -180,6 +250,17 @@ test('Объекты Воронежа и области доступны во в
   }
   assert.ok(dataIndex.get(idMap.get('3630260000')).includes('2018'));
   const museum = idMap.get('3600335000');
+  const necropolis = idMap.get('3600528000');
+  assert.deepEqual(necropolis.epochs, ['Советский']);
+  assert.deepEqual(necropolis.burials.map(g => g.name), ['Алексей Кольцов', 'Иван Никитин', 'Елизавета Милицына']);
+  for (const grave of necropolis.burials) {
+    assert.equal(idMap.has(grave.id), false);
+    assert.equal(m.exports.exhibitHosts.get(grave.id), necropolis.id);
+    assert.equal(fullCatalog.find(x => x.id === grave.id).precise, 'no');
+    assert.ok(fs.existsSync('dist/web/' + grave.image.src));
+    assert.equal(grave.image.author, 'Insider');
+    assert.match(grave.image.license, /^CC BY-SA/);
+  }
   assert.equal(idMap.has('3640055000'), false);
   assert.equal(m.exports.exhibitHosts.get('3640055000'), museum.id);
   assert.deepEqual(museum.epochs, ['Имперский']);
@@ -214,7 +295,20 @@ test('Объекты Воронежа и области доступны во в
     }
   }
   assert.ok(fullCatalog.some((o) => o.area === 'Воронеж' && o.epochs.includes('Древность')));
-  assert.deepEqual(idMap.get('3600135000').epochs, ['Имперский', 'Советский']);
+  for (const id of ['3600135000', '3630274000', '3600000580']) {
+    const building = idMap.get(id);
+    assert.deepEqual(building.epochs, ['Имперский']);
+    assert.equal(building.laterDate.date, building.dates[1].date);
+    assert.equal(building.dates[1].era, 'Советский');
+  }
+  assert.deepEqual(idMap.get('3630203000').epochs, ['Советский']);
+  assert.equal(idMap.get('3600357000').preview.src, 'images/3600357000.jpg');
+  assert.deepEqual(idMap.get('3600357000').preview.credit.slice(0, 2), ['Sparklinn', 'CC BY-SA 4.0']);
+  assert.deepEqual(idMap.get('3630574000').epochs, ['Имперский']);
+  assert.equal(idMap.get('3630574000').laterDate.date, '1918 г. (прекращение работ)');
+  assert.deepEqual(idMap.get('3630574000').views.map(v=>v.src).sort(), ['domophoto/224975.jpg','domophoto/224977.jpg']);
+  assert.equal(idMap.get('3630797000').preview.src, 'collection/138220912.jpg');
+  assert.deepEqual(idMap.get('3630797000').preview.credit.slice(0, 2), ['Amberdamita', 'CC BY-SA 4.0']);
   assert.equal(idMap.get('3600000245').era, 'Древность');
   for (const id of ['3630072001', '3630072002']) assert.equal(idMap.get(id).year, '1913 г.');
   assert.equal(idMap.get('3630271002').preview.src, 'images/3630271000.jpg');

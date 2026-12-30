@@ -3,7 +3,8 @@ export function placeType({ kind, title }) {
   const name = title.toLowerCase().replaceAll('ё', 'е');
   // Ignore alternative names in brackets and biographical details after a comma.
   const main = name.split(/,| \(/, 1)[0];
-  if (kind === 'Археология') return kind;
+  if (kind === 'Археология' || main.startsWith('ландшафтно-археологический комплекс'))
+    return 'Археология';
   if (/^(парк(?: |$)|пруд|дендрарий|дендропарк|депутатский сквер|первомайский сад|природно-культурный|пещерные ходы)/.test(main))
     return 'Парки и ландшафты';
   if (/^(братск|могила|воинское|захоронение|комплекс захоронений)|кладбище|некрополь/.test(main))

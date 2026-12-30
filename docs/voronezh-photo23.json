@@ -1,0 +1,480 @@
+{
+  "checkedAt": "2026-12-30",
+  "scope": "Срез 5201, карточки с единственным пробелом credit. Поиск по районным коллекциям Commons. Названия файлов проверялись отдельно от визуальной проверки. Домофото исключено.",
+  "counts": {
+    "filteredObjects": 290,
+    "contextObjects": 26,
+    "contextComparisons": 52,
+    "directUploadVerified": 1,
+    "autoPublished": 0
+  },
+  "candidate": {
+    "id": "3600357000",
+    "town": "Берёзовка",
+    "title": "Вознесенская церковь",
+    "evidence": "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=3748",
+    "image": {
+      "id": 64092288,
+      "title": "File:Beryozovka chirch.jpg",
+      "rev": 1085511121,
+      "url": "https://commons.wikimedia.org/wiki/File:Beryozovka_chirch.jpg",
+      "file": "https://upload.wikimedia.org/wikipedia/commons/1/18/Beryozovka_chirch.jpg",
+      "sha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+      "width": 3632,
+      "height": 5456,
+      "author": "Sparklinn",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "taken": "2017-07-20 18:00:40",
+    "status": "direct_author_upload_verified_pending_local_policy_review",
+    "originalFileVerified": {
+      "bytes": 5103104,
+      "sha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+      "matchesCommonsAndLocalReview": true
+    },
+    "revisionEvidence": [
+      {
+        "url": "https://commons.wikimedia.org/w/index.php?oldid=267640187",
+        "observation": "Собственная работа Sparklinn. Первая версия создана через UploadWizard. Указана self CC BY-SA 4.0. Время снимка совпадает с EXIF Sony SLT-A58."
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/index.php?oldid=277152860",
+        "observation": "Предыдущая версия перед объединением дубликата. Нет категории проверки переноса."
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/index.php?oldid=296963630",
+        "observation": "JuTa объединил сведения из дубля 13.04.2018. Тогда появилась категория Cross-wiki upload needing review. Авторская загрузка и лицензия старше этой пометки."
+      }
+    ],
+    "fileHistory": [
+      {
+        "timestamp": "2017-11-15T21:05:46Z",
+        "user": "Embedded Data Bot",
+        "size": 5103104,
+        "width": 3632,
+        "height": 5456,
+        "sha1": "fcc86471d023fd418138682070c85d45f5b8c27a"
+      },
+      {
+        "timestamp": "2017-11-15T21:05:28Z",
+        "user": "Sparklinn",
+        "size": 5636096,
+        "width": 3632,
+        "height": 5456,
+        "sha1": "62d00ab0f2968a631ec51d5e11294ac7869057b4"
+      }
+    ],
+    "identification": "Совпали село, район, посвящение, верхний ярус колокольни и окна на фасаде. Координаты Commons не совпадают с карточкой. Возможна запись градусов, минут и секунд в десятичное поле. Координаты объекта не менять.",
+    "warning": "Проверена история авторской загрузки. Допущена только копия с указанной контрольной суммой.",
+    "previousDecision": {
+      "url": "https://commons.wikimedia.org/wiki/File:Beryozovka_chirch.jpg",
+      "reason": "На странице файла указана необходимость проверки переноса между проектами. До уточнения оставлена ссылка.",
+      "warning": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+      "checked": "2026-12-19T15:55:20Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+      "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+      "copySha256": "f275e85c16309d8cac9bcd39b09ebd3022a00ffe51c6d7092625f49563452f34"
+    },
+    "verified": {
+      "file": "images/3600357000.jpg",
+      "checked": "2026-12-30T06:16:58Z",
+      "revision": "https://commons.wikimedia.org/w/index.php?oldid=1085511121",
+      "originalSha1": "fcc86471d023fd418138682070c85d45f5b8c27a",
+      "sourceTitle": "Beryozovka chirch",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sparklinn",
+      "note": "Sparklinn, собственная работа и CC BY-SA 4.0 в первой редакции 267640187. Пометка о переносе появилась при объединении описаний дубликатов в редакции 296963630.",
+      "pd": [],
+      "objectWarning": false,
+      "responseSha256": "4ff9a4cb536e5bc0e7127a37d434c4c4891563b5a8bb1d2159348fdf70557e1c"
+    }
+  },
+  "rejections": [
+    {
+      "id": "3631228000",
+      "image": {
+        "id": 48756050,
+        "title": "File:Храм в честь Успения Пресвятой Богородицы в с. Зайцевка после реконструкции.jpg",
+        "rev": 1278540184,
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%B2_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B2_%D1%81._%D0%97%D0%B0%D0%B9%D1%86%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8.jpg",
+        "file": "https://upload.wikimedia.org/wikipedia/commons/2/26/%D0%A5%D1%80%D0%B0%D0%BC_%D0%B2_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D1%8B_%D0%B2_%D1%81._%D0%97%D0%B0%D0%B9%D1%86%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8.jpg",
+        "sha1": "2257bfd7de1c29397bfc21287249650d335c92c2",
+        "width": 800,
+        "height": 533,
+        "author": "roseparhia.ru",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "reason": "Зайцевка. Фото храма подходит визуально, но в исходной записи автором и источником указан сайт епархии. Нет подтверждения лицензии со стороны правообладателя."
+    },
+    {
+      "ids": [
+        "3631425000",
+        "3631422000"
+      ],
+      "fileId": 141090209,
+      "reason": "Улица Школьная. На фотографии другая земская школа 3631423000."
+    },
+    {
+      "id": "3630165000",
+      "fileId": 43237555,
+      "reason": "Библиотека занимает здание волостного правления 3630166000, не кредитный дом."
+    },
+    {
+      "id": "3630328000",
+      "fileIds": [
+        68157168,
+        68157169
+      ],
+      "reason": "На снимках Троицкая церковь 3600000699, а не Никольская."
+    }
+  ],
+  "contextReview": {
+    "criterion": "В одном населённом пункте меньше 55 м по локальным координатам. Сверка миниатюр с фотографиями областного каталога. Уверенного совпадения нет.",
+    "pairs": [
+      {
+        "id": "3630334002",
+        "reference": "regional-review/3876-8.jpg",
+        "candidates": [
+          "images/3630334000.jpg",
+          "images/3630334000.jpg"
+        ]
+      },
+      {
+        "id": "3630331002",
+        "reference": "regional-review/3818-5.jpg",
+        "candidates": [
+          "images/3630331000.jpg",
+          "images/3630331000.jpg"
+        ]
+      },
+      {
+        "id": "3630331003",
+        "reference": "regional-review/3818-4.jpg",
+        "candidates": [
+          "images/3630331000.jpg",
+          "images/3630331000.jpg",
+          "images/3600104000.jpg",
+          "collection/152272123.jpg"
+        ]
+      },
+      {
+        "id": "3630437000",
+        "reference": "regional-review/3816-1.jpg",
+        "candidates": [
+          "images/3600104000.jpg",
+          "collection/152272123.jpg"
+        ]
+      },
+      {
+        "id": "3630450000",
+        "reference": "regional-review/3848-1.jpg",
+        "candidates": [
+          "images/3630445000.jpg",
+          "images/3600102000.jpg"
+        ]
+      },
+      {
+        "id": "3630337002",
+        "reference": "regional-review/3548-9.jpg",
+        "candidates": [
+          "images/3600000545.jpg"
+        ]
+      },
+      {
+        "id": "3630337003",
+        "reference": "regional-review/3548-10.jpg",
+        "candidates": [
+          "images/3600125001.jpg",
+          "images/3600125002.jpg",
+          "images/3630337004.jpg"
+        ]
+      },
+      {
+        "id": "3630571000",
+        "reference": "regional-review/3529-1.jpg",
+        "candidates": [
+          "images/3630572000.jpg"
+        ]
+      },
+      {
+        "id": "3630575000",
+        "reference": "regional-review/3537-1.jpg",
+        "candidates": [
+          "images/3600121000.jpg"
+        ]
+      },
+      {
+        "id": "3630577000",
+        "reference": "regional-review/3550-1.jpg",
+        "candidates": [
+          "images/3600000545.jpg"
+        ]
+      },
+      {
+        "id": "3630693000",
+        "reference": "regional-review/4044-1.jpg",
+        "candidates": [
+          "images/3630692000.jpg",
+          "collection/138307522.jpg",
+          "collection/138307710.jpg",
+          "images/3632417000.jpg",
+          "collection/138309354.jpg",
+          "images/3632420000.jpg",
+          "collection/138310489.jpg",
+          "collection/138310490.jpg"
+        ]
+      },
+      {
+        "id": "3630761000",
+        "reference": "regional-review/4215-1.jpg",
+        "candidates": [
+          "images/3600156000.jpg",
+          "collection/109751320.jpg"
+        ]
+      },
+      {
+        "id": "3600150000",
+        "reference": "regional-review/4221-1.jpg",
+        "candidates": [
+          "images/3630699000.jpg",
+          "collection/138312329.jpg"
+        ]
+      },
+      {
+        "id": "3630745000",
+        "reference": "regional-review/4175-1.jpg",
+        "candidates": [
+          "images/3600145000.jpg"
+        ]
+      },
+      {
+        "id": "3630747000",
+        "reference": "regional-review/4183-1.jpg",
+        "candidates": [
+          "images/3600145000.jpg"
+        ]
+      },
+      {
+        "id": "3630749000",
+        "reference": "regional-review/4189-1.jpg",
+        "candidates": [
+          "images/3600135000.jpg",
+          "collection/51321179.jpg"
+        ]
+      },
+      {
+        "id": "3630803000",
+        "reference": "regional-review/4322-1.jpg",
+        "candidates": [
+          "images/3630790000.jpg",
+          "images/3630803000.jpg",
+          "images/3600168000.jpg",
+          "images/3600169000.jpg"
+        ]
+      },
+      {
+        "id": "3600165000",
+        "reference": "regional-review/3510-1.jpg",
+        "candidates": [
+          "images/3630803000.jpg",
+          "images/3600169000.jpg"
+        ]
+      },
+      {
+        "id": "3630805000",
+        "reference": "regional-review/3516-1.jpg",
+        "candidates": [
+          "images/3630341001.jpg",
+          "images/3630341000.jpg"
+        ]
+      },
+      {
+        "id": "3631445000",
+        "reference": "regional-review/6098-1.jpg",
+        "candidates": [
+          "images/3600000585.jpg"
+        ]
+      },
+      {
+        "id": "3630165000",
+        "reference": "regional-review/16184-1.jpg",
+        "candidates": [
+          "images/3630166000.jpg"
+        ]
+      },
+      {
+        "id": "3631534000",
+        "reference": "regional-review/9445-1.jpg",
+        "candidates": [
+          "images/3600223001.jpg",
+          "images/3600223001.jpg"
+        ]
+      },
+      {
+        "id": "3630956001",
+        "reference": "regional-review/9975-4.jpg",
+        "candidates": [
+          "images/3630956000.jpg",
+          "images/3630956000.jpg"
+        ]
+      },
+      {
+        "id": "3631514000",
+        "reference": "regional-review/5037-1.jpg",
+        "candidates": [
+          "images/3600225000.jpg"
+        ]
+      },
+      {
+        "id": "3631574000",
+        "reference": "regional-review/9819-2.jpg",
+        "candidates": [
+          "images/3630957000.jpg"
+        ]
+      },
+      {
+        "id": "3600234000",
+        "reference": "regional-review/5071-1.jpg",
+        "candidates": [
+          "images/3630957000.jpg"
+        ]
+      }
+    ]
+  },
+  "collections": [
+    {
+      "name": "Kalach, Voronezh Oblast",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Kantemirovka",
+      "thumbnailLinks": 18
+    },
+    {
+      "name": "Olkhovatka, Voronezh Oblast",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Novaya Usman",
+      "thumbnailLinks": 14
+    },
+    {
+      "name": "Kalacheyevsky District",
+      "thumbnailLinks": 11
+    },
+    {
+      "name": "Kantemirovsky District",
+      "thumbnailLinks": 14
+    },
+    {
+      "name": "Olkhovatsky District",
+      "thumbnailLinks": 13
+    },
+    {
+      "name": "Novousmansky District",
+      "thumbnailLinks": 19
+    },
+    {
+      "name": "Kalach",
+      "thumbnailLinks": 6
+    },
+    {
+      "name": "Olkhovatka, Olkhovatsky District",
+      "thumbnailLinks": 19
+    },
+    {
+      "name": "Babyakovo",
+      "thumbnailLinks": 1
+    },
+    {
+      "name": "Rozhdestvenskaya Khava",
+      "thumbnailLinks": 18
+    },
+    {
+      "name": "Churches in Bogucharsky District",
+      "thumbnailLinks": 3
+    },
+    {
+      "name": "Cultural heritage monuments in Kantemirovsky District",
+      "thumbnailLinks": 7
+    },
+    {
+      "name": "Cultural heritage monuments in Novousmansky District",
+      "thumbnailLinks": 9
+    },
+    {
+      "name": "Cultural heritage monuments in Olkhovatsky District",
+      "thumbnailLinks": 19
+    },
+    {
+      "name": "Cultural heritage monuments in Bogucharsky District",
+      "thumbnailLinks": 35
+    },
+    {
+      "name": "Churches in Novousmansky District",
+      "thumbnailLinks": 2
+    },
+    {
+      "name": "Koleno railway station",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Yelan-Koleno",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Novokhopyorsky District",
+      "thumbnailLinks": 205
+    },
+    {
+      "name": "Cultural heritage monuments in Novokhopyorsky District",
+      "thumbnailLinks": 137
+    },
+    {
+      "name": "Cultural heritage monuments in Kalacheyevsky District",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Cultural heritage monuments in Verkhnekhavsky District",
+      "thumbnailLinks": 3
+    },
+    {
+      "name": "Cultural heritage monuments in Anninsky District",
+      "thumbnailLinks": 4
+    },
+    {
+      "name": "Cultural heritage monuments in Bobrovsky District",
+      "thumbnailLinks": 35
+    },
+    {
+      "name": "Cultural heritage monuments in Kamensky District (Voronezh Oblast)",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Cultural heritage monuments in Liskinsky District",
+      "thumbnailLinks": 61
+    },
+    {
+      "name": "Cultural heritage monuments in Verkhnyaya Mamon District",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Cultural heritage monuments in Nizhnedevitsky District",
+      "thumbnailLinks": 5
+    },
+    {
+      "name": "Cultural heritage monuments in Vorobyovsky District",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Buildings in Novaya Usman",
+      "thumbnailLinks": 0
+    },
+    {
+      "name": "Churches in Rossosh Eparchy",
+      "thumbnailLinks": 8
+    }
+  ]
+}

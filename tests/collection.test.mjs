@@ -8,12 +8,14 @@ test('Для второго объекта берётся только конк�
   const park = recordPhotos(collection, '3630238004').find((v) => v.file === '43871428');
   assert.equal(park.context, true);
   for (const [target, origin, file] of [
+    ['3630797000', '3600160000', '138220912'],
     ['3600334000', '3600334002', '43771674'],
     ['3630327000', '3600038000', '43772418'],
     ['3640054000', '3640054001', '99800339'],
     ['3640008003', '3630018000', '43818336'],
     ['3640016001', '3640016000', '63808872'],
     ['3640018001', '3610028000', '21703260'],
+    ['3610053003', '3610052000', '28631107'],
   ]) {
     const source = collection[origin].find((item) => item.file === file);
     const other = { ...source, file: 'another' };
@@ -24,6 +26,19 @@ test('Для второго объекта берётся только конк�
     assert.deepEqual(views[0], { ...source, title: views[0].title, part: origin });
     assert.equal(recordPhotos({ [origin]: [source], [target]: [source] }, target).length, 1);
   }
+});
+test('Интерьеры усадьбы Веневитиновых остаются иллюстрациями только для главного дома', () => {
+  const collection = data('collection');
+  const house = recordPhotos(collection, '3610053002');
+  const park = recordPhotos(collection, '3610053003');
+  for (const file of ['28631105', '28631106', '28631196', '95080574']) {
+    const source = collection['3610052000'].find(v => v.file === file);
+    const images = house.filter(v => v.file === file);
+    assert.equal(images.length, 1);
+    assert.deepEqual(images[0], { ...source, title: images[0].title, context: true, part: '3610052000' });
+    assert.ok(!park.some(v => v.file === file));
+  }
+  assert.ok(house.some(v => v.file === '28631097' && !v.context));
 });
 test('Дополнительные фотографии и архивные ссылки', () => {
   const keys = new Set([...data('history').catalog, ...data('region').catalog].map((x) => x.id));

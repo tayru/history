@@ -1,0 +1,203 @@
+{
+  "checkedAt": "2026-12-30T06:48:38.977Z",
+  "method": "Сверены автор, лицензия, SHA-1 оригинала и поле Restrictions на Викискладе. SHA-256 относится к локальной копии. Пустое поле ограничений не подтверждает права на все предметы в кадре.",
+  "decisions": [
+    {
+      "host": "3630740000",
+      "from": "3600000395",
+      "note": "В серии видны символические надгробия, стена, бюсты и станок парка «Памяти и Славы». Выбраны пять общих видов. У стадиона «Спартак» другой мемориал № 69, на нём указаны курсанты и инструкторы школы лётчиков. Ещё 12 снимков не используются как подтверждение для стадиона. Третий объект 3600362000 остаётся без переноса из-за риска дублирования.",
+      "sources": [
+        "https://vrn-heritage.ru/wp-content/themes/heritage/places_page/mainTemplate.php?q=4163",
+        "https://riavrn.ru/news/gubernator-aleksandr-gusev-vozlozhil-cvety-k-memorialnomu-kompleksu-pamyati-i-slavy-v-borisoglebske/",
+        "https://www.openstreetmap.org/way/364821206",
+        "https://www.openstreetmap.org/way/687915240"
+      ]
+    },
+    {
+      "host": "3630244000",
+      "note": "Парк Патриотов. Техника показана в составе галереи. Год открытия мемориала не присваивается экспонатам.",
+      "sources": [
+        "https://visit-voronezh.ru/guide/chto-posetit/turisticheskie-obektyi/park-patriotov.html"
+      ]
+    },
+    {
+      "host": "3640007000",
+      "note": "Отказ от датировки 2013 годом. На снимке памятник со звездой 1941–1945. В статье описан другой обелиск трём войнам у Алексеевского храма.",
+      "sources": [
+        "https://www.vob-eparhia.ru/m/doc.php?d=4753"
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "file": "collection/110485890.jpg",
+      "host": "3630740000",
+      "page": 110485890,
+      "url": "https://commons.wikimedia.org/?curid=110485890",
+      "author": "Sharonavt",
+      "license": "CC BY-SA 4.0",
+      "sha1": "a72c29e92e59752b422e40c72f90a8cf440d2049",
+      "sha256": "b39ed0ab06f9c517f493ee3afc526bf3a16b96a96e3cc5520221ceecb2c903d9"
+    },
+    {
+      "file": "collection/110485902.jpg",
+      "host": "3630740000",
+      "page": 110485902,
+      "url": "https://commons.wikimedia.org/?curid=110485902",
+      "author": "Sharonavt",
+      "license": "CC BY-SA 4.0",
+      "sha1": "54429fafe61ddde5a500e6e3b1cb94586fad9a56",
+      "sha256": "61a6ffe22359b18f48392e240c0678a4486ead38fec99616bd5ca9a183c48904"
+    },
+    {
+      "file": "collection/110485904.jpg",
+      "host": "3630740000",
+      "page": 110485904,
+      "url": "https://commons.wikimedia.org/?curid=110485904",
+      "author": "Sharonavt",
+      "license": "CC BY-SA 4.0",
+      "sha1": "5dc7e6d1a83c1d46920d7369bcfdc1305fdade16",
+      "sha256": "309a1852a9cb717bec13f9dc8e668587aad2180ff512881b11e2977d01926519"
+    },
+    {
+      "file": "collection/110485906.jpg",
+      "host": "3630740000",
+      "page": 110485906,
+      "url": "https://commons.wikimedia.org/?curid=110485906",
+      "author": "Sharonavt",
+      "license": "CC BY-SA 4.0",
+      "sha1": "0ca6a55374dc2a794a17d62254092df49e36e3ec",
+      "sha256": "ab78b853e7600b06fc4f0fba8af816f80bba1bdac6477c0407392eb918886a0c"
+    },
+    {
+      "file": "collection/110485917.jpg",
+      "host": "3630740000",
+      "page": 110485917,
+      "url": "https://commons.wikimedia.org/?curid=110485917",
+      "author": "Sharonavt",
+      "license": "CC BY-SA 4.0",
+      "sha1": "55682a1f2c5eed3d549a5a6b52f17548ff869b57",
+      "sha256": "f5a219d0b0e8b13610d48f36d8d11c4eff4fd4f224dbaa176b95d749a2918fbe"
+    },
+    {
+      "file": "images/3630244001.jpg",
+      "host": "3630244000",
+      "page": 7854945,
+      "url": "https://commons.wikimedia.org/?curid=7854945",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "f351913e8ddb454f493ffb5748be30cc7987fb1a",
+      "sha256": "629acd25ba4d470577cb82c589dc4fac33b66a1bc4ab70e32922a190ed56e571"
+    },
+    {
+      "file": "images/3630244002.jpg",
+      "host": "3630244000",
+      "page": 51188663,
+      "url": "https://commons.wikimedia.org/?curid=51188663",
+      "author": "Елена Ч.",
+      "license": "CC BY-SA 4.0",
+      "sha1": "e105b748a2cfdf69ac02d7c4f52849f9f06b0752",
+      "sha256": "1b0bd93f5e514aedf7179a2b30beba56ea6866e8961dc6bfa1f7f514429063ca"
+    },
+    {
+      "file": "images/3630244003.jpg",
+      "host": "3630244000",
+      "page": 7856070,
+      "url": "https://commons.wikimedia.org/?curid=7856070",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "5cc61741d353e7d755e0a3b3871d3459a2f0555b",
+      "sha256": "73da9058710730dd75891b347373768fb891675ad675c227480b7eb9d9099171"
+    },
+    {
+      "file": "images/3630244004.jpg",
+      "host": "3630244000",
+      "page": 72836440,
+      "url": "https://commons.wikimedia.org/?curid=72836440",
+      "author": "Kate Grobo",
+      "license": "CC BY-SA 4.0",
+      "sha1": "ede121b76dc17518d23e8ff1f22e1e82b8346419",
+      "sha256": "fa12d998c4af504699db3df65fbc305a6aebae3b5a263cda8c3a2947d629e1b1"
+    },
+    {
+      "file": "images/3630244005.jpg",
+      "host": "3630244000",
+      "page": 51190686,
+      "url": "https://commons.wikimedia.org/?curid=51190686",
+      "author": "Елена Ч.",
+      "license": "CC BY-SA 4.0",
+      "sha1": "d1501c970e6ea970cfb874a1e95dc1307d524415",
+      "sha256": "d4bf073c18f6b13403db7b78ea6c9e3ba8a5558ffa2d97d59714d41641dce4c2"
+    },
+    {
+      "file": "images/3630244006.jpg",
+      "host": "3630244000",
+      "page": 7853489,
+      "url": "https://commons.wikimedia.org/?curid=7853489",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "c67c36549dd95a6014d705c959f49c8e298f2a51",
+      "sha256": "f16a3d2130b2b9da807d723fc5cff9a629bd93d468a890e541c4c42fa49f7dc2"
+    },
+    {
+      "file": "images/3630244007.jpg",
+      "host": "3630244000",
+      "page": 51189980,
+      "url": "https://commons.wikimedia.org/?curid=51189980",
+      "author": "Елена Ч.",
+      "license": "CC BY-SA 4.0",
+      "sha1": "70d9c4e94d4ecc12e5e90cdab2aac9c440863320",
+      "sha256": "2f5801b79195438d4fafca492fbe3f20b657aa3be07c75fb5dcb08f19b3bc54b"
+    },
+    {
+      "file": "images/3630244008.jpg",
+      "host": "3630244000",
+      "page": 51189728,
+      "url": "https://commons.wikimedia.org/?curid=51189728",
+      "author": "Елена Ч.",
+      "license": "CC BY-SA 4.0",
+      "sha1": "1d525699f52a62a11d442e1e1fbe578a35d05188",
+      "sha256": "c16c13b47c84fbf55c230f99e0720968a3fd303492546cf46fb34009d589efd8"
+    },
+    {
+      "file": "images/3630244009.jpg",
+      "host": "3630244000",
+      "page": 51190150,
+      "url": "https://commons.wikimedia.org/?curid=51190150",
+      "author": "Елена Ч.",
+      "license": "CC BY-SA 4.0",
+      "sha1": "062c2d191b07b5c58fd0197f913f89e43e8dfac4",
+      "sha256": "c71bd27d61695ebc9eacd049cb434bcfdb671a3fed0214cdb7bd30d47147bea9"
+    },
+    {
+      "file": "images/3630244011.jpg",
+      "host": "3630244000",
+      "page": 7854255,
+      "url": "https://commons.wikimedia.org/?curid=7854255",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "e10e892f517cd6e94422ba72c417eff163fb2117",
+      "sha256": "80fb8047341366ce1bca1e4a455e521e97654029ab8ddda16c3a764784b7ac5d"
+    },
+    {
+      "file": "images/3630244012.jpg",
+      "host": "3630244000",
+      "page": 7854630,
+      "url": "https://commons.wikimedia.org/?curid=7854630",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "247fd2292244db1b66c3e4ad72951d2017c49068",
+      "sha256": "d420f97368ec9d5210a2f89b4b221c02d7a0ecf92725126b88a407378bf9be21"
+    },
+    {
+      "file": "images/3630244013.jpg",
+      "host": "3630244000",
+      "page": 7853193,
+      "url": "https://commons.wikimedia.org/?curid=7853193",
+      "author": "ProDiman",
+      "license": "Public domain",
+      "sha1": "bd02e18471da84fc11ac37170e9efe2ba1fc1a2a",
+      "sha256": "2089efbf5f06b0cc15cb71e35bb9df6aea9cbc44a9bbf9c5accfd15b9c328abe"
+    }
+  ]
+}
