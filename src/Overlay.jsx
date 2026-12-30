@@ -762,6 +762,11 @@ function MapKey() {
   );
 }
 
+function ContactEmail() {
+  const email = 'denis.brudanin@mail.ru';
+  return <a href={`mailto:${email}`}>{email}</a>;
+}
+
 function About() {
   const [downloadState, setDownloadState] = useState('');
   async function download() {
@@ -783,6 +788,7 @@ function About() {
     <div className="article about">
       <h2>О проекте</h2>
       <ProjectAuthor />
+      <p>Для вопросов и жалоб — <ContactEmail /></p>
       {!voronezhOnly && (
         <p>
           На общей карте {totalPlaces.toLocaleString('ru-RU')} объектов в {regionCount} региональных
@@ -809,7 +815,7 @@ function About() {
         <summary>Правообладателям</summary>
         <p>
           Если нужно уточнить подпись, изменить указание авторства или убрать материал,{' '}
-          <Link url="https://denisbrudanin.ru/#contact">свяжитесь с Денисом Бруданиным</Link>. Укажите
+          напишите на <ContactEmail />. Укажите
           ссылку на карточку, конкретный снимок или текст и источник, по которому можно проверить
           сведения.
         </p>
@@ -1504,8 +1510,8 @@ function Rights() {
       </details>
       <h3>Правообладателям</h3>
       <p>
-        Для исправления подписи или удаления материала{' '}
-        <Link url="https://denisbrudanin.ru/#contact">свяжитесь с Денисом Бруданиным</Link>. Укажите
+        Вопросы и жалобы по поводу авторства или публикации материалов отправляйте на{' '}
+        <ContactEmail />. Укажите
         ссылку на карточку, материал и источник сведений.
       </p>
     </div>
