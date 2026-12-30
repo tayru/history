@@ -41,7 +41,8 @@ function Plans({ enterBattle, engine, open, close, plan, setPlan, hidden, setHid
   useLayoutEffect(() => {
     if (open) {
       menu.current.scrollTop = 0;
-      const active = menu.current.querySelector('.battleEntry, [data-plan]');
+      const active = menu.current.querySelector('[data-plan][aria-pressed="true"]') ??
+        menu.current.querySelector('.battleEntry, [data-plan]');
       active?.focus({ preventScroll: true });
       active?.scrollIntoView({ block: 'nearest' });
     }
