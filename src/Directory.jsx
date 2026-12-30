@@ -333,7 +333,7 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   const hasSavedView = useRef(false);
   const [wide, setWide] = useState(false);
   const [pastMap, setPastMap] = useState(false);
-  const beforeFilters = useRef(0);
+  const filtersFromMap = useRef(false);
   const savedList = useRef(null);
   const isStacked = () => matchMedia('(max-width: 850px)').matches;
   function showList() {
@@ -895,11 +895,11 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
   function toggleFilters() {
     setExpanded(!expanded);
     if (!isStacked()) return;
-    if (!expanded) beforeFilters.current = pastMap ? null : root.current.scrollTop;
+    if (!expanded) filtersFromMap.current = !pastMap;
     requestAnimationFrame(() => {
       const el = root.current;
       if (!el?.classList.contains('atlas')) return;
-      if (expanded && beforeFilters.current != null) el.scrollTop = beforeFilters.current;
+      if (expanded && filtersFromMap.current) el.scrollTop = 0;
       else showList();
     });
   }

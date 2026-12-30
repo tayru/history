@@ -47,6 +47,22 @@ test('Упразднённые поселения сохраняют район 
   assert.equal(await page.locator('.removedLocalities').count(), 0);
 });
 
+test('На первом экране телефона карта занимает всё место до кнопок списка и фильтров', async t => {
+  const page = await mobile(t);
+  for (const [width, height] of [[320,568], [360,740], [390,844], [430,932], [844,390], [568,320]]) {
+    await page.setViewportSize({width,height});
+    await page.waitForFunction(() => document.getElementById('region').scrollTop === 0);
+    const scene = await page.locator('#rgScene').boundingBox();
+    assert.ok(scene.height >= height * 0.63, JSON.stringify({width,height,scene}));
+    for (const selector of ['.mobileJump','#atlasOptions']) {
+      const rect = await page.locator(selector).boundingBox();
+      assert.ok(rect.y >= scene.y + scene.height - 1 && rect.y + rect.height <= height, selector);
+    }
+    const zoom = await page.locator('#rgScene .rgBtns').boundingBox();
+    assert.ok(zoom.y >= scene.y && zoom.y + zoom.height <= scene.y + scene.height);
+  }
+});
+
 test('На телефоне можно вернуться с полной карты, закрыть фильтры и продолжить с того же результата', async (t) => {
   const page = await mobile(t);
   await page.addStyleTag({ content: '* { -webkit-text-size-adjust: 125% !important }' });

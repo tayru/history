@@ -96,16 +96,35 @@
 #region.atlas.mapWide:not(.national) #rgScene:has(.mapStack) .pilotMapActions { display: none; }
 #region.atlas.mapWide:not(.national) .mapStack { bottom: calc(28px + env(safe-area-inset-bottom)); }
 
-/* Leave space for the attribution and for scrolling below the map. */
-@media (max-width: 850px) and (min-height: 501px) {
+/* The first screen contains the map and the sticky list/filter row. */
+@media (max-width: 850px) {
   #region.atlas:not(.national, .mapWide) #rgScene {
-    height: clamp(212px, min(39dvh, 100dvh - var(--head) - 285px), 445px);
+    height: max(165px, calc(100dvh - var(--head) - 58px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    max-height: none;
+  }
+  #region.atlas:not(.national, .mapWide) .atlasTitle button {
+    min-height: 44px;
+  }
+  #region.atlas:not(.national, .mapWide) #rgScene .rgBtns {
+    top: auto;
+    bottom: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  #region.atlas:not(.national, .mapWide) #rgScene .rgBtns button {
+    width: 44px;
+    height: 44px;
   }
 }
-@media (max-width: 850px) and (max-height: 670px) {
+@media (max-width: 850px) and (max-height: 430px) {
   #region.atlas:not(.national, .mapWide) #rgScene .rgBtns {
     display: grid;
+    bottom: 24px;
     grid-template-columns: repeat(2, 40px);
+  }
+  #region.atlas:not(.national, .mapWide) #rgScene .rgBtns button {
+    width: 40px;
+    height: 40px;
   }
   #region.atlas:not(.national, .mapWide) .mapReturn {
     max-width: calc(100% - 106px);
@@ -306,8 +325,6 @@
 .oldReader .src > .regionalAttribution { display: block; margin-top: 4px; }
 @media (max-width: 850px) and (max-height: 500px) {
   #region.atlas:not(.national, .mapWide) .rgInner { min-height: 0; }
-  #region.atlas:not(.national, .mapWide) #rgScene { height: clamp(165px, 55dvh, 244px); }
-  #region.atlas:not(.national, .mapWide) #rgScene .rgBtns { top: 60px; }
 }
 @media (max-width: 600px) {
   #gallery .wikiFilters select { padding-inline: 5px; }
