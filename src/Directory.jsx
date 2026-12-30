@@ -1499,64 +1499,66 @@ export function Directory({ mode, request, onEmpire, sharedMap, shareMap }) {
             aria-label="Карта Воронежа и области. Стрелки перемещают карту, плюс и минус меняют масштаб. Home возвращает к объекту или обзору. Esc возвращает к списку."
           />
           {wide && groupList}
-          <div className="atlasOnly atlasBar">
-            {former ? (
-              <div className="atlasScope">
-                <button id="leaveFormer" onClick={resetList}>
-                  <Icon name="chevron-left" /> Все места
+          <div className="atlasOnly atlasBar regionToolbar">
+            <div className="mapSelection">
+              {former ? (
+                <div className="atlasScope">
+                  <button id="leaveFormer" onClick={resetList}>
+                    <Icon name="chevron-left" /> Все места
+                  </button>
+                </div>
+              ) : <div className="atlasScope" role="group" aria-label="Территория для карты и списка">
+                {atlas && onEmpire && (
+                  <button className="backToRussia" onClick={onEmpire} title="Общая карта регионов" aria-label="Россия">
+                    <Icon name="chevron-left" /><span>Россия</span>
+                  </button>
+                )}
+                <button
+                  id="cityOnly"
+                  title="Оставить на карте и в списке только Воронеж"
+                  aria-pressed={s.a === city}
+                  onClick={() => {
+                    change({ a: city, town: '', overview: false });
+                    engine.current?.centre();
+                  }}
+                >
+                  {s.oldCity ? 'До 1917 г.' : <span><span className="scopePrefix">Только </span>Воронеж</span>}
                 </button>
-              </div>
-            ) : <div className="atlasScope" role="group" aria-label="Территория для карты и списка">
-              {atlas && onEmpire && (
-                <button onClick={onEmpire} title="Общая карта регионов">
-                  Россия
+                <button
+                  id="whole"
+                  title="Показать всю область и Воронеж на карте и в списке"
+                  aria-pressed={!s.a && s.overview}
+                  onClick={() => {
+                    change({ a: '', town: '', overview: true, oldCity: false });
+                    engine.current?.fit(true);
+                  }}
+                >
+                  <span><span className="areaPrefix">Вся </span>область</span>
                 </button>
+              </div>}
+              {atlas && formerPlaces.length > 0 && (
+                <FormerFilter value={former} counts={mapCounts} choose={kind => former
+                  ? change({ former: kind })
+                  : go('atlas', { section: 'catalog', former: kind })} />
               )}
-              <button
-                id="cityOnly"
-                title="Оставить на карте и в списке только Воронеж"
-                aria-pressed={s.a === city}
-                onClick={() => {
-                  change({ a: city, town: '', overview: false });
-                  engine.current?.centre();
-                }}
-              >
-                {s.oldCity ? 'До 1917 г.' : <span><span className="scopePrefix">Только </span>Воронеж</span>}
-              </button>
-              <button
-                id="whole"
-                title="Показать всю область и Воронеж на карте и в списке"
-                aria-pressed={!s.a && s.overview}
-                onClick={() => {
-                  change({ a: '', town: '', overview: true, oldCity: false });
-                  engine.current?.fit(true);
-                }}
-              >
-                <span><span className="areaPrefix">Вся </span>область</span>
-              </button>
-            </div>}
+            </div>
             {atlas && (
               <div className="mapActions" role="group" aria-label="Карты и обозначения">
-                <button id="atlasStories" aria-label="Фотоистории Воронежа" onClick={() => openMap()}>
+                <button id="atlasStories" title="Фотоистории Воронежа" aria-label="Фотоистории Воронежа" onClick={() => openMap()}>
                   <Icon name="images" />
                   <span>Фото<span className="storySuffix">истории</span></span>
                 </button>
-                <button id="atlasPlans" aria-label="Исторические карты" onClick={() => openMap('plans')}>
+                <button id="atlasPlans" title="Исторические карты" aria-label="Исторические карты" onClick={() => openMap('plans')}>
                   <Icon name="layers" />
                   <span><span className="mapsPrefix">Исторические </span>карты</span>
                 </button>
-                <button id="mapKey" aria-label="Легенда" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
+                <button id="mapKey" title="Легенда" aria-label="Легенда" aria-haspopup="dialog" onClick={() => show('legend', { title: 'Как читать карту' })}>
                   <Icon name="map" />
                   Легенда
                 </button>
               </div>
             )}
           </div>
-          {atlas && formerPlaces.length > 0 && (
-            <FormerFilter value={former} counts={mapCounts} choose={kind => former
-              ? change({ former: kind })
-              : go('atlas', { section: 'catalog', former: kind })} />
-          )}
           <div className="rgBtns">
             <Button
               name="scan"

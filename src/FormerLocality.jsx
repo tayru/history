@@ -47,7 +47,7 @@ export function FormerFilter({ value, counts, choose }) {
       <button id="settlementFilter" ref={trigger} aria-label={value ? 'Бывшие поселения, фильтр · ' + label + ' · ' + counts[value] : label} aria-expanded={open} aria-controls="settlementChoices"
         onClick={() => setOpen(!open)} title="Выбрать бывшие поселения на карте">
         {formerType.has(value) ? <FormerSymbol kind={value} /> : <Icon name="map-pin" />}
-        <span>{label}{value ? ' · ' + counts[value] : ''}</span>
+        <span className="formerLabel">{label}{value ? ' · ' + counts[value] : ''}</span>
         <span className="formerCaret"><Icon name="chevron-right" /></span>
       </button>
       <div id="settlementChoices" hidden={!open} role="group" aria-label="Бывшие поселения на карте">

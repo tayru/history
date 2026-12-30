@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
 const live = process.argv.includes('--live');
+const checkCache = process.argv.includes('--cache');
+if (checkCache && !live) throw Error('Для проверки кэша укажите --live --cache');
 const root = readFileSync('dist/regional-site-path.txt', 'utf8').trim();
 const url = 'https://denisbrudanin.ru/history/voronezh/';
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
@@ -28,6 +30,19 @@ try {
     const response = await page.goto(live ? new URL('../', url).href : url, { waitUntil: 'domcontentloaded' });
     assert.equal(response.url(), url);
     assert.ok((await response.text()) === html, 'Unexpected published HTML');
+    if (checkCache) {
+      // Real HTTP requests only. Playwright routing disables the browser cache.
+      for (const address of [url, url + 'index.html']) {
+        const head = await page.request.head(address);
+        assert.equal(head.status(), 200);
+        const { etag, 'cache-control': policy } = head.headers();
+        assert.match(policy || '', /(?:^|,)\s*no-cache\s*(?:,|$)/i, address);
+        assert.ok(etag, 'Missing ETag for ' + address);
+        const conditional = value => page.request.head(address, { headers: { 'If-None-Match': value } });
+        assert.equal((await conditional('"stale-atlas-version"')).status(), 200);
+        assert.equal((await conditional(etag)).status(), 304);
+      }
+    }
     if (live && !mobile) {
       const data = await page.request.get(new URL(archive, url).href);
       assert.ok(data.ok() && (await data.body()).equals(readFileSync(resolve(root, 'voronezh.gz'))));

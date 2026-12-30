@@ -58,12 +58,13 @@ test('Карта не теряет подписи после перерисов�
     );
   }
   // The regional toolbar must work on one row even at the split-view breakpoint.
-  for (const width of [320, 390, 851, 1440]) {
+  for (const width of [320, 360, 375, 390, 430, 768, 851, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 820 });
     const fits = await page.evaluate(() => {
-      const [scene, scope, plans, key, zoom] = ['#rgScene', '.atlasScope', '#atlasPlans', '#mapKey', '.rgBtns']
+      const [scene, scope, former, stories, plans, key, zoom] = ['#rgScene', '.atlasScope', '#settlementFilter', '#atlasStories', '#atlasPlans', '#mapKey', '.rgBtns']
         .map((selector) => document.querySelector(selector).getBoundingClientRect());
-      return plans.width > 0 && key.width > 0 && scope.right < plans.left &&
+      return former.width > 0 && scope.right <= former.left && former.right < stories.left &&
+        Math.abs(former.top - stories.top) < 3 && plans.width > 0 && key.width > 0 && scope.right < plans.left &&
         plans.right <= key.left + 1 && key.right <= scene.right && Math.max(plans.bottom, key.bottom) < zoom.top;
     });
     assert.ok(fits, 'Кнопки карт и легенды при ширине ' + width);
